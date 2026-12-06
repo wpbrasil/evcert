@@ -6,7 +6,7 @@ import ScenarioSwitch from '../components/ScenarioSwitch.astro';
 import { featureOf, hubOf, scenarioOf, uiOf } from '@libs/strings';
 import { href as at } from '@libs/i18n';
 import { matrix, whereText } from '@libs/landing';
-import { site, href } from '@libs/site';
+import { site, href, playgroundOf } from '@libs/site';
 
 interface Props {
 	locale?: string;
@@ -23,7 +23,7 @@ const rows = matrix( locale, scenarioIds );
 			<h1>{ hub.hero.title }</h1>
 			<p>{ hub.hero.lead }</p>
 			<div class="actions">
-				<a class="button" href={ site.playground }>{ hub.hero.primary }</a>
+				<a class="button" href={ playgroundOf( locale ) }>{ hub.hero.primary }</a>
 				<a class="button secondary" href={ site.repo }>{ hub.hero.tertiary }</a>
 				<a class="button tertiary" href={ at( loc, 'docs/start/introduction/' ) }>{ hub.hero.secondary }</a>
 			</div>
@@ -78,7 +78,7 @@ const rows = matrix( locale, scenarioIds );
 		<section aria-labelledby="finale">
 			<h2 id="finale">{ hub.finale.title }</h2>
 			<p>{ hub.finale.text }</p>
-			<div class="actions"><a class="button" href={ site.playground }>{ hub.hero.primary }</a></div>
+			<div class="actions"><a class="button" href={ playgroundOf( locale ) }>{ hub.hero.primary }</a></div>
 		</section>
 	</div>
 </Base>

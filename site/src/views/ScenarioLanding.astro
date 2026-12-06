@@ -8,7 +8,7 @@ import { uiOf } from '@libs/strings';
 import { landingFor, type ScenarioId } from '@libs/landing';
 import { scenarioIds } from '@data/scenarios';
 import { scenarioOf } from '@libs/strings';
-import { site, href } from '@libs/site';
+import { site, href, playgroundOf } from '@libs/site';
 
 interface Props {
 	id: ScenarioId;
@@ -33,7 +33,7 @@ const sides = page.highlight.reduce< Record< string, string > >( ( out, item ) =
 			<h1>{ hero.title }</h1>
 			<p>{ hero.lead }</p>
 			<div class="actions">
-				<a class="button" href={ site.playground }>{ hero.primary }</a>
+				<a class="button" href={ playgroundOf( locale ) }>{ hero.primary }</a>
 				<a class="button tertiary" href={ href( `docs/${ page.scenario.docs }/` ) }>{ strings.readDocs }</a>
 			</div>
 			<p class="note">{ hero.note }</p>
@@ -78,7 +78,7 @@ const sides = page.highlight.reduce< Record< string, string > >( ( out, item ) =
 				{ scenarioIds.filter( ( other ) => other !== id ).map( ( other, i ) => <>{ i > 0 && ' · ' }<a href={ at( loc, `${ other }/` ) }>{ scenarioOf( other, locale ).name }</a></> ) }
 				· <a href={ at( loc, '' ) }>{ strings.allCases }</a> · <a href={ href( 'docs/what-works-where/' ) }>{ strings.whatWorksWhere }</a>
 			</p>
-			<div class="actions"><a class="button" href={ site.playground }>{ hero.primary }</a></div>
+			<div class="actions"><a class="button" href={ playgroundOf( locale ) }>{ hero.primary }</a></div>
 		</section>
 	</div>
 </Base>

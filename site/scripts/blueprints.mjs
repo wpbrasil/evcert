@@ -3,7 +3,7 @@
 //
 //   npm run blueprints            write them
 //   npm run blueprints -- --check fail when a committed blueprint is not what the data and the seed say (npm run check)
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { blueprints } from '../src/data/blueprints.ts';
@@ -13,6 +13,15 @@ const here = dirname( fileURLToPath( import.meta.url ) );
 const out = resolve( here, '../../.wordpress-org/blueprints' );
 const seed = readFileSync( resolve( here, '../../bin/demo/seed.php' ), 'utf8' ).replace( /^<\?php\s*/, '' );
 const zip = `https://raw.githubusercontent.com/${ product.repo }/playground/events-certificates.zip`;
+
+const languages = readdirSync( resolve( out, 'pt_BR' ) ).sort();
+const translationBase = `https://raw.githubusercontent.com/${ product.repo }/trunk/.wordpress-org/blueprints/pt_BR`;
+// WordPress in pt_BR, then the plugin's pt_BR files (the .mo and the editor's .json) where WordPress looks for them: the plugin is not on WordPress.org yet, so no language pack.
+const portuguese = [
+	{ step: 'setSiteLanguage', language: 'pt_BR' },
+	{ step: 'mkdir', path: '/wordpress/wp-content/languages/plugins' },
+	...languages.map( ( name ) => ( { step: 'writeFile', path: `/wordpress/wp-content/languages/plugins/${ name }`, data: { resource: 'url', url: `${ translationBase }/${ name }` } } ) ),
+];
 
 const build = ( scenario, spec ) => ( {
 	$schema: 'https://playground.wordpress.net/blueprint-schema.json',
@@ -24,10 +33,11 @@ const build = ( scenario, spec ) => ( {
 	steps: [
 		...spec.plugins.map( ( slug ) => ( { step: 'installPlugin', pluginData: { resource: 'wordpress.org/plugins', slug }, options: { activate: true } } ) ),
 		{ step: 'installPlugin', pluginData: { resource: 'url', url: zip }, options: { activate: true } },
+		...( spec.locale === 'br' ? portuguese : [] ),
 		{
 			step: 'runPHP',
 			// The seed, as it is, with the case and the language set before it and the light data (one class) for the browser.
-			code: `<?php\nrequire_once '/wordpress/wp-load.php';\n$evcert_demo_scenario = '${ scenario }';\n$evcert_demo_locale = 'en';\n$evcert_demo_light = true;\n${ seed }`,
+			code: `<?php\nrequire_once '/wordpress/wp-load.php';\n$evcert_demo_scenario = '${ spec.scenario ?? scenario }';\n$evcert_demo_locale = '${ spec.locale ?? 'en' }';\n$evcert_demo_light = true;\n${ seed }`,
 		},
 	],
 } );
