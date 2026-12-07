@@ -4,7 +4,7 @@
 //   npm run blueprints            write them
 //   npm run blueprints -- --check fail when a committed blueprint is not what the data and the seed say (npm run check)
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { blueprints } from '../src/data/blueprints.ts';
 import { product } from '../src/product.ts';
@@ -17,7 +17,8 @@ const seed = readFileSync( resolve( here, '../../bin/demo/seed.php' ), 'utf8' ).
 const zip = `https://raw.githubusercontent.com/${ product.repo }/playground/events-certificates.zip`;
 
 const languages = readdirSync( resolve( siteOut, 'pt_BR' ) ).sort();
-const translationBase = `https://raw.githubusercontent.com/${ product.repo }/trunk/.wordpress-org/playground/pt_BR`;
+// The address comes from the folder's real place in the repository, so it cannot name a path that does not exist.
+const translationBase = `https://raw.githubusercontent.com/${ product.repo }/trunk/${ relative( resolve( here, '../..' ), resolve( siteOut, 'pt_BR' ) ) }`;
 // The plugin's pt_BR files (the .mo and the editor's .json) where WordPress looks for them: the plugin is not on WordPress.org yet, so there is no language pack.
 // The site's blueprints write them, so a visitor who starts in English and switches to Português do Brasil in Settings > General finds the plugin translated.
 const pluginTranslations = [
