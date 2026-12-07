@@ -39,7 +39,7 @@ class NameTest extends Test_Case {
 			$this->assertSame( 'evcert', $block['textdomain'] ?? '', $file );
 			$this->assertStringStartsWith( 'evcert/', $block['name'], $file );
 		}
-		$this->assertStringEndsWith( '/uploads/evcert', \Evcert\Storage\base() );
+		$this->assertSame( untrailingslashit( wp_get_upload_dir()['basedir'] ) . '/evcert', \Evcert\Storage\base(), 'uploads/sites/N/evcert on a subsite.' );
 		$this->assertSame( 'evcert/bundle/1', \Evcert\Bundle\SCHEMA );
 		$this->assertSame( 'evcert//quick-generator', \Evcert\QuickGenerator\TEMPLATE_NAME );
 		if ( function_exists( 'wp_get_abilities' ) ) {
