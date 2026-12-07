@@ -28,6 +28,6 @@ and agents' tool lists cannot be changed later:
 
 - Export files made before (`events-certificates/bundle/1`) are not imported; there are none outside development.
 - "Evcert" also reads as an "EV certificate" (SSL): the descriptions start with what the plugin does, attendance certificates.
-- `wpbrasil/evcert` is a new repository (renaming the old one needs admin rights nobody at hand had), so GitHub redirects nothing:
-  `wpbrasil/events-certificates` keeps its history and releases, with a notice on `trunk` and the redirect pages of the old site
-  (deployed by a `*-redirect` tag). `wpbrasil/wpbrasil.github.io` holds the same pages, used if the old repository ever goes away.
+- `wpbrasil/evcert` is a new repository (renaming the old one needs admin rights nobody at hand had), so GitHub redirects nothing.
+  `wpbrasil/events-certificates` is one commit: a notice and the redirect pages of the old site, with no release, tag, other branch or
+  workflow (the deployed pages stay). `wpbrasil/wpbrasil.github.io` holds the same pages, used if the old repository ever goes away.
