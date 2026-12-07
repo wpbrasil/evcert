@@ -2,12 +2,12 @@
 /**
  * The date of emission: a text whose words are a date format; empty, the site's format.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Render;
+use Evcert\Render;
 
 /**
  * The date of emission on the page and in the PDF.

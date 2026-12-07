@@ -2,12 +2,12 @@
 /**
  * The generator page: one block markup, drawn by the page, the shortcode and the one-block version.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\QuickGenerator;
+use Evcert\QuickGenerator;
 
 /**
  * The shortcode is the classic counterpart of the page: it renders the same blocks.
@@ -35,10 +35,10 @@ class QuickGeneratorTest extends Test_Case {
 			)
 		);
 
-		$this->assertStringContainsString( '<!-- wp:events-certificates/event-info {"community":"WP Curitiba"} /-->', $content );
-		$this->assertStringContainsString( '<!-- wp:events-certificates/event-schedule {"city":"Curitiba, PR"} /-->', $content );
-		$this->assertStringContainsString( '<!-- wp:events-certificates/signature {"signName":"Ana Lima"} /-->', $content );
-		$this->assertStringContainsString( '<!-- wp:events-certificates/people-list /-->', $content );
+		$this->assertStringContainsString( '<!-- wp:evcert/event-info {"community":"WP Curitiba"} /-->', $content );
+		$this->assertStringContainsString( '<!-- wp:evcert/event-schedule {"city":"Curitiba, PR"} /-->', $content );
+		$this->assertStringContainsString( '<!-- wp:evcert/signature {"signName":"Ana Lima"} /-->', $content );
+		$this->assertStringContainsString( '<!-- wp:evcert/people-list /-->', $content );
 	}
 
 	/**
@@ -130,9 +130,9 @@ class QuickGeneratorTest extends Test_Case {
 	public function test_the_app_gets_the_quick_generators_design_and_the_sites_formats() {
 		$config = QuickGenerator\config();
 
-		$this->assertSame( \EventsCertificate\Designs\get( \EventsCertificate\Designs\quick_design_id() ), $config['design'] );
+		$this->assertSame( \Evcert\Designs\get( \Evcert\Designs\quick_design_id() ), $config['design'] );
 		$this->assertNotEmpty( $config['design']['elements'] );
-		$this->assertSame( \EventsCertificate\Render\phrases(), $config['phrases'] );
+		$this->assertSame( \Evcert\Render\phrases(), $config['phrases'] );
 		$this->assertSame( (string) get_option( 'date_format' ), $config['dateFormat'] );
 		$this->assertSame( (string) get_option( 'time_format' ), $config['timeFormat'] );
 		$this->assertArrayHasKey( 'withSpan', $config['i18n'] );
@@ -143,9 +143,9 @@ class QuickGeneratorTest extends Test_Case {
 	 * Certificates screen has no button to it.
 	 */
 	public function test_page_only_without_integrations_and_no_button() {
-		$this->assertSame( 'none' === \EventsCertificate\Environment\integration(), QuickGenerator\wanted() );
-		$this->assertFalse( has_action( 'evcert_certificates_title_actions', 'EventsCertificate\QuickGenerator\render_button' ) );
-		$this->assertFalse( function_exists( 'EventsCertificate\QuickGenerator\render_button' ) );
+		$this->assertSame( 'none' === \Evcert\Environment\integration(), QuickGenerator\wanted() );
+		$this->assertFalse( has_action( 'evcert_certificates_title_actions', 'Evcert\QuickGenerator\render_button' ) );
+		$this->assertFalse( function_exists( 'Evcert\QuickGenerator\render_button' ) );
 	}
 
 	/**
@@ -185,7 +185,7 @@ class QuickGeneratorTest extends Test_Case {
 		$this->assertSame( 'trash', get_post_status( $old ), 'The old page is in the Trash, not deleted.' );
 		$this->assertSame( $new, (int) get_option( QuickGenerator\PAGE_OPTION ) );
 		// Blocks where the block editor is on; the shortcode where a plugin (the Classic Editor) turned it off.
-		$this->assertStringContainsString( $this->block_editor_is_on() ? 'wp:events-certificates/tutorial-step-image' : '[evcert_quick_generator]', (string) get_post_field( 'post_content', $new ), 'The new page is the generator, as it is now.' );
+		$this->assertStringContainsString( $this->block_editor_is_on() ? 'wp:evcert/tutorial-step-image' : '[evcert_quick_generator]', (string) get_post_field( 'post_content', $new ), 'The new page is the generator, as it is now.' );
 		$this->assertArrayHasKey( 'evcert-quick-page', QuickGenerator\action_links( array() ), 'The link is on the plugin row.' );
 	}
 
@@ -194,18 +194,18 @@ class QuickGeneratorTest extends Test_Case {
 	 * pattern is read, not on every request.
 	 */
 	public function test_the_pattern_is_built_when_it_is_read() {
-		$pattern = \WP_Block_Patterns_Registry::get_instance()->get_registered( 'events-certificates/generator' );
+		$pattern = \WP_Block_Patterns_Registry::get_instance()->get_registered( 'evcert/generator' );
 
 		$this->assertIsArray( $pattern );
 		$this->assertFileExists( $pattern['filePath'] );
-		$this->assertStringContainsString( 'wp:events-certificates/tutorial-step-image', $pattern['content'], 'Reading the pattern builds the page.' );
+		$this->assertStringContainsString( 'wp:evcert/tutorial-step-image', $pattern['content'], 'Reading the pattern builds the page.' );
 	}
 
 	/**
 	 * The tutorial's steps carry Meetup's own words from its labels, each in the language Meetup shows it in.
 	 */
 	public function test_the_tutorial_names_meetups_own_labels() {
-		$labels = \EventsCertificate\TutorialStepImage\labels();
+		$labels = \Evcert\TutorialStepImage\labels();
 		$steps  = QuickGenerator\tutorial_data()['steps'];
 
 		$this->assertCount( 4, $steps );

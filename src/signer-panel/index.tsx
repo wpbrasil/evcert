@@ -35,7 +35,7 @@ const { useSelect } = window.wp.data;
 // The signature is drawn in the text color: a one-color palette for the path rows.
 const DESIGN = {
 	page: { w: 120, h: 44, bg: 'transparent', safe: 0 },
-	colors: { text: { name: __( 'Text', 'events-certificates' ), light: '#1e1e1e', dark: '#f0f0f0' } },
+	colors: { text: { name: __( 'Text', 'evcert' ), light: '#1e1e1e', dark: '#f0f0f0' } },
 	elements: [],
 } as unknown as Design;
 
@@ -51,12 +51,12 @@ function LocalizedField( { label, values, onChange, placeholder }: { label: stri
 					{ label }
 				</label>
 				{ locales.length === 2 && (
-					<Button size="small" variant="tertiary" className="evcert-localized__switch" label={ sprintf( /* translators: %s: language name. */ __( 'Switch to %s', 'events-certificates' ), locales[ 1 - index ].name ) } showTooltip onClick={ () => setIndex( 1 - index ) }>
+					<Button size="small" variant="tertiary" className="evcert-localized__switch" label={ sprintf( /* translators: %s: language name. */ __( 'Switch to %s', 'evcert' ), locales[ 1 - index ].name ) } showTooltip onClick={ () => setIndex( 1 - index ) }>
 						{ current.name }
 					</Button>
 				) }
 				{ locales.length > 2 && (
-					<DropdownMenu label={ __( 'Language', 'events-certificates' ) } icon={ null } text={ current.name } toggleProps={ { size: 'small', variant: 'tertiary' } as any }>
+					<DropdownMenu label={ __( 'Language', 'evcert' ) } icon={ null } text={ current.name } toggleProps={ { size: 'small', variant: 'tertiary' } as any }>
 						{ ( { onClose } ) => (
 							<MenuGroup>
 								{ locales.map( ( l, i ) => (
@@ -96,25 +96,25 @@ function CertificatePanel() {
 	const signature = stored && stored.paths?.length ? stored : null;
 	const set = ( patch: Meta ) => setMeta( { ...meta, ...patch } );
 	const setSignature = ( next: Signature | null ) => set( { _evcert_signature: next } );
-	const el = { id: 'signature', type: 'svg', name: __( 'Signature', 'events-certificates' ), x: 0, y: 0, w: 120, h: 44, vw: stored?.vw || 120, vh: stored?.vh || 44, paths: stored?.paths || [], color: '$text' } as SvgEl & { vw: number; vh: number };
+	const el = { id: 'signature', type: 'svg', name: __( 'Signature', 'evcert' ), x: 0, y: 0, w: 120, h: 44, vw: stored?.vw || 120, vh: stored?.vh || 44, paths: stored?.paths || [], color: '$text' } as SvgEl & { vw: number; vh: number };
 	const { signer } = window.evcertSigner;
 
 	return (
-		<PluginDocumentSettingPanel name="evcert-certificate" title={ __( 'Certificate', 'events-certificates' ) } className="evcert-certificate-panel">
+		<PluginDocumentSettingPanel name="evcert-certificate" title={ __( 'Certificate', 'evcert' ) } className="evcert-certificate-panel">
 			<CheckboxControl
 				__nextHasNoMarginBottom
-				label={ __( 'Signs the certificates', 'events-certificates' ) }
-				help={ signer && ! meta._evcert_signs ? sprintf( /* translators: %s: name of the organizer who signs now. */ __( 'Now signed by %s; checking this replaces them.', 'events-certificates' ), signer ) : undefined }
+				label={ __( 'Signs the certificates', 'evcert' ) }
+				help={ signer && ! meta._evcert_signs ? sprintf( /* translators: %s: name of the organizer who signs now. */ __( 'Now signed by %s; checking this replaces them.', 'evcert' ), signer ) : undefined }
 				checked={ !! meta._evcert_signs }
 				onChange={ ( v ) => set( { _evcert_signs: v } ) }
 			/>
-			<LocalizedField label={ __( 'Role', 'events-certificates' ) } placeholder={ __( 'Event Coordinator', 'events-certificates' ) } values={ meta._evcert_signer_role || {} } onChange={ ( v ) => set( { _evcert_signer_role: v } ) } />
+			<LocalizedField label={ __( 'Role', 'evcert' ) } placeholder={ __( 'Event Coordinator', 'evcert' ) } values={ meta._evcert_signer_role || {} } onChange={ ( v ) => set( { _evcert_signer_role: v } ) } />
 
 			<div className="evcert-certificate-panel__signature">
 				<HStack className="evcert-svg-panel__header">
-					<h3 className="evcert-section-heading">{ __( 'Signature', 'events-certificates' ) }</h3>
+					<h3 className="evcert-section-heading">{ __( 'Signature', 'evcert' ) }</h3>
 					<Button size="small" variant="tertiary" onClick={ () => setEditing( true ) }>
-						{ __( 'Edit', 'events-certificates' ) }
+						{ __( 'Edit', 'evcert' ) }
 					</Button>
 				</HStack>
 				{ signature && (
@@ -126,11 +126,11 @@ function CertificatePanel() {
 						</svg>
 					</div>
 				) }
-				<DropdownRow label={ __( 'ViewBox', 'events-certificates' ) } value={ `${ el.vw } × ${ el.vh }` }>
+				<DropdownRow label={ __( 'ViewBox', 'evcert' ) } value={ `${ el.vw } × ${ el.vh }` }>
 					{ () => (
 						<HStack alignment="top">
-							<NumberControl __next40pxDefaultSize label={ __( 'Width', 'events-certificates' ) } min={ 1 } value={ el.vw } onChange={ ( v ) => Number( v ) > 0 && setSignature( { vw: Number( v ), vh: el.vh, paths: el.paths } ) } />
-							<NumberControl __next40pxDefaultSize label={ __( 'Height', 'events-certificates' ) } min={ 1 } value={ el.vh } onChange={ ( v ) => Number( v ) > 0 && setSignature( { vw: el.vw, vh: Number( v ), paths: el.paths } ) } />
+							<NumberControl __next40pxDefaultSize label={ __( 'Width', 'evcert' ) } min={ 1 } value={ el.vw } onChange={ ( v ) => Number( v ) > 0 && setSignature( { vw: Number( v ), vh: el.vh, paths: el.paths } ) } />
+							<NumberControl __next40pxDefaultSize label={ __( 'Height', 'evcert' ) } min={ 1 } value={ el.vh } onChange={ ( v ) => Number( v ) > 0 && setSignature( { vw: el.vw, vh: Number( v ), paths: el.paths } ) } />
 						</HStack>
 					) }
 				</DropdownRow>

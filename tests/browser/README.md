@@ -11,7 +11,7 @@ Run with the Chrome DevTools MCP (an isolated browser context for the visitor, a
 | both | `~/Studio/wp-events-certificate` with both active | 8920 | `bin/e2e-seed.sh both` |
 
 Create a site with `studio site create --path ~/Studio/<name> --name "<Name>" --php 8.3 --skip-browser`, install the zip made by
-`bin/package.sh` into `wp-content/plugins/`, activate, copy `languages/plugins/events-certificates-pt_BR.*` to test `/pt-br/`.
+`bin/package.sh` into `wp-content/plugins/`, activate, copy `languages/plugins/evcert-pt_BR.*` to test `/pt-br/`.
 E-mails the sites send: with Camaleaunmail (installed and active in the four test sites) they are in its log (`studio wp camaleaunmail logs list`); else `.eml` files in `~/.studio/email/<site-id>/`. `tests/browser/latest-mail.sh <address> [site folder]` prints the links and numbers.
 
 **CampTix on a Studio (SQLite) site:** CampTix serializes a checkout with MySQL `GET_LOCK()`, which SQLite does not have, so

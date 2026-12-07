@@ -7,7 +7,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 /** What an empty text shows in the editor (only there: the certificate never has it): the two keys, "/" for a block and "[[" for a field. */
 export const textPlaceholder = (): string =>
 	/* translators: The hint of an empty text in the editor: "/" opens the list of blocks and "[[" the list of fields. Keep "/" and "[[" as they are: they are the keys. */
-	__( 'Block / and Field [[', 'events-certificates' );
+	__( 'Block / and Field [[', 'evcert' );
 
 /**
  * Whether the text before the caret ends in a "/" that opens the list of blocks: at the start of the text or after a space or a new line, with nothing but letters after it (a space
@@ -88,7 +88,7 @@ export const resultsMessage = ( count: number ): string =>
 	count
 		? sprintf(
 				/* translators: %d: the number of results. */
-				_n( '%d result found, use up and down arrow keys to navigate.', '%d results found, use up and down arrow keys to navigate.', count, 'events-certificates' ),
+				_n( '%d result found, use up and down arrow keys to navigate.', '%d results found, use up and down arrow keys to navigate.', count, 'evcert' ),
 				count
 		  )
-		: __( 'No results.', 'events-certificates' );
+		: __( 'No results.', 'evcert' );

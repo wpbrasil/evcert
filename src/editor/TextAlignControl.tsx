@@ -14,14 +14,14 @@ const ICONS = { left: alignLeft, center: alignCenter, right: alignRight };
 export default function TextAlignControl( { value, onChange }: { value?: Align; onChange: ( align: Align | undefined ) => void } ) {
 	const { icon, active } = alignState( value );
 	const options: Array< [ Align, string ] > = [
-		[ 'left', __( 'Align text left', 'events-certificates' ) ],
-		[ 'center', __( 'Align text center', 'events-certificates' ) ],
-		[ 'right', __( 'Align text right', 'events-certificates' ) ],
+		[ 'left', __( 'Align text left', 'evcert' ) ],
+		[ 'center', __( 'Align text center', 'evcert' ) ],
+		[ 'right', __( 'Align text right', 'evcert' ) ],
 	];
 	return (
 		<ToolbarDropdownMenu
 			icon={ ICONS[ icon ] }
-			label={ __( 'Align text', 'events-certificates' ) }
+			label={ __( 'Align text', 'evcert' ) }
 			popoverProps={ { placement: 'bottom-start' } }
 			controls={ options.map( ( [ align, title ] ) => ( { title, icon: ICONS[ align ], isActive: active === align, role: 'menuitemradio', onClick: () => onChange( active === align ? undefined : align ) } ) ) }
 		/>

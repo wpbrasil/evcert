@@ -2,13 +2,13 @@
 /**
  * Records the tests need: events, participants, CampTix attendees.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Events;
-use EventsCertificate\People;
+use Evcert\Events;
+use Evcert\People;
 
 /**
  * Everything is made inside the test's transaction, so it is rolled back with it.

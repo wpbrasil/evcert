@@ -4,7 +4,7 @@
  *
  * Block markup only: every word comes escaped from $labels and every picture, name, date and count from $scene.
  *
- * @package EventsCertificate
+ * @package Evcert
  *
  * @var array<string, string> $labels Meetup's words, in the current language.
  * @var array<string, mixed>  $scene  The scenario's data.
@@ -102,19 +102,19 @@ defined( 'ABSPATH' ) || exit;
 
 						<!-- wp:group {"style":{"spacing":{"blockGap":"4px","margin":{"bottom":"2px"}}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 						<div class="wp-block-group" style="margin-bottom:2px">
-							<!-- wp:icon {"icon":"events-certificates\/star","style":{"dimensions":{"width":"16px"},"color":{"text":"#d63b63"},"elements":{"link":{"color":{"text":"#d63b63"}}}}} /-->
+							<!-- wp:icon {"icon":"evcert\/star","style":{"dimensions":{"width":"16px"},"color":{"text":"#d63b63"},"elements":{"link":{"color":{"text":"#d63b63"}}}}} /-->
 
-							<!-- wp:icon {"icon":"events-certificates\/star","style":{"dimensions":{"width":"16px"},"color":{"text":"#d63b63"},"elements":{"link":{"color":{"text":"#d63b63"}}}}} /-->
+							<!-- wp:icon {"icon":"evcert\/star","style":{"dimensions":{"width":"16px"},"color":{"text":"#d63b63"},"elements":{"link":{"color":{"text":"#d63b63"}}}}} /-->
 
-							<!-- wp:icon {"icon":"events-certificates\/star","style":{"dimensions":{"width":"16px"},"color":{"text":"#d63b63"},"elements":{"link":{"color":{"text":"#d63b63"}}}}} /-->
+							<!-- wp:icon {"icon":"evcert\/star","style":{"dimensions":{"width":"16px"},"color":{"text":"#d63b63"},"elements":{"link":{"color":{"text":"#d63b63"}}}}} /-->
 
-							<!-- wp:icon {"icon":"events-certificates\/star","style":{"dimensions":{"width":"16px"},"color":{"text":"#d63b63"},"elements":{"link":{"color":{"text":"#d63b63"}}}}} /-->
+							<!-- wp:icon {"icon":"evcert\/star","style":{"dimensions":{"width":"16px"},"color":{"text":"#d63b63"},"elements":{"link":{"color":{"text":"#d63b63"}}}}} /-->
 
 							<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 							<div class="wp-block-group">
-								<!-- wp:icon {"icon":"events-certificates\/star","style":{"dimensions":{"width":"16px"},"color":{"text":"#d63b63"},"elements":{"link":{"color":{"text":"#d63b63"}}},"css":"width:8px;overflow:hidden"}} /-->
+								<!-- wp:icon {"icon":"evcert\/star","style":{"dimensions":{"width":"16px"},"color":{"text":"#d63b63"},"elements":{"link":{"color":{"text":"#d63b63"}}},"css":"width:8px;overflow:hidden"}} /-->
 
-								<!-- wp:icon {"icon":"events-certificates\/star","style":{"dimensions":{"width":"16px"},"color":{"text":"#d0d0d4"},"elements":{"link":{"color":{"text":"#d0d0d4"}}},"css":"width:8px;overflow:hidden;& svg{transform:translateX(-50%)}"}} /-->
+								<!-- wp:icon {"icon":"evcert\/star","style":{"dimensions":{"width":"16px"},"color":{"text":"#d0d0d4"},"elements":{"link":{"color":{"text":"#d0d0d4"}}},"css":"width:8px;overflow:hidden;& svg{transform:translateX(-50%)}"}} /-->
 							</div>
 							<!-- /wp:group -->
 						</div>
@@ -142,7 +142,7 @@ defined( 'ABSPATH' ) || exit;
 					</p>
 					<!-- /wp:paragraph -->
 
-					<!-- wp:icon {"icon":"events-certificates\/simple-horizontal-line","style":{"color":{"text":"#ffab77"},"elements":{"link":{"color":{"text":"#ffab77"}}},"css":"position:absolute;left:-2px;bottom:-20px;width:100%;& svg{width:100%;height:35px}"}} /-->
+					<!-- wp:icon {"icon":"evcert\/simple-horizontal-line","style":{"color":{"text":"#ffab77"},"elements":{"link":{"color":{"text":"#ffab77"}}},"css":"position:absolute;left:-2px;bottom:-20px;width:100%;& svg{width:100%;height:35px}"}} /-->
 				</div>
 				<!-- /wp:group -->
 
@@ -193,7 +193,7 @@ defined( 'ABSPATH' ) || exit;
 			<div class="wp-block-group">
 				<!-- wp:group {"style":{"spacing":{"padding":{"top":"10px","bottom":"10px","left":"4px","right":"4px"},"blockGap":"2px"},"border":{"radius":{"topLeft":"16px","topRight":"16px","bottomLeft":"16px","bottomRight":"16px"}},"color":{"background":"#f2f2f3"},"css":"position:relative"},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
 				<div class="wp-block-group has-background" style="border-top-left-radius:16px;border-top-right-radius:16px;border-bottom-left-radius:16px;border-bottom-right-radius:16px;background-color:#f2f2f3;padding-top:10px;padding-right:4px;padding-bottom:10px;padding-left:4px">
-					<!-- wp:icon {"icon":"events-certificates\/people","style":{"dimensions":{"width":"20px"},"color":{"text":"#69696c"},"elements":{"link":{"color":{"text":"#69696c"}}}}} /-->
+					<!-- wp:icon {"icon":"evcert\/people","style":{"dimensions":{"width":"20px"},"color":{"text":"#69696c"},"elements":{"link":{"color":{"text":"#69696c"}}}}} /-->
 
 					<!-- wp:paragraph {"style":{"typography":{"fontSize":"12px","fontStyle":"normal","fontWeight":"500","letterSpacing":"0.02em","lineHeight":"1.33333333"}}} -->
 					<p style="font-size:12px;font-style:normal;font-weight:500;letter-spacing:0.02em;line-height:1.33333333">
@@ -209,7 +209,7 @@ defined( 'ABSPATH' ) || exit;
 
 				<!-- wp:group {"style":{"spacing":{"padding":{"top":"10px","bottom":"10px","left":"4px","right":"4px"},"blockGap":"2px"},"border":{"radius":{"topLeft":"16px","topRight":"16px","bottomLeft":"16px","bottomRight":"16px"}},"color":{"background":"#f2f2f3"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
 				<div class="wp-block-group has-background" style="border-top-left-radius:16px;border-top-right-radius:16px;border-bottom-left-radius:16px;border-bottom-right-radius:16px;background-color:#f2f2f3;padding-top:10px;padding-right:4px;padding-bottom:10px;padding-left:4px">
-					<!-- wp:icon {"icon":"events-certificates\/copy","style":{"dimensions":{"width":"20px"},"color":{"text":"#69696c"},"elements":{"link":{"color":{"text":"#69696c"}}}}} /-->
+					<!-- wp:icon {"icon":"evcert\/copy","style":{"dimensions":{"width":"20px"},"color":{"text":"#69696c"},"elements":{"link":{"color":{"text":"#69696c"}}}}} /-->
 
 					<!-- wp:paragraph {"style":{"typography":{"fontSize":"12px","fontStyle":"normal","fontWeight":"500","letterSpacing":"0.02em","lineHeight":"1.33333333"}}} -->
 					<p style="font-size:12px;font-style:normal;font-weight:500;letter-spacing:0.02em;line-height:1.33333333">
@@ -221,7 +221,7 @@ defined( 'ABSPATH' ) || exit;
 
 				<!-- wp:group {"style":{"spacing":{"padding":{"top":"10px","bottom":"10px","left":"4px","right":"4px"},"blockGap":"2px"},"border":{"radius":{"topLeft":"16px","topRight":"16px","bottomLeft":"16px","bottomRight":"16px"}},"color":{"background":"#f2f2f3"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
 				<div class="wp-block-group has-background" style="border-top-left-radius:16px;border-top-right-radius:16px;border-bottom-left-radius:16px;border-bottom-right-radius:16px;background-color:#f2f2f3;padding-top:10px;padding-right:4px;padding-bottom:10px;padding-left:4px">
-					<!-- wp:icon {"icon":"events-certificates\/envelope","style":{"dimensions":{"width":"20px"},"color":{"text":"#69696c"},"elements":{"link":{"color":{"text":"#69696c"}}}}} /-->
+					<!-- wp:icon {"icon":"evcert\/envelope","style":{"dimensions":{"width":"20px"},"color":{"text":"#69696c"},"elements":{"link":{"color":{"text":"#69696c"}}}}} /-->
 
 					<!-- wp:paragraph {"style":{"typography":{"fontSize":"12px","fontStyle":"normal","fontWeight":"500","letterSpacing":"0.02em","lineHeight":"1.33333333"}}} -->
 					<p style="font-size:12px;font-style:normal;font-weight:500;letter-spacing:0.02em;line-height:1.33333333">
@@ -233,7 +233,7 @@ defined( 'ABSPATH' ) || exit;
 
 				<!-- wp:group {"style":{"spacing":{"padding":{"top":"10px","bottom":"10px","left":"4px","right":"4px"},"blockGap":"2px"},"border":{"radius":{"topLeft":"16px","topRight":"16px","bottomLeft":"16px","bottomRight":"16px"}},"color":{"background":"#f2f2f3"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
 				<div class="wp-block-group has-background" style="border-top-left-radius:16px;border-top-right-radius:16px;border-bottom-left-radius:16px;border-bottom-right-radius:16px;background-color:#f2f2f3;padding-top:10px;padding-right:4px;padding-bottom:10px;padding-left:4px">
-					<!-- wp:icon {"icon":"events-certificates\/comment","style":{"dimensions":{"width":"20px"},"color":{"text":"#69696c"},"elements":{"link":{"color":{"text":"#69696c"}}}}} /-->
+					<!-- wp:icon {"icon":"evcert\/comment","style":{"dimensions":{"width":"20px"},"color":{"text":"#69696c"},"elements":{"link":{"color":{"text":"#69696c"}}}}} /-->
 
 					<!-- wp:paragraph {"style":{"typography":{"fontSize":"12px","fontStyle":"normal","fontWeight":"500","letterSpacing":"0.02em","lineHeight":"1.33333333"}}} -->
 					<p style="font-size:12px;font-style:normal;font-weight:500;letter-spacing:0.02em;line-height:1.33333333">
@@ -267,7 +267,7 @@ defined( 'ABSPATH' ) || exit;
 						</div>
 						<!-- /wp:group -->
 
-						<!-- wp:icon {"icon":"events-certificates\/calendar-plus","style":{"dimensions":{"width":"20px"}}} /-->
+						<!-- wp:icon {"icon":"evcert\/calendar-plus","style":{"dimensions":{"width":"20px"}}} /-->
 					</div>
 					<!-- /wp:group -->
 
@@ -295,7 +295,7 @@ defined( 'ABSPATH' ) || exit;
 						</div>
 						<!-- /wp:group -->
 
-						<!-- wp:icon {"icon":"events-certificates\/external","style":{"dimensions":{"width":"20px"}}} /-->
+						<!-- wp:icon {"icon":"evcert\/external","style":{"dimensions":{"width":"20px"}}} /-->
 					</div>
 					<!-- /wp:group -->
 				</div>

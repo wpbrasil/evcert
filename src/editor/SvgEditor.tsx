@@ -39,11 +39,11 @@ export default function SvgEditor( { el, design, mode, onApply, onClose, preferr
 	const title = draft?.title || '';
 
 	return (
-		<Modal title={ title.trim() ? sprintf( /* translators: %s: title of the SVG. */ __( 'Edit SVG: %s', 'events-certificates' ), title.trim() ) : __( 'Edit SVG', 'events-certificates' ) } size="large" onRequestClose={ onClose } className="evcert-svg-editor" overlayClassName="evcert-svg-editor-overlay">
+		<Modal title={ title.trim() ? sprintf( /* translators: %s: title of the SVG. */ __( 'Edit SVG: %s', 'evcert' ), title.trim() ) : __( 'Edit SVG', 'evcert' ) } size="large" onRequestClose={ onClose } className="evcert-svg-editor" overlayClassName="evcert-svg-editor-overlay">
 			<SvgSource draft={ draft } onChange={ setDraft } design={ design } mode={ mode } current={ el.color || '$text' } element={ ! onApplyDrawing } base={ base } dropFiles />
 			<div className="evcert-actions evcert-svg-editor__footer">
 				<Button variant="tertiary" __next40pxDefaultSize onClick={ onClose }>
-					{ __( 'Cancel', 'events-certificates' ) }
+					{ __( 'Cancel', 'evcert' ) }
 				</Button>
 				<Button
 					variant="primary"
@@ -62,7 +62,7 @@ export default function SvgEditor( { el, design, mode, onApply, onClose, preferr
 						onClose();
 					} }
 				>
-					{ __( 'Apply', 'events-certificates' ) }
+					{ __( 'Apply', 'evcert' ) }
 				</Button>
 			</div>
 		</Modal>

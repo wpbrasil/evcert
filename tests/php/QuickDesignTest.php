@@ -2,16 +2,16 @@
 /**
  * The two templates a site starts with (Basic and Meetup) and the template the Quick generator draws.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Bundle;
-use EventsCertificate\Designs;
-use EventsCertificate\Generator;
-use EventsCertificate\QuickGenerator;
-use EventsCertificate\Templates;
+use Evcert\Bundle;
+use Evcert\Designs;
+use Evcert\Generator;
+use Evcert\QuickGenerator;
+use Evcert\Templates;
 
 /**
  * A fresh site (no options) makes Basic, the default, and Meetup, the Quick generator's; a Meetup that goes away leaves the default.
@@ -157,10 +157,10 @@ class QuickDesignTest extends Test_Case {
 		$background = array_values( array_filter( $design['elements'], static fn ( $element ) => 'background' === $element['id'] ) )[0];
 		$this->assertSame( 'svg', $background['type'], 'One drawing of filled shapes (the guilloche and the band of the name) in a color of the template: it follows the light and the dark.' );
 		$this->assertSame( '$line', $background['color'] );
-		$this->assertLessThanOrEqual( \EventsCertificate\Signer\SVG_MAX_PATHS, count( $background['paths'] ) );
+		$this->assertLessThanOrEqual( \Evcert\Signer\SVG_MAX_PATHS, count( $background['paths'] ) );
 		foreach ( $background['paths'] as $path ) {
-			$this->assertLessThanOrEqual( \EventsCertificate\Signer\SVG_MAX_PATH_DATA, strlen( $path['d'] ), 'Each path is under the limit of a drawing.' );
-			$this->assertTrue( \EventsCertificate\Render\is_path_data( $path['d'] ) );
+			$this->assertLessThanOrEqual( \Evcert\Signer\SVG_MAX_PATH_DATA, strlen( $path['d'] ), 'Each path is under the limit of a drawing.' );
+			$this->assertTrue( \Evcert\Render\is_path_data( $path['d'] ) );
 		}
 		$signature = array_values( array_filter( $design['elements'], static fn ( $element ) => 'signature' === $element['id'] ) )[0];
 		$this->assertSame( 'signature', $signature['type'], 'A place for the signer\'s signature (Settings or the event), with no drawing of its own.' );
@@ -192,7 +192,7 @@ class QuickDesignTest extends Test_Case {
 		$this->assertNotContains( 'verification', $types );
 
 		$png  = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
-		$html = \EventsCertificate\Render\pdf_body(
+		$html = \Evcert\Render\pdf_body(
 			array(
 				array(
 					array(

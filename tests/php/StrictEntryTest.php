@@ -3,18 +3,18 @@
  * The strict entry (docs/decisions/0044): what is saved or imported is checked against what a design, a drawing, a picture, a font and
  * a package may have, with inputs made to do harm.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
 // phpcs:disable WordPress.WP.AlternativeFunctions -- the test makes and reads files of its own in the temporary folder.
 
-use EventsCertificate\Bundle;
-use EventsCertificate\Designs;
-use EventsCertificate\Events;
-use EventsCertificate\Fonts;
-use EventsCertificate\Render;
+use Evcert\Bundle;
+use Evcert\Designs;
+use Evcert\Events;
+use Evcert\Fonts;
+use Evcert\Render;
 
 /**
  * Strict entry tests.
@@ -44,7 +44,7 @@ class StrictEntryTest extends Test_Case {
 	 * @return array<string, bool>
 	 */
 	public static function allow_everything() {
-		return array_fill_keys( \EventsCertificate\Restrictions\FEATURES, true );
+		return array_fill_keys( \Evcert\Restrictions\FEATURES, true );
 	}
 
 
@@ -329,7 +329,7 @@ class StrictEntryTest extends Test_Case {
 				'h'    => 1,
 			);
 		}
-		$this->assertCount( \EventsCertificate\Vendor\Camaleaun\Draw\Clean::MAX_ELEMENTS, Designs\clean( $big )['elements'] );
+		$this->assertCount( \Evcert\Vendor\Camaleaun\Draw\Clean::MAX_ELEMENTS, Designs\clean( $big )['elements'] );
 		$big['elements'][0]['name'] = str_repeat( 'x', 3 * MB_IN_BYTES );
 		$this->assertNull( Designs\clean( $big ), 'Over the bytes a design may have.' );
 	}
@@ -643,16 +643,16 @@ class StrictEntryTest extends Test_Case {
 				)
 			)[0]
 		); // phpcs:ignore Universal.Arrays.MultipleStatementAlignment
-		$markup = '<!-- wp:events-certificates/certificate {"page":{"width":"297mm","height":"210mm","backgroundColor":"$background","safe":"10mm"},"onload":"alert(1)"} -->'
-			. '<!-- wp:events-certificates/certificate-rect {"id":"band","inlineStart":0,"blockStart":0,"width":100,"height":10,"fill":"$primary","onclick":"x"} /-->'
-			. '<!-- wp:events-certificates/certificate-text {"id":"t","inlineStart":1,"blockStart":1,"width":50,"height":10,"runs":[{"text":"<script>alert(1)</script>Hi"}]} /-->'
-			. '<!-- wp:events-certificates/certificate-image {"id":"i","inlineStart":0,"blockStart":0,"width":5,"height":5,"src":"javascript:alert(1)"} /-->'
-			. '<!-- wp:events-certificates/certificate-svg {"id":"s","inlineStart":0,"blockStart":0,"width":24,"height":24,"viewBox":"0 0 24 24"} -->'
-			. '<!-- wp:events-certificates/certificate-path {"d":"M0 0L10 10Z","fill":"$text","onclick":"x"} /-->'
-			. '<!-- wp:events-certificates/certificate-path {"d":"<script>alert(1)</script>"} /-->'
-			. '<!-- /wp:events-certificates/certificate-svg -->'
-			. '<!-- wp:events-certificates/certificate-unknown {"id":"u"} /-->'
-			. '<!-- /wp:events-certificates/certificate -->';
+		$markup = '<!-- wp:evcert/certificate {"page":{"width":"297mm","height":"210mm","backgroundColor":"$background","safe":"10mm"},"onload":"alert(1)"} -->'
+			. '<!-- wp:evcert/certificate-rect {"id":"band","inlineStart":0,"blockStart":0,"width":100,"height":10,"fill":"$primary","onclick":"x"} /-->'
+			. '<!-- wp:evcert/certificate-text {"id":"t","inlineStart":1,"blockStart":1,"width":50,"height":10,"runs":[{"text":"<script>alert(1)</script>Hi"}]} /-->'
+			. '<!-- wp:evcert/certificate-image {"id":"i","inlineStart":0,"blockStart":0,"width":5,"height":5,"src":"javascript:alert(1)"} /-->'
+			. '<!-- wp:evcert/certificate-svg {"id":"s","inlineStart":0,"blockStart":0,"width":24,"height":24,"viewBox":"0 0 24 24"} -->'
+			. '<!-- wp:evcert/certificate-path {"d":"M0 0L10 10Z","fill":"$text","onclick":"x"} /-->'
+			. '<!-- wp:evcert/certificate-path {"d":"<script>alert(1)</script>"} /-->'
+			. '<!-- /wp:evcert/certificate-svg -->'
+			. '<!-- wp:evcert/certificate-unknown {"id":"u"} /-->'
+			. '<!-- /wp:evcert/certificate -->';
 		$id     = (int) wp_insert_post(
 			array(
 				'post_type'    => Designs\POST_TYPE,
@@ -662,7 +662,7 @@ class StrictEntryTest extends Test_Case {
 			)
 		);
 		$stored = (string) get_post_field( 'post_content', $id );
-		$this->assertTrue( \EventsCertificate\Vendor\Camaleaun\Draw\Design::is_markup( $stored ) );
+		$this->assertTrue( \Evcert\Vendor\Camaleaun\Draw\Design::is_markup( $stored ) );
 		foreach ( array( '<script', 'onclick', 'onload', 'javascript:', 'certificate-unknown' ) as $forbidden ) {
 			$this->assertStringNotContainsString( $forbidden, $stored, $forbidden );
 		}
@@ -674,8 +674,8 @@ class StrictEntryTest extends Test_Case {
 		$this->assertCount( 1, $design['elements'][3]['paths'] );
 		$this->assertSame( 'M0 0L10 10Z', $design['elements'][3]['paths'][0]['d'] );
 		$this->assertArrayNotHasKey( 'onclick', $design['elements'][3]['paths'][0] );
-		$this->assertStringContainsString( 'wp:events-certificates/certificate-svg {', $stored );
-		$this->assertStringContainsString( 'wp:events-certificates/certificate-path {', $stored, 'the paths are inner blocks' );
+		$this->assertStringContainsString( 'wp:evcert/certificate-svg {', $stored );
+		$this->assertStringContainsString( 'wp:evcert/certificate-path {', $stored, 'the paths are inner blocks' );
 		$this->assertStringNotContainsString( '"paths"', $stored, 'and not an attribute' );
 		$this->assertDoesNotMatchRegularExpression( '#wp:draw/#', $stored, 'no block of the draw plugin: the paths are the plugin\'s as well' );
 		$this->assertEqualsWithDelta( 28.35, $design['page']['safe'], 0.01, 'Read in points.' );

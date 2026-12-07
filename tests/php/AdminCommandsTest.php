@@ -2,13 +2,13 @@
 /**
  * The command palette on the plugin's own screens (docs/decisions/0064): where it loads and what it is given.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\AdminCommands;
-use EventsCertificate\Designs;
+use Evcert\AdminCommands;
+use Evcert\Designs;
 
 /**
  * Admin commands tests.

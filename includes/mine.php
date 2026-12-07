@@ -8,16 +8,16 @@
  * event) and the person was marked present; otherwise a message. How the e-mail
  * is proven is includes/mine-auth.php.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Mine;
+namespace Evcert\Mine;
 
-use EventsCertificate\Certificates;
-use EventsCertificate\Designs;
-use EventsCertificate\Events;
-use EventsCertificate\MineAuth;
-use EventsCertificate\People;
+use Evcert\Certificates;
+use Evcert\Designs;
+use Evcert\Events;
+use Evcert\MineAuth;
+use Evcert\People;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -29,7 +29,7 @@ const OPTION = 'evcert_mine_page';
 /**
  * Block name.
  */
-const BLOCK = 'events-certificates/mine';
+const BLOCK = 'evcert/mine';
 
 /**
  * Form fields and arguments.
@@ -70,7 +70,7 @@ function register() {
  * @return string
  */
 function slug() {
-	$slug = sanitize_title( _x( 'certificates', 'URL slug of the "Get my certificate" page', 'events-certificates' ) );
+	$slug = sanitize_title( _x( 'certificates', 'URL slug of the "Get my certificate" page', 'evcert' ) );
 
 	return '' !== $slug ? $slug : 'certificates';
 }
@@ -102,7 +102,7 @@ function url() {
  * left alone; a deleted page isn't made again.
  */
 function ensure_page() {
-	if ( false !== get_option( OPTION ) || ! current_user_can( \EventsCertificate\Admin\CAPABILITY ) || wp_doing_ajax() ) {
+	if ( false !== get_option( OPTION ) || ! current_user_can( \Evcert\Admin\CAPABILITY ) || wp_doing_ajax() ) {
 		return;
 	}
 	if ( get_page_by_path( slug() ) ) {
@@ -113,7 +113,7 @@ function ensure_page() {
 		array(
 			'post_type'    => 'page',
 			'post_status'  => 'publish',
-			'post_title'   => __( 'Get my certificate', 'events-certificates' ),
+			'post_title'   => __( 'Get my certificate', 'evcert' ),
 			'post_name'    => slug(),
 			'post_content' => '<!-- wp:' . BLOCK . ' /-->',
 		),
@@ -148,7 +148,7 @@ function lookup( $email ) {
 	}
 	$known = false;
 
-	$tix = \EventsCertificate\Compat\CampTix\camptix();
+	$tix = \Evcert\Compat\CampTix\camptix();
 	if ( $tix ) {
 		$tickets = get_posts(
 			array(
@@ -161,22 +161,22 @@ function lookup( $email ) {
 		);
 		foreach ( $tickets as $attendee ) {
 			$known = true;
-			if ( '' !== \EventsCertificate\Compat\CampTix\unavailable_reason( $attendee ) ) {
+			if ( '' !== \Evcert\Compat\CampTix\unavailable_reason( $attendee ) ) {
 				continue;
 			}
-			$role                = \EventsCertificate\Compat\CampTix\attendee_role( $attendee );
+			$role                = \Evcert\Compat\CampTix\attendee_role( $attendee );
 			$result['matches'][] = array(
 				'kind'  => 'camptix',
 				'ref'   => (string) $attendee->ID,
 				'name'  => trim( get_post_meta( $attendee->ID, 'tix_first_name', true ) . ' ' . get_post_meta( $attendee->ID, 'tix_last_name', true ) ),
 				'event' => (string) get_bloginfo( 'name' ),
 				'role'  => (string) ( Designs\role_labels()[ $role ] ?? '' ),
-				'url'   => \EventsCertificate\Compat\CampTix\certificate_link( $attendee->ID ),
+				'url'   => \Evcert\Compat\CampTix\certificate_link( $attendee->ID ),
 			);
 		}
 	}
 
-	if ( \EventsCertificate\Environment\participants_screens() ) {
+	if ( \Evcert\Environment\participants_screens() ) {
 		foreach ( People\find_by_email( $email ) as $person ) {
 			$known = true;
 			if ( 'attended' !== $person['status'] ) {
@@ -209,15 +209,15 @@ function lookup( $email ) {
  */
 function message( $key ) {
 	$messages = array(
-		'missing'      => __( 'Missing email address!', 'events-certificates' ),
-		'invalid'      => __( 'Invalid email address!', 'events-certificates' ),
-		'unknown'      => __( 'We couldn’t find your e-mail. If this keeps happening, please contact us with your full name, e-mail and the activities you took part in.', 'events-certificates' ),
-		'not_attended' => __( 'You are not marked as present at this event. If you were there, please ask the organizers.', 'events-certificates' ),
-		'neutral'      => __( 'If this e-mail is on the list and was marked as present, we have just sent you what you need to get your certificate.', 'events-certificates' ),
-		'throttled'    => __( 'Too many requests. Please wait a few minutes and try again.', 'events-certificates' ),
-		'bad_code'     => __( 'That code is not valid. Check it and try again, or ask for a new one.', 'events-certificates' ),
-		'bad_link'     => __( 'This link is not valid any more. Ask for a new one.', 'events-certificates' ),
-		'nonce'        => __( 'This form expired. Please try again.', 'events-certificates' ),
+		'missing'      => __( 'Missing email address!', 'evcert' ),
+		'invalid'      => __( 'Invalid email address!', 'evcert' ),
+		'unknown'      => __( 'We couldn’t find your e-mail. If this keeps happening, please contact us with your full name, e-mail and the activities you took part in.', 'evcert' ),
+		'not_attended' => __( 'You are not marked as present at this event. If you were there, please ask the organizers.', 'evcert' ),
+		'neutral'      => __( 'If this e-mail is on the list and was marked as present, we have just sent you what you need to get your certificate.', 'evcert' ),
+		'throttled'    => __( 'Too many requests. Please wait a few minutes and try again.', 'evcert' ),
+		'bad_code'     => __( 'That code is not valid. Check it and try again, or ask for a new one.', 'evcert' ),
+		'bad_link'     => __( 'This link is not valid any more. Ask for a new one.', 'evcert' ),
+		'nonce'        => __( 'This form expired. Please try again.', 'evcert' ),
 	);
 
 	return $messages[ $key ] ?? '';
@@ -398,7 +398,7 @@ function open_simplified( $ref, $key ) {
 		wp_safe_redirect( url() );
 		exit;
 	}
-	\EventsCertificate\Verify\render_page( $cert, '', determine_locale(), false, true );
+	\Evcert\Verify\render_page( $cert, '', determine_locale(), false, true );
 	exit;
 }
 
@@ -456,7 +456,7 @@ function form( array $attributes ) {
 	}
 	$out     = (array) $evcert_mine_outcome;
 	$title   = trim( (string) ( $attributes['title'] ?? '' ) );
-	$title   = '' !== $title ? $title : __( 'Get my certificate', 'events-certificates' );
+	$title   = '' !== $title ? $title : __( 'Get my certificate', 'evcert' );
 	$view    = (string) ( $out['view'] ?? '' );
 	$email   = (string) ( $out['email'] ?? '' );
 	$proven  = MineAuth\current_email();
@@ -509,10 +509,10 @@ function email_view( $title, $email ) {
 		<table class="tix_tickets_table tix-attendee-form">
 			<tbody>
 				<tr><th colspan="2"><?php echo esc_html( $title ); ?></th></tr>
-				<tr><td colspan="2"><?php esc_html_e( 'Enter the e-mail you used to register for the event:', 'events-certificates' ); ?></td></tr>
+				<tr><td colspan="2"><?php esc_html_e( 'Enter the e-mail you used to register for the event:', 'evcert' ); ?></td></tr>
 				<?php
 				echo row( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- row() escapes its parts.
-					__( 'Email', 'events-certificates' ),
+					__( 'Email', 'evcert' ),
 					'<input id="evcert-mine-email" name="' . esc_attr( EMAIL_FIELD ) . '" type="email" required value="' . esc_attr( $email ) . '" placeholder="my@email.com" autocomplete="email" />',
 					'evcert-mine-email'
 				);
@@ -520,7 +520,7 @@ function email_view( $title, $email ) {
 			</tbody>
 		</table>
 		<p class="tix-submit">
-			<input type="submit" value="<?php esc_attr_e( 'Generate', 'events-certificates' ); ?>" />
+			<input type="submit" value="<?php esc_attr_e( 'Generate', 'evcert' ); ?>" />
 			<br class="tix-clear" />
 		</p>
 	</form>
@@ -548,7 +548,7 @@ function code_view( $title, $email ) {
 				<tr><th colspan="2"><?php echo esc_html( $title ); ?></th></tr>
 				<?php
 				echo row( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- row() escapes its parts.
-					__( 'Code', 'events-certificates' ),
+					__( 'Code', 'evcert' ),
 					'<input id="evcert-mine-code" name="' . esc_attr( CODE_FIELD ) . '" type="text" required inputmode="numeric" autocomplete="one-time-code" maxlength="' . (int) $length . '" pattern="[0-9]{' . (int) $length . '}" placeholder="' . esc_attr( str_repeat( '0', $length ) ) . '" />',
 					'evcert-mine-code'
 				);
@@ -556,7 +556,7 @@ function code_view( $title, $email ) {
 			</tbody>
 		</table>
 		<p class="tix-submit">
-			<input type="submit" value="<?php esc_attr_e( 'Confirm', 'events-certificates' ); ?>" />
+			<input type="submit" value="<?php esc_attr_e( 'Confirm', 'evcert' ); ?>" />
 			<br class="tix-clear" />
 		</p>
 	</form>
@@ -573,16 +573,16 @@ function code_view( $title, $email ) {
 function list_view( $email ) {
 	$result = lookup( $email );
 	if ( 'ok' !== $result['state'] ) {
-		return email_view( __( 'Get my certificate', 'events-certificates' ), $email );
+		return email_view( __( 'Get my certificate', 'evcert' ), $email );
 	}
 	$proven = MineAuth\current_email() === MineAuth\normalize( $email );
 	$titles = array_unique( wp_list_pluck( $result['matches'], 'event' ) );
 	$many   = count( $result['matches'] ) > 1;
 	if ( 1 === count( $titles ) && '' !== (string) reset( $titles ) ) {
 		/* translators: %s: event title. */
-		$thanks = $many ? sprintf( __( 'Thank you for taking part in %s! Here are your certificates.', 'events-certificates' ), reset( $titles ) ) : sprintf( __( 'Thank you for taking part in %s! Here is your certificate.', 'events-certificates' ), reset( $titles ) );
+		$thanks = $many ? sprintf( __( 'Thank you for taking part in %s! Here are your certificates.', 'evcert' ), reset( $titles ) ) : sprintf( __( 'Thank you for taking part in %s! Here is your certificate.', 'evcert' ), reset( $titles ) );
 	} else {
-		$thanks = $many ? __( 'Thank you for taking part! Here are your certificates.', 'events-certificates' ) : __( 'Thank you for taking part! Here is your certificate.', 'events-certificates' );
+		$thanks = $many ? __( 'Thank you for taking part! Here are your certificates.', 'evcert' ) : __( 'Thank you for taking part! Here is your certificate.', 'evcert' );
 	}
 
 	ob_start();
@@ -596,9 +596,9 @@ function list_view( $email ) {
 					<td class="tix-right">
 						<?php echo esc_html( trim( $found['event'] . ( '' !== $found['role'] ? ' · ' . $found['role'] : '' ) ) ); ?>
 						<?php if ( $proven ) : ?>
-							<br><a href="<?php echo esc_url( match_url( $found ) ); ?>"><?php esc_html_e( 'Get certificate', 'events-certificates' ); ?></a>
+							<br><a href="<?php echo esc_url( match_url( $found ) ); ?>"><?php esc_html_e( 'Get certificate', 'evcert' ); ?></a>
 						<?php elseif ( 'person' === $found['kind'] ) : ?>
-							<br><a href="<?php echo esc_url( view_url( $found ) ); ?>"><?php esc_html_e( 'View', 'events-certificates' ); ?></a>
+							<br><a href="<?php echo esc_url( view_url( $found ) ); ?>"><?php esc_html_e( 'View', 'evcert' ); ?></a>
 						<?php endif; ?>
 					</td>
 				</tr>
@@ -610,14 +610,14 @@ function list_view( $email ) {
 			<?php wp_nonce_field( 'evcert_mine' ); ?>
 			<input type="hidden" name="<?php echo esc_attr( ACTION ); ?>" value="send">
 			<input type="hidden" name="<?php echo esc_attr( EMAIL_FIELD ); ?>" value="<?php echo esc_attr( $email ); ?>">
-			<p><?php esc_html_e( 'To get the certificate itself, confirm that this e-mail is yours.', 'events-certificates' ); ?></p>
+			<p><?php esc_html_e( 'To get the certificate itself, confirm that this e-mail is yours.', 'evcert' ); ?></p>
 			<p class="tix-submit">
-				<input type="submit" value="<?php esc_attr_e( 'Authenticate', 'events-certificates' ); ?>" />
+				<input type="submit" value="<?php esc_attr_e( 'Authenticate', 'evcert' ); ?>" />
 				<br class="tix-clear" />
 			</p>
 		</form>
 	<?php else : ?>
-		<p><a href="<?php echo esc_url( wp_nonce_url( add_query_arg( FORGET_ARG, 1, url() ), 'evcert_mine_forget' ) ); ?>"><?php esc_html_e( 'Not you? Use another e-mail.', 'events-certificates' ); ?></a></p>
+		<p><a href="<?php echo esc_url( wp_nonce_url( add_query_arg( FORGET_ARG, 1, url() ), 'evcert_mine_forget' ) ); ?>"><?php esc_html_e( 'Not you? Use another e-mail.', 'evcert' ); ?></a></p>
 	<?php endif; ?>
 	<?php
 	return (string) ob_get_clean();

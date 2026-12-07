@@ -2,17 +2,17 @@
 /**
  * What a certificate says, and for how many hours, by the role it is for.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Certificates;
-use EventsCertificate\Designs;
-use EventsCertificate\Events;
-use EventsCertificate\People;
-use EventsCertificate\Render;
-use EventsCertificate\Verify;
+use Evcert\Certificates;
+use Evcert\Designs;
+use Evcert\Events;
+use Evcert\People;
+use Evcert\Render;
+use Evcert\Verify;
 
 /**
  * A speaker's certificate does not say "took part in" and an organizer's counts the hours of an organizer (docs/decisions/0025).
@@ -182,7 +182,7 @@ class RoleWordingTest extends Test_Case {
 	 * A role is written in the language it was issued in: a speaker in Portuguese does not "participou".
 	 */
 	public function test_the_texts_of_a_role_are_translated() {
-		if ( ! file_exists( WP_LANG_DIR . '/plugins/events-certificates-pt_BR.mo' ) || ! in_array( 'pt_BR', Verify\locales(), true ) ) {
+		if ( ! file_exists( WP_LANG_DIR . '/plugins/evcert-pt_BR.mo' ) || ! in_array( 'pt_BR', Verify\locales(), true ) ) {
 			$this->markTestSkipped( 'The pt_BR translation of the plugin is not installed.' );
 		}
 		$pt = Render\with_locale(
@@ -228,7 +228,7 @@ class RoleWordingTest extends Test_Case {
 	 * A label with nothing under it is left out (no time on a WordCamp that runs for days); with a value it stays.
 	 */
 	public function test_a_label_without_a_value_is_left_out() {
-		$design   = \EventsCertificate\Designs\base();
+		$design   = \Evcert\Designs\base();
 		$elements = (array) $design['elements'];
 		$values   = Render\values( array( 'name' => 'Ana' ) );
 

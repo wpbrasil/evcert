@@ -1,13 +1,13 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "events-certificates/event-fields",
+	"name": "evcert/event-fields",
 	"version": "1.0.0",
 	"title": "Generator: event",
-	"category": "events-certificates",
+	"category": "evcert",
 	"icon": "calendar-alt",
 	"description": "The event section of the certificate generator. It holds the event's fields.",
-	"textdomain": "events-certificates",
+	"textdomain": "evcert",
 	"attributes": {},
 	"supports": {
 		"html": false,

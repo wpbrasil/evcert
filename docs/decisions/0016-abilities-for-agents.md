@@ -4,7 +4,7 @@
 
 ## Decision
 
-The plugin registers WordPress Abilities (category `events-certificates`),
+The plugin registers WordPress Abilities (category `evcert`),
 shown in REST (`/wp-abilities/v1`) and public to the MCP adapter
 (`meta.mcp.public`), one per question or state transition:
 

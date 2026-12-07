@@ -4,7 +4,7 @@
 #   bin/e2e-seed.sh none|camptix|gatherpress|both [args of the seed]
 #
 # Sites (create them with `studio site create`, install the zip of bin/package.sh and the integrations):
-#   none        ~/Studio/evcert-clean     (events-certificates)
+#   none        ~/Studio/evcert-clean     (evcert)
 #   camptix     ~/Studio/evcert-camptix   (+ camptix, wc-post-types, mu-plugins/wordcamp-shims.php)
 #   gatherpress ~/Studio/evcert-gp        (+ gatherpress)
 #   both        ~/Studio/wp-events-certificate (the dev site, with both active)

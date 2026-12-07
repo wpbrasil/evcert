@@ -1,4 +1,4 @@
-# Events Certificates #
+# Evcert #
 **Contributors:** [camaleaun](https://profiles.wordpress.org/camaleaun/), [pamprn](https://profiles.wordpress.org/pamprn/), [deboravenancio](https://profiles.wordpress.org/deboravenancio/), [san-prs](https://profiles.wordpress.org/san-prs/), [gugaalves](https://profiles.wordpress.org/gugaalves/), [claudiosanches](https://profiles.wordpress.org/claudiosanches/), [vmassuchetto](https://profiles.wordpress.org/vmassuchetto/), [donini](https://profiles.wordpress.org/donini/), [valeriosouza](https://profiles.wordpress.org/valeriosouza/), [rodrigo-brito](https://profiles.wordpress.org/rodrigo-brito/), [leobaiano](https://profiles.wordpress.org/leobaiano/)  
 **Tags:** certificate, events, attendance, meetup, qr code  
 **Requires at least:** 7.1  
@@ -12,9 +12,9 @@ Attendance certificates for meetups, courses and WordCamps. Type or import parti
 
 ## Description ##
 
-Events Certificates issues attendance certificates for meetups, courses and WordCamps. No PDF files are kept on the server: certificates are records, drawn again whenever someone opens or downloads one. Verification is optional and off by default: turn it on and each certificate gets a unique code and a QR code that open its page on your site, where its name, event and status are shown.
+Evcert issues attendance certificates for meetups, courses and WordCamps. No PDF files are kept on the server: certificates are records, drawn again whenever someone opens or downloads one. Verification is optional and off by default: turn it on and each certificate gets a unique code and a QR code that open its page on your site, where its name, event and status are shown.
 
-Docs and a demo: read the [documentation](https://wpbrasil.github.io/events-certificates/) or [try the plugin in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wpbrasil/events-certificates/trunk/.wordpress-org/blueprints/blueprint.json) (WordPress Playground, nothing to install).
+Docs and a demo: read the [documentation](https://wpbrasil.github.io/evcert/) or [try the plugin in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wpbrasil/evcert/trunk/.wordpress-org/blueprints/blueprint.json) (WordPress Playground, nothing to install).
 
 **Issue certificates**
 
@@ -115,7 +115,7 @@ Yes. The generator page is made of blocks, and the block editor works with a cla
 
 ### Where is the source code? ###
 
-The PHP is in the plugin, readable. The editor's JavaScript in `build/`, `build-signer/` and `build-blocks/` is compiled; its source (TypeScript, in `src/` and `routes/`) is at https://github.com/wpbrasil/events-certificates. The scripts and styles in `assets/js/` and `assets/css/` come with a readable copy next to each `.min` file; their source is in `assets/es/` and `assets/scss/` in the same repository. Build it all with `npm ci && npm run build`.
+The PHP is in the plugin, readable. The editor's JavaScript in `build/`, `build-signer/` and `build-blocks/` is compiled; its source (TypeScript, in `src/` and `routes/`) is at https://github.com/wpbrasil/evcert. The scripts and styles in `assets/js/` and `assets/css/` come with a readable copy next to each `.min` file; their source is in `assets/es/` and `assets/scss/` in the same repository. Build it all with `npm ci && npm run build`.
 
 The libraries in `assets/third-party/` are the ones their authors publish, copied by that build from npm (jsPDF, https://github.com/parallax/jsPDF; JSZip, https://github.com/Stuk/jszip) and from SheetJS's own site (SheetJS, https://git.sheetjs.com/sheetjs/sheetjs, from https://cdn.sheetjs.com), each checked against its SHA-256. The PHP libraries in `includes/third-party/` are readable and come from Composer (dompdf, php-font-lib, php-svg-lib, html5-php, PHP CSS Parser, php-qrcode, php-settings-container and camaleaun/draw, whose TypeScript source, compiled into `build/`, is at https://github.com/camaleaun/draw).
 
@@ -156,7 +156,7 @@ Sensei's certificates extension, [Sensei Certificates](https://github.com/woocom
 * jsPDF 4.2.1 (MIT), JSZip 3.10.1 (MIT or GPL-3.0-or-later) and SheetJS Community Edition 0.20.3 (Apache-2.0), in `assets/third-party/`: the generator's PDF, ZIP and spreadsheet reading in the browser. They are plugin files; nothing is loaded from a CDN.
 * Lucide icons (ISC), redrawn as filled shapes, in `assets/images/tutorial-step-image/icons/`: the Generator's step by step.
 
-The PHP libraries are copied into `includes/third-party/` with their own namespace (`EventsCertificate\Vendor\…`), so they don't clash with other plugins, and with small changes so they pass Plugin Check (escaped messages, direct-access guards); each changed library has a README.md that lists them.
+The PHP libraries are copied into `includes/third-party/` with their own namespace (`Evcert\Vendor\…`), so they don't clash with other plugins, and with small changes so they pass Plugin Check (escaped messages, direct-access guards); each changed library has a README.md that lists them.
 
 ## Screenshots ##
 
@@ -190,7 +190,7 @@ The PHP libraries are copied into `includes/third-party/` with their own namespa
 * Correct a certificate's name or workload and reissue it: the old one is marked as replaced.
 * Abilities (WordPress Abilities API) for AI agents and MCP.
 * Fixed: font addresses in the stylesheets are escaped as CSS strings, and the editor page prints its data with the default JSON escaping.
-* Fixed: the plugin writes only in its own folder in uploads (uploads/events-certificates): fonts brought by an Import stay there instead of the Font Library, and an import's state is kept as data, not as a PHP file.
+* Fixed: the plugin writes only in its own folder in uploads (uploads/evcert): fonts brought by an Import stay there instead of the Font Library, and an import's state is kept as data, not as a PHP file.
 * Fixed: the names of the site's languages come from the site itself; the plugin makes no request to WordPress.org.
 * Fixed: jsPDF 4.2.1 and SheetJS 0.20.3.
 * Fixed: notices only on Plugins and the plugin's own screens, and a clear message when a PHP extension the PDF needs (dom, mbstring, iconv) is missing.

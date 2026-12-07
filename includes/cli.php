@@ -3,12 +3,12 @@
  * WP-CLI: `wp evcert tools list` and `wp evcert tools run <id>`, the actions of the Tools tab (docs/decisions/0040). They run as
  * an administrator: `wp --user=<login> evcert tools run templates`. On a network, once for each site: `--url=<site>`.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Cli;
+namespace Evcert\Cli;
 
-use EventsCertificate\Tools;
+use Evcert\Tools;
 
 defined( 'ABSPATH' ) || exit;
 

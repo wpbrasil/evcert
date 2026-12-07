@@ -6,7 +6,7 @@ import { __ } from '@wordpress/i18n';
 import type { Design, SvgPath } from '../editor/model';
 
 // The color of the paths: the text color, like the signature of the design editor's SVG component.
-export const PATH_DESIGN = { page: { w: 120, h: 44, bg: 'transparent', safe: 0 }, colors: { text: { name: __( 'Text', 'events-certificates' ), light: '#1e1e1e', dark: '#f0f0f0' } }, elements: [] } as unknown as Design;
+export const PATH_DESIGN = { page: { w: 120, h: 44, bg: 'transparent', safe: 0 }, colors: { text: { name: __( 'Text', 'evcert' ), light: '#1e1e1e', dark: '#f0f0f0' } }, elements: [] } as unknown as Design;
 import { viewBoxOf } from '../editor/svg-file';
 
 export type Vector = { vw: number; vh: number; w?: number; h?: number; paths: SvgPath[] };

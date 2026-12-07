@@ -26,7 +26,7 @@ export function ColorChoices( { value, design, mode, onChange, clearTo = '', dra
 		<div className="evcert-colors__plain">
 			<ColorPalette
 				// A Theme swatch and an Element can share a slug: the slug carries its group (`t:` or `e:`), so only the one the value refers to is marked.
-				colors={ groups.map( ( group ) => ( { name: group.name === 'theme' ? __( 'Theme', 'events-certificates' ) : __( 'Elements', 'events-certificates' ), colors: group.items.map( ( i ) => ( { ...i, slug: `${ group.name === 'theme' ? 't' : 'e' }:${ i.slug }` } ) ) } ) ) }
+				colors={ groups.map( ( group ) => ( { name: group.name === 'theme' ? __( 'Theme', 'evcert' ) : __( 'Elements', 'evcert' ), colors: group.items.map( ( i ) => ( { ...i, slug: `${ group.name === 'theme' ? 't' : 'e' }:${ i.slug }` } ) ) } ) ) }
 				value={ pickerValue( design, value, mode ) }
 				selectedSlug={ swatchKey( selectedSwatch( design, value ) ) }
 				enableAlpha
@@ -41,7 +41,7 @@ export function ColorChoices( { value, design, mode, onChange, clearTo = '', dra
 			/>
 			<div className="evcert-color-popover__footer">
 				<Button variant="tertiary" size="small" disabled={ ! canClear( drawing ? ownColor( value ) : value, clearTo ) } accessibleWhenDisabled onClick={ () => onChange( clearTo ) }>
-					{ __( 'Clear', 'events-certificates' ) }
+					{ __( 'Clear', 'evcert' ) }
 				</Button>
 			</div>
 		</div>
@@ -62,7 +62,7 @@ export function ColorItem( { label, value, design, mode, onChange, clearTo = '',
 					className={ `evcert-color-item__toggle${ isOpen ? ' is-open' : '' }${ compact ? ' is-compact' : '' }` }
 					onClick={ onToggle }
 					aria-expanded={ isOpen }
-					label={ sprintf( /* translators: 1: what the color is for (Text, Fill…), 2: the color's name. */ __( '%1$s: %2$s', 'events-certificates' ), label, colorLabel( design, value, emptyLabel ) ) }
+					label={ sprintf( /* translators: 1: what the color is for (Text, Fill…), 2: the color's name. */ __( '%1$s: %2$s', 'evcert' ), label, colorLabel( design, value, emptyLabel ) ) }
 					showTooltip
 				>
 					<HStack justify="flex-start">

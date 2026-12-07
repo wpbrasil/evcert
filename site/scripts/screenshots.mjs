@@ -4,7 +4,7 @@
 //   npm run screenshots -- --all            every picture
 //   npm run screenshots -- generator editor those ids
 //   npm run screenshots -- --scenario=standalone
-//   npm run screenshots -- --locale br=../../events-certificates-ptb   every picture that lists the language, taken in it, into that repository's assets/screenshots/
+//   npm run screenshots -- --locale br=../../evcert-ptb   every picture that lists the language, taken in it, into that repository's assets/screenshots/
 //
 // "Stale" is a picture whose `sources` changed after the commit recorded in screenshots-captured.json when it was taken.
 import { execFileSync } from 'node:child_process';

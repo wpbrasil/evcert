@@ -14,12 +14,12 @@ export default function TemplateRenameModal( { title, onSave, onClose }: { title
 		const next = renamedTitle( value, title );
 		if ( next.changed ) {
 			onSave( next.title );
-			speak( sprintf( /* translators: %s: the name of the template. */ __( 'Template name changed to: "%s".', 'events-certificates' ), templateTitle( next.title ) ), 'assertive' );
+			speak( sprintf( /* translators: %s: the name of the template. */ __( 'Template name changed to: "%s".', 'evcert' ), templateTitle( next.title ) ), 'assertive' );
 		}
 		onClose();
 	};
 	return (
-		<Modal title={ __( 'Rename', 'events-certificates' ) } onRequestClose={ onClose } overlayClassName="evcert-template-rename" focusOnMount="firstContentElement" size="medium">
+		<Modal title={ __( 'Rename', 'evcert' ) } onRequestClose={ onClose } overlayClassName="evcert-template-rename" focusOnMount="firstContentElement" size="medium">
 			<form
 				onSubmit={ ( event ) => {
 					event.preventDefault();
@@ -27,13 +27,13 @@ export default function TemplateRenameModal( { title, onSave, onClose }: { title
 				} }
 			>
 				<VStack spacing="5">
-					<TextControl __next40pxDefaultSize __nextHasNoMarginBottom value={ value } label={ __( 'Name', 'events-certificates' ) } placeholder={ templateTitle( '' ) } onChange={ setValue } onFocus={ ( event ) => event.target.select() } />
+					<TextControl __next40pxDefaultSize __nextHasNoMarginBottom value={ value } label={ __( 'Name', 'evcert' ) } placeholder={ templateTitle( '' ) } onChange={ setValue } onFocus={ ( event ) => event.target.select() } />
 					<HStack justify="right">
 						<Button __next40pxDefaultSize variant="tertiary" onClick={ onClose }>
-							{ __( 'Cancel', 'events-certificates' ) }
+							{ __( 'Cancel', 'evcert' ) }
 						</Button>
 						<Button __next40pxDefaultSize variant="primary" type="submit">
-							{ __( 'Save', 'events-certificates' ) }
+							{ __( 'Save', 'evcert' ) }
 						</Button>
 					</HStack>
 				</VStack>

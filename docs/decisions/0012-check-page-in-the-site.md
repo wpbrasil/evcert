@@ -5,7 +5,7 @@
 ## Decision
 
 The form to open a certificate by its code is a block,
-`events-certificates/verify` (and the `[evcert_verify]` shortcode, which draws
+`evcert/verify` (and the `[evcert_verify]` shortcode, which draws
 the same block), placed in a regular page with the theme's header and footer.
 The plugin makes that page once ("Certificate", at the certificates' slug)
 and remembers it (`evcert_verify_page`, chosen in Settings). The page's slug

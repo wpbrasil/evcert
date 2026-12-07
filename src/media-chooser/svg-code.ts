@@ -18,13 +18,13 @@ export type SvgProblem = 'empty' | 'not-svg' | 'forbidden' | 'too-big' | 'no-pat
 export function problemText( problem: SvgProblem ): string {
 	switch ( problem ) {
 		case 'not-svg':
-			return __( 'That is not SVG code: it should start with <svg>.', 'events-certificates' );
+			return __( 'That is not SVG code: it should start with <svg>.', 'evcert' );
 		case 'forbidden':
-			return __( 'That SVG has parts that are not allowed (a script, an event handler, a DOCTYPE or an entity).', 'events-certificates' );
+			return __( 'That SVG has parts that are not allowed (a script, an event handler, a DOCTYPE or an entity).', 'evcert' );
 		case 'too-big':
-			return __( 'That SVG is too big.', 'events-certificates' );
+			return __( 'That SVG is too big.', 'evcert' );
 		case 'no-paths':
-			return __( 'That SVG has no paths: only filled <path d="…"> elements are read (strokes are not drawn yet), so shapes, text and strokes must be converted to filled paths first.', 'events-certificates' );
+			return __( 'That SVG has no paths: only filled <path d="…"> elements are read (strokes are not drawn yet), so shapes, text and strokes must be converted to filled paths first.', 'evcert' );
 		default:
 			return '';
 	}
@@ -43,20 +43,20 @@ export function svgNotes( code: string ): SvgNotes {
 /** What to tell about a usable SVG that has parts that are not read ('' when it has none). */
 export function notesText( notes: SvgNotes ): string {
 	if ( notes.stroke && notes.shapes ) {
-		return __( 'Strokes are not drawn yet, and shapes and text are left out: only filled <path d="…"> elements are used.', 'events-certificates' );
+		return __( 'Strokes are not drawn yet, and shapes and text are left out: only filled <path d="…"> elements are used.', 'evcert' );
 	}
 	if ( notes.stroke ) {
-		return __( 'Strokes are not drawn yet: only the fill of each <path d="…"> is used.', 'events-certificates' );
+		return __( 'Strokes are not drawn yet: only the fill of each <path d="…"> is used.', 'evcert' );
 	}
 	if ( notes.shapes ) {
-		return __( 'Shapes and text are left out: only filled <path d="…"> elements are used.', 'events-certificates' );
+		return __( 'Shapes and text are left out: only filled <path d="…"> elements are used.', 'evcert' );
 	}
 	return '';
 }
 
 /** What to say when a drawing lost paths (too long for the place, or not path data). */
 export function skippedText( skipped: number ): string {
-	return sprintf( /* translators: %d: how many paths were left out of an SVG. */ _n( '%d path was left out: it is too long, or not made of path commands.', '%d paths were left out: they are too long, or not made of path commands.', skipped, 'events-certificates' ), skipped );
+	return sprintf( /* translators: %d: how many paths were left out of an SVG. */ _n( '%d path was left out: it is too long, or not made of path commands.', '%d paths were left out: they are too long, or not made of path commands.', skipped, 'evcert' ), skipped );
 }
 
 /**

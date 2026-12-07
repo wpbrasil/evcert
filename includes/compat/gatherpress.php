@@ -8,16 +8,16 @@
  * Only GatherPress's data is read (its RSVP comments, their status and
  * check-in terms); nothing is written to GatherPress.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Compat\GatherPress;
+namespace Evcert\Compat\GatherPress;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Environment;
-use EventsCertificate\Events;
-use EventsCertificate\EventsAdmin;
-use EventsCertificate\People;
+use Evcert\Admin;
+use Evcert\Environment;
+use Evcert\Events;
+use Evcert\EventsAdmin;
+use Evcert\People;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -116,7 +116,7 @@ function settings_slug() {
  */
 function add_settings_tab( $sub_pages ) {
 	$sub_pages[ SUB_PAGE ] = array(
-		'name'     => __( 'Certificates', 'events-certificates' ),
+		'name'     => __( 'Certificates', 'evcert' ),
 		'priority' => 60,
 	);
 
@@ -325,7 +325,7 @@ function add_organizers( array $people ) {
 function import( $gatherpress_id ) {
 	$post = get_post( (int) $gatherpress_id );
 	if ( ! $post || EVENT_TYPE !== $post->post_type ) {
-		return new \WP_Error( 'evcert_invalid_gatherpress_event_id', __( 'That GatherPress event no longer exists.', 'events-certificates' ) );
+		return new \WP_Error( 'evcert_invalid_gatherpress_event_id', __( 'That GatherPress event no longer exists.', 'evcert' ) );
 	}
 	$event_id = linked( $post->ID );
 	if ( ! $event_id ) {
@@ -357,8 +357,8 @@ function render_sync( array $event ) {
 		<?php wp_nonce_field( 'evcert_gatherpress_sync_' . (int) $event['id'] ); ?>
 		<input type="hidden" name="action" value="evcert_gatherpress_sync">
 		<input type="hidden" name="evcert_event_id" value="<?php echo esc_attr( (string) $event['id'] ); ?>">
-		<span><?php esc_html_e( 'From GatherPress: RSVPs "attending" come in as registered, check-ins as attended.', 'events-certificates' ); ?></span>
-		<button type="submit" class="button"><?php esc_html_e( 'Sync with GatherPress', 'events-certificates' ); ?></button>
+		<span><?php esc_html_e( 'From GatherPress: RSVPs "attending" come in as registered, check-ins as attended.', 'evcert' ); ?></span>
+		<button type="submit" class="button"><?php esc_html_e( 'Sync with GatherPress', 'evcert' ); ?></button>
 	</form>
 	<?php
 }
@@ -410,7 +410,7 @@ function row_actions( $actions, $post ) {
 		'evcert_gatherpress_open_' . (int) $post->ID
 	);
 
-	return $actions + array( 'evcert_certificates' => sprintf( '<a href="%s">%s</a>', esc_url( $url ), esc_html__( 'Certificates', 'events-certificates' ) ) );
+	return $actions + array( 'evcert_certificates' => sprintf( '<a href="%s">%s</a>', esc_url( $url ), esc_html__( 'Certificates', 'evcert' ) ) );
 }
 
 /**
@@ -420,7 +420,7 @@ function handle_open() {
 	$id = isset( $_GET['gatherpress_event'] ) ? absint( $_GET['gatherpress_event'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- names the nonce, checked on the next line.
 	check_admin_referer( 'evcert_gatherpress_open_' . $id );
 	if ( ! current_user_can( Admin\CAPABILITY ) ) {
-		wp_die( esc_html__( 'Sorry, you are not allowed to manage certificates.', 'events-certificates' ), 403 );
+		wp_die( esc_html__( 'Sorry, you are not allowed to manage certificates.', 'evcert' ), 403 );
 	}
 	back( import( $id ) );
 }
@@ -432,8 +432,8 @@ function handle_sync() {
 	$id = isset( $_POST['evcert_event_id'] ) ? absint( $_POST['evcert_event_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- names the nonce, checked on the next line.
 	check_admin_referer( 'evcert_gatherpress_sync_' . $id );
 	if ( ! current_user_can( Admin\CAPABILITY ) ) {
-		wp_die( esc_html__( 'Sorry, you are not allowed to manage certificates.', 'events-certificates' ), 403 );
+		wp_die( esc_html__( 'Sorry, you are not allowed to manage certificates.', 'evcert' ), 403 );
 	}
 	$event = Events\get( $id );
-	back( $event && 'gatherpress' === $event['source'] ? import( (int) $event['source_ref'] ) : new \WP_Error( 'evcert_invalid_event_id', __( 'That event is not linked to GatherPress.', 'events-certificates' ) ) );
+	back( $event && 'gatherpress' === $event['source'] ? import( (int) $event['source_ref'] ) : new \WP_Error( 'evcert_invalid_event_id', __( 'That event is not linked to GatherPress.', 'evcert' ) ) );
 }

@@ -2,12 +2,12 @@
 /**
  * The pictures of the Meetup tutorial: the block, the steps, the icons and the drawing's markup.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\TutorialStepImage;
+use Evcert\TutorialStepImage;
 
 /**
  * Tutorial step image tests.
@@ -164,9 +164,9 @@ class TutorialStepImageTest extends Test_Case {
 	 * The form's examples are the same sample, in the same languages.
 	 */
 	public function test_the_form_examples_follow_the_sample() {
-		$english = $this->with_catalog( 'en_US', static fn () => \EventsCertificate\QuickGenerator\examples() );
-		$spanish = $this->with_catalog( 'es_ES', static fn () => \EventsCertificate\QuickGenerator\examples() );
-		$brazil  = $this->with_catalog( 'pt_BR', static fn () => \EventsCertificate\QuickGenerator\examples() );
+		$english = $this->with_catalog( 'en_US', static fn () => \Evcert\QuickGenerator\examples() );
+		$spanish = $this->with_catalog( 'es_ES', static fn () => \Evcert\QuickGenerator\examples() );
+		$brazil  = $this->with_catalog( 'pt_BR', static fn () => \Evcert\QuickGenerator\examples() );
 
 		$this->assertSame( 'E.g.: 166 Crosby Street', $english['venue'] );
 		$this->assertSame( 'E.g.: New York, NY', $english['city'] );

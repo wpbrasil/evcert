@@ -2,10 +2,10 @@
 /**
  * The third-party PHP libraries, copied under the plugin's own namespace (bin/deps-lib.php).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
 // phpcs:disable WordPress.PHP.DevelopmentFunctions.error_log_var_export -- the tests write PHP code for another process.
 
@@ -43,8 +43,8 @@ class DepsTest extends Test_Case {
 	 * The namespace of a library file moves under the prefix.
 	 */
 	public function test_namespace_declarations() {
-		$this->assertSame( "namespace EventsCertificate\\Vendor\\Dompdf\\Css;\nclass A {}", $this->rewrite( "namespace Dompdf\\Css;\nclass A {}" ) );
-		$this->assertSame( 'namespace EventsCertificate\\Vendor\\Dompdf;', $this->rewrite( 'namespace Dompdf;' ) );
+		$this->assertSame( "namespace Evcert\\Vendor\\Dompdf\\Css;\nclass A {}", $this->rewrite( "namespace Dompdf\\Css;\nclass A {}" ) );
+		$this->assertSame( 'namespace Evcert\\Vendor\\Dompdf;', $this->rewrite( 'namespace Dompdf;' ) );
 		$this->assertSame( 'namespace Other\\Lib;', $this->rewrite( 'namespace Other\\Lib;' ), 'Not one of the libraries.' );
 	}
 
@@ -52,13 +52,13 @@ class DepsTest extends Test_Case {
 	 * Imports of the libraries' own names: use, use function, use const, aliases, lists and groups.
 	 */
 	public function test_imports() {
-		$this->assertSame( 'use EventsCertificate\\Vendor\\Dompdf\\Dompdf;', $this->rewrite( 'use Dompdf\\Dompdf;' ) );
-		$this->assertSame( 'use function EventsCertificate\\Vendor\\Dompdf\\helper;', $this->rewrite( 'use function Dompdf\\helper;' ) );
-		$this->assertSame( 'use const EventsCertificate\\Vendor\\FontLib\\SIZE;', $this->rewrite( 'use const FontLib\\SIZE;' ) );
-		$this->assertSame( 'use EventsCertificate\\Vendor\\Dompdf\\Css as Style;', $this->rewrite( 'use Dompdf\\Css as Style;' ) );
-		$this->assertSame( 'use Other\\Thing, EventsCertificate\\Vendor\\Dompdf\\Options;', $this->rewrite( 'use Other\\Thing, Dompdf\\Options;' ) );
-		$this->assertSame( 'use EventsCertificate\\Vendor\\chillerlan\\QRCode\\{QRCode, QRCodeException};', $this->rewrite( 'use chillerlan\\QRCode\\{QRCode, QRCodeException};' ) );
-		$this->assertSame( "use EventsCertificate\\Vendor\\chillerlan\\QRCode\\Data\\{\n\tByte,\n\tNumber,\n};", $this->rewrite( "use chillerlan\\QRCode\\Data\\{\n\tByte,\n\tNumber,\n};" ) );
+		$this->assertSame( 'use Evcert\\Vendor\\Dompdf\\Dompdf;', $this->rewrite( 'use Dompdf\\Dompdf;' ) );
+		$this->assertSame( 'use function Evcert\\Vendor\\Dompdf\\helper;', $this->rewrite( 'use function Dompdf\\helper;' ) );
+		$this->assertSame( 'use const Evcert\\Vendor\\FontLib\\SIZE;', $this->rewrite( 'use const FontLib\\SIZE;' ) );
+		$this->assertSame( 'use Evcert\\Vendor\\Dompdf\\Css as Style;', $this->rewrite( 'use Dompdf\\Css as Style;' ) );
+		$this->assertSame( 'use Other\\Thing, Evcert\\Vendor\\Dompdf\\Options;', $this->rewrite( 'use Other\\Thing, Dompdf\\Options;' ) );
+		$this->assertSame( 'use Evcert\\Vendor\\chillerlan\\QRCode\\{QRCode, QRCodeException};', $this->rewrite( 'use chillerlan\\QRCode\\{QRCode, QRCodeException};' ) );
+		$this->assertSame( "use Evcert\\Vendor\\chillerlan\\QRCode\\Data\\{\n\tByte,\n\tNumber,\n};", $this->rewrite( "use chillerlan\\QRCode\\Data\\{\n\tByte,\n\tNumber,\n};" ) );
 		$this->assertSame( 'use Other\\Dompdf;', $this->rewrite( 'use Other\\Dompdf;' ), 'A name that only ends like a library.' );
 		$this->assertSame( 'use Exception;', $this->rewrite( 'use Exception;' ) );
 	}
@@ -67,13 +67,13 @@ class DepsTest extends Test_Case {
 	 * Fully qualified names in code, whatever they are used for.
 	 */
 	public function test_fully_qualified_names() {
-		$this->assertSame( '$a = new \\EventsCertificate\\Vendor\\Dompdf\\Dompdf();', $this->rewrite( '$a = new \\Dompdf\\Dompdf();' ) );
-		$this->assertSame( '$f = \\EventsCertificate\\Vendor\\FontLib\\Font::load( $p );', $this->rewrite( '$f = \\FontLib\\Font::load( $p );' ) );
-		$this->assertSame( 'if ( $x instanceof \\EventsCertificate\\Vendor\\Dompdf\\Canvas ) {}', $this->rewrite( 'if ( $x instanceof \\Dompdf\\Canvas ) {}' ) );
-		$this->assertSame( 'function f( \\EventsCertificate\\Vendor\\Dompdf\\Options $o ): \\EventsCertificate\\Vendor\\Dompdf\\Cpdf {}', $this->rewrite( 'function f( \\Dompdf\\Options $o ): \\Dompdf\\Cpdf {}' ) );
-		$this->assertSame( '$c = \\EventsCertificate\\Vendor\\Dompdf\\Cpdf::class;', $this->rewrite( '$c = \\Dompdf\\Cpdf::class;' ) );
-		$this->assertSame( 'class A extends \\EventsCertificate\\Vendor\\Dompdf\\Frame implements \\Countable {}', $this->rewrite( 'class A extends \\Dompdf\\Frame implements \\Countable {}' ) );
-		$this->assertSame( 'class A { use \\EventsCertificate\\Vendor\\Dompdf\\Helper; }', $this->rewrite( 'class A { use \\Dompdf\\Helper; }' ) );
+		$this->assertSame( '$a = new \\Evcert\\Vendor\\Dompdf\\Dompdf();', $this->rewrite( '$a = new \\Dompdf\\Dompdf();' ) );
+		$this->assertSame( '$f = \\Evcert\\Vendor\\FontLib\\Font::load( $p );', $this->rewrite( '$f = \\FontLib\\Font::load( $p );' ) );
+		$this->assertSame( 'if ( $x instanceof \\Evcert\\Vendor\\Dompdf\\Canvas ) {}', $this->rewrite( 'if ( $x instanceof \\Dompdf\\Canvas ) {}' ) );
+		$this->assertSame( 'function f( \\Evcert\\Vendor\\Dompdf\\Options $o ): \\Evcert\\Vendor\\Dompdf\\Cpdf {}', $this->rewrite( 'function f( \\Dompdf\\Options $o ): \\Dompdf\\Cpdf {}' ) );
+		$this->assertSame( '$c = \\Evcert\\Vendor\\Dompdf\\Cpdf::class;', $this->rewrite( '$c = \\Dompdf\\Cpdf::class;' ) );
+		$this->assertSame( 'class A extends \\Evcert\\Vendor\\Dompdf\\Frame implements \\Countable {}', $this->rewrite( 'class A extends \\Dompdf\\Frame implements \\Countable {}' ) );
+		$this->assertSame( 'class A { use \\Evcert\\Vendor\\Dompdf\\Helper; }', $this->rewrite( 'class A { use \\Dompdf\\Helper; }' ) );
 	}
 
 	/**
@@ -100,11 +100,11 @@ class DepsTest extends Test_Case {
 	 * Class names written as strings, the way the libraries build classes to load: all the quoting styles.
 	 */
 	public function test_class_names_in_strings() {
-		$this->assertSame( '$c = "EventsCertificate\\\\Vendor\\\\Dompdf\\\\Adapter\\\\GD";', $this->rewrite( '$c = "Dompdf\\\\Adapter\\\\GD";' ) );
-		$this->assertSame( "\$c = 'EventsCertificate\\Vendor\\Dompdf\\Adapter\\GD';", $this->rewrite( "\$c = 'Dompdf\\Adapter\\GD';" ) );
-		$this->assertSame( "\$c = '\\\\EventsCertificate\\\\Vendor\\\\Dompdf\\\\Positioner\\\\'.\$type;", $this->rewrite( "\$c = '\\\\Dompdf\\\\Positioner\\\\'.\$type;" ), 'Leading separator, then a concatenation.' );
-		$this->assertSame( '$c = "EventsCertificate\\\\Vendor\\\\FontLib\\\\Table\\\\Type\\\\$name";', $this->rewrite( '$c = "FontLib\\\\Table\\\\Type\\\\$name";' ), 'A variable inside the double quotes.' );
-		$this->assertSame( '$ok = in_array( "EventsCertificate\\\\Vendor\\\\Dompdf\\\\Canvas", $implements );', $this->rewrite( '$ok = in_array( "Dompdf\\\\Canvas", $implements );' ) );
+		$this->assertSame( '$c = "Evcert\\\\Vendor\\\\Dompdf\\\\Adapter\\\\GD";', $this->rewrite( '$c = "Dompdf\\\\Adapter\\\\GD";' ) );
+		$this->assertSame( "\$c = 'Evcert\\Vendor\\Dompdf\\Adapter\\GD';", $this->rewrite( "\$c = 'Dompdf\\Adapter\\GD';" ) );
+		$this->assertSame( "\$c = '\\\\Evcert\\\\Vendor\\\\Dompdf\\\\Positioner\\\\'.\$type;", $this->rewrite( "\$c = '\\\\Dompdf\\\\Positioner\\\\'.\$type;" ), 'Leading separator, then a concatenation.' );
+		$this->assertSame( '$c = "Evcert\\\\Vendor\\\\FontLib\\\\Table\\\\Type\\\\$name";', $this->rewrite( '$c = "FontLib\\\\Table\\\\Type\\\\$name";' ), 'A variable inside the double quotes.' );
+		$this->assertSame( '$ok = in_array( "Evcert\\\\Vendor\\\\Dompdf\\\\Canvas", $implements );', $this->rewrite( '$ok = in_array( "Dompdf\\\\Canvas", $implements );' ) );
 		foreach ( array( '$t = "Dompdf is a library";', "\$t = 'Dompdf';", '$t = "notDompdf\\\\X";', '$t = "Foo\\\\Dompdf\\\\Bar";', '$t = "";' ) as $code ) {
 			$this->assertSame( $code, $this->rewrite( $code ), $code );
 		}
@@ -208,10 +208,10 @@ PHP;
 		$this->assertDirectoryDoesNotExist( $target . '/cweagans' );
 		$this->assertSame( '', trim( (string) shell_exec( 'find ' . escapeshellarg( $target ) . ' -name PATCHES.txt -o -name ".*" -print' ) ), 'No PATCHES.txt and no hidden file.' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_shell_exec
 		foreach ( array( 'dompdf/dompdf', 'dompdf/php-font-lib', 'dompdf/php-svg-lib', 'sabberworm/php-css-parser', 'chillerlan/php-qrcode', 'chillerlan/php-settings-container', 'masterminds/html5' ) as $patched ) {
-			$this->assertStringContainsString( 'Events Certificates', (string) file_get_contents( $target . '/' . $patched . '/README.md' ), $patched ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			$this->assertStringContainsString( 'Evcert', (string) file_get_contents( $target . '/' . $patched . '/README.md' ), $patched ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 		}
 		$this->assertStringContainsString( 'count($class_parts) - 2', (string) file_get_contents( $target . '/dompdf/php-font-lib/src/FontLib/TrueType/File.php' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-		$type = $this->php( 'require ' . var_export( $target . '/autoload.php', true ) . '; echo EventsCertificate\\Vendor\\FontLib\\Font::load( ' . var_export( $root . '/fonts/CertSans-Regular.ttf', true ) . ' )->getFontType();' );
+		$type = $this->php( 'require ' . var_export( $target . '/autoload.php', true ) . '; echo Evcert\\Vendor\\FontLib\\Font::load( ' . var_export( $root . '/fonts/CertSans-Regular.ttf', true ) . ' )->getFontType();' );
 		$this->assertSame( 'TrueType', $type, 'The font type under the prefix.' );
 
 		// Nothing of the libraries is left under its own name.
@@ -225,9 +225,9 @@ PHP;
 		$this->assertSame( 'all', $loads, 'Every mapped class loads.' );
 
 		// The two things the plugin does with them.
-		$pdf = $this->php( 'require ' . var_export( $target . '/autoload.php', true ) . '; $o = new EventsCertificate\\Vendor\\Dompdf\\Options(); $o->set( "isRemoteEnabled", false ); $d = new EventsCertificate\\Vendor\\Dompdf\\Dompdf( $o ); $d->loadHtml( "<h1>Certificado</h1><svg width=\"20\" height=\"20\"><rect width=\"20\" height=\"20\" fill=\"#3858e9\"/></svg>" ); $d->render(); echo substr( $d->output(), 0, 5 );' );
+		$pdf = $this->php( 'require ' . var_export( $target . '/autoload.php', true ) . '; $o = new Evcert\\Vendor\\Dompdf\\Options(); $o->set( "isRemoteEnabled", false ); $d = new Evcert\\Vendor\\Dompdf\\Dompdf( $o ); $d->loadHtml( "<h1>Certificado</h1><svg width=\"20\" height=\"20\"><rect width=\"20\" height=\"20\" fill=\"#3858e9\"/></svg>" ); $d->render(); echo substr( $d->output(), 0, 5 );' );
 		$this->assertSame( '%PDF-', $pdf, 'dompdf renders a PDF through the prefixed classes (fonts, SVG and CSS parsing included).' );
-		$qr = $this->php( 'require ' . var_export( $target . '/autoload.php', true ) . '; $q = new EventsCertificate\\Vendor\\chillerlan\\QRCode\\QRCode( new EventsCertificate\\Vendor\\chillerlan\\QRCode\\QROptions( array( "outputType" => EventsCertificate\\Vendor\\chillerlan\\QRCode\\QRCode::OUTPUT_MARKUP_SVG ) ) ); echo substr( $q->render( "https://example.org/certificate/X/" ), 0, 20 );' );
+		$qr = $this->php( 'require ' . var_export( $target . '/autoload.php', true ) . '; $q = new Evcert\\Vendor\\chillerlan\\QRCode\\QRCode( new Evcert\\Vendor\\chillerlan\\QRCode\\QROptions( array( "outputType" => Evcert\\Vendor\\chillerlan\\QRCode\\QRCode::OUTPUT_MARKUP_SVG ) ) ); echo substr( $q->render( "https://example.org/certificate/X/" ), 0, 20 );' );
 		$this->assertStringContainsString( 'svg', $qr, 'php-qrcode makes an SVG.' );
 
 		shell_exec( 'rm -rf ' . escapeshellarg( $target ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_shell_exec

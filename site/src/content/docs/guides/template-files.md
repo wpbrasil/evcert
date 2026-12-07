@@ -21,13 +21,13 @@ The **Export** screens of Certificates, Events and the rest also write each temp
 ## What the file looks like
 
 ```html
-<!-- wp:events-certificates/certificate {"page":{"width":"297mm","height":"210mm","backgroundColor":"$background","safe":"10mm"}} -->
-	<!-- wp:events-certificates/certificate-rect {"inline":{"start":"0px","width":"841px"},"block":{"start":"0px","height":"40px"},"style":{"color":{"background":"var:preset|color|primary"}}} /-->
-	<!-- wp:events-certificates/certificate-text {"inline":{"start":"40px","width":"300px"},"block":{"start":"80px","height":"30px"},"text":"Dear [[name]], **welcome**","fontFamily":"inter","style":{"typography":{"align":{"text":"center"},"fontSize":"13px"},"color":{"text":"var:preset|color|text"}}} /-->
-	<!-- wp:events-certificates/certificate-svg {"metadata":{"name":"Seal"},"inline":{"start":"600px","width":"120px"},"block":{"start":"480px","height":"44px"},"viewBox":"0 0 120 44"} -->
+<!-- wp:evcert/certificate {"page":{"width":"297mm","height":"210mm","backgroundColor":"$background","safe":"10mm"}} -->
+	<!-- wp:evcert/certificate-rect {"inline":{"start":"0px","width":"841px"},"block":{"start":"0px","height":"40px"},"style":{"color":{"background":"var:preset|color|primary"}}} /-->
+	<!-- wp:evcert/certificate-text {"inline":{"start":"40px","width":"300px"},"block":{"start":"80px","height":"30px"},"text":"Dear [[name]], **welcome**","fontFamily":"inter","style":{"typography":{"align":{"text":"center"},"fontSize":"13px"},"color":{"text":"var:preset|color|text"}}} /-->
+	<!-- wp:evcert/certificate-svg {"metadata":{"name":"Seal"},"inline":{"start":"600px","width":"120px"},"block":{"start":"480px","height":"44px"},"viewBox":"0 0 120 44"} -->
 		<!-- wp:draw/svg-path {"d":"M0 0L10 10Z","fill":"var:preset|color|text"} /-->
-	<!-- /wp:events-certificates/certificate-svg -->
-<!-- /wp:events-certificates/certificate -->
+	<!-- /wp:evcert/certificate-svg -->
+<!-- /wp:evcert/certificate -->
 ```
 
 - A block says its place, its size and its anchor in two objects, `inline` and `block` (`start`, the start edge from the start of the page, its safe margin or the group, `width` or `height`, and `mode`: `start`, `center`, `end` or `inset`, only a label of how an editor shows the offset; an `inset` is the same distance from both edges, its `start` is that distance and its size is `calc(100% - twice it)`; a block that fills is `100%`), and `reference` (`safe`, `parent`; `page` is the default). **What is the default is not written**: a text of 16px, line height 1.5, weight 400 and the serif font (a text with no `fontFamily`) says none of them, nor does a block say `mode` start, a distance of 0px or `reference` page. The ends of a line are `inline1`, `block1`, `inline2` and `block2`. `verticalAlign` (`center` or `bottom`; top is the default) is `style.typography.align.vertical`, next to `style.typography.align.text`.
@@ -43,7 +43,7 @@ The reading, writing and cleaning of these blocks is the [`camaleaun/draw`](http
 
 ## A template with its pictures and fonts
 
-The `.html` file carries the name of a font and the address of a picture, not the files. When the saved template uses pictures from the Media Library or fonts installed in WordPress, the editor's Options menu (and the command palette) also offers **Export with its files (.zip)**: the ZIP has the template, its pictures and its fonts. Importing the ZIP (Certificates › Import, or `events-certificates/import-template` with the `zip`) brings the pictures into the Media Library and keeps the fonts with the plugin (in `uploads/events-certificates/fonts`). A font family the site does not have is never downloaded for you: the import tells you which ones are missing, and the certificate is drawn with the Sans-serif or the Serif until you install them in the Font Library.
+The `.html` file carries the name of a font and the address of a picture, not the files. When the saved template uses pictures from the Media Library or fonts installed in WordPress, the editor's Options menu (and the command palette) also offers **Export with its files (.zip)**: the ZIP has the template, its pictures and its fonts. Importing the ZIP (Certificates › Import, or `evcert/import-template` with the `zip`) brings the pictures into the Media Library and keeps the fonts with the plugin (in `uploads/evcert/fonts`). A font family the site does not have is never downloaded for you: the import tells you which ones are missing, and the certificate is drawn with the Sans-serif or the Serif until you install them in the Font Library.
 
 ## The same in the command palette
 

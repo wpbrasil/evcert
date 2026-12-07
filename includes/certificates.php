@@ -7,14 +7,14 @@
  * correction issues a new certificate and marks the old one "replaced", so a
  * code people already shared keeps answering.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Certificates;
+namespace Evcert\Certificates;
 
-use EventsCertificate\Code;
-use EventsCertificate\Designs;
-use EventsCertificate\Install;
+use Evcert\Code;
+use Evcert\Designs;
+use Evcert\Install;
 use WP_Error;
 
 defined( 'ABSPATH' ) || exit;
@@ -208,7 +208,7 @@ function design( array $cert ) {
 	$markup = $wpdb->get_var( $wpdb->prepare( 'SELECT design FROM %i WHERE hash = %s', Install\tables()['designs'], (string) ( $cert['design_hash'] ?? '' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
 	$design = $markup ? Designs\decode( (string) $markup ) : null;
 
-	return is_array( $design ) ? \EventsCertificate\Render\page_in_points( $design ) : (array) $current;
+	return is_array( $design ) ? \Evcert\Render\page_in_points( $design ) : (array) $current;
 }
 
 /**
@@ -258,7 +258,7 @@ function issue( array $data ) {
 
 	$row['name'] = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) ( $row['name'] ?? '' ) ) ) );
 	if ( '' === $row['name'] ) {
-		return new WP_Error( 'evcert_missing_name', __( 'The name on the certificate is required.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_missing_name', __( 'The name on the certificate is required.', 'evcert' ) );
 	}
 	if ( function_exists( 'mb_substr' ) ) {
 		$row['name'] = mb_substr( $row['name'], 0, 190 );
@@ -284,7 +284,7 @@ function issue( array $data ) {
 		}
 	}
 
-	return new WP_Error( 'evcert_issue_failed', __( 'The certificate could not be issued. Try again.', 'events-certificates' ) );
+	return new WP_Error( 'evcert_issue_failed', __( 'The certificate could not be issued. Try again.', 'evcert' ) );
 }
 
 /**
@@ -299,7 +299,7 @@ function edit_in_place( array $old, array $changes ) {
 	global $wpdb;
 
 	if ( 'issued' !== ( $old['status'] ?? '' ) ) {
-		return new WP_Error( 'evcert_not_current', __( 'Only a valid certificate can be corrected.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_not_current', __( 'Only a valid certificate can be corrected.', 'evcert' ) );
 	}
 	$row = array_intersect_key( $changes, array_flip( array( 'name', 'hours', 'email', 'event_title', 'event_start', 'event_end', 'event_tz', 'doc_type', 'doc_label', 'doc_masked', 'doc_hash' ) ) );
 	if ( isset( $changes['data'] ) && is_array( $changes['data'] ) ) {
@@ -308,7 +308,7 @@ function edit_in_place( array $old, array $changes ) {
 	if ( array_key_exists( 'name', $row ) ) {
 		$row['name'] = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) $row['name'] ) ) );
 		if ( '' === $row['name'] ) {
-			return new WP_Error( 'evcert_missing_name', __( 'The name on the certificate is required.', 'events-certificates' ) );
+			return new WP_Error( 'evcert_missing_name', __( 'The name on the certificate is required.', 'evcert' ) );
 		}
 		if ( function_exists( 'mb_substr' ) ) {
 			$row['name'] = mb_substr( $row['name'], 0, 190 );
@@ -333,13 +333,13 @@ function reissue( array $old, array $changes ) {
 	global $wpdb;
 
 	// Without verification there is no code to replace and nothing to revoke: a correction edits the certificate where it is.
-	if ( ! \EventsCertificate\Environment\verification_enabled() ) {
+	if ( ! \Evcert\Environment\verification_enabled() ) {
 		return edit_in_place( $old, $changes );
 	}
 
 	// Correcting a replaced or revoked one would leave two valid; a revoked certificate is final.
 	if ( 'issued' !== ( $old['status'] ?? '' ) ) {
-		return new WP_Error( 'evcert_not_current', __( 'Only a valid certificate can be corrected.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_not_current', __( 'Only a valid certificate can be corrected.', 'evcert' ) );
 	}
 	$data = array_merge( array_intersect_key( $old, array_flip( FIELDS ) ), $changes );
 	// A correction does not change the role: that would be another certificate (revoke this one and issue the other).
@@ -368,7 +368,7 @@ function reissue( array $old, array $changes ) {
 		// The old one could not be replaced: do not leave two valid certificates.
 		$wpdb->delete( table(), array( 'id' => (int) $new['id'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
 
-		return new WP_Error( 'evcert_reissue_failed', __( 'The certificate could not be corrected. Try again.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_reissue_failed', __( 'The certificate could not be corrected. Try again.', 'evcert' ) );
 	}
 
 	return $new;
@@ -425,7 +425,7 @@ function trash( $id ) {
 	);
 	if ( $moved ) {
 		// The person's role stops pointing at it: they have none now (and Issue makes a new one).
-		$wpdb->update( \EventsCertificate\Install\tables()['person_roles'], array( 'certificate_id' => 0 ), array( 'certificate_id' => (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
+		$wpdb->update( \Evcert\Install\tables()['person_roles'], array( 'certificate_id' => 0 ), array( 'certificate_id' => (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
 	}
 
 	return $moved;
@@ -443,14 +443,14 @@ function restore( $id ) {
 
 	$cert = get( (int) $id );
 	if ( ! $cert || 'trash' !== $cert['status'] ) {
-		return new \WP_Error( 'evcert_not_trashed', __( 'That certificate is not in the Trash.', 'events-certificates' ) );
+		return new \WP_Error( 'evcert_not_trashed', __( 'That certificate is not in the Trash.', 'evcert' ) );
 	}
 	$from = in_array( $cert['trashed_from'], array( 'issued', 'replaced', 'revoked' ), true ) ? (string) $cert['trashed_from'] : 'issued';
 	if ( 'issued' === $from ) {
 		$other = '' !== (string) $cert['source_ref'] ? find_by_source( (string) $cert['source'], (string) $cert['source_ref'], (string) $cert['role'] ) : null;
 		$other = $other ? $other : find_for_person( (string) $cert['email'], (string) $cert['event_title'], (string) $cert['source'], (string) $cert['role'] );
 		if ( $other && (int) $other['id'] !== (int) $cert['id'] ) {
-			return new \WP_Error( 'evcert_newer_certificate', __( 'A newer certificate was issued to this person in this role, so this one is not restored.', 'events-certificates' ) );
+			return new \WP_Error( 'evcert_newer_certificate', __( 'A newer certificate was issued to this person in this role, so this one is not restored.', 'evcert' ) );
 		}
 	}
 	$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
@@ -464,9 +464,9 @@ function restore( $id ) {
 		array( 'id' => (int) $id )
 	);
 	// The role of the participant it was issued to points at it again, when it points at nothing.
-	if ( \EventsCertificate\People\SOURCE === $cert['source'] && (int) $cert['source_ref'] > 0 && 'issued' === $from ) {
+	if ( \Evcert\People\SOURCE === $cert['source'] && (int) $cert['source_ref'] > 0 && 'issued' === $from ) {
 		$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
-			\EventsCertificate\Install\tables()['person_roles'],
+			\Evcert\Install\tables()['person_roles'],
 			array( 'certificate_id' => (int) $id ),
 			array(
 				'person_id'      => (int) $cert['source_ref'],
@@ -493,8 +493,8 @@ function delete_permanently( $id ) {
 	if ( ! $cert || 'trash' !== $cert['status'] ) {
 		return false;
 	}
-	\EventsCertificate\ShareImage\delete_images( (string) $cert['code'] );
-	$wpdb->update( \EventsCertificate\Install\tables()['person_roles'], array( 'certificate_id' => 0 ), array( 'certificate_id' => (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
+	\Evcert\ShareImage\delete_images( (string) $cert['code'] );
+	$wpdb->update( \Evcert\Install\tables()['person_roles'], array( 'certificate_id' => 0 ), array( 'certificate_id' => (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
 	$wpdb->update( table(), array( 'replaced_by' => null ), array( 'replaced_by' => (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
 
 	return (bool) $wpdb->delete( table(), array( 'id' => (int) $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
@@ -536,7 +536,7 @@ function query( array $args = array() ) {
 	$orderby  = in_array( $args['orderby'] ?? '', array( 'name', 'code', 'status', 'issued_at' ), true ) ? (string) $args['orderby'] : 'issued_at';
 	$per_page = max( 1, min( 500, (int) ( $args['per_page'] ?? 20 ) ) );
 	$offset   = $per_page * max( 0, (int) ( $args['page'] ?? 1 ) - 1 );
-	$context  = $event ? \EventsCertificate\Events\CONTEXT : '';
+	$context  = $event ? \Evcert\Events\CONTEXT : '';
 	$role     = sanitize_key( (string) ( $args['role'] ?? '' ) );
 
 	// Fixed SQL: empty filters match everything; the sort column is an identifier (%i), the order one of two strings.
@@ -564,5 +564,5 @@ function query( array $args = array() ) {
  * @return string
  */
 function url( $code, array $segments = array() ) {
-	return home_url( user_trailingslashit( implode( '/', array_merge( array( \EventsCertificate\Settings\value( 'slug' ), $code ), $segments ) ) ) );
+	return home_url( user_trailingslashit( implode( '/', array_merge( array( \Evcert\Settings\value( 'slug' ), $code ), $segments ) ) ) );
 }

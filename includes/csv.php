@@ -5,14 +5,14 @@
  * for moving everything. What is read from a CSV becomes a small bundle and goes through the same import, so it is cleaned and
  * matched the same way.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Csv;
+namespace Evcert\Csv;
 
-use EventsCertificate\Certificates;
-use EventsCertificate\Events;
-use EventsCertificate\People;
+use Evcert\Certificates;
+use Evcert\Events;
+use Evcert\People;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -40,29 +40,29 @@ function kinds() {
 function fields( $kind ) {
 	if ( 'events' === $kind ) {
 		return array(
-			'title'       => array( __( 'Name', 'events-certificates' ), array( 'title', 'name', 'event', 'nome', 'evento', 'título', 'titulo' ), true ),
-			'start'       => array( __( 'Start', 'events-certificates' ), array( 'start', 'início', 'inicio', 'date', 'data' ), true ),
-			'end'         => array( __( 'End', 'events-certificates' ), array( 'end', 'fim', 'término', 'termino' ), false ),
-			'location'    => array( __( 'Place', 'events-certificates' ), array( 'location', 'local', 'place' ), false ),
-			'venue'       => array( __( 'Venue', 'events-certificates' ), array( 'venue', 'espaço', 'espaco' ), false ),
-			'city'        => array( __( 'City', 'events-certificates' ), array( 'city', 'cidade' ), false ),
-			'community'   => array( __( 'Community', 'events-certificates' ), array( 'community', 'comunidade' ), false ),
-			'speakers'    => array( __( 'Speakers', 'events-certificates' ), array( 'speakers', 'palestrantes' ), false ),
-			'link'        => array( __( 'Link', 'events-certificates' ), array( 'link', 'url' ), false ),
-			'hours'       => array( __( 'Workload (hours)', 'events-certificates' ), array( 'hours', 'workload', 'carga horária', 'carga horaria', 'horas' ), false ),
-			'signer_name' => array( __( 'Signer', 'events-certificates' ), array( 'signer_name', 'signer', 'assina', 'assinatura' ), false ),
-			'signer_role' => array( __( 'Signer’s role', 'events-certificates' ), array( 'signer_role', 'função de quem assina', 'funcao de quem assina' ), false ),
+			'title'       => array( __( 'Name', 'evcert' ), array( 'title', 'name', 'event', 'nome', 'evento', 'título', 'titulo' ), true ),
+			'start'       => array( __( 'Start', 'evcert' ), array( 'start', 'início', 'inicio', 'date', 'data' ), true ),
+			'end'         => array( __( 'End', 'evcert' ), array( 'end', 'fim', 'término', 'termino' ), false ),
+			'location'    => array( __( 'Place', 'evcert' ), array( 'location', 'local', 'place' ), false ),
+			'venue'       => array( __( 'Venue', 'evcert' ), array( 'venue', 'espaço', 'espaco' ), false ),
+			'city'        => array( __( 'City', 'evcert' ), array( 'city', 'cidade' ), false ),
+			'community'   => array( __( 'Community', 'evcert' ), array( 'community', 'comunidade' ), false ),
+			'speakers'    => array( __( 'Speakers', 'evcert' ), array( 'speakers', 'palestrantes' ), false ),
+			'link'        => array( __( 'Link', 'evcert' ), array( 'link', 'url' ), false ),
+			'hours'       => array( __( 'Workload (hours)', 'evcert' ), array( 'hours', 'workload', 'carga horária', 'carga horaria', 'horas' ), false ),
+			'signer_name' => array( __( 'Signer', 'evcert' ), array( 'signer_name', 'signer', 'assina', 'assinatura' ), false ),
+			'signer_role' => array( __( 'Signer’s role', 'evcert' ), array( 'signer_role', 'função de quem assina', 'funcao de quem assina' ), false ),
 		);
 	}
 
 	return array(
-		'name'           => array( __( 'Name', 'events-certificates' ), array( 'name', 'nome', 'full name', 'nome completo', 'participante', 'participant', 'attendee' ), true ),
-		'email'          => array( __( 'E-mail', 'events-certificates' ), array( 'email', 'e-mail', 'mail' ), false ),
-		'wporg_username' => array( __( 'WordPress.org username', 'events-certificates' ), array( 'wporg_username', 'username', 'usuário', 'usuario', 'wordpress.org' ), false ),
-		'status'         => array( __( 'Status', 'events-certificates' ), array( 'status', 'situação', 'situacao', 'presença', 'presenca' ), false ),
-		'roles'          => array( __( 'Roles', 'events-certificates' ), array( 'roles', 'role', 'papel', 'papéis', 'papeis', 'função', 'funcao' ), false ),
-		'source_ref'     => array( __( 'Record ID', 'events-certificates' ), array( 'source_ref', 'id', 'registro' ), false ),
-		'event'          => array( __( 'Event', 'events-certificates' ), array( 'event', 'evento' ), false ),
+		'name'           => array( __( 'Name', 'evcert' ), array( 'name', 'nome', 'full name', 'nome completo', 'participante', 'participant', 'attendee' ), true ),
+		'email'          => array( __( 'E-mail', 'evcert' ), array( 'email', 'e-mail', 'mail' ), false ),
+		'wporg_username' => array( __( 'WordPress.org username', 'evcert' ), array( 'wporg_username', 'username', 'usuário', 'usuario', 'wordpress.org' ), false ),
+		'status'         => array( __( 'Status', 'evcert' ), array( 'status', 'situação', 'situacao', 'presença', 'presenca' ), false ),
+		'roles'          => array( __( 'Roles', 'evcert' ), array( 'roles', 'role', 'papel', 'papéis', 'papeis', 'função', 'funcao' ), false ),
+		'source_ref'     => array( __( 'Record ID', 'evcert' ), array( 'source_ref', 'id', 'registro' ), false ),
+		'event'          => array( __( 'Event', 'evcert' ), array( 'event', 'evento' ), false ),
 	);
 }
 
@@ -94,7 +94,7 @@ function guess( $header, $kind ) {
  */
 function read( $path ) {
 	if ( ! is_readable( $path ) || (int) filesize( $path ) > MAX_BYTES ) {
-		return new \WP_Error( 'evcert_csv_size', __( 'That file is too big or cannot be read.', 'events-certificates' ) );
+		return new \WP_Error( 'evcert_csv_size', __( 'That file is too big or cannot be read.', 'evcert' ) );
 	}
 	$text = (string) file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- an upload being read.
 	$text = preg_replace( '/^\xEF\xBB\xBF/', '', $text );
@@ -131,7 +131,7 @@ function read( $path ) {
 	}
 	fclose( $stream ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- an in-memory stream.
 	if ( count( $lines ) < 2 ) {
-		return new \WP_Error( 'evcert_csv_empty', __( 'That CSV has no rows: the first row is the column names, then one row for each.', 'events-certificates' ) );
+		return new \WP_Error( 'evcert_csv_empty', __( 'That CSV has no rows: the first row is the column names, then one row for each.', 'evcert' ) );
 	}
 
 	return array(
@@ -151,7 +151,7 @@ function read( $path ) {
  */
 function to_bundle( $kind, array $csv, array $mapping, $event = 0 ) {
 	$bundle = array(
-		'$schema'  => \EventsCertificate\Bundle\SCHEMA,
+		'$schema'  => \Evcert\Bundle\SCHEMA,
 		'sections' => 'events' === $kind ? array( 'events' ) : array( 'events', 'people' ),
 		'events'   => array(),
 		'people'   => array(),

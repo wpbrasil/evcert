@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name:       Events Certificates
- * Plugin URI:        https://github.com/wpbrasil/events-certificates
+ * Plugin Name:       Evcert
+ * Plugin URI:        https://github.com/wpbrasil/evcert
  * Description:       Attendance certificates for meetups, courses and WordCamps, with an optional code and QR code anyone can verify. Participants can be typed, pasted or imported from a Meetup CSV, GatherPress or WordCamp.org's CampTix.
  * Version:           0.71
  * Requires at least: 7.1
@@ -10,19 +10,19 @@
  * Author URI:        https://profiles.wordpress.org/camaleaun/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       events-certificates
+ * Text Domain:       evcert
  * Domain Path:       /languages
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate;
+namespace Evcert;
 
 defined( 'ABSPATH' ) || exit;
 
 const VERSION = '0.71';
 
-// Bundled libraries (dompdf, php-qrcode), copied under EventsCertificate\Vendor\ by `evcert deps` (bin/install.sh): docs/decisions/0032.
+// Bundled libraries (dompdf, php-qrcode), copied under Evcert\Vendor\ by `evcert deps` (bin/install.sh): docs/decisions/0032.
 // Without them (or the PHP extensions they use) a notice on the plugin's screens says so: Environment\requirements_notice().
 if ( is_readable( __DIR__ . '/includes/third-party/autoload.php' ) ) {
 	require_once __DIR__ . '/includes/third-party/autoload.php';
@@ -81,7 +81,7 @@ require_once __DIR__ . '/includes/design-tokens.php';
 require_once __DIR__ . '/includes/tools.php';
 
 Install\bootstrap();
-add_action( 'admin_notices', 'EventsCertificate\Environment\requirements_notice' );
+add_action( 'admin_notices', 'Evcert\Environment\requirements_notice' );
 Fonts\bootstrap();
 Designs\bootstrap();
 Events\bootstrap();
@@ -112,9 +112,9 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 
 // Integrations with other plugins register on this action, after every
 // plugin has loaded; each checks that its plugin is active.
-add_action( 'evcert_register_compat', 'EventsCertificate\Compat\CampTix\register' );
-add_action( 'evcert_register_compat', 'EventsCertificate\Compat\GatherPress\register' );
-add_action( 'evcert_register_compat', 'EventsCertificate\Compat\WCPT\register' );
+add_action( 'evcert_register_compat', 'Evcert\Compat\CampTix\register' );
+add_action( 'evcert_register_compat', 'Evcert\Compat\GatherPress\register' );
+add_action( 'evcert_register_compat', 'Evcert\Compat\WCPT\register' );
 add_action(
 	'plugins_loaded',
 	static function () {

@@ -2,12 +2,12 @@
 /**
  * Certificate codes.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Code;
+use Evcert\Code;
 
 /**
  * Code tests.

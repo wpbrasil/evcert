@@ -1,5 +1,5 @@
 /**
- * How a design is kept as blocks (docs/decisions/0047): a block of the plugin for every shape (`events-certificates/certificate-text`,
+ * How a design is kept as blocks (docs/decisions/0047): a block of the plugin for every shape (`evcert/certificate-text`,
  * `-rect`…), and an SVG is a block whose paths are inner blocks (`certificate-path`, ADR 0070). The same as block_options() in includes/designs.php; these are
  * the options of the camaleaun/draw package's toMarkup() and fromMarkup().
  */
@@ -13,16 +13,16 @@ export const DATE_OF_EMISSION = 'date-of-emission';
 const SHAPES = [ 'text', 'rect', 'ellipse', 'path', 'line', 'image', 'svg', 'group', 'signature' ];
 
 export const BLOCK_NAMES: Record< string, string > = {
-	...Object.fromEntries( SHAPES.map( ( type ) => [ type, `events-certificates/certificate-${ type }` ] ) ),
-	qr: 'events-certificates/certificate-qr',
-	verification: 'events-certificates/certificate-verification',
+	...Object.fromEntries( SHAPES.map( ( type ) => [ type, `evcert/certificate-${ type }` ] ) ),
+	qr: 'evcert/certificate-qr',
+	verification: 'evcert/certificate-verification',
 	// The paths of an SVG are inner blocks of the plugin as well (`certificate-path`), not the draw block.
-	'svg-path': 'events-certificates/certificate-path',
+	'svg-path': 'evcert/certificate-path',
 	// A text that is the date of emission is a block of its own (the package writes `type:slot` as that block, with no slot).
-	[ `text:${ DATE_OF_EMISSION }` ]: `events-certificates/certificate-${ DATE_OF_EMISSION }`,
+	[ `text:${ DATE_OF_EMISSION }` ]: `evcert/certificate-${ DATE_OF_EMISSION }`,
 };
 
-export const FALLBACK = 'events-certificates/certificate-element';
+export const FALLBACK = 'evcert/certificate-element';
 
 // The names of the certificate's types that the package does not know: not written, as the type says them.
 export const BLOCK_OPTIONS: Options = {

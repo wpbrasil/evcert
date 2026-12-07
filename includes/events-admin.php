@@ -11,16 +11,16 @@
  * Every change is a POST (or a row link) with its own nonce, checked with the
  * capability before anything happens, then a redirect back with a notice.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\EventsAdmin;
+namespace Evcert\EventsAdmin;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Designs;
-use EventsCertificate\Environment;
-use EventsCertificate\Events;
-use EventsCertificate\People;
+use Evcert\Admin;
+use Evcert\Designs;
+use Evcert\Environment;
+use Evcert\Events;
+use Evcert\People;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -177,7 +177,7 @@ function add_page() {
 	if ( ! Environment\participants_screens() ) {
 		return;
 	}
-	$title = __( 'Events', 'events-certificates' );
+	$title = __( 'Events', 'evcert' );
 	if ( Environment\own_events() && '' === Admin\menu_parent() ) {
 		$hook = add_submenu_page( Admin\SLUG, $title, $title, Admin\CAPABILITY, SLUG, __NAMESPACE__ . '\render' );
 	} else {
@@ -225,11 +225,11 @@ function load() {
 	}
 	// The title of the page (the <title> of the document): what the screen is, not always "Events".
 	$titles           = array(
-		'list'         => __( 'Events', 'events-certificates' ),
-		'edit'         => 0 === current_event() ? __( 'Add event', 'events-certificates' ) : __( 'Edit event', 'events-certificates' ),
-		'participants' => __( 'Participants', 'events-certificates' ),
-		'add'          => __( 'Add participants', 'events-certificates' ),
-		'person'       => __( 'Edit participant', 'events-certificates' ),
+		'list'         => __( 'Events', 'evcert' ),
+		'edit'         => 0 === current_event() ? __( 'Add event', 'evcert' ) : __( 'Edit event', 'evcert' ),
+		'participants' => __( 'Participants', 'evcert' ),
+		'add'          => __( 'Add participants', 'evcert' ),
+		'person'       => __( 'Edit participant', 'evcert' ),
 	);
 	$GLOBALS['title'] = $titles[ current_view() ] ?? $titles['list']; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- a page with no menu item has no title of its own, and the others have more than one screen.
 	if ( ! Environment\own_events() || '' !== Admin\menu_parent() ) {
@@ -262,7 +262,7 @@ function load() {
 		add_screen_option(
 			'per_page',
 			array(
-				'label'   => __( 'Participants per page', 'events-certificates' ),
+				'label'   => __( 'Participants per page', 'evcert' ),
 				'default' => 50,
 				'option'  => 'evcert_people_per_page',
 			)
@@ -271,14 +271,14 @@ function load() {
 		add_screen_option(
 			'per_page',
 			array(
-				'label'   => __( 'Events per page', 'events-certificates' ),
+				'label'   => __( 'Events per page', 'evcert' ),
 				'default' => 20,
 				'option'  => 'evcert_events_per_page',
 			)
 		);
 	}
-	add_filter( 'set_screen_option_evcert_people_per_page', 'EventsCertificate\Admin\save_per_page', 10, 3 );
-	add_filter( 'set_screen_option_evcert_events_per_page', 'EventsCertificate\Admin\save_per_page', 10, 3 );
+	add_filter( 'set_screen_option_evcert_people_per_page', 'Evcert\Admin\save_per_page', 10, 3 );
+	add_filter( 'set_screen_option_evcert_events_per_page', 'Evcert\Admin\save_per_page', 10, 3 );
 
 	// phpcs:disable WordPress.Security.NonceVerification -- each branch checks its own nonce before changing anything.
 	if ( isset( $_POST['evcert_event_form'] ) ) {
@@ -311,7 +311,7 @@ function load() {
  */
 function enqueue() {
 	Admin\avatar_style();
-	$style = \EventsCertificate\Assets\src( 'events-admin', 'css' );
+	$style = \Evcert\Assets\src( 'events-admin', 'css' );
 	wp_enqueue_style( 'evcert-events', $style['url'], array(), $style['version'] );
 	if ( 'edit' === current_view() ) {
 		// The boxes of the event's form are core's (post.php).
@@ -321,7 +321,7 @@ function enqueue() {
 		Admin\enqueue_media_chooser( 'evcert-event-pictures' );
 		wp_enqueue_script( 'evcert-event-pictures' );
 		// The length buttons and the workload fields.
-		$form = \EventsCertificate\Assets\src( 'event-form', 'js' );
+		$form = \Evcert\Assets\src( 'event-form', 'js' );
 		wp_enqueue_script( 'evcert-event-form', $form['url'], array(), $form['version'], true );
 	}
 }
@@ -331,7 +331,7 @@ function enqueue() {
  */
 function must_manage() {
 	if ( ! current_user_can( Admin\CAPABILITY ) ) {
-		wp_die( esc_html__( 'Sorry, you are not allowed to manage certificates.', 'events-certificates' ), 403 );
+		wp_die( esc_html__( 'Sorry, you are not allowed to manage certificates.', 'evcert' ), 403 );
 	}
 }
 
@@ -469,7 +469,7 @@ function uploaded_csv() {
 	// phpcs:enable
 	$type = wp_check_filetype( $name, array( 'csv' => 'text/csv' ) );
 	if ( UPLOAD_ERR_OK !== $error || ! is_uploaded_file( $tmp ) || 'csv' !== $type['ext'] ) {
-		return new \WP_Error( 'evcert_csv', __( 'Send a .csv file (in Meetup: Attendees → Manage → Attendee details; in a spreadsheet: Save as CSV).', 'events-certificates' ) );
+		return new \WP_Error( 'evcert_csv', __( 'Send a .csv file (in Meetup: Attendees → Manage → Attendee details; in a spreadsheet: Save as CSV).', 'evcert' ) );
 	}
 
 	return People\read_csv( $tmp );
@@ -601,7 +601,7 @@ function save_person() {
 		)
 	);
 	if ( ! $saved ) {
-		set_transient( 'evcert_event_error_' . get_current_user_id(), __( 'The participant needs a name.', 'events-certificates' ), MINUTE_IN_SECONDS );
+		set_transient( 'evcert_event_error_' . get_current_user_id(), __( 'The participant needs a name.', 'evcert' ), MINUTE_IN_SECONDS );
 	}
 	back(
 		array(
@@ -690,7 +690,7 @@ function download( $event_id, $format, array $ids = array() ) {
 	$event = Events\get( $event_id );
 	$certs = $event ? People\certificates( $event_id, $ids ) : array();
 	if ( ! $certs ) {
-		set_transient( 'evcert_event_error_' . get_current_user_id(), __( 'There are no certificates to download yet: mark who attended and issue them first.', 'events-certificates' ), MINUTE_IN_SECONDS );
+		set_transient( 'evcert_event_error_' . get_current_user_id(), __( 'There are no certificates to download yet: mark who attended and issue them first.', 'evcert' ), MINUTE_IN_SECONDS );
 		back(
 			array(
 				'event'       => $event_id,
@@ -706,13 +706,13 @@ function download( $event_id, $format, array $ids = array() ) {
 	if ( 'pdf' === $format ) {
 		$items = array();
 		foreach ( $certs as $cert ) {
-			$items[] = array( $cert, \EventsCertificate\Certificates\design( $cert ) );
+			$items[] = array( $cert, \Evcert\Certificates\design( $cert ) );
 		}
-		send( \EventsCertificate\Render\pdf_many( $items ), 'application/pdf', $base . '-certificates.pdf' );
+		send( \Evcert\Render\pdf_many( $items ), 'application/pdf', $base . '-certificates.pdf' );
 	}
 
 	if ( ! class_exists( 'ZipArchive' ) ) {
-		set_transient( 'evcert_event_error_' . get_current_user_id(), __( 'This server cannot make ZIP files (PHP ZipArchive is missing). Download a single PDF instead.', 'events-certificates' ), MINUTE_IN_SECONDS );
+		set_transient( 'evcert_event_error_' . get_current_user_id(), __( 'This server cannot make ZIP files (PHP ZipArchive is missing). Download a single PDF instead.', 'evcert' ), MINUTE_IN_SECONDS );
 		back(
 			array(
 				'event'       => $event_id,
@@ -725,7 +725,7 @@ function download( $event_id, $format, array $ids = array() ) {
 	$file = wp_tempnam( $base . '.zip' );
 	$zip  = new \ZipArchive();
 	if ( true !== $zip->open( $file, \ZipArchive::OVERWRITE ) ) {
-		wp_die( esc_html__( 'The ZIP file could not be made.', 'events-certificates' ) );
+		wp_die( esc_html__( 'The ZIP file could not be made.', 'evcert' ) );
 	}
 	$names = array();
 	foreach ( $certs as $cert ) {
@@ -734,7 +734,7 @@ function download( $event_id, $format, array $ids = array() ) {
 			$name = $cert['code'] . '.pdf';
 		}
 		$names[ $name ] = true;
-		$zip->addFromString( $name, \EventsCertificate\Render\pdf( $cert, \EventsCertificate\Certificates\design( $cert ) ) );
+		$zip->addFromString( $name, \Evcert\Render\pdf( $cert, \Evcert\Certificates\design( $cert ) ) );
 	}
 	$zip->close();
 	send_file( $file, 'application/zip', $base . '-certificates.zip' );
@@ -832,9 +832,9 @@ function bulk_events() {
 	$ids = isset( $_REQUEST['evcert_events'] ) ? array_map( 'absint', (array) wp_unslash( $_REQUEST['evcert_events'] ) ) : array();
 	// phpcs:enable
 	$functions = array(
-		'trash'   => array( 'EventsCertificate\Events\trash', 'events_trashed' ),
-		'untrash' => array( 'EventsCertificate\Events\untrash', 'events_restored' ),
-		'delete'  => array( 'EventsCertificate\Events\delete', 'events_deleted' ),
+		'trash'   => array( 'Evcert\Events\trash', 'events_trashed' ),
+		'untrash' => array( 'Evcert\Events\untrash', 'events_restored' ),
+		'delete'  => array( 'Evcert\Events\delete', 'events_deleted' ),
 	);
 	if ( ! isset( $functions[ $action ] ) || ! $ids ) {
 		back( array() );
@@ -867,7 +867,7 @@ function notice() {
 	if ( 'error' === $done ) {
 		$message = (string) get_transient( 'evcert_event_error_' . get_current_user_id() );
 		delete_transient( 'evcert_event_error_' . get_current_user_id() );
-		printf( '<div class="notice notice-error is-dismissible"><p>%s</p></div>', esc_html( '' !== $message ? $message : __( 'Something went wrong. Please try again.', 'events-certificates' ) ) );
+		printf( '<div class="notice notice-error is-dismissible"><p>%s</p></div>', esc_html( '' !== $message ? $message : __( 'Something went wrong. Please try again.', 'evcert' ) ) );
 		return;
 	}
 	$n        = $num( 'evcert_n' );
@@ -878,59 +878,59 @@ function notice() {
 	$rsvp_no  = $num( 'evcert_rsvp_no' );
 	$absent   = $num( 'evcert_absent' );
 	$messages = array(
-		'added'           => __( 'Event added. Now add its participants.', 'events-certificates' ),
-		'saved'           => __( 'Event saved.', 'events-certificates' ),
-		'trashed'         => __( 'Event moved to the Trash.', 'events-certificates' ),
+		'added'           => __( 'Event added. Now add its participants.', 'evcert' ),
+		'saved'           => __( 'Event saved.', 'evcert' ),
+		'trashed'         => __( 'Event moved to the Trash.', 'evcert' ),
 		/* translators: %s: number of events. */
-		'events_trashed'  => sprintf( _n( '%s event moved to the Trash.', '%s events moved to the Trash.', $n, 'events-certificates' ), number_format_i18n( $n ) ),
+		'events_trashed'  => sprintf( _n( '%s event moved to the Trash.', '%s events moved to the Trash.', $n, 'evcert' ), number_format_i18n( $n ) ),
 		/* translators: %s: number of events. */
-		'events_restored' => sprintf( _n( '%s event restored.', '%s events restored.', $n, 'events-certificates' ), number_format_i18n( $n ) ),
+		'events_restored' => sprintf( _n( '%s event restored.', '%s events restored.', $n, 'evcert' ), number_format_i18n( $n ) ),
 		/* translators: %s: number of events. */
-		'events_deleted'  => sprintf( _n( '%s event deleted permanently.', '%s events deleted permanently.', $n, 'events-certificates' ), number_format_i18n( $n ) ),
+		'events_deleted'  => sprintf( _n( '%s event deleted permanently.', '%s events deleted permanently.', $n, 'evcert' ), number_format_i18n( $n ) ),
 		/* translators: %s: number of participants. */
-		'attended'        => sprintf( _n( '%s participant marked as attended.', '%s participants marked as attended.', $n, 'events-certificates' ), number_format_i18n( $n ) ),
+		'attended'        => sprintf( _n( '%s participant marked as attended.', '%s participants marked as attended.', $n, 'evcert' ), number_format_i18n( $n ) ),
 		/* translators: %s: number of participants. */
-		'no_show'         => sprintf( _n( '%s participant marked as no-show.', '%s participants marked as no-show.', $n, 'events-certificates' ), number_format_i18n( $n ) ),
+		'no_show'         => sprintf( _n( '%s participant marked as no-show.', '%s participants marked as no-show.', $n, 'evcert' ), number_format_i18n( $n ) ),
 		/* translators: %s: number of participants. */
-		'registered'      => sprintf( _n( '%s participant marked as registered.', '%s participants marked as registered.', $n, 'events-certificates' ), number_format_i18n( $n ) ),
+		'registered'      => sprintf( _n( '%s participant marked as registered.', '%s participants marked as registered.', $n, 'evcert' ), number_format_i18n( $n ) ),
 		/* translators: %s: number of participants. */
-		'trash'           => sprintf( _n( '%s participant moved to the Trash.', '%s participants moved to the Trash.', $n, 'events-certificates' ), number_format_i18n( $n ) ),
+		'trash'           => sprintf( _n( '%s participant moved to the Trash.', '%s participants moved to the Trash.', $n, 'evcert' ), number_format_i18n( $n ) ),
 		/* translators: %s: number of participants. */
-		'untrash'         => sprintf( _n( '%s participant restored.', '%s participants restored.', $n, 'events-certificates' ), number_format_i18n( $n ) ),
+		'untrash'         => sprintf( _n( '%s participant restored.', '%s participants restored.', $n, 'evcert' ), number_format_i18n( $n ) ),
 		/* translators: %s: number of participants. */
-		'delete'          => sprintf( _n( '%s participant deleted permanently.', '%s participants deleted permanently.', $n, 'events-certificates' ), number_format_i18n( $n ) ),
+		'delete'          => sprintf( _n( '%s participant deleted permanently.', '%s participants deleted permanently.', $n, 'evcert' ), number_format_i18n( $n ) ),
 		/* translators: %s: number of certificates. */
-		'issue'           => sprintf( _n( '%s certificate issued.', '%s certificates issued.', $n, 'events-certificates' ), number_format_i18n( $n ) ),
+		'issue'           => sprintf( _n( '%s certificate issued.', '%s certificates issued.', $n, 'evcert' ), number_format_i18n( $n ) ),
 		/* translators: %s: number of participants. */
-		'roles_added'     => sprintf( _n( 'The role was added to %s participant.', 'The role was added to %s participants.', $n, 'events-certificates' ), number_format_i18n( $n ) ),
+		'roles_added'     => sprintf( _n( 'The role was added to %s participant.', 'The role was added to %s participants.', $n, 'evcert' ), number_format_i18n( $n ) ),
 		/* translators: %s: number of participants. */
-		'roles_removed'   => sprintf( _n( 'The role was taken off %s participant. A role with a certificate stays (revoke the certificate), and so does the last role.', 'The role was taken off %s participants. A role with a certificate stays (revoke the certificate), and so does the last role.', $n, 'events-certificates' ), number_format_i18n( $n ) ),
-		'person_saved'    => __( 'Participant saved.', 'events-certificates' ),
+		'roles_removed'   => sprintf( _n( 'The role was taken off %s participant. A role with a certificate stays (revoke the certificate), and so does the last role.', 'The role was taken off %s participants. A role with a certificate stays (revoke the certificate), and so does the last role.', $n, 'evcert' ), number_format_i18n( $n ) ),
+		'person_saved'    => __( 'Participant saved.', 'evcert' ),
 	);
 	if ( 'issue' === $done && $skipped ) {
 		/* translators: %s: number of participants. */
-		$messages['issue'] .= ' ' . sprintf( _n( '%s left out: only who attended gets one.', '%s left out: only who attended gets one.', $skipped, 'events-certificates' ), number_format_i18n( $skipped ) );
+		$messages['issue'] .= ' ' . sprintf( _n( '%s left out: only who attended gets one.', '%s left out: only who attended gets one.', $skipped, 'evcert' ), number_format_i18n( $skipped ) );
 	}
 	if ( 'issue' === $done && $revoked ) {
 		/* translators: %s: number of participants. */
-		$messages['issue'] .= ' ' . sprintf( _n( '%s left out: their certificate was revoked.', '%s left out: their certificates were revoked.', $revoked, 'events-certificates' ), number_format_i18n( $revoked ) );
+		$messages['issue'] .= ' ' . sprintf( _n( '%s left out: their certificate was revoked.', '%s left out: their certificates were revoked.', $revoked, 'evcert' ), number_format_i18n( $revoked ) );
 	}
 	if ( 'imported' === $done ) {
 		$bits = array(
 			/* translators: %s: number of participants. */
-			sprintf( _n( '%s participant added', '%s participants added', $added, 'events-certificates' ), number_format_i18n( $added ) ),
+			sprintf( _n( '%s participant added', '%s participants added', $added, 'evcert' ), number_format_i18n( $added ) ),
 		);
 		if ( $updated ) {
 			/* translators: %s: number of participants. */
-			$bits[] = sprintf( _n( '%s already on the list', '%s already on the list', $updated, 'events-certificates' ), number_format_i18n( $updated ) );
+			$bits[] = sprintf( _n( '%s already on the list', '%s already on the list', $updated, 'evcert' ), number_format_i18n( $updated ) );
 		}
 		if ( $rsvp_no ) {
 			/* translators: %s: number of people. */
-			$bits[] = sprintf( _n( '%s with RSVP "No" left out', '%s with RSVP "No" left out', $rsvp_no, 'events-certificates' ), number_format_i18n( $rsvp_no ) );
+			$bits[] = sprintf( _n( '%s with RSVP "No" left out', '%s with RSVP "No" left out', $rsvp_no, 'evcert' ), number_format_i18n( $rsvp_no ) );
 		}
 		if ( $absent ) {
 			/* translators: %s: number of people. */
-			$bits[] = sprintf( _n( '%s marked absent, kept as no-show', '%s marked absent, kept as no-shows', $absent, 'events-certificates' ), number_format_i18n( $absent ) );
+			$bits[] = sprintf( _n( '%s marked absent, kept as no-show', '%s marked absent, kept as no-shows', $absent, 'evcert' ), number_format_i18n( $absent ) );
 		}
 		$messages['imported'] = implode( ' · ', $bits ) . '.';
 	}
@@ -971,8 +971,8 @@ function render_list() {
 	$table->prepare_items();
 	?>
 	<div class="wrap">
-		<h1 class="wp-heading-inline"><?php esc_html_e( 'Events', 'events-certificates' ); ?></h1>
-		<a class="page-title-action" href="<?php echo esc_url( url( array( 'event' => 'new' ) ) ); ?>"><?php esc_html_e( 'Add event', 'events-certificates' ); ?></a>
+		<h1 class="wp-heading-inline"><?php esc_html_e( 'Events', 'evcert' ); ?></h1>
+		<a class="page-title-action" href="<?php echo esc_url( url( array( 'event' => 'new' ) ) ); ?>"><?php esc_html_e( 'Add event', 'evcert' ); ?></a>
 		<?php
 		/**
 		 * Fires next to the Events screen title (Generator, Import from GatherPress).
@@ -988,7 +988,7 @@ function render_list() {
 			if ( isset( $_GET['post_status'] ) && 'trash' === sanitize_key( wp_unslash( $_GET['post_status'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only keeps the list.
 				echo '<input type="hidden" name="post_status" value="trash">';
 			}
-			$table->search_box( __( 'Search events', 'events-certificates' ), 'evcert-event-search' );
+			$table->search_box( __( 'Search events', 'evcert' ), 'evcert-event-search' );
 			$table->display();
 			?>
 		</form>
@@ -1036,9 +1036,9 @@ function posted_form() {
  */
 function render_event( $event_id ) {
 	$event      = $event_id ? Events\get( $event_id ) : null;
-	$signer     = \EventsCertificate\Signer\current();
+	$signer     = \Evcert\Signer\current();
 	$posted     = posted_form();
-	$examples   = \EventsCertificate\QuickGenerator\examples();
+	$examples   = \Evcert\QuickGenerator\examples();
 	$value      = static function ( $field ) use ( $event, $posted ) {
 		if ( $posted && isset( $posted[ $field ] ) ) {
 			return (string) $posted[ $field ];
@@ -1067,10 +1067,10 @@ function render_event( $event_id ) {
 	);
 	$pictures_json = esc_attr( (string) wp_json_encode( $pictures ) );
 	$lengths       = array(
-		60  => __( '1 hour', 'events-certificates' ),
-		90  => __( '1.5 hours', 'events-certificates' ),
-		120 => __( '2 hours', 'events-certificates' ),
-		180 => __( '3 hours', 'events-certificates' ),
+		60  => __( '1 hour', 'evcert' ),
+		90  => __( '1.5 hours', 'evcert' ),
+		120 => __( '2 hours', 'evcert' ),
+		180 => __( '3 hours', 'evcert' ),
 	);
 	// The length chosen: 2 hours for a new event, the event's own when it is one of the four, else its own end time.
 	$length = 120;
@@ -1082,12 +1082,12 @@ function render_event( $event_id ) {
 	}
 	?>
 	<div class="wrap evcert-event">
-		<h1 class="wp-heading-inline"><?php echo esc_html( $event ? __( 'Edit event', 'events-certificates' ) : __( 'Add event', 'events-certificates' ) ); ?></h1>
+		<h1 class="wp-heading-inline"><?php echo esc_html( $event ? __( 'Edit event', 'evcert' ) : __( 'Add event', 'evcert' ) ); ?></h1>
 		<?php if ( $event ) : ?>
-			<a class="page-title-action" href="<?php echo esc_url( $participants ); ?>"><?php esc_html_e( 'Participants', 'events-certificates' ); ?></a>
-			<a class="page-title-action" href="<?php echo esc_url( url( array( 'event' => 'new' ) ) ); ?>"><?php esc_html_e( 'Add event', 'events-certificates' ); ?></a>
+			<a class="page-title-action" href="<?php echo esc_url( $participants ); ?>"><?php esc_html_e( 'Participants', 'evcert' ); ?></a>
+			<a class="page-title-action" href="<?php echo esc_url( url( array( 'event' => 'new' ) ) ); ?>"><?php esc_html_e( 'Add event', 'evcert' ); ?></a>
 		<?php else : ?>
-			<a class="page-title-action" href="<?php echo esc_url( url() ); ?>"><?php esc_html_e( 'All events', 'events-certificates' ); ?></a>
+			<a class="page-title-action" href="<?php echo esc_url( url() ); ?>"><?php esc_html_e( 'All events', 'evcert' ); ?></a>
 		<?php endif; ?>
 		<hr class="wp-header-end">
 		<?php notice(); ?>
@@ -1101,8 +1101,8 @@ function render_event( $event_id ) {
 					<div id="post-body-content">
 						<div id="titlediv">
 							<div id="titlewrap">
-								<label class="screen-reader-text" for="title"><?php esc_html_e( 'Add event name', 'events-certificates' ); ?></label>
-								<input type="text" name="evcert_title" size="30" id="title" value="<?php echo esc_attr( $value( 'title' ) ); ?>" spellcheck="true" autocomplete="off" placeholder="<?php esc_attr_e( 'Add event name', 'events-certificates' ); ?>">
+								<label class="screen-reader-text" for="title"><?php esc_html_e( 'Add event name', 'evcert' ); ?></label>
+								<input type="text" name="evcert_title" size="30" id="title" value="<?php echo esc_attr( $value( 'title' ) ); ?>" spellcheck="true" autocomplete="off" placeholder="<?php esc_attr_e( 'Add event name', 'evcert' ); ?>">
 							</div>
 						</div>
 					</div>
@@ -1111,14 +1111,14 @@ function render_event( $event_id ) {
 						<?php
 						event_box(
 							'submitdiv',
-							__( 'Save', 'events-certificates' ),
+							__( 'Save', 'evcert' ),
 							static function () use ( $event, $event_id ) {
 								?>
 								<div id="major-publishing-actions">
 									<?php if ( $event ) : ?>
-										<div id="delete-action"><a class="submitdelete deletion" href="<?php echo esc_url( wp_nonce_url( url( array( 'evcert_trash' => $event_id ) ), 'evcert_event_trash_' . $event_id ) ); ?>"><?php esc_html_e( 'Move to Trash', 'events-certificates' ); ?></a></div>
+										<div id="delete-action"><a class="submitdelete deletion" href="<?php echo esc_url( wp_nonce_url( url( array( 'evcert_trash' => $event_id ) ), 'evcert_event_trash_' . $event_id ) ); ?>"><?php esc_html_e( 'Move to Trash', 'evcert' ); ?></a></div>
 									<?php endif; ?>
-									<div id="publishing-action"><?php submit_button( $event ? __( 'Save', 'events-certificates' ) : __( 'Add event', 'events-certificates' ), 'primary large', 'submit', false ); ?></div>
+									<div id="publishing-action"><?php submit_button( $event ? __( 'Save', 'evcert' ) : __( 'Add event', 'evcert' ), 'primary large', 'submit', false ); ?></div>
 									<div class="clear"></div>
 								</div>
 								<?php
@@ -1128,7 +1128,7 @@ function render_event( $event_id ) {
 		$counts = People\counts( $event_id );
 		event_box(
 			'evcert-participants-box',
-			__( 'Participants', 'events-certificates' ),
+			__( 'Participants', 'evcert' ),
 			static function () use ( $counts, $participants, $add_url ) {
 				?>
 									<p>
@@ -1136,7 +1136,7 @@ function render_event( $event_id ) {
 					echo esc_html(
 						sprintf(
 							/* translators: 1: number of participants, 2: number who attended, 3: number of certificates. */
-							__( '%1$s participants, %2$s attended, %3$s certificates issued.', 'events-certificates' ),
+							__( '%1$s participants, %2$s attended, %3$s certificates issued.', 'evcert' ),
 							number_format_i18n( $counts['all'] ),
 							number_format_i18n( $counts['attended'] ),
 							number_format_i18n( $counts['certified'] )
@@ -1145,8 +1145,8 @@ function render_event( $event_id ) {
 					?>
 									</p>
 									<p>
-										<a class="button" href="<?php echo esc_url( $participants ); ?>"><?php esc_html_e( 'Participants', 'events-certificates' ); ?></a>
-										<a class="button" href="<?php echo esc_url( $add_url ); ?>"><?php esc_html_e( 'Add participants', 'events-certificates' ); ?></a>
+										<a class="button" href="<?php echo esc_url( $participants ); ?>"><?php esc_html_e( 'Participants', 'evcert' ); ?></a>
+										<a class="button" href="<?php echo esc_url( $add_url ); ?>"><?php esc_html_e( 'Add participants', 'evcert' ); ?></a>
 									</p>
 									<?php
 			}
@@ -1159,53 +1159,53 @@ function render_event( $event_id ) {
 						<?php
 						event_box(
 							'evcert-when-where',
-							__( 'When and where', 'events-certificates' ),
+							__( 'When and where', 'evcert' ),
 							static function () use ( $value, $location, $lengths, $length, $examples ) {
 								?>
 								<table class="form-table" role="presentation">
 									<tr>
-										<th scope="row"><?php esc_html_e( 'When', 'events-certificates' ); ?></th>
+										<th scope="row"><?php esc_html_e( 'When', 'evcert' ); ?></th>
 										<td>
 											<fieldset class="evcert-event__group">
-												<legend class="screen-reader-text"><?php esc_html_e( 'When', 'events-certificates' ); ?></legend>
+												<legend class="screen-reader-text"><?php esc_html_e( 'When', 'evcert' ); ?></legend>
 												<div class="evcert-event__row">
 													<div class="evcert-event__field">
-														<label for="evcert_start"><?php esc_html_e( 'Starts', 'events-certificates' ); ?></label>
+														<label for="evcert_start"><?php esc_html_e( 'Starts', 'evcert' ); ?></label>
 														<input type="datetime-local" id="evcert_start" name="evcert_start" value="<?php echo esc_attr( str_replace( ' ', 'T', $value( 'start' ) ) ); ?>">
 													</div>
 													<div class="evcert-event__field evcert-event__length"<?php echo 0 === $length ? ' hidden' : ''; ?>>
-														<label for="evcert_length"><?php esc_html_e( 'Ends', 'events-certificates' ); ?></label>
+														<label for="evcert_length"><?php esc_html_e( 'Ends', 'evcert' ); ?></label>
 														<select id="evcert_length" name="evcert_length" <?php disabled( 0 === $length ); ?>>
 															<?php foreach ( $lengths as $minutes => $label ) : ?>
 																<option value="<?php echo esc_attr( (string) $minutes ); ?>" <?php selected( $length, $minutes ); ?>><?php echo esc_html( $label ); ?></option>
 															<?php endforeach; ?>
-															<option value="custom"><?php esc_html_e( 'Set an end time…', 'events-certificates' ); ?></option>
+															<option value="custom"><?php esc_html_e( 'Set an end time…', 'evcert' ); ?></option>
 														</select>
 													</div>
 													<div class="evcert-event__field evcert-event__end"<?php echo 0 === $length ? '' : ' hidden'; ?>>
-														<label for="evcert_end"><?php esc_html_e( 'Ends', 'events-certificates' ); ?></label>
+														<label for="evcert_end"><?php esc_html_e( 'Ends', 'evcert' ); ?></label>
 														<span class="evcert-event__end-input">
 															<input type="datetime-local" id="evcert_end" name="evcert_end" value="<?php echo esc_attr( str_replace( ' ', 'T', $value( 'end' ) ) ); ?>" <?php disabled( 0 !== $length ); ?>>
-															<button type="button" class="button-link evcert-event__back"><?php esc_html_e( 'Length', 'events-certificates' ); ?></button>
+															<button type="button" class="button-link evcert-event__back"><?php esc_html_e( 'Length', 'evcert' ); ?></button>
 														</span>
 													</div>
 												</div>
-												<p class="description"><?php echo esc_html( sprintf( /* translators: %s: time zone name. */ __( 'Time zone: %s.', 'events-certificates' ), wp_timezone_string() ) ); ?></p>
+												<p class="description"><?php echo esc_html( sprintf( /* translators: %s: time zone name. */ __( 'Time zone: %s.', 'evcert' ), wp_timezone_string() ) ); ?></p>
 											</fieldset>
 										</td>
 									</tr>
 									<tr>
-										<th scope="row"><?php esc_html_e( 'Venue and city', 'events-certificates' ); ?></th>
+										<th scope="row"><?php esc_html_e( 'Venue and city', 'evcert' ); ?></th>
 										<td>
 											<fieldset class="evcert-event__group">
-												<legend class="screen-reader-text"><?php esc_html_e( 'Venue and city', 'events-certificates' ); ?></legend>
+												<legend class="screen-reader-text"><?php esc_html_e( 'Venue and city', 'evcert' ); ?></legend>
 												<div class="evcert-event__row">
 													<div class="evcert-event__field">
-														<label for="evcert_venue"><?php esc_html_e( 'Venue', 'events-certificates' ); ?></label>
+														<label for="evcert_venue"><?php esc_html_e( 'Venue', 'evcert' ); ?></label>
 														<input type="text" class="regular-text" id="evcert_venue" name="evcert_venue" value="<?php echo esc_attr( $value( 'venue' ) ); ?>" placeholder="<?php echo esc_attr( $examples['venue'] ); ?>">
 													</div>
 													<div class="evcert-event__field">
-														<label for="evcert_city"><?php esc_html_e( 'City', 'events-certificates' ); ?></label>
+														<label for="evcert_city"><?php esc_html_e( 'City', 'evcert' ); ?></label>
 														<input type="text" class="regular-text" id="evcert_city" name="evcert_city" value="<?php echo esc_attr( $value( 'city' ) ); ?>" placeholder="<?php echo esc_attr( $examples['city'] ); ?>">
 													</div>
 												</div>
@@ -1213,14 +1213,14 @@ function render_event( $event_id ) {
 										</td>
 									</tr>
 									<tr>
-										<th scope="row"><label for="evcert_location"><?php esc_html_e( 'Place on the certificate', 'events-certificates' ); ?></label></th>
+										<th scope="row"><label for="evcert_location"><?php esc_html_e( 'Place on the certificate', 'evcert' ); ?></label></th>
 										<td>
 											<input type="text" class="regular-text" id="evcert_location" name="evcert_location" value="<?php echo esc_attr( $location ); ?>">
-											<p class="description"><?php esc_html_e( 'Leave empty to use the venue and the city.', 'events-certificates' ); ?></p>
+											<p class="description"><?php esc_html_e( 'Leave empty to use the venue and the city.', 'evcert' ); ?></p>
 										</td>
 									</tr>
 									<tr>
-										<th scope="row"><label for="evcert_link"><?php esc_html_e( 'Event link', 'events-certificates' ); ?></label></th>
+										<th scope="row"><label for="evcert_link"><?php esc_html_e( 'Event link', 'evcert' ); ?></label></th>
 										<td><input type="url" class="regular-text" id="evcert_link" name="evcert_link" value="<?php echo esc_attr( $value( 'link' ) ); ?>" placeholder="https://"></td>
 									</tr>
 								</table>
@@ -1229,31 +1229,31 @@ function render_event( $event_id ) {
 						);
 						event_box(
 							'evcert-on-certificate',
-							__( 'On the certificate', 'events-certificates' ),
+							__( 'On the certificate', 'evcert' ),
 							static function () use ( $value, $show_hours, $examples, $pictures_json ) {
 								?>
 								<table class="form-table" role="presentation">
 									<tr>
-										<th scope="row"><label for="evcert_community"><?php esc_html_e( 'Community', 'events-certificates' ); ?></label></th>
+										<th scope="row"><label for="evcert_community"><?php esc_html_e( 'Community', 'evcert' ); ?></label></th>
 										<td>
 											<input type="text" class="regular-text" id="evcert_community" name="evcert_community" value="<?php echo esc_attr( $value( 'community' ) ); ?>" placeholder="<?php echo esc_attr( $examples['community'] ); ?>">
 											<div class="evcert-event__logo">
 												<div class="evcert-event-pictures-root" data-only="logo" data-pictures="<?php echo $pictures_json; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when it was made. ?>"></div>
 											</div>
-											<p class="description"><?php esc_html_e( 'The community logo for the certificates of this event. Without it the template and Settings decide.', 'events-certificates' ); ?></p>
+											<p class="description"><?php esc_html_e( 'The community logo for the certificates of this event. Without it the template and Settings decide.', 'evcert' ); ?></p>
 										</td>
 									</tr>
 									<tr>
-										<th scope="row"><label for="evcert_speakers"><?php esc_html_e( 'Speakers', 'events-certificates' ); ?></label></th>
+										<th scope="row"><label for="evcert_speakers"><?php esc_html_e( 'Speakers', 'evcert' ); ?></label></th>
 										<td>
 											<input type="text" class="large-text" id="evcert_speakers" name="evcert_speakers" value="<?php echo esc_attr( $value( 'speakers' ) ); ?>" placeholder="<?php echo esc_attr( $examples['speakers'] ); ?>">
-											<p class="description"><?php esc_html_e( 'Names as they go on the certificates. Leave empty and the speakers column is left out.', 'events-certificates' ); ?></p>
+											<p class="description"><?php esc_html_e( 'Names as they go on the certificates. Leave empty and the speakers column is left out.', 'evcert' ); ?></p>
 										</td>
 									</tr>
 									<tr>
-										<th scope="row"><?php esc_html_e( 'Workload', 'events-certificates' ); ?></th>
+										<th scope="row"><?php esc_html_e( 'Workload', 'evcert' ); ?></th>
 										<td>
-											<label><input type="checkbox" id="evcert_show_hours" name="evcert_show_hours" value="1" <?php checked( $show_hours ); ?>> <?php esc_html_e( 'Show the workload on the certificate', 'events-certificates' ); ?></label>
+											<label><input type="checkbox" id="evcert_show_hours" name="evcert_show_hours" value="1" <?php checked( $show_hours ); ?>> <?php esc_html_e( 'Show the workload on the certificate', 'evcert' ); ?></label>
 										</td>
 									</tr>
 								</table>
@@ -1262,34 +1262,34 @@ function render_event( $event_id ) {
 						);
 						event_box(
 							'evcert-signature',
-							__( 'Signature', 'events-certificates' ),
+							__( 'Signature', 'evcert' ),
 							static function () use ( $value, $signer, $pictures_json ) {
 								?>
 								<table class="form-table" role="presentation">
 									<tr>
-										<th scope="row"><?php esc_html_e( 'Signed by', 'events-certificates' ); ?></th>
+										<th scope="row"><?php esc_html_e( 'Signed by', 'evcert' ); ?></th>
 										<td>
 											<fieldset class="evcert-event__group">
-												<legend class="screen-reader-text"><?php esc_html_e( 'Signed by', 'events-certificates' ); ?></legend>
+												<legend class="screen-reader-text"><?php esc_html_e( 'Signed by', 'evcert' ); ?></legend>
 												<div class="evcert-event__row">
 													<div class="evcert-event__field">
-														<label for="evcert_signer_name"><?php esc_html_e( 'Name', 'events-certificates' ); ?></label>
-														<input type="text" class="regular-text" id="evcert_signer_name" name="evcert_signer_name" value="<?php echo esc_attr( $value( 'signer_name' ) ); ?>" placeholder="<?php echo esc_attr( $signer ? $signer['name'] : __( 'Name', 'events-certificates' ) ); ?>">
+														<label for="evcert_signer_name"><?php esc_html_e( 'Name', 'evcert' ); ?></label>
+														<input type="text" class="regular-text" id="evcert_signer_name" name="evcert_signer_name" value="<?php echo esc_attr( $value( 'signer_name' ) ); ?>" placeholder="<?php echo esc_attr( $signer ? $signer['name'] : __( 'Name', 'evcert' ) ); ?>">
 													</div>
 													<div class="evcert-event__field">
-														<label for="evcert_signer_role"><?php esc_html_e( 'Role', 'events-certificates' ); ?></label>
-														<input type="text" class="regular-text" id="evcert_signer_role" name="evcert_signer_role" value="<?php echo esc_attr( $value( 'signer_role' ) ); ?>" placeholder="<?php echo esc_attr( $signer ? \EventsCertificate\Signer\role_in( $signer['roles'], get_locale() ) : __( 'Role', 'events-certificates' ) ); ?>">
+														<label for="evcert_signer_role"><?php esc_html_e( 'Role', 'evcert' ); ?></label>
+														<input type="text" class="regular-text" id="evcert_signer_role" name="evcert_signer_role" value="<?php echo esc_attr( $value( 'signer_role' ) ); ?>" placeholder="<?php echo esc_attr( $signer ? \Evcert\Signer\role_in( $signer['roles'], get_locale() ) : __( 'Role', 'evcert' ) ); ?>">
 													</div>
 												</div>
 											</fieldset>
-											<p class="description"><?php esc_html_e( 'Leave empty to use who signs in Settings.', 'events-certificates' ); ?></p>
+											<p class="description"><?php esc_html_e( 'Leave empty to use who signs in Settings.', 'evcert' ); ?></p>
 										</td>
 									</tr>
 									<tr>
-										<th scope="row"><?php esc_html_e( 'Signature image', 'events-certificates' ); ?></th>
+										<th scope="row"><?php esc_html_e( 'Signature image', 'evcert' ); ?></th>
 										<td>
 											<div class="evcert-event-pictures-root" data-only="signature" data-pictures="<?php echo $pictures_json; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when it was made. ?>"></div>
-											<p class="description"><?php esc_html_e( 'A picture of the signature for the certificates of this event. Without it the template and Settings decide.', 'events-certificates' ); ?></p>
+											<p class="description"><?php esc_html_e( 'A picture of the signature for the certificates of this event. Without it the template and Settings decide.', 'evcert' ); ?></p>
 										</td>
 									</tr>
 								</table>
@@ -1319,15 +1319,15 @@ function render_participants( array $event ) {
 		<h1 class="wp-heading-inline">
 			<?php
 			/* translators: %s: event name. */
-			echo esc_html( sprintf( __( 'Participants: %s', 'events-certificates' ), '' !== $event['title'] ? $event['title'] : __( '(no title)', 'events-certificates' ) ) );
+			echo esc_html( sprintf( __( 'Participants: %s', 'evcert' ), '' !== $event['title'] ? $event['title'] : __( '(no title)', 'evcert' ) ) );
 			?>
 		</h1>
-		<a class="page-title-action" href="<?php echo esc_url( add_url( (int) $event['id'] ) ); ?>"><?php esc_html_e( 'Add participants', 'events-certificates' ); ?></a>
+		<a class="page-title-action" href="<?php echo esc_url( add_url( (int) $event['id'] ) ); ?>"><?php esc_html_e( 'Add participants', 'evcert' ); ?></a>
 		<?php if ( Environment\own_events() ) : ?>
-			<a class="page-title-action" href="<?php echo esc_url( url( array( 'event' => (int) $event['id'] ) ) ); ?>"><?php esc_html_e( 'Edit event', 'events-certificates' ); ?></a>
-			<a class="page-title-action" href="<?php echo esc_url( url() ); ?>"><?php esc_html_e( 'All events', 'events-certificates' ); ?></a>
+			<a class="page-title-action" href="<?php echo esc_url( url( array( 'event' => (int) $event['id'] ) ) ); ?>"><?php esc_html_e( 'Edit event', 'evcert' ); ?></a>
+			<a class="page-title-action" href="<?php echo esc_url( url() ); ?>"><?php esc_html_e( 'All events', 'evcert' ); ?></a>
 		<?php endif; ?>
-		<?php \EventsCertificate\BundleAdmin\render_buttons( 'people', (int) $event['id'] ); ?>
+		<?php \Evcert\BundleAdmin\render_buttons( 'people', (int) $event['id'] ); ?>
 		<hr class="wp-header-end">
 		<?php
 		notice();
@@ -1338,7 +1338,7 @@ function render_participants( array $event ) {
 			<input type="hidden" name="event" value="<?php echo esc_attr( (string) $event['id'] ); ?>">
 			<input type="hidden" name="view" value="participants">
 			<?php
-			$table->search_box( __( 'Search participants', 'events-certificates' ), 'evcert-people-search' );
+			$table->search_box( __( 'Search participants', 'evcert' ), 'evcert-people-search' );
 			$table->display();
 			?>
 		</form>
@@ -1357,12 +1357,12 @@ function render_add( array $event ) {
 		<h1 class="wp-heading-inline">
 			<?php
 			/* translators: %s: event name. */
-			echo esc_html( sprintf( __( 'Add participants: %s', 'events-certificates' ), '' !== $event['title'] ? $event['title'] : __( '(no title)', 'events-certificates' ) ) );
+			echo esc_html( sprintf( __( 'Add participants: %s', 'evcert' ), '' !== $event['title'] ? $event['title'] : __( '(no title)', 'evcert' ) ) );
 			?>
 		</h1>
-		<a class="page-title-action" href="<?php echo esc_url( participants_url( (int) $event['id'] ) ); ?>"><?php esc_html_e( 'Participants', 'events-certificates' ); ?></a>
+		<a class="page-title-action" href="<?php echo esc_url( participants_url( (int) $event['id'] ) ); ?>"><?php esc_html_e( 'Participants', 'evcert' ); ?></a>
 		<?php if ( Environment\own_events() ) : ?>
-			<a class="page-title-action" href="<?php echo esc_url( url( array( 'event' => (int) $event['id'] ) ) ); ?>"><?php esc_html_e( 'Edit event', 'events-certificates' ); ?></a>
+			<a class="page-title-action" href="<?php echo esc_url( url( array( 'event' => (int) $event['id'] ) ) ); ?>"><?php esc_html_e( 'Edit event', 'evcert' ); ?></a>
 		<?php endif; ?>
 		<hr class="wp-header-end">
 		<?php notice(); ?>
@@ -1373,30 +1373,30 @@ function render_add( array $event ) {
 			<input type="hidden" name="evcert_event_id" value="<?php echo esc_attr( (string) $event['id'] ); ?>">
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><label for="evcert_lines"><?php esc_html_e( 'Names', 'events-certificates' ); ?></label></th>
+					<th scope="row"><label for="evcert_lines"><?php esc_html_e( 'Names', 'evcert' ); ?></label></th>
 					<td>
-						<textarea id="evcert_lines" name="evcert_lines" rows="8" class="large-text code" placeholder="<?php echo esc_attr( "Ana Souza, ana@example.com\nBruno Lima, bruno@example.com, " . __( 'Speaker', 'events-certificates' ) ); ?>"></textarea>
-						<p class="description"><?php esc_html_e( 'One per line: name, and optionally e-mail and roles (several with / or +, such as Speaker / Organizer), separated by commas (or pasted from a spreadsheet). A name on two lines is one person with both roles.', 'events-certificates' ); ?></p>
+						<textarea id="evcert_lines" name="evcert_lines" rows="8" class="large-text code" placeholder="<?php echo esc_attr( "Ana Souza, ana@example.com\nBruno Lima, bruno@example.com, " . __( 'Speaker', 'evcert' ) ); ?>"></textarea>
+						<p class="description"><?php esc_html_e( 'One per line: name, and optionally e-mail and roles (several with / or +, such as Speaker / Organizer), separated by commas (or pasted from a spreadsheet). A name on two lines is one person with both roles.', 'evcert' ); ?></p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="evcert_csv"><?php esc_html_e( 'CSV file', 'events-certificates' ); ?></label></th>
+					<th scope="row"><label for="evcert_csv"><?php esc_html_e( 'CSV file', 'evcert' ); ?></label></th>
 					<td>
 						<input type="file" id="evcert_csv" name="evcert_csv" accept=".csv,text/csv">
-						<p class="description"><?php esc_html_e( 'Such as the Meetup attendee export. In Meetup: open the past event, Attendees, Manage, Attendee details. People with RSVP "No" are left out; those marked absent come in as no-shows.', 'events-certificates' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Such as the Meetup attendee export. In Meetup: open the past event, Attendees, Manage, Attendee details. People with RSVP "No" are left out; those marked absent come in as no-shows.', 'evcert' ); ?></p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Attendance', 'events-certificates' ); ?></th>
-					<td><label><input type="checkbox" name="evcert_all_attended" value="1"> <?php esc_html_e( 'They all attended (unless the file says otherwise)', 'events-certificates' ); ?></label></td>
+					<th scope="row"><?php esc_html_e( 'Attendance', 'evcert' ); ?></th>
+					<td><label><input type="checkbox" name="evcert_all_attended" value="1"> <?php esc_html_e( 'They all attended (unless the file says otherwise)', 'evcert' ); ?></label></td>
 				</tr>
 			</table>
-			<?php submit_button( __( 'Add participants', 'events-certificates' ) ); ?>
+			<?php submit_button( __( 'Add participants', 'evcert' ) ); ?>
 		</form>
 
 		<?php
 		if ( has_action( 'evcert_event_participants_actions' ) ) {
-			echo '<h2>' . esc_html__( 'Import', 'events-certificates' ) . '</h2>';
+			echo '<h2>' . esc_html__( 'Import', 'evcert' ) . '</h2>';
 			/**
 			 * Fires in the screen to add participants, for the imports of an integration (GatherPress sync, WordCamp people).
 			 *
@@ -1419,8 +1419,8 @@ function render_person( array $event, array $person ) {
 	$labels = Designs\role_labels();
 	?>
 	<div class="wrap evcert-event">
-		<h1 class="wp-heading-inline"><?php echo esc_html( sprintf( /* translators: %s: participant's name. */ __( 'Edit participant: %s', 'events-certificates' ), $person['name'] ) ); ?></h1>
-		<a class="page-title-action" href="<?php echo esc_url( participants_url( (int) $event['id'] ) ); ?>"><?php esc_html_e( 'Participants', 'events-certificates' ); ?></a>
+		<h1 class="wp-heading-inline"><?php echo esc_html( sprintf( /* translators: %s: participant's name. */ __( 'Edit participant: %s', 'evcert' ), $person['name'] ) ); ?></h1>
+		<a class="page-title-action" href="<?php echo esc_url( participants_url( (int) $event['id'] ) ); ?>"><?php esc_html_e( 'Participants', 'evcert' ); ?></a>
 		<hr class="wp-header-end">
 		<?php notice(); ?>
 		<form method="post" action="<?php echo esc_url( person_url( (int) $event['id'], (int) $person['id'] ) ); ?>">
@@ -1429,21 +1429,21 @@ function render_person( array $event, array $person ) {
 			<input type="hidden" name="evcert_person_id" value="<?php echo esc_attr( (string) $person['id'] ); ?>">
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><label for="evcert_person_name"><?php esc_html_e( 'Name', 'events-certificates' ); ?></label></th>
+					<th scope="row"><label for="evcert_person_name"><?php esc_html_e( 'Name', 'evcert' ); ?></label></th>
 					<td>
 						<input type="text" class="regular-text" id="evcert_person_name" name="evcert_person_name" value="<?php echo esc_attr( $person['name'] ); ?>" required>
-						<p class="description"><?php esc_html_e( 'As it goes on the certificates issued from now on; the ones already issued are corrected one by one.', 'events-certificates' ); ?></p>
+						<p class="description"><?php esc_html_e( 'As it goes on the certificates issued from now on; the ones already issued are corrected one by one.', 'evcert' ); ?></p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="evcert_person_email"><?php esc_html_e( 'E-mail', 'events-certificates' ); ?></label></th>
+					<th scope="row"><label for="evcert_person_email"><?php esc_html_e( 'E-mail', 'evcert' ); ?></label></th>
 					<td><input type="email" class="regular-text" id="evcert_person_email" name="evcert_person_email" value="<?php echo esc_attr( $person['email'] ); ?>"></td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Roles', 'events-certificates' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Roles', 'evcert' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="screen-reader-text"><?php esc_html_e( 'Roles', 'events-certificates' ); ?></legend>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Roles', 'evcert' ); ?></legend>
 							<ul class="categorychecklist">
 								<?php foreach ( $labels as $role => $label ) : ?>
 									<?php $has_certificate = ! empty( $person['roles'][ $role ] ); ?>
@@ -1454,17 +1454,17 @@ function render_person( array $event, array $person ) {
 										</label>
 										<?php if ( $has_certificate ) : ?>
 											<input type="hidden" name="evcert_person_roles[]" value="<?php echo esc_attr( $role ); ?>">
-											<span class="description"><?php esc_html_e( 'Has a certificate: to stop it, revoke it.', 'events-certificates' ); ?></span>
+											<span class="description"><?php esc_html_e( 'Has a certificate: to stop it, revoke it.', 'evcert' ); ?></span>
 										<?php endif; ?>
 									</li>
 								<?php endforeach; ?>
 							</ul>
-							<p class="description"><?php esc_html_e( 'Each role has its own certificate.', 'events-certificates' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Each role has its own certificate.', 'evcert' ); ?></p>
 						</fieldset>
 					</td>
 				</tr>
 			</table>
-			<?php submit_button( __( 'Save', 'events-certificates' ) ); ?>
+			<?php submit_button( __( 'Save', 'evcert' ) ); ?>
 		</form>
 	</div>
 	<?php

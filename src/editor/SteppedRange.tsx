@@ -36,7 +36,7 @@ export default function SteppedRange( { label, index, nearest, names, onStep, fi
 				<BaseControl.VisualLabel id={ id }>{ label }</BaseControl.VisualLabel>
 				<Button
 					className="evcert-stepped__toggle"
-					label={ shown ? __( 'Use steps', 'events-certificates' ) : __( 'Set custom value', 'events-certificates' ) }
+					label={ shown ? __( 'Use steps', 'evcert' ) : __( 'Set custom value', 'evcert' ) }
 					icon={ settings }
 					isPressed={ shown }
 					size="small"

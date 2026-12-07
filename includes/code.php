@@ -8,10 +8,10 @@
  * Typing is forgiving: case, spaces and hyphens are ignored, O reads as 0
  * and I/L as 1.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Code;
+namespace Evcert\Code;
 
 defined( 'ABSPATH' ) || exit;
 

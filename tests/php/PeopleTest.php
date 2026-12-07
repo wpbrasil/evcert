@@ -2,15 +2,15 @@
 /**
  * Events of the plugin's own and their participants.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Certificates;
-use EventsCertificate\Events;
-use EventsCertificate\People;
-use EventsCertificate\Render;
+use Evcert\Certificates;
+use Evcert\Events;
+use Evcert\People;
+use Evcert\Render;
 
 /**
  * People tests (they make an event and delete it, its people and certificates).
@@ -118,13 +118,13 @@ class PeopleTest extends Test_Case {
 	 * else from the e-mail.
 	 */
 	public function test_the_avatar_of_a_person() {
-		$wporg = \EventsCertificate\Admin\avatar(
+		$wporg = \Evcert\Admin\avatar(
 			array(
 				'wporg_username' => 'camaleaun',
 				'email'          => 'ana@example.com',
 			)
 		);
-		$mail  = \EventsCertificate\Admin\avatar(
+		$mail  = \Evcert\Admin\avatar(
 			array(
 				'wporg_username' => '',
 				'email'          => 'ana@example.com',

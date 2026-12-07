@@ -25,7 +25,7 @@ export const scenarios: Record< ScenarioId, Scenario > = {
 		audience: 'Meetups, courses and workshops with no event plugin.',
 		hero: {
 			title: 'Paste the names. Download the certificates.',
-			lead: 'Events Certificates keeps your events, people and attendance on its own: no other plugin needed. Bring a Meetup export or type the names, mark who came, and hand out a PDF for each.',
+			lead: 'Evcert keeps your events, people and attendance on its own: no other plugin needed. Bring a Meetup export or type the names, mark who came, and hand out a PDF for each.',
 			primary: 'Try Standalone in your browser',
 			note: 'WordPress 7.1 or later.',
 		},
@@ -55,7 +55,7 @@ export const scenarios: Record< ScenarioId, Scenario > = {
 		audience: 'Communities that run their events with GatherPress.',
 		hero: {
 			title: 'Who RSVP’d and checked in gets a certificate.',
-			lead: 'Your GatherPress events already know who said yes and who showed up. Events Certificates reads that, and gives each person a certificate, from inside GatherPress.',
+			lead: 'Your GatherPress events already know who said yes and who showed up. Evcert reads that, and gives each person a certificate, from inside GatherPress.',
 			primary: 'Try with GatherPress in your browser',
 			note: 'Tested with GatherPress 0.37.0.',
 		},

@@ -64,13 +64,13 @@ const SIZES = {
 };
 
 /** A paper's name: A4, and the letter in the site's language (Carta). */
-const paperName = ( key: keyof typeof SIZES ): string => ( key === 'letter' ? __( 'Letter', 'events-certificates' ) : 'A4' );
+const paperName = ( key: keyof typeof SIZES ): string => ( key === 'letter' ? __( 'Letter', 'evcert' ) : 'A4' );
 
 /** The page's size in the unit it is kept in (297 × 210 mm, 11 × 8.5 in; px only when it is round in neither). */
 function sizeText( w: number, h: number ): string {
 	const [ width, height ] = pageSize( w, h );
 	const unit = height.replace( /^[\d.]+/, '' );
-	return sprintf( /* translators: 1: width, 2: height, 3: unit (mm, in or px). */ __( '%1$s × %2$s %3$s', 'events-certificates' ), width.replace( unit, '' ), height.replace( unit, '' ), unit );
+	return sprintf( /* translators: 1: width, 2: height, 3: unit (mm, in or px). */ __( '%1$s × %2$s %3$s', 'evcert' ), width.replace( unit, '' ), height.replace( unit, '' ), unit );
 }
 
 type Props = {
@@ -135,28 +135,28 @@ export default function DesignPanel( { design, mode, title, roles, roleLabels, i
 
 			<div className="evcert-inspector__section">
 				<DropdownRow
-					label={ __( 'Verification', 'events-certificates' ) }
-					value={ design.verifyFirstPage === 'without-declaration' ? __( 'On the declaration page', 'events-certificates' ) : __( 'On the first page', 'events-certificates' ) }
+					label={ __( 'Verification', 'evcert' ) }
+					value={ design.verifyFirstPage === 'without-declaration' ? __( 'On the declaration page', 'evcert' ) : __( 'On the first page', 'evcert' ) }
 				>
 					{ () => (
 						<RadioControl
-							label={ __( 'QR code, code and hint', 'events-certificates' ) }
+							label={ __( 'QR code, code and hint', 'evcert' ) }
 							selected={ design.verifyFirstPage === 'without-declaration' ? 'without-declaration' : 'always' }
 							options={ [
-								{ label: __( 'Always on the first page', 'events-certificates' ), value: 'always' },
-								{ label: __( 'On the declaration page when there is one', 'events-certificates' ), value: 'without-declaration' },
+								{ label: __( 'Always on the first page', 'evcert' ), value: 'always' },
+								{ label: __( 'On the declaration page when there is one', 'evcert' ), value: 'without-declaration' },
 							] }
 							onChange={ ( v ) => onChange( { ...design, verifyFirstPage: v === 'without-declaration' ? 'without-declaration' : undefined } ) }
 						/>
 					) }
 				</DropdownRow>
 				<DropdownRow
-					label={ __( 'Applies to', 'events-certificates' ) }
-					value={ isDefault ? __( 'Everyone else', 'events-certificates' ) : roles.map( ( r ) => roleLabels[ r ] ).filter( Boolean ).join( ', ' ) || __( 'Nobody yet', 'events-certificates' ) }
+					label={ __( 'Applies to', 'evcert' ) }
+					value={ isDefault ? __( 'Everyone else', 'evcert' ) : roles.map( ( r ) => roleLabels[ r ] ).filter( Boolean ).join( ', ' ) || __( 'Nobody yet', 'evcert' ) }
 				>
 					{ () =>
 						isDefault ? (
-							<p className="evcert-meta">{ __( 'The default template: certificates no other template applies to.', 'events-certificates' ) }</p>
+							<p className="evcert-meta">{ __( 'The default template: certificates no other template applies to.', 'evcert' ) }</p>
 						) : (
 							<VStack spacing={ 2 }>
 								{ Object.entries( roleLabels ).map( ( [ key, label ] ) => (
@@ -172,13 +172,13 @@ export default function DesignPanel( { design, mode, title, roles, roleLabels, i
 						)
 					}
 				</DropdownRow>
-				<DropdownRow label={ __( 'Size', 'events-certificates' ) } value={ `${ paperName( sizeKey ) } · ${ landscape ? __( 'Landscape', 'events-certificates' ) : __( 'Portrait', 'events-certificates' ) }` }>
+				<DropdownRow label={ __( 'Size', 'evcert' ) } value={ `${ paperName( sizeKey ) } · ${ landscape ? __( 'Landscape', 'evcert' ) : __( 'Portrait', 'evcert' ) }` }>
 					{ () => (
 						<>
 							<SelectControl
 								__next40pxDefaultSize
 								__nextHasNoMarginBottom
-								label={ __( 'Paper', 'events-certificates' ) }
+								label={ __( 'Paper', 'evcert' ) }
 								value={ sizeKey }
 								options={ ( Object.keys( SIZES ) as Array< keyof typeof SIZES > ).map( ( k ) => ( { label: paperName( k ), value: k } ) ) }
 								onChange={ ( k ) => {
@@ -186,19 +186,19 @@ export default function DesignPanel( { design, mode, title, roles, roleLabels, i
 									setPage( landscape ? { w: s.w, h: s.h } : { w: s.h, h: s.w } );
 								} }
 							/>
-							<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={ __( 'Orientation', 'events-certificates' ) } value={ landscape ? 'landscape' : 'portrait' } onChange={ ( v ) => ( ( v === 'landscape' ) !== landscape ? setPage( { w: page.h, h: page.w } ) : null ) }>
-								<ToggleGroupControlOption value="landscape" label={ __( 'Landscape', 'events-certificates' ) } />
-								<ToggleGroupControlOption value="portrait" label={ __( 'Portrait', 'events-certificates' ) } />
+							<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={ __( 'Orientation', 'evcert' ) } value={ landscape ? 'landscape' : 'portrait' } onChange={ ( v ) => ( ( v === 'landscape' ) !== landscape ? setPage( { w: page.h, h: page.w } ) : null ) }>
+								<ToggleGroupControlOption value="landscape" label={ __( 'Landscape', 'evcert' ) } />
+								<ToggleGroupControlOption value="portrait" label={ __( 'Portrait', 'evcert' ) } />
 							</ToggleGroupControl>
 							<p className="evcert-meta">{ sizeText( page.w, page.h ) }</p>
 						</>
 					) }
 				</DropdownRow>
-				<DropdownRow label={ __( 'Safe margin', 'events-certificates' ) } value={ shownLength( page.safe, 'px' ) }>
-					{ () => <Margin label={ __( 'Safe margin', 'events-certificates' ) } pt={ page.safe } unit={ 'px' } onChange={ ( safe, safeUnit ) => setPage( { safe, safeUnit } ) } /> }
+				<DropdownRow label={ __( 'Safe margin', 'evcert' ) } value={ shownLength( page.safe, 'px' ) }>
+					{ () => <Margin label={ __( 'Safe margin', 'evcert' ) } pt={ page.safe } unit={ 'px' } onChange={ ( safe, safeUnit ) => setPage( { safe, safeUnit } ) } /> }
 				</DropdownRow>
 				{ /* The page is not an element: its color is chosen here, from the Theme or the Elements (the Background by default). */ }
-				<DropdownRow plain label={ __( 'Background', 'events-certificates' ) } value={ colorLabel( design, pageBg( page, mode ) || '$background' ) }>
+				<DropdownRow plain label={ __( 'Background', 'evcert' ) } value={ colorLabel( design, pageBg( page, mode ) || '$background' ) }>
 					{ () => <ColorChoices value={ pageBg( page, mode ) || '$background' } clearTo="$background" design={ design } mode={ mode } onChange={ ( bg ) => setPage( { bg } ) } /> }
 				</DropdownRow>
 			</div>
@@ -207,7 +207,7 @@ export default function DesignPanel( { design, mode, title, roles, roleLabels, i
 
 			<PanelBody className="evcert-panel">
 				{ /* Always open: no toggle, only the heading. */ }
-				<h2 className="evcert-panel__title">{ __( 'Preview data', 'events-certificates' ) }</h2>
+				<h2 className="evcert-panel__title">{ __( 'Preview data', 'evcert' ) }</h2>
 				{ PREVIEW_FIELDS().map( ( [ key, label, title ] ) => (
 					<DropdownRow key={ key } label={ label } value={ sample[ key ] || '—' }>
 						{ () => (
@@ -225,7 +225,7 @@ export default function DesignPanel( { design, mode, title, roles, roleLabels, i
 				) ) }
 				{ design.sample && Object.values( design.sample ).some( ( v ) => v !== '' ) && (
 					<Button variant="link" onClick={ () => onChange( { ...design, sample: undefined } ) }>
-						{ __( 'Reset preview data', 'events-certificates' ) }
+						{ __( 'Reset preview data', 'evcert' ) }
 					</Button>
 				) }
 			</PanelBody>

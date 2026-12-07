@@ -29,7 +29,7 @@ function useUpload( onPick: SourceProps[ 'onPick' ], onError?: SourceProps[ 'onE
 				try {
 					onPick( await upload( file ) );
 				} catch ( e: any ) {
-					onError?.( e?.message || __( 'The upload failed.', 'events-certificates' ) );
+					onError?.( e?.message || __( 'The upload failed.', 'evcert' ) );
 				}
 				setBusy( false );
 			} }
@@ -52,8 +52,8 @@ function UrlForm( { value = '', onSubmit }: { value?: string; onSubmit: ( url: s
 			} }
 		>
 			<HStack alignment="bottom">
-				<TextControl __next40pxDefaultSize __nextHasNoMarginBottom type="url" label={ __( 'URL', 'events-certificates' ) } hideLabelFromVision placeholder={ __( 'Paste or type URL', 'events-certificates' ) } value={ url } onChange={ setUrl } />
-				<Button __next40pxDefaultSize icon={ keyboardReturn } label={ __( 'Apply', 'events-certificates' ) } type="submit" disabled={ ! isImageUrl( url ) } accessibleWhenDisabled />
+				<TextControl __next40pxDefaultSize __nextHasNoMarginBottom type="url" label={ __( 'URL', 'evcert' ) } hideLabelFromVision placeholder={ __( 'Paste or type URL', 'evcert' ) } value={ url } onChange={ setUrl } />
+				<Button __next40pxDefaultSize icon={ keyboardReturn } label={ __( 'Apply', 'evcert' ) } type="submit" disabled={ ! isImageUrl( url ) } accessibleWhenDisabled />
 			</HStack>
 		</form>
 	);
@@ -65,22 +65,22 @@ export function ImagePlaceholder( { attachment, onPick, onError }: SourceProps )
 	return (
 		<Placeholder
 			icon={ image }
-			label={ __( 'Image', 'events-certificates' ) }
-			instructions={ __( 'Upload a PNG, JPEG or GIF, pick one from your media library, or add one with a URL.', 'events-certificates' ) }
+			label={ __( 'Image', 'evcert' ) }
+			instructions={ __( 'Upload a PNG, JPEG or GIF, pick one from your media library, or add one with a URL.', 'evcert' ) }
 			className="evcert-image-placeholder"
 		>
 			{ field }
 			<Button __next40pxDefaultSize variant="primary" isBusy={ busy } disabled={ busy } onClick={ open }>
-				{ __( 'Upload', 'events-certificates' ) }
+				{ __( 'Upload', 'evcert' ) }
 			</Button>
 			<Button __next40pxDefaultSize variant="secondary" onClick={ () => openMediaLibrary( onPick, attachment ) }>
-				{ __( 'Media Library', 'events-certificates' ) }
+				{ __( 'Media Library', 'evcert' ) }
 			</Button>
 			<Dropdown
 				popoverProps={ { placement: 'bottom-start' } }
 				renderToggle={ ( { isOpen, onToggle } ) => (
 					<Button __next40pxDefaultSize variant="tertiary" aria-expanded={ isOpen } onClick={ onToggle }>
-						{ __( 'Insert from URL', 'events-certificates' ) }
+						{ __( 'Insert from URL', 'evcert' ) }
 					</Button>
 				) }
 				renderContent={ ( { onClose } ) => (
@@ -104,7 +104,7 @@ export function ReplaceImage( { src, attachment, onPick, onError, toggleProps }:
 				contentClassName="evcert-replace-popover"
 				renderToggle={ ( { isOpen, onToggle } ) => (
 					<ToolbarButton { ...toggleProps } aria-expanded={ isOpen } aria-haspopup="true" onClick={ onToggle }>
-						{ src ? __( 'Replace', 'events-certificates' ) : __( 'Add image', 'events-certificates' ) }
+						{ src ? __( 'Replace', 'evcert' ) : __( 'Add image', 'evcert' ) }
 					</ToolbarButton>
 				) }
 				renderContent={ ( { onClose } ) => (
@@ -112,15 +112,15 @@ export function ReplaceImage( { src, attachment, onPick, onError, toggleProps }:
 						<NavigableMenu>
 							<MenuGroup>
 								<MenuItem icon={ media } onClick={ () => { openMediaLibrary( onPick, attachment ); onClose(); } }>
-									{ __( 'Open Media Library', 'events-certificates' ) }
+									{ __( 'Open Media Library', 'evcert' ) }
 								</MenuItem>
 								<MenuItem icon={ uploadIcon } onClick={ () => { open(); onClose(); } }>
-									{ __( 'Upload', 'events-certificates' ) }
+									{ __( 'Upload', 'evcert' ) }
 								</MenuItem>
 							</MenuGroup>
 						</NavigableMenu>
 						<div className="evcert-replace-popover__url">
-							<p className="evcert-replace-popover__label">{ __( 'Current media URL:', 'events-certificates' ) }</p>
+							<p className="evcert-replace-popover__label">{ __( 'Current media URL:', 'evcert' ) }</p>
 							<UrlForm value={ src.startsWith( 'data:' ) ? '' : src } onSubmit={ ( url ) => { onPick( { src: url } ); onClose(); } } />
 						</div>
 					</>

@@ -3,10 +3,10 @@
  * or WordPress.org lists the plugin. Framework files (libs/i18n.ts, components/LanguageMenu.astro, scripts/*) read only this.
  */
 export const product = {
-	name: 'Events Certificates',
-	slug: 'events-certificates',
+	name: 'Evcert',
+	slug: 'evcert',
 	/** GitHub "owner/name" of the plugin; change here when the repository is transferred. */
-	repo: 'wpbrasil/events-certificates',
+	repo: 'wpbrasil/evcert',
 	/** The plugin's slug in the WordPress.org directory; null while it is only on GitHub. */
 	wporgSlug: null as string | null,
 	/** localStorage key of the chosen language. */

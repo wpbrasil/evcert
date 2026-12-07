@@ -47,7 +47,7 @@ export function FillSwatch( { value, design, mode, onChange }: { value?: string;
 					className="evcert-svg-path__swatch"
 					onClick={ onToggle }
 					aria-expanded={ isOpen }
-					label={ sprintf( /* translators: %s: color name. */ __( 'Fill: %s', 'events-certificates' ), value ? colorLabel( design, value ) : __( 'Current color', 'events-certificates' ) ) }
+					label={ sprintf( /* translators: %s: color name. */ __( 'Fill: %s', 'evcert' ), value ? colorLabel( design, value ) : __( 'Current color', 'evcert' ) ) }
 					showTooltip
 				>
 					{ /* No fill is the color of the drawing: the empty circle (a diagonal), not that color; a currentColor fill is the same. */ }
@@ -66,7 +66,7 @@ export function PathData( { index, value, multiline, onChange, onImport, onFocus
 	const props = {
 		__nextHasNoMarginBottom: true,
 		className: `evcert-svg-path__d${ valid ? '' : ' is-invalid' }`,
-		label: sprintf( /* translators: %d: path number. */ __( 'Path %d data (d)', 'events-certificates' ), index + 1 ),
+		label: sprintf( /* translators: %d: path number. */ __( 'Path %d data (d)', 'evcert' ), index + 1 ),
 		hideLabelFromVision: ! multiline,
 		placeholder: 'M0 0h24v24H0z',
 		value: text,
@@ -91,7 +91,7 @@ export function PathData( { index, value, multiline, onChange, onImport, onFocus
 		},
 	};
 	return multiline ? (
-		<TextareaControl { ...props } rows={ 3 } help={ valid ? undefined : __( 'Only path commands and numbers, starting with M.', 'events-certificates' ) } />
+		<TextareaControl { ...props } rows={ 3 } help={ valid ? undefined : __( 'Only path commands and numbers, starting with M.', 'evcert' ) } />
 	) : (
 		<TextControl __next40pxDefaultSize { ...props } />
 	);
@@ -149,8 +149,8 @@ export function PathList( { paths, current, design, mode, onPaths, onImport, onF
 		<>
 			{ ! bare && (
 				<HStack className="evcert-svg-panel__header">
-					<h2 className="evcert-section-heading">{ __( 'Paths', 'events-certificates' ) }</h2>
-					<Button size="small" icon={ plus } label={ __( 'Add path', 'events-certificates' ) } onClick={ () => replace( [ ...paths, { d: '' } ] ) } />
+					<h2 className="evcert-section-heading">{ __( 'Paths', 'evcert' ) }</h2>
+					<Button size="small" icon={ plus } label={ __( 'Add path', 'evcert' ) } onClick={ () => replace( [ ...paths, { d: '' } ] ) } />
 				</HStack>
 			) }
 			<ItemGroup isBordered isSeparated className="evcert-svg-paths">
@@ -164,7 +164,7 @@ export function PathList( { paths, current, design, mode, onPaths, onImport, onF
 								onToggle={ ( open ) => onFocus?.( open ? i : null ) }
 								renderToggle={ ( { isOpen, onToggle } ) => (
 									<Button variant="link" className="evcert-svg-path__d-link" onClick={ onToggle } aria-expanded={ isOpen } title={ p.d }>
-										{ p.d ? short( p.d ) : __( 'Add path data', 'events-certificates' ) }
+										{ p.d ? short( p.d ) : __( 'Add path data', 'evcert' ) }
 									</Button>
 								) }
 								renderContent={ () => (
@@ -174,19 +174,19 @@ export function PathList( { paths, current, design, mode, onPaths, onImport, onF
 								) }
 							/>
 							<div className="evcert-mover evcert-mover--inline">
-								<Button size="small" icon={ chevronUp } label={ __( 'Move up', 'events-certificates' ) } disabled={ i === 0 } accessibleWhenDisabled onClick={ () => move( i, i - 1 ) } />
-								<Button size="small" icon={ chevronDown } label={ __( 'Move down', 'events-certificates' ) } disabled={ i === paths.length - 1 } accessibleWhenDisabled onClick={ () => move( i, i + 1 ) } />
+								<Button size="small" icon={ chevronUp } label={ __( 'Move up', 'evcert' ) } disabled={ i === 0 } accessibleWhenDisabled onClick={ () => move( i, i - 1 ) } />
+								<Button size="small" icon={ chevronDown } label={ __( 'Move down', 'evcert' ) } disabled={ i === paths.length - 1 } accessibleWhenDisabled onClick={ () => move( i, i + 1 ) } />
 							</div>
-							<DropdownMenu icon={ moreVertical } label={ __( 'Path options', 'events-certificates' ) } toggleProps={ { size: 'small' } as any } popoverProps={ { placement: 'bottom-end' } }>
+							<DropdownMenu icon={ moreVertical } label={ __( 'Path options', 'evcert' ) } toggleProps={ { size: 'small' } as any } popoverProps={ { placement: 'bottom-end' } }>
 								{ ( { onClose } ) => (
 									<>
 										<MenuGroup>
-											<MenuItem onClick={ () => { move( i, 0 ); onClose(); } } disabled={ i === 0 }>{ __( 'Move to bottom (behind)', 'events-certificates' ) }</MenuItem>
-											<MenuItem onClick={ () => { move( i, paths.length - 1 ); onClose(); } } disabled={ i === paths.length - 1 }>{ __( 'Move to top (in front)', 'events-certificates' ) }</MenuItem>
-											<MenuItem icon={ copy } onClick={ () => { replace( [ ...paths.slice( 0, i + 1 ), { ...p }, ...paths.slice( i + 1 ) ] ); onClose(); } }>{ __( 'Duplicate', 'events-certificates' ) }</MenuItem>
+											<MenuItem onClick={ () => { move( i, 0 ); onClose(); } } disabled={ i === 0 }>{ __( 'Move to bottom (behind)', 'evcert' ) }</MenuItem>
+											<MenuItem onClick={ () => { move( i, paths.length - 1 ); onClose(); } } disabled={ i === paths.length - 1 }>{ __( 'Move to top (in front)', 'evcert' ) }</MenuItem>
+											<MenuItem icon={ copy } onClick={ () => { replace( [ ...paths.slice( 0, i + 1 ), { ...p }, ...paths.slice( i + 1 ) ] ); onClose(); } }>{ __( 'Duplicate', 'evcert' ) }</MenuItem>
 										</MenuGroup>
 										<MenuGroup>
-											<MenuItem icon={ trash } disabled={ paths.length === 1 && ! onEmpty } onClick={ () => { remove( i ); onClose(); } }>{ __( 'Delete', 'events-certificates' ) }</MenuItem>
+											<MenuItem icon={ trash } disabled={ paths.length === 1 && ! onEmpty } onClick={ () => { remove( i ); onClose(); } }>{ __( 'Delete', 'evcert' ) }</MenuItem>
 										</MenuGroup>
 									</>
 								) }

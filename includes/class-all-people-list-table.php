@@ -3,12 +3,12 @@
  * The participants of every event, in one list: the status views, the role filter and the bulk actions of an event's list, with
  * the event as a column. Each row acts on the person's own event.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\EventsAdmin;
+namespace Evcert\EventsAdmin;
 
-use EventsCertificate\People;
+use Evcert\People;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -28,7 +28,7 @@ class All_People_List_Table extends People_List_Table {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a list filter.
 		$event = isset( $_GET['event'] ) ? absint( $_GET['event'] ) : 0;
 
-		return $event && \EventsCertificate\Events\POST_TYPE === get_post_type( $event ) ? $event : 0;
+		return $event && \Evcert\Events\POST_TYPE === get_post_type( $event ) ? $event : 0;
 	}
 
 	/**
@@ -39,11 +39,11 @@ class All_People_List_Table extends People_List_Table {
 	public function get_columns() {
 		return array(
 			'cb'           => '<input type="checkbox">',
-			'name'         => __( 'Name', 'events-certificates' ),
-			'event'        => __( 'Event', 'events-certificates' ),
-			'roles'        => __( 'Roles', 'events-certificates' ),
-			'certificates' => __( 'Certificates', 'events-certificates' ),
-			'status'       => __( 'Status', 'events-certificates' ),
+			'name'         => __( 'Name', 'evcert' ),
+			'event'        => __( 'Event', 'evcert' ),
+			'roles'        => __( 'Roles', 'evcert' ),
+			'certificates' => __( 'Certificates', 'evcert' ),
+			'status'       => __( 'Status', 'evcert' ),
 		);
 	}
 
@@ -55,17 +55,17 @@ class All_People_List_Table extends People_List_Table {
 	protected function get_bulk_actions() {
 		if ( $this->in_trash() ) {
 			return array(
-				'untrash' => __( 'Restore', 'events-certificates' ),
-				'delete'  => __( 'Delete permanently', 'events-certificates' ),
+				'untrash' => __( 'Restore', 'evcert' ),
+				'delete'  => __( 'Delete permanently', 'evcert' ),
 			);
 		}
 
 		return array(
-			'attended'   => __( 'Mark as attended', 'events-certificates' ),
-			'no_show'    => __( 'Mark as no-show', 'events-certificates' ),
-			'registered' => __( 'Mark as registered', 'events-certificates' ),
-			'issue'      => __( 'Issue certificates', 'events-certificates' ),
-			'trash'      => __( 'Move to Trash', 'events-certificates' ),
+			'attended'   => __( 'Mark as attended', 'evcert' ),
+			'no_show'    => __( 'Mark as no-show', 'evcert' ),
+			'registered' => __( 'Mark as registered', 'evcert' ),
+			'issue'      => __( 'Issue certificates', 'evcert' ),
+			'trash'      => __( 'Move to Trash', 'evcert' ),
 		);
 	}
 
@@ -77,14 +77,14 @@ class All_People_List_Table extends People_List_Table {
 	protected function get_views() {
 		$counts = People\counts( $this->query_event() );
 		$labels = array(
-			''           => __( 'All', 'events-certificates' ),
+			''           => __( 'All', 'evcert' ),
 			'registered' => People\status_labels()['registered'],
 			'attended'   => People\status_labels()['attended'],
 			'no_show'    => People\status_labels()['no_show'],
-			'certified'  => __( 'With certificate', 'events-certificates' ),
+			'certified'  => __( 'With certificate', 'evcert' ),
 		);
 		if ( $counts['trash'] || $this->in_trash() ) {
-			$labels['trash'] = __( 'Trash', 'events-certificates' );
+			$labels['trash'] = __( 'Trash', 'evcert' );
 		}
 		$views = array();
 		foreach ( $labels as $key => $label ) {
@@ -97,7 +97,7 @@ class All_People_List_Table extends People_List_Table {
 			}
 			$views[ '' === $key ? 'all' : $key ] = sprintf(
 				'<a href="%s"%s>%s <span class="count">(%s)</span></a>',
-				esc_url( \EventsCertificate\PeopleAdmin\url( $args ) ),
+				esc_url( \Evcert\PeopleAdmin\url( $args ) ),
 				$this->view() === $key ? ' class="current" aria-current="page"' : '',
 				esc_html( $label ),
 				esc_html( number_format_i18n( '' === $key ? $counts['all'] : $counts[ $key ] ) )
@@ -116,7 +116,7 @@ class All_People_List_Table extends People_List_Table {
 		if ( $this->in_trash() ) {
 			if ( $this->has_items() ) {
 				echo '<div class="alignleft actions">';
-				submit_button( __( 'Empty Trash', 'events-certificates' ), 'apply', 'top' === $which ? 'delete_all' : 'delete_all2', false, array( 'id' => 'top' === $which ? 'delete_all' : 'delete_all2' ) );
+				submit_button( __( 'Empty Trash', 'evcert' ), 'apply', 'top' === $which ? 'delete_all' : 'delete_all2', false, array( 'id' => 'top' === $which ? 'delete_all' : 'delete_all2' ) );
 				echo '</div>';
 			}
 			return;
@@ -125,18 +125,18 @@ class All_People_List_Table extends People_List_Table {
 			return;
 		}
 		$counts = People\counts( $this->query_event() )['roles'];
-		$labels = \EventsCertificate\Designs\role_labels();
+		$labels = \Evcert\Designs\role_labels();
 		echo '<div class="alignleft actions">';
 		// The event: every one by default.
-		echo '<label class="screen-reader-text" for="filter-by-event">' . esc_html__( 'Filter by event', 'events-certificates' ) . '</label>';
-		echo '<select name="event" id="filter-by-event"><option value="">' . esc_html__( 'All events', 'events-certificates' ) . '</option>';
-		foreach ( \EventsCertificate\Events\all() as $event ) {
+		echo '<label class="screen-reader-text" for="filter-by-event">' . esc_html__( 'Filter by event', 'evcert' ) . '</label>';
+		echo '<select name="event" id="filter-by-event"><option value="">' . esc_html__( 'All events', 'evcert' ) . '</option>';
+		foreach ( \Evcert\Events\all() as $event ) {
 			printf( '<option value="%d"%s>%s</option>', (int) $event->ID, selected( $this->query_event(), (int) $event->ID, false ), esc_html( get_the_title( $event ) ) );
 		}
 		echo '</select>';
 		if ( count( $counts ) > 1 ) {
-			echo '<label class="screen-reader-text" for="filter-by-role">' . esc_html__( 'Filter by role', 'events-certificates' ) . '</label>';
-			echo '<select name="role" id="filter-by-role"><option value="">' . esc_html__( 'All roles', 'events-certificates' ) . '</option>';
+			echo '<label class="screen-reader-text" for="filter-by-role">' . esc_html__( 'Filter by role', 'evcert' ) . '</label>';
+			echo '<select name="role" id="filter-by-role"><option value="">' . esc_html__( 'All roles', 'evcert' ) . '</option>';
 			foreach ( array_intersect_key( $labels, $counts ) as $role => $label ) {
 				printf( '<option value="%s"%s>%s</option>', esc_attr( $role ), selected( $this->role_view(), $role, false ), esc_html( sprintf( '%s (%s)', $label, number_format_i18n( $counts[ $role ] ) ) ) );
 			}
@@ -145,7 +145,7 @@ class All_People_List_Table extends People_List_Table {
 		if ( '' !== $this->view() ) {
 			echo '<input type="hidden" name="status" value="' . esc_attr( $this->view() ) . '">';
 		}
-		submit_button( __( 'Filter', 'events-certificates' ), '', 'filter_action', false, array( 'id' => 'evcert-people-query-submit' ) );
+		submit_button( __( 'Filter', 'evcert' ), '', 'filter_action', false, array( 'id' => 'evcert-people-query-submit' ) );
 		echo '</div>';
 	}
 
@@ -153,7 +153,7 @@ class All_People_List_Table extends People_List_Table {
 	 * Message when there is nobody.
 	 */
 	public function no_items() {
-		esc_html_e( 'No participants yet. Add them from an event.', 'events-certificates' );
+		esc_html_e( 'No participants yet. Add them from an event.', 'evcert' );
 	}
 
 	/**

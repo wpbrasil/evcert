@@ -12,11 +12,11 @@ jobs:
     uses: WordPress/action-wp-playground-pr-preview/.github/workflows/preview-build.yml@v3
     with:
       # Relative to the checkout: the action prefixes the working directory.
-      artifacts: plugin-zip=pr-preview/events-certificates.zip
+      artifacts: plugin-zip=pr-preview/evcert.zip
       build-command: |
         composer install --no-dev --no-interaction --prefer-dist
         npm ci
         curl -fsSL -o /tmp/wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
         mkdir -p pr-preview
         WP="php /tmp/wp-cli.phar" bash bin/package.sh /tmp/evcert-pr
-        cp /tmp/evcert-pr/events-certificates-*.zip pr-preview/events-certificates.zip
+        cp /tmp/evcert-pr/evcert-*.zip pr-preview/evcert.zip

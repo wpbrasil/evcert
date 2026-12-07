@@ -1,16 +1,16 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "events-certificates/event-info",
+	"name": "evcert/event-info",
 	"version": "1.0.0",
 	"title": "Generator: event info",
-	"category": "events-certificates",
+	"category": "evcert",
 	"icon": "id",
 	"description": "Community, logo and title of the meetup.",
 	"parent": [
-		"events-certificates/event-fields"
+		"evcert/event-fields"
 	],
-	"textdomain": "events-certificates",
+	"textdomain": "evcert",
 	"attributes": {
 		"community": {
 			"type": "string",

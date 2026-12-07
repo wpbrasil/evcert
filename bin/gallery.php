@@ -2,7 +2,7 @@
 /**
  * Writes the templates the site offers to download (site/public/templates/certificate.<name>.html): the file the editor's Export writes.
  *
- *   studio wp eval-file wp-content/plugins/events-certificates/bin/gallery.php
+ *   studio wp eval-file wp-content/plugins/evcert/bin/gallery.php
  *
  * - Basic and Meetup WordPress come from the plugin (what a new site starts with), in English.
  * - WordCamp Brasil 2026 and WordPress Campus Connect come from the templates of that name on the site where this runs (the owner's): the file is
@@ -12,10 +12,10 @@
  * tests/php/TemplateGalleryTest.php fails when what the editor writes is no longer what a file says: run this again, then `node scripts/templates.mjs` in
  * site/ for the pictures and PDFs.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-use EventsCertificate\Designs;
+use Evcert\Designs;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

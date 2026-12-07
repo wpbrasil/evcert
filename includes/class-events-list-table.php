@@ -3,13 +3,13 @@
  * The Events screen's list: each event with its date, place, participants
  * and certificates.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\EventsAdmin;
+namespace Evcert\EventsAdmin;
 
-use EventsCertificate\Events;
-use EventsCertificate\People;
+use Evcert\Events;
+use Evcert\People;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -50,11 +50,11 @@ class Events_List_Table extends \WP_List_Table {
 	public function get_columns() {
 		return array(
 			'cb'           => '<input type="checkbox">',
-			'title'        => __( 'Event', 'events-certificates' ),
-			'date'         => __( 'Date', 'events-certificates' ),
-			'location'     => __( 'Place', 'events-certificates' ),
-			'participants' => __( 'Participants', 'events-certificates' ),
-			'certificates' => __( 'Certificates', 'events-certificates' ),
+			'title'        => __( 'Event', 'evcert' ),
+			'date'         => __( 'Date', 'evcert' ),
+			'location'     => __( 'Place', 'evcert' ),
+			'participants' => __( 'Participants', 'evcert' ),
+			'certificates' => __( 'Certificates', 'evcert' ),
 		);
 	}
 
@@ -80,7 +80,7 @@ class Events_List_Table extends \WP_List_Table {
 				'<a href="%s"%s>%s <span class="count">(%d)</span></a>',
 				esc_url( url() ),
 				$this->in_trash() ? '' : ' class="current" aria-current="page"',
-				esc_html__( 'All', 'events-certificates' ),
+				esc_html__( 'All', 'evcert' ),
 				(int) ( $counts->publish ?? 0 )
 			),
 		);
@@ -89,7 +89,7 @@ class Events_List_Table extends \WP_List_Table {
 				'<a href="%s"%s>%s <span class="count">(%d)</span></a>',
 				esc_url( url( array( 'post_status' => 'trash' ) ) ),
 				$this->in_trash() ? ' class="current" aria-current="page"' : '',
-				esc_html__( 'Trash', 'events-certificates' ),
+				esc_html__( 'Trash', 'evcert' ),
 				$trash
 			);
 		}
@@ -104,10 +104,10 @@ class Events_List_Table extends \WP_List_Table {
 	 */
 	protected function get_bulk_actions() {
 		return $this->in_trash() ? array(
-			'untrash' => __( 'Restore', 'events-certificates' ),
-			'delete'  => __( 'Delete permanently', 'events-certificates' ),
+			'untrash' => __( 'Restore', 'evcert' ),
+			'delete'  => __( 'Delete permanently', 'evcert' ),
 		) : array(
-			'trash' => __( 'Move to Trash', 'events-certificates' ),
+			'trash' => __( 'Move to Trash', 'evcert' ),
 		);
 	}
 
@@ -122,7 +122,7 @@ class Events_List_Table extends \WP_List_Table {
 			$this->months_filter();
 		}
 		if ( $this->in_trash() && $this->has_items() ) {
-			submit_button( __( 'Empty Trash', 'events-certificates' ), 'apply', 'top' === $which ? 'delete_all' : 'delete_all2', false, array( 'id' => 'top' === $which ? 'delete_all' : 'delete_all2' ) );
+			submit_button( __( 'Empty Trash', 'evcert' ), 'apply', 'top' === $which ? 'delete_all' : 'delete_all2', false, array( 'id' => 'top' === $which ? 'delete_all' : 'delete_all2' ) );
 		}
 		echo '</div>';
 	}
@@ -133,8 +133,8 @@ class Events_List_Table extends \WP_List_Table {
 	private function months_filter() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a list filter.
 		$chosen = isset( $_GET['m'] ) ? preg_replace( '/\D/', '', sanitize_text_field( wp_unslash( $_GET['m'] ) ) ) : '';
-		echo '<label for="filter-by-date" class="screen-reader-text">' . esc_html__( 'Filter by date', 'events-certificates' ) . '</label>';
-		echo '<select name="m" id="filter-by-date"><option value="">' . esc_html__( 'All dates', 'events-certificates' ) . '</option>';
+		echo '<label for="filter-by-date" class="screen-reader-text">' . esc_html__( 'Filter by date', 'evcert' ) . '</label>';
+		echo '<select name="m" id="filter-by-date"><option value="">' . esc_html__( 'All dates', 'evcert' ) . '</option>';
 		foreach ( array_keys( $this->months ) as $month ) {
 			printf(
 				'<option value="%s"%s>%s</option>',
@@ -144,7 +144,7 @@ class Events_List_Table extends \WP_List_Table {
 			);
 		}
 		echo '</select>';
-		submit_button( __( 'Filter', 'events-certificates' ), '', 'filter_action', false, array( 'id' => 'evcert-events-query-submit' ) );
+		submit_button( __( 'Filter', 'evcert' ), '', 'filter_action', false, array( 'id' => 'evcert-events-query-submit' ) );
 	}
 
 	/**
@@ -154,7 +154,7 @@ class Events_List_Table extends \WP_List_Table {
 	 * @return string
 	 */
 	protected function column_cb( $item ) {
-		return sprintf( '<input type="checkbox" name="evcert_events[]" value="%d"><label class="screen-reader-text">%s</label>', (int) $item['id'], esc_html( '' !== $item['title'] ? $item['title'] : __( '(no title)', 'events-certificates' ) ) );
+		return sprintf( '<input type="checkbox" name="evcert_events[]" value="%d"><label class="screen-reader-text">%s</label>', (int) $item['id'], esc_html( '' !== $item['title'] ? $item['title'] : __( '(no title)', 'evcert' ) ) );
 	}
 
 	/**
@@ -247,10 +247,10 @@ class Events_List_Table extends \WP_List_Table {
 	 */
 	public function no_items() {
 		if ( $this->in_trash() ) {
-			esc_html_e( 'No events in the Trash.', 'events-certificates' );
+			esc_html_e( 'No events in the Trash.', 'evcert' );
 			return;
 		}
-		esc_html_e( 'No events yet. Add one, then its participants: who came gets a certificate.', 'events-certificates' );
+		esc_html_e( 'No events yet. Add one, then its participants: who came gets a certificate.', 'evcert' );
 	}
 
 	/**
@@ -265,21 +265,21 @@ class Events_List_Table extends \WP_List_Table {
 				return wp_nonce_url( url( array( 'evcert_' . $change => (int) $item['id'] ) ), 'evcert_event_' . $change . '_' . (int) $item['id'] );
 			};
 
-			return sprintf( '<strong>%s</strong>', esc_html( '' !== $item['title'] ? $item['title'] : __( '(no title)', 'events-certificates' ) ) ) . $this->row_actions(
+			return sprintf( '<strong>%s</strong>', esc_html( '' !== $item['title'] ? $item['title'] : __( '(no title)', 'evcert' ) ) ) . $this->row_actions(
 				array(
-					'untrash' => sprintf( '<a href="%s">%s</a>', esc_url( $act( 'untrash' ) ), esc_html__( 'Restore', 'events-certificates' ) ),
-					'delete'  => sprintf( '<a href="%s" class="submitdelete">%s</a>', esc_url( $act( 'delete' ) ), esc_html__( 'Delete permanently', 'events-certificates' ) ),
+					'untrash' => sprintf( '<a href="%s">%s</a>', esc_url( $act( 'untrash' ) ), esc_html__( 'Restore', 'evcert' ) ),
+					'delete'  => sprintf( '<a href="%s" class="submitdelete">%s</a>', esc_url( $act( 'delete' ) ), esc_html__( 'Delete permanently', 'evcert' ) ),
 				)
 			);
 		}
 		$edit    = url( array( 'event' => (int) $item['id'] ) );
 		$actions = array(
-			'edit'         => sprintf( '<a href="%s">%s</a>', esc_url( $edit ), esc_html__( 'Edit', 'events-certificates' ) ),
-			'participants' => sprintf( '<a href="%s">%s</a>', esc_url( participants_url( (int) $item['id'] ) ), esc_html__( 'Participants', 'events-certificates' ) ),
-			'trash'        => sprintf( '<a href="%s" class="submitdelete">%s</a>', esc_url( wp_nonce_url( url( array( 'evcert_trash' => (int) $item['id'] ) ), 'evcert_event_trash_' . (int) $item['id'] ) ), esc_html__( 'Trash', 'events-certificates' ) ),
+			'edit'         => sprintf( '<a href="%s">%s</a>', esc_url( $edit ), esc_html__( 'Edit', 'evcert' ) ),
+			'participants' => sprintf( '<a href="%s">%s</a>', esc_url( participants_url( (int) $item['id'] ) ), esc_html__( 'Participants', 'evcert' ) ),
+			'trash'        => sprintf( '<a href="%s" class="submitdelete">%s</a>', esc_url( wp_nonce_url( url( array( 'evcert_trash' => (int) $item['id'] ) ), 'evcert_event_trash_' . (int) $item['id'] ) ), esc_html__( 'Trash', 'evcert' ) ),
 		);
 
-		return sprintf( '<strong><a class="row-title" href="%s">%s</a></strong>', esc_url( $edit ), esc_html( '' !== $item['title'] ? $item['title'] : __( '(no title)', 'events-certificates' ) ) ) . $this->row_actions( $actions );
+		return sprintf( '<strong><a class="row-title" href="%s">%s</a></strong>', esc_url( $edit ), esc_html( '' !== $item['title'] ? $item['title'] : __( '(no title)', 'evcert' ) ) ) . $this->row_actions( $actions );
 	}
 
 	/**
@@ -320,7 +320,7 @@ class Events_List_Table extends \WP_List_Table {
 			esc_html(
 				sprintf(
 					/* translators: 1: number of participants, 2: number who attended. */
-					__( '%1$s (%2$s attended)', 'events-certificates' ),
+					__( '%1$s (%2$s attended)', 'evcert' ),
 					number_format_i18n( $counts['all'] ),
 					number_format_i18n( $counts['attended'] )
 				)

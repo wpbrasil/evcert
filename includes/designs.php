@@ -12,10 +12,10 @@
  * starting point lives in templates/designs/base.html, shared by the editor
  * (bundled at build time) and the PHP renderer.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Designs;
+namespace Evcert\Designs;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -58,11 +58,11 @@ function bootstrap() {
  */
 function role_labels() {
 	return array(
-		'attendee'  => __( 'Attendee', 'events-certificates' ),
-		'speaker'   => __( 'Speaker', 'events-certificates' ),
-		'organizer' => __( 'Organizer', 'events-certificates' ),
-		'volunteer' => __( 'Volunteer', 'events-certificates' ),
-		'sponsor'   => __( 'Sponsor', 'events-certificates' ),
+		'attendee'  => __( 'Attendee', 'evcert' ),
+		'speaker'   => __( 'Speaker', 'evcert' ),
+		'organizer' => __( 'Organizer', 'evcert' ),
+		'volunteer' => __( 'Volunteer', 'evcert' ),
+		'sponsor'   => __( 'Sponsor', 'evcert' ),
 	);
 }
 
@@ -77,9 +77,9 @@ function register_meta() {
 			'type'              => 'array',
 			'single'            => true,
 			'default'           => array(),
-			'sanitize_callback' => 'EventsCertificate\Designs\sanitize_roles',
+			'sanitize_callback' => 'Evcert\Designs\sanitize_roles',
 			'auth_callback'     => static function () {
-				return current_user_can( \EventsCertificate\Admin\CAPABILITY );
+				return current_user_can( \Evcert\Admin\CAPABILITY );
 			},
 			'show_in_rest'      => array(
 				'schema' => array(
@@ -202,7 +202,7 @@ function blank() {
 	$design['palette'] = array();
 	unset( $design['back'], $design['sample'] );
 
-	return \EventsCertificate\Render\with_palette( $design );
+	return \Evcert\Render\with_palette( $design );
 }
 
 /**
@@ -223,7 +223,7 @@ function duplicate( $from = 0, $name = '', $blank = false ) {
 			'post_type'    => POST_TYPE,
 			'post_status'  => 'publish',
 			/* translators: %s: name of the certificate template copied. */
-			'post_title'   => '' !== trim( $name ) ? trim( $name ) : ( $source ? sprintf( __( '%s (copy)', 'events-certificates' ), $source->post_title ) : __( 'New template', 'events-certificates' ) ),
+			'post_title'   => '' !== trim( $name ) ? trim( $name ) : ( $source ? sprintf( __( '%s (copy)', 'evcert' ), $source->post_title ) : __( 'New template', 'evcert' ) ),
 			'post_content' => wp_slash( $source ? $source->post_content : content( $blank ? blank() : basic() ) ),
 			'menu_order'   => $order,
 		),
@@ -323,7 +323,7 @@ function move( $id, $dir ) {
  * @return array<string, mixed>
  */
 function keep_markup( $data, $postarr, $unsanitized = array() ) {
-	if ( POST_TYPE !== ( $data['post_type'] ?? '' ) || ! current_user_can( \EventsCertificate\Admin\CAPABILITY ) || ! isset( $unsanitized['post_content'] ) ) {
+	if ( POST_TYPE !== ( $data['post_type'] ?? '' ) || ! current_user_can( \Evcert\Admin\CAPABILITY ) || ! isset( $unsanitized['post_content'] ) ) {
 		return $data;
 	}
 	$design = decode( wp_unslash( (string) $unsanitized['post_content'] ) );
@@ -331,7 +331,7 @@ function keep_markup( $data, $postarr, $unsanitized = array() ) {
 		// What is saved is what a design may have (clean()), not what was sent, and it is saved as blocks (docs/decisions/0045).
 		$clean = clean( $design );
 		if ( null !== $clean ) {
-			$data['post_content'] = wp_slash( \EventsCertificate\Vendor\Camaleaun\Draw\Design::to_markup( to_file( $clean ), block_options() ) );
+			$data['post_content'] = wp_slash( \Evcert\Vendor\Camaleaun\Draw\Design::to_markup( to_file( $clean ), block_options() ) );
 		}
 	}
 
@@ -355,7 +355,7 @@ function field_keys() {
 }
 
 /**
- * How a design is kept as blocks (docs/decisions/0047): a block of the plugin for every shape (`events-certificates/certificate-text`,
+ * How a design is kept as blocks (docs/decisions/0047): a block of the plugin for every shape (`evcert/certificate-text`,
  * `-rect`…), and an SVG is a block whose paths are inner blocks (`certificate-path`, ADR 0070). The same in src/editor/dialect.ts.
  *
  * @return array<string, mixed>
@@ -363,24 +363,24 @@ function field_keys() {
 function block_options() {
 	$blocks = array();
 	foreach ( array( 'text', 'rect', 'ellipse', 'path', 'line', 'image', 'svg', 'group', 'signature' ) as $type ) {
-		$blocks[ $type ] = 'events-certificates/certificate-' . $type;
+		$blocks[ $type ] = 'evcert/certificate-' . $type;
 	}
 
 	// A text that is the date of emission is a block of its own (the package writes `type:slot` as that block, with no slot).
-	$blocks['text:date-of-emission'] = 'events-certificates/certificate-date-of-emission';
+	$blocks['text:date-of-emission'] = 'evcert/certificate-date-of-emission';
 
 	// The paths of an SVG are inner blocks of the plugin as well (certificate-path), not the draw block.
-	$blocks['svg-path'] = 'events-certificates/certificate-path';
+	$blocks['svg-path'] = 'evcert/certificate-path';
 
 	return array(
 		// The keys that are fields in a text (`[name]`); any other [word] is text (the same list as the editor's: templates/fields.json).
 		'fields'      => field_keys(),
 		// The families the site has: a `fontFamily` that is the slug of one of them (`sans-serif`) is its name (`Sans-serif`); any other value is the name as written.
-		'fonts'       => array_column( \EventsCertificate\Fonts\choices(), 'value' ),
+		'fonts'       => array_column( \Evcert\Fonts\choices(), 'value' ),
 		// The font a text has when it names none: a serif; the file does not say it (docs/decisions/0077).
 		'defaultFont' => 'Serif',
 		'blocks'      => $blocks,
-		'fallback'    => 'events-certificates/certificate-element',
+		'fallback'    => 'evcert/certificate-element',
 		'paths'       => 'inner',
 		// The names of the types of the certificate that the package does not know: not written, as the type says them.
 		'names'       => array(
@@ -597,8 +597,8 @@ function from_file( array $design ) {
  * @return array<string, mixed>|null
  */
 function decode( $content ) {
-	if ( \EventsCertificate\Vendor\Camaleaun\Draw\Design::is_markup( $content ) ) {
-		$design = \EventsCertificate\Vendor\Camaleaun\Draw\Design::from_markup( $content, block_options() );
+	if ( \Evcert\Vendor\Camaleaun\Draw\Design::is_markup( $content ) ) {
+		$design = \Evcert\Vendor\Camaleaun\Draw\Design::from_markup( $content, block_options() );
 
 		return is_array( $design ) ? from_file( $design ) : null;
 	}
@@ -615,7 +615,7 @@ function decode( $content ) {
 function content( array $design ) {
 	$clean = clean( $design );
 
-	return \EventsCertificate\Vendor\Camaleaun\Draw\Design::to_markup( to_file( null === $clean ? $design : $clean ), block_options() );
+	return \Evcert\Vendor\Camaleaun\Draw\Design::to_markup( to_file( null === $clean ? $design : $clean ), block_options() );
 }
 
 /**
@@ -632,7 +632,7 @@ function keep_default_template( $result, $server, $request ) {
 	}
 	// The option itself: site_design_id() would make a template when there is none.
 	if ( (int) get_option( SITE_DESIGN_OPTION ) === (int) $match[1] ) {
-		return new \WP_Error( 'evcert_default_template', __( 'The default template cannot be deleted: make another one the default first.', 'events-certificates' ), array( 'status' => 400 ) );
+		return new \WP_Error( 'evcert_default_template', __( 'The default template cannot be deleted: make another one the default first.', 'evcert' ), array( 'status' => 400 ) );
 	}
 
 	return $result;
@@ -647,8 +647,8 @@ function register_post_type() {
 		POST_TYPE,
 		array(
 			'labels'          => array(
-				'name'          => __( 'Certificate templates', 'events-certificates' ),
-				'singular_name' => __( 'Certificate template', 'events-certificates' ),
+				'name'          => __( 'Certificate templates', 'evcert' ),
+				'singular_name' => __( 'Certificate template', 'evcert' ),
 			),
 			'public'          => false,
 			'show_ui'         => false,
@@ -658,15 +658,15 @@ function register_post_type() {
 			'capability_type' => 'evcert_design',
 			'map_meta_cap'    => false,
 			'capabilities'    => array(
-				'edit_post'          => \EventsCertificate\Admin\CAPABILITY,
-				'read_post'          => \EventsCertificate\Admin\CAPABILITY,
-				'delete_post'        => \EventsCertificate\Admin\CAPABILITY,
-				'edit_posts'         => \EventsCertificate\Admin\CAPABILITY,
-				'edit_others_posts'  => \EventsCertificate\Admin\CAPABILITY,
-				'publish_posts'      => \EventsCertificate\Admin\CAPABILITY,
-				'read_private_posts' => \EventsCertificate\Admin\CAPABILITY,
-				'delete_posts'       => \EventsCertificate\Admin\CAPABILITY,
-				'create_posts'       => \EventsCertificate\Admin\CAPABILITY,
+				'edit_post'          => \Evcert\Admin\CAPABILITY,
+				'read_post'          => \Evcert\Admin\CAPABILITY,
+				'delete_post'        => \Evcert\Admin\CAPABILITY,
+				'edit_posts'         => \Evcert\Admin\CAPABILITY,
+				'edit_others_posts'  => \Evcert\Admin\CAPABILITY,
+				'publish_posts'      => \Evcert\Admin\CAPABILITY,
+				'read_private_posts' => \Evcert\Admin\CAPABILITY,
+				'delete_posts'       => \Evcert\Admin\CAPABILITY,
+				'create_posts'       => \Evcert\Admin\CAPABILITY,
 			),
 		)
 	);
@@ -716,7 +716,7 @@ function shipped( $name ) {
 	 */
 	$filtered = apply_filters( 'evcert_base_design', $design, $name );
 
-	return \EventsCertificate\Render\with_palette( is_array( $filtered ) && isset( $filtered['page'], $filtered['elements'] ) && is_array( $filtered['elements'] ) ? $filtered : $design );
+	return \Evcert\Render\with_palette( is_array( $filtered ) && isset( $filtered['page'], $filtered['elements'] ) && is_array( $filtered['elements'] ) ? $filtered : $design );
 }
 
 /**
@@ -730,7 +730,7 @@ function meetup() {
 	foreach ( $design['elements'] as $i => $element ) {
 		if ( is_array( $element ) && 'band-text' === ( $element['id'] ?? '' ) ) {
 			$design['elements'][ $i ]['runs'] = array(
-				array( 'text' => __( 'Meetup WordPress', 'events-certificates' ) ),
+				array( 'text' => __( 'Meetup WordPress', 'evcert' ) ),
 			);
 		}
 	}
@@ -750,7 +750,7 @@ function seed() {
 		array(
 			'post_type'    => POST_TYPE,
 			'post_status'  => 'publish',
-			'post_title'   => __( 'Basic', 'events-certificates' ),
+			'post_title'   => __( 'Basic', 'evcert' ),
 			'post_content' => wp_slash( content( basic() ) ),
 			'menu_order'   => 0,
 		),
@@ -763,7 +763,7 @@ function seed() {
 				array(
 					'post_type'    => POST_TYPE,
 					'post_status'  => 'publish',
-					'post_title'   => __( 'Meetup WordPress', 'events-certificates' ),
+					'post_title'   => __( 'Meetup WordPress', 'evcert' ),
 					'post_content' => wp_slash( content( meetup() ) ),
 					'menu_order'   => 1,
 				),
@@ -789,7 +789,7 @@ function seed() {
  */
 function starter_id( $english ) {
 	$switched = function_exists( 'switch_to_locale' ) ? switch_to_locale( get_locale() ) : false;
-	$titles   = array_unique( 'Basic' === $english ? array( $english, __( 'Basic', 'events-certificates' ) ) : array( $english, 'Meetup WordPress', __( 'Meetup WordPress', 'events-certificates' ) ) );
+	$titles   = array_unique( 'Basic' === $english ? array( $english, __( 'Basic', 'evcert' ) ) : array( $english, 'Meetup WordPress', __( 'Meetup WordPress', 'evcert' ) ) );
 	if ( $switched ) {
 		restore_previous_locale();
 	}
@@ -819,8 +819,8 @@ function restore_starters( $make_default = false ) {
 	$switched = function_exists( 'switch_to_locale' ) ? switch_to_locale( get_locale() ) : false;
 	$ids      = array();
 	foreach ( array(
-		'Basic'  => array( __( 'Basic', 'events-certificates' ), 'basic', 0 ),
-		'Meetup' => array( __( 'Meetup WordPress', 'events-certificates' ), 'meetup', 1 ),
+		'Basic'  => array( __( 'Basic', 'evcert' ), 'basic', 0 ),
+		'Meetup' => array( __( 'Meetup WordPress', 'evcert' ), 'meetup', 1 ),
 	) as $english => $starter ) {
 		$ids[ $english ] = starter_id( $english );
 		if ( $ids[ $english ] ) {
@@ -916,5 +916,5 @@ function get( $id ) {
 	$post   = get_post( $id );
 	$design = $post ? decode( $post->post_content ) : null;
 
-	return is_array( $design ) && isset( $design['elements'] ) ? \EventsCertificate\Render\with_palette( $design ) : basic();
+	return is_array( $design ) && isset( $design['elements'] ) ? \Evcert\Render\with_palette( $design ) : basic();
 }

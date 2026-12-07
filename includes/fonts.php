@@ -2,7 +2,7 @@
 /**
  * Fonts: the two small ones the plugin ships (as subsets, for the Quick generator's Meetup WordPress template), the ones installed in
  * WordPress itself, in the Font Library (Site Editor > Styles > Typography > Fonts; only read), and the ones an Import brought, which
- * the plugin keeps in its own folder in uploads (uploads/events-certificates/fonts). The plugin ships no other font (docs/decisions/0042, 0106).
+ * the plugin keeps in its own folder in uploads (uploads/evcert/fonts). The plugin ships no other font (docs/decisions/0042, 0106).
  *
  * The two shipped fonts are called Sans-serif and Serif everywhere a person or a file sees them (the picker, a design, the Export and Import);
  * their real names (IBM Plex Sans and Instrument Serif) are only in the readme's credits. The plugin keeps its own CSS and PDF names for them,
@@ -14,10 +14,10 @@
  * The PDF engine reads TrueType, OpenType and WOFF files, not WOFF2, which is what the Font Library installs from Google Fonts: such a
  * family shows in the editor and on the page, and the PDF uses its shipped fallback.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Fonts;
+namespace Evcert\Fonts;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -76,7 +76,7 @@ function looks_serif( $family ) {
 const TRANSIENT = 'evcert_fonts_3';
 
 /**
- * Option with the faces an import brought, kept with the plugin in uploads/events-certificates/fonts (keep_face()).
+ * Option with the faces an import brought, kept with the plugin in uploads/evcert/fonts (keep_face()).
  */
 const KEPT_OPTION = 'evcert_fonts';
 
@@ -136,12 +136,12 @@ function clean_name( $name ) {
  */
 function shipped() {
 	$dir = dirname( __DIR__ ) . '/fonts/';
-	$url = plugins_url( 'fonts/', dirname( __DIR__ ) . '/events-certificates.php' );
+	$url = plugins_url( 'fonts/', dirname( __DIR__ ) . '/evcert.php' );
 	$out = array();
 	foreach ( SHIPPED as $face ) {
 		$out[] = array(
 			'family'  => $face[0],
-			'label'   => 'CertSerif' === $face[0] ? __( 'Serif', 'events-certificates' ) : __( 'Sans-serif', 'events-certificates' ),
+			'label'   => 'CertSerif' === $face[0] ? __( 'Serif', 'evcert' ) : __( 'Sans-serif', 'evcert' ),
 			'weight'  => $face[1],
 			'url'     => $url . $face[2] . '.ttf',
 			'file'    => $dir . $face[2] . '.ttf',
@@ -481,7 +481,7 @@ function css( $for_pdf, $block = false ) {
 			$face['family'],
 			$face['weight'],
 			$block ? 'font-display:block;' : '',
-			\EventsCertificate\Assets\css_string( $for_pdf ? $face['file'] : esc_url_raw( $face['url'] ) ),
+			\Evcert\Assets\css_string( $for_pdf ? $face['file'] : esc_url_raw( $face['url'] ) ),
 			$face['format']
 		);
 	}
@@ -520,7 +520,7 @@ function used_by( array $design ) {
 }
 
 /**
- * The faces an import brought, kept with the plugin in uploads/events-certificates/fonts: in the shape installed() gives.
+ * The faces an import brought, kept with the plugin in uploads/evcert/fonts: in the shape installed() gives.
  *
  * @return array<int, array<string, mixed>>
  */
@@ -529,7 +529,7 @@ function kept() {
 	if ( ! is_array( $list ) || ! $list ) {
 		return array();
 	}
-	$dir     = \EventsCertificate\Storage\dir( 'fonts', false );
+	$dir     = \Evcert\Storage\dir( 'fonts', false );
 	$root    = realpath( $dir );
 	$formats = array(
 		'ttf'   => 'truetype',
@@ -553,7 +553,7 @@ function kept() {
 				'label'   => (string) ( $entry['label'] ?? $name ),
 				'weight'  => $weight,
 				'raw'     => $raw,
-				'url'     => \EventsCertificate\Storage\url( 'fonts' ) . '/' . rawurlencode( $base ),
+				'url'     => \Evcert\Storage\url( 'fonts' ) . '/' . rawurlencode( $base ),
 				'file'    => $file,
 				'format'  => $formats[ $ext ],
 				'pdf'     => in_array( $ext, array( 'ttf', 'otf', 'woff' ), true ),
@@ -568,7 +568,7 @@ function kept() {
 }
 
 /**
- * Keeps a font face an import brought with the plugin, in uploads/events-certificates/fonts (never in the Font Library, which the
+ * Keeps a font face an import brought with the plugin, in uploads/evcert/fonts (never in the Font Library, which the
  * plugin only reads, nor in another folder of WordPress): the file is copied there and listed in an option. A face that is already
  * there (installed in the Font Library or kept, same family and weight) is left as it is, and a file is never written over another.
  * The fonts are removed when the plugin is deleted with "delete all data".
@@ -595,7 +595,7 @@ function keep_face( $family, $label, $generic, $weight, $file ) {
 			return 'present';
 		}
 	}
-	$dir    = \EventsCertificate\Storage\dir( 'fonts' );
+	$dir    = \Evcert\Storage\dir( 'fonts' );
 	$target = $dir . '/' . wp_unique_filename( $dir, sanitize_file_name( $name . '-' . str_replace( ' ', '-', $weight ) . '.' . $ext ) );
 	if ( ! copy( $file, $target ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_copy -- a font file into the plugin's own folder in uploads.
 		return 'failed';

@@ -2,7 +2,7 @@
 +++ b/src/Svg/Surface/CPdf.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * A PHP class to provide the basic functionality to create a pdf document without
   * any requirement for additional modules.
@@ -109,7 +109,7 @@
 +++ b/src/Svg/Surface/SurfacePDFLib.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package php-svg-lib
   * @link    http://github.com/dompdf/php-svg-lib

@@ -43,21 +43,21 @@ const press = ( value: string ) => ( { close }: Args ) => {
 
 function Commands() {
 	const urls = config.urls || {};
-	useCommand( { name: 'evcert/eg-current', label: __( 'Download current', 'events-certificates' ), icon: download, category: 'command', context: CONTEXT, callback: press( 'current' ), disabled: ! config.canOne } );
-	useCommand( { name: 'evcert/eg-pdf', label: __( 'Download PDF', 'events-certificates' ), icon: download, category: 'command', context: CONTEXT, callback: press( 'pdf' ), disabled: ! config.canMany } );
-	useCommand( { name: 'evcert/eg-zip', label: __( 'Download ZIP', 'events-certificates' ), icon: download, category: 'command', context: CONTEXT, callback: press( 'zip' ), disabled: ! config.canMany } );
-	useCommand( { name: 'evcert/eg-edit', label: __( 'Edit the event', 'events-certificates' ), icon: pencil, category: 'command', context: CONTEXT, callback: go( urls.edit ), disabled: ! urls.edit } );
-	useCommand( { name: 'evcert/eg-participants', label: __( 'Manage participants', 'events-certificates' ), icon: page, category: 'command', context: CONTEXT, callback: go( urls.participants ), disabled: ! urls.participants } );
-	useCommand( { name: 'evcert/eg-events', label: __( 'Go to Events', 'events-certificates' ), icon: calendar, category: 'command', context: CONTEXT, callback: go( urls.events ), disabled: ! urls.events } );
-	useCommand( { name: 'evcert/eg-certificates', label: __( 'Go to Certificates', 'events-certificates' ), icon: page, category: 'command', context: CONTEXT, callback: go( urls.certificates ), disabled: ! urls.certificates } );
-	useCommand( { name: 'evcert/eg-settings', label: __( 'Go to Settings', 'events-certificates' ), icon: cog, category: 'command', context: CONTEXT, callback: go( urls.settings ), disabled: ! urls.settings } );
+	useCommand( { name: 'evcert/eg-current', label: __( 'Download current', 'evcert' ), icon: download, category: 'command', context: CONTEXT, callback: press( 'current' ), disabled: ! config.canOne } );
+	useCommand( { name: 'evcert/eg-pdf', label: __( 'Download PDF', 'evcert' ), icon: download, category: 'command', context: CONTEXT, callback: press( 'pdf' ), disabled: ! config.canMany } );
+	useCommand( { name: 'evcert/eg-zip', label: __( 'Download ZIP', 'evcert' ), icon: download, category: 'command', context: CONTEXT, callback: press( 'zip' ), disabled: ! config.canMany } );
+	useCommand( { name: 'evcert/eg-edit', label: __( 'Edit the event', 'evcert' ), icon: pencil, category: 'command', context: CONTEXT, callback: go( urls.edit ), disabled: ! urls.edit } );
+	useCommand( { name: 'evcert/eg-participants', label: __( 'Manage participants', 'evcert' ), icon: page, category: 'command', context: CONTEXT, callback: go( urls.participants ), disabled: ! urls.participants } );
+	useCommand( { name: 'evcert/eg-events', label: __( 'Go to Events', 'evcert' ), icon: calendar, category: 'command', context: CONTEXT, callback: go( urls.events ), disabled: ! urls.events } );
+	useCommand( { name: 'evcert/eg-certificates', label: __( 'Go to Certificates', 'evcert' ), icon: page, category: 'command', context: CONTEXT, callback: go( urls.certificates ), disabled: ! urls.certificates } );
+	useCommand( { name: 'evcert/eg-settings', label: __( 'Go to Settings', 'evcert' ), icon: cog, category: 'command', context: CONTEXT, callback: go( urls.settings ), disabled: ! urls.settings } );
 	useCommands(
 		( config.events || [] )
 			.filter( ( event ) => event.id !== config.current )
 			.map( ( event ) => ( {
 				name: 'evcert/eg-event-' + event.id,
 				/* translators: %s: an event's name. */
-				label: sprintf( __( 'Generate certificates for %s', 'events-certificates' ), event.title ),
+				label: sprintf( __( 'Generate certificates for %s', 'evcert' ), event.title ),
 				icon: calendar,
 				category: 'command' as const,
 				context: CONTEXT,

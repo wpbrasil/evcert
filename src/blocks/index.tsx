@@ -14,21 +14,21 @@ type Attributes = Record< string, any >;
 type EditProps = { attributes: Attributes; setAttributes: ( next: Attributes ) => void };
 type Setting = { attribute: string; label: string; kind?: 'toggle' | 'color' | 'logo' | 'step' };
 
-const NAME = 'events-certificates/';
+const NAME = 'evcert/';
 const field = { __next40pxDefaultSize: true, __nextHasNoMarginBottom: true };
 
 const text = ( attribute: string, label: string ): Setting => ( { attribute, label } );
-const community = text( 'community', __( 'Community (default)', 'events-certificates' ) );
-const title = text( 'title', __( 'Event title (default)', 'events-certificates' ) );
-const logo: Setting = { attribute: 'logo', label: __( 'Default logo', 'events-certificates' ), kind: 'logo' };
-const venue = text( 'venue', __( 'Venue (default)', 'events-certificates' ) );
-const city = text( 'city', __( 'City (default)', 'events-certificates' ) );
-const speakers = text( 'speakers', __( 'Speakers (default)', 'events-certificates' ) );
-const link = text( 'link', __( 'Event link (default)', 'events-certificates' ) );
-const showHours: Setting = { attribute: 'showHours', label: __( 'Show the workload by default', 'events-certificates' ), kind: 'toggle' };
-const signName = text( 'signName', __( 'Signer name (default)', 'events-certificates' ) );
-const signRole = text( 'signRole', __( 'Signer role (default)', 'events-certificates' ) );
-const accent: Setting = { attribute: 'accent', label: __( 'Certificate accent color', 'events-certificates' ), kind: 'color' };
+const community = text( 'community', __( 'Community (default)', 'evcert' ) );
+const title = text( 'title', __( 'Event title (default)', 'evcert' ) );
+const logo: Setting = { attribute: 'logo', label: __( 'Default logo', 'evcert' ), kind: 'logo' };
+const venue = text( 'venue', __( 'Venue (default)', 'evcert' ) );
+const city = text( 'city', __( 'City (default)', 'evcert' ) );
+const speakers = text( 'speakers', __( 'Speakers (default)', 'evcert' ) );
+const link = text( 'link', __( 'Event link (default)', 'evcert' ) );
+const showHours: Setting = { attribute: 'showHours', label: __( 'Show the workload by default', 'evcert' ), kind: 'toggle' };
+const signName = text( 'signName', __( 'Signer name (default)', 'evcert' ) );
+const signRole = text( 'signRole', __( 'Signer role (default)', 'evcert' ) );
+const accent: Setting = { attribute: 'accent', label: __( 'Certificate accent color', 'evcert' ), kind: 'color' };
 
 // The settings of each block.
 const SETTINGS: Record< string, Setting[] > = {
@@ -37,7 +37,7 @@ const SETTINGS: Record< string, Setting[] > = {
 	'event-attrs': [ speakers, link, showHours ],
 	signature: [ signName, signRole ],
 	preview: [ accent ],
-	'tutorial-step-image': [ { attribute: 'step', label: __( 'Step', 'events-certificates' ), kind: 'step' } ],
+	'tutorial-step-image': [ { attribute: 'step', label: __( 'Step', 'evcert' ), kind: 'step' } ],
 	'quick-generator': [ community, title, logo, venue, city, speakers, link, showHours, signName, signRole, accent ],
 };
 
@@ -73,16 +73,16 @@ function Control( { setting, props }: { setting: Setting; props: EditProps } ) {
 							<BaseControl.VisualLabel>{ label }</BaseControl.VisualLabel>
 							{ url ? (
 								<>
-									<Button variant="secondary" className="editor-post-featured-image__preview" onClick={ open } aria-label={ __( 'Replace the logo', 'events-certificates' ) }>
+									<Button variant="secondary" className="editor-post-featured-image__preview" onClick={ open } aria-label={ __( 'Replace the logo', 'evcert' ) }>
 										<img className="editor-post-featured-image__preview-image" src={ url } alt="" style={ { objectFit: 'contain' } } />
 									</Button>
 									<Button variant="secondary" isDestructive onClick={ () => props.setAttributes( { logoId: 0, logoUrl: '' } ) }>
-										{ __( 'Remove the logo', 'events-certificates' ) }
+										{ __( 'Remove the logo', 'evcert' ) }
 									</Button>
 								</>
 							) : (
 								<Button variant="secondary" className="editor-post-featured-image__toggle" style={ { minHeight: 90, justifyContent: 'center' } } onClick={ open }>
-									{ __( 'Choose a logo', 'events-certificates' ) }
+									{ __( 'Choose a logo', 'evcert' ) }
 								</Button>
 							) }
 						</VStack>
@@ -103,7 +103,7 @@ function drawn( slug: string ) {
 				<ServerSideRender block={ NAME + slug } attributes={ props.attributes } />
 				{ settings.length > 0 && (
 					<InspectorControls>
-						<PanelBody title={ __( 'Generator settings', 'events-certificates' ) } initialOpen>
+						<PanelBody title={ __( 'Generator settings', 'evcert' ) } initialOpen>
 							{ settings.map( ( setting ) => (
 								<Control key={ setting.attribute } setting={ setting } props={ props } />
 							) ) }
@@ -124,7 +124,7 @@ registerBlockType( NAME + 'event-fields' as any, {
 	edit: () => (
 		<div { ...useBlockProps() }>
 			<section className="panel">
-				<h2>{ __( '1 · Event', 'events-certificates' ) }</h2>
+				<h2>{ __( '1 · Event', 'evcert' ) }</h2>
 				<InnerBlocks
 					allowedBlocks={ [ NAME + 'event-info', NAME + 'event-schedule', NAME + 'event-attrs' ] }
 					template={ [ [ NAME + 'event-info' ], [ NAME + 'event-schedule' ], [ NAME + 'event-attrs' ] ] }
@@ -141,11 +141,11 @@ registerBlockType( NAME + 'verify' as any, {
 	edit: ( { attributes, setAttributes }: EditProps ) => (
 		<div { ...useBlockProps() }>
 			<InspectorControls>
-				<PanelBody title={ __( 'Settings', 'events-certificates' ) }>
+				<PanelBody title={ __( 'Settings', 'evcert' ) }>
 					<TextControl
 						{ ...field }
-						label={ __( 'Title', 'events-certificates' ) }
-						placeholder={ __( 'Check a certificate', 'events-certificates' ) }
+						label={ __( 'Title', 'evcert' ) }
+						placeholder={ __( 'Check a certificate', 'evcert' ) }
 						value={ attributes.title }
 						onChange={ ( value ) => setAttributes( { title: value } ) }
 					/>
@@ -164,11 +164,11 @@ registerBlockType( NAME + 'mine' as any, {
 	edit: ( { attributes, setAttributes }: EditProps ) => (
 		<div { ...useBlockProps() }>
 			<InspectorControls>
-				<PanelBody title={ __( 'Settings', 'events-certificates' ) }>
+				<PanelBody title={ __( 'Settings', 'evcert' ) }>
 					<TextControl
 						{ ...field }
-						label={ __( 'Title', 'events-certificates' ) }
-						placeholder={ __( 'Get my certificate', 'events-certificates' ) }
+						label={ __( 'Title', 'evcert' ) }
+						placeholder={ __( 'Get my certificate', 'evcert' ) }
 						value={ attributes.title }
 						onChange={ ( value ) => setAttributes( { title: value } ) }
 					/>

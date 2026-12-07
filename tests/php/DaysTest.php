@@ -2,13 +2,13 @@
 /**
  * Event days and presence per day.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Compat\CampTix\Days as Presence;
-use EventsCertificate\Days;
+use Evcert\Compat\CampTix\Days as Presence;
+use Evcert\Days;
 
 /**
  * Days tests (they set the days option and restore it).
@@ -89,25 +89,25 @@ class DaysTest extends Test_Case {
 			'code'      => '2611-04K7-M29Q-XAP3',
 			'issued_at' => '2026-11-20 15:00:00',
 		);
-		$option = 'pre_option_' . \EventsCertificate\Settings\OPTION;
+		$option = 'pre_option_' . \Evcert\Settings\OPTION;
 		$with   = static function ( $mode ) {
 			return static function () use ( $mode ) {
-				return array( 'issued_date' => $mode ) + \EventsCertificate\Settings\defaults();
+				return array( 'issued_date' => $mode ) + \Evcert\Settings\defaults();
 			};
 		};
-		remove_filter( $option, '\EventsCertificate\Settings\defaults', 1 );
+		remove_filter( $option, '\Evcert\Settings\defaults', 1 );
 
 		$event_end = $with( 'event_end' );
 		add_filter( $option, $event_end, 5 );
-		$this->assertSame( '2026-10-31', wp_date( 'Y-m-d', \EventsCertificate\Render\issued_ts( $cert ) ) );
+		$this->assertSame( '2026-10-31', wp_date( 'Y-m-d', \Evcert\Render\issued_ts( $cert ) ) );
 		remove_filter( $option, $event_end, 5 );
 
 		$issued = $with( 'issued' );
 		add_filter( $option, $issued, 5 );
-		$this->assertSame( '2026-11-20', wp_date( 'Y-m-d', \EventsCertificate\Render\issued_ts( $cert ) ) );
+		$this->assertSame( '2026-11-20', wp_date( 'Y-m-d', \Evcert\Render\issued_ts( $cert ) ) );
 		remove_filter( $option, $issued, 5 );
 
-		add_filter( $option, '\EventsCertificate\Settings\defaults', 1 );
+		add_filter( $option, '\Evcert\Settings\defaults', 1 );
 	}
 
 	/**

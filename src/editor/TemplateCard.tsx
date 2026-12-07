@@ -16,7 +16,7 @@ export default function TemplateCard( { title, onRename }: { title: string; onRe
 				<Text className="evcert-template-card__title" as="h2">
 					<span className="evcert-template-card__title-name">{ templateTitle( title ) }</span>
 				</Text>
-				<DropdownMenu className="evcert-template-card__actions" icon={ moreVertical } label={ __( 'Actions', 'events-certificates' ) } toggleProps={ { size: 'small' } as never } popoverProps={ { placement: 'bottom-end' } }>
+				<DropdownMenu className="evcert-template-card__actions" icon={ moreVertical } label={ __( 'Actions', 'evcert' ) } toggleProps={ { size: 'small' } as never } popoverProps={ { placement: 'bottom-end' } }>
 					{ ( { onClose }: { onClose: () => void } ) => (
 						<MenuGroup>
 							<MenuItem
@@ -27,7 +27,7 @@ export default function TemplateCard( { title, onRename }: { title: string; onRe
 									onRename( opener );
 								} }
 							>
-								{ __( 'Rename', 'events-certificates' ) }
+								{ __( 'Rename', 'evcert' ) }
 							</MenuItem>
 						</MenuGroup>
 					) }

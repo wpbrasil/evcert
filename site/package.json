@@ -1,8 +1,8 @@
 {
-  "name": "events-certificates-site",
+  "name": "evcert-site",
   "private": true,
   "type": "module",
-  "description": "The product site of Events Certificates: a landing page and Markdown docs, built with Astro and published on GitHub Pages.",
+  "description": "The product site of Evcert: a landing page and Markdown docs, built with Astro and published on GitHub Pages.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

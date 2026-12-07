@@ -2,14 +2,14 @@
 /**
  * The people list: roles as tags, and the actions around them.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Certificates;
-use EventsCertificate\EventsAdmin;
-use EventsCertificate\People;
+use Evcert\Certificates;
+use Evcert\EventsAdmin;
+use Evcert\People;
 
 /**
  * What the Events screen shows of a person's roles.

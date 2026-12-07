@@ -11,10 +11,10 @@ import { cloneEl, findEl, flatten, isGroup, MAX_ELEMENTS, moveEl, parentOf } fro
 type Page = Parameters< typeof moveEl >[ 1 ];
 type Source = Pick< Design, 'colors' | 'palette' >;
 
-/** What a copy writes (as `application/x-events-certificates+json`). */
+/** What a copy writes (as `application/x-evcert+json`). */
 export type ClipboardPayload = { version: 1; elements: Element[]; source: Source; cut?: boolean };
 
-export const CLIPBOARD_TYPE = 'application/x-events-certificates+json';
+export const CLIPBOARD_TYPE = 'application/x-evcert+json';
 
 /**
  * Whether a copy or a cut is of the selected elements: they are selected, the focus is not in a field (which has its own copy) and the user has not selected text of their own
@@ -50,7 +50,7 @@ export function elementsOfMarkup( markup: string ): Element[] | null {
 
 /** The block markup of a copy, from the html or, when that has none, from the plain text (a copy pasted in a text editor and copied back); empty when there is none of ours. */
 export function blockMarkupOf( html: string, text: string ): string {
-	const ours = ( markup: string ) => markup.includes( '<!-- wp:events-certificates/' );
+	const ours = ( markup: string ) => markup.includes( '<!-- wp:evcert/' );
 	return ours( html ) ? html : ours( text ) ? text : '';
 }
 

@@ -2,18 +2,18 @@
 /**
  * A certificate's life: issued, corrected, revoked; what each state allows.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Certificates;
-use EventsCertificate\Compat\CampTix;
-use EventsCertificate\Compat\GatherPress;
-use EventsCertificate\Generator;
-use EventsCertificate\EventsAdmin;
-use EventsCertificate\People;
-use EventsCertificate\Verify;
+use Evcert\Certificates;
+use Evcert\Compat\CampTix;
+use Evcert\Compat\GatherPress;
+use Evcert\Generator;
+use Evcert\EventsAdmin;
+use Evcert\People;
+use Evcert\Verify;
 
 /**
  * Run in the four integration scenarios (composer test:all).
@@ -153,12 +153,12 @@ class LifecycleTest extends Test_Case {
 		$this->assertStringNotContainsString( 'data-evcert-mode', $light, 'And no button to switch to it.' );
 		$this->assertStringContainsString( 'evcert-verify--light-only', $light, 'The styles keep the light one whatever the system says.' );
 
-		$choice = static fn () => array( 'certificate_modes' => 'both' ) + \EventsCertificate\Settings\defaults();
-		add_filter( 'pre_option_' . \EventsCertificate\Settings\OPTION, $choice, 5 ); // The tests pin the settings to the defaults.
+		$choice = static fn () => array( 'certificate_modes' => 'both' ) + \Evcert\Settings\defaults();
+		add_filter( 'pre_option_' . \Evcert\Settings\OPTION, $choice, 5 ); // The tests pin the settings to the defaults.
 		ob_start();
 		Verify\render_page( $cert, $cert['code'], 'en_US', false );
 		$both = (string) ob_get_clean();
-		remove_filter( 'pre_option_' . \EventsCertificate\Settings\OPTION, $choice, 5 );
+		remove_filter( 'pre_option_' . \Evcert\Settings\OPTION, $choice, 5 );
 		remove_filter( 'evcert_is_public_site', '__return_true' );
 		$this->assertStringContainsString( 'evcert-verify__mode is-dark', $both );
 		$this->assertStringContainsString( 'data-evcert-mode', $both );
@@ -181,7 +181,7 @@ class LifecycleTest extends Test_Case {
 		$this->assertStringContainsString( 'Certificate on record', $page );
 		$this->assertStringContainsString( '<dt>Role</dt><dd>Attendee</dd>', $page, 'The role the certificate is for.' );
 		$this->assertStringContainsString( '/pdf/', $page, 'The PDF button.' );
-		$this->assertStringStartsWith( '%PDF', \EventsCertificate\Render\pdf( $cert, Certificates\design( $cert ) ) );
+		$this->assertStringStartsWith( '%PDF', \Evcert\Render\pdf( $cert, Certificates\design( $cert ) ) );
 
 		Certificates\revoke( (int) $cert['id'], 'Wrong person' );
 		ob_start();
@@ -216,7 +216,7 @@ class LifecycleTest extends Test_Case {
 		$this->assertIsInt( $event_id );
 		$certs = People\certificates( $event_id );
 		$this->assertSame( array( 'Ana Souza', 'Bruno Lima' ), wp_list_pluck( $certs, 'name' ) );
-		$values = \EventsCertificate\Render\values( $certs[0] );
+		$values = \Evcert\Render\values( $certs[0] );
 		$this->assertSame( 'Meetup do Gerador', $values['event'] );
 		$this->assertStringContainsString( 'Curitiba', $values['location'] );
 		$this->assertSame( 2, People\counts( $event_id )['certified'] );
@@ -234,7 +234,7 @@ class LifecycleTest extends Test_Case {
 		$person = Fixtures::attendee_of_event( $this->event, 'Maria Duas Vezes' );
 		$cert   = People\issue( $person );
 		wp_set_current_user( 1 );
-		$ability = wp_get_ability( 'events-certificates/revoke-certificate' );
+		$ability = wp_get_ability( 'evcert/revoke-certificate' );
 
 		$first  = $ability->execute( array( 'code' => $cert['code'] ) );
 		$second = $ability->execute( array( 'code' => $cert['code'] ) );
@@ -352,7 +352,7 @@ class LifecycleTest extends Test_Case {
 	 */
 	public function test_one_certificate_per_person_and_event_with_both_integrations() {
 		$this->requires_integration( 'both' );
-		$title = \EventsCertificate\Compat\CampTix\event_name();
+		$title = \Evcert\Compat\CampTix\event_name();
 		$event = Fixtures::event( array( 'title' => $title ) );
 
 		// The ticket page first.
@@ -386,7 +386,7 @@ class LifecycleTest extends Test_Case {
 		$this->assertSame( 2, $imported['added'] );
 		$event = $imported['event'];
 		$this->assertSame( $event, GatherPress\linked( $post ) );
-		$this->assertSame( 'Meetup Importado', \EventsCertificate\Events\get( $event )['title'] );
+		$this->assertSame( 'Meetup Importado', \Evcert\Events\get( $event )['title'] );
 		$this->assertSame( 1, People\counts( $event )['attended'] );
 		$this->assertSame( 1, People\counts( $event )['registered'] );
 
@@ -396,7 +396,7 @@ class LifecycleTest extends Test_Case {
 		$this->assertSame( 1, $result['skipped'] );
 		$cert = $result['certificates'][0];
 		$this->assertSame( 'Gui Presente', $cert['name'] );
-		$this->assertSame( 'Meetup Importado', \EventsCertificate\Render\values( $cert )['event'] );
+		$this->assertSame( 'Meetup Importado', \Evcert\Render\values( $cert )['event'] );
 		$this->assertSame( 'is-valid', Verify\status( $cert )[0] );
 
 		$synced = GatherPress\import( $post );

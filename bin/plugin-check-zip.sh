@@ -4,7 +4,7 @@
 # stable_tag_mismatch is allowed (readme.txt's Stable tag stays on the last final).
 #
 #   bin/plugin-check-zip.sh <zip> [wp command…]
-#   bin/plugin-check-zip.sh /tmp/evcert-release/events-certificates-0.71.zip studio wp   (from a clean Studio site's root)
+#   bin/plugin-check-zip.sh /tmp/evcert-release/evcert-0.71.zip studio wp   (from a clean Studio site's root)
 #   bin/plugin-check-zip.sh <zip> --wp-env      (CI: the zip unpacked into .ci-release/ is the plugin of a wp-env site)
 #
 # The site needs Plugin Check (wp plugin install plugin-check --activate). Its CLI exits 0 even with findings: this reads them.
@@ -14,7 +14,7 @@ zip="${1:?the path of the zip}"
 shift
 cmd=("$@")
 [ ${#cmd[@]} -eq 0 ] && cmd=(wp)
-slug="events-certificates"
+slug="evcert"
 plugin="$(cd "$(dirname "$0")/.." && pwd)"
 
 if [ -f "$zip" ] && unzip -Z1 "$zip" | grep -E '(^|/)\.' >&2; then

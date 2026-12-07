@@ -39,7 +39,7 @@ export default function ImportModal( { onImport, onClose }: { onImport: ( import
 		try {
 			setImported( await readDesign( picked ) );
 		} catch ( e ) {
-			setError( __( 'This file is not a certificate design.', 'events-certificates' ) );
+			setError( __( 'This file is not a certificate design.', 'evcert' ) );
 		}
 	};
 
@@ -47,16 +47,16 @@ export default function ImportModal( { onImport, onClose }: { onImport: ( import
 	const count = imported?.design.elements.length || 0;
 
 	return (
-		<Modal title={ __( 'Import design', 'events-certificates' ) } onRequestClose={ onClose } className="evcert-import-modal">
-			<p>{ __( 'Choose a design file (.html), like one exported from this editor. It replaces the whole current design: blocks, colors and page. Nothing is saved until you click Save.', 'events-certificates' ) }</p>
+		<Modal title={ __( 'Import design', 'evcert' ) } onRequestClose={ onClose } className="evcert-import-modal">
+			<p>{ __( 'Choose a design file (.html), like one exported from this editor. It replaces the whole current design: blocks, colors and page. Nothing is saved until you click Save.', 'evcert' ) }</p>
 			<div className="evcert-import-modal__drop">
-				<DropZone onFilesDrop={ ( files ) => choose( files[ 0 ] ) } label={ __( 'Drop the design file here', 'events-certificates' ) } />
+				<DropZone onFilesDrop={ ( files ) => choose( files[ 0 ] ) } label={ __( 'Drop the design file here', 'evcert' ) } />
 				<FormFileUpload accept="text/html,.html" onChange={ ( event ) => { choose( event.currentTarget.files?.[ 0 ] ); event.currentTarget.value = ''; } } render={ ( { openFileDialog } ) => (
 					<Button variant="secondary" __next40pxDefaultSize icon={ upload } onClick={ openFileDialog }>
-						{ file ? __( 'Choose another file', 'events-certificates' ) : __( 'Choose file', 'events-certificates' ) }
+						{ file ? __( 'Choose another file', 'evcert' ) : __( 'Choose file', 'evcert' ) }
 					</Button>
 				) } />
-				<span className="evcert-meta">{ file ? file.name : __( 'or drop it here', 'events-certificates' ) }</span>
+				<span className="evcert-meta">{ file ? file.name : __( 'or drop it here', 'evcert' ) }</span>
 			</div>
 			{ error && (
 				<Notice status="error" isDismissible={ false }>
@@ -67,7 +67,7 @@ export default function ImportModal( { onImport, onClose }: { onImport: ( import
 				<Notice status="warning" isDismissible={ false }>
 					{ sprintf(
 						/* translators: 1: number of elements, 2: page width, 3: page height (points). */
-						_n( '%1$s block, page %2$s × %3$s px. The current design will be replaced.', '%1$s blocks, page %2$s × %3$s px. The current design will be replaced.', count, 'events-certificates' ),
+						_n( '%1$s block, page %2$s × %3$s px. The current design will be replaced.', '%1$s blocks, page %2$s × %3$s px. The current design will be replaced.', count, 'evcert' ),
 						String( count ),
 						String( page.w ),
 						String( page.h )
@@ -76,10 +76,10 @@ export default function ImportModal( { onImport, onClose }: { onImport: ( import
 			) }
 			<div className="evcert-actions evcert-import-modal__footer">
 				<Button variant="tertiary" __next40pxDefaultSize onClick={ onClose }>
-					{ __( 'Cancel', 'events-certificates' ) }
+					{ __( 'Cancel', 'evcert' ) }
 				</Button>
 				<Button variant="primary" __next40pxDefaultSize isDestructive disabled={ ! imported } accessibleWhenDisabled onClick={ () => { if ( imported ) { onImport( imported ); onClose(); } } }>
-					{ __( 'Replace design', 'events-certificates' ) }
+					{ __( 'Replace design', 'evcert' ) }
 				</Button>
 			</div>
 		</Modal>

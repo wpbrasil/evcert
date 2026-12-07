@@ -36,10 +36,10 @@ const EMPTY: SvgDraft = { title: '', vw: 120, vh: 44, paths: [] };
 function Preview( { choice }: { choice: Choice } ) {
 	const drawn = readVector( choice.json );
 	if ( choice.image ) {
-		return <img className="evcert-signature-field__preview" src={ choice.image } alt={ __( 'Current signature', 'events-certificates' ) } />;
+		return <img className="evcert-signature-field__preview" src={ choice.image } alt={ __( 'Current signature', 'evcert' ) } />;
 	}
 	return (
-		<svg className="evcert-signature-field__preview" viewBox={ `0 0 ${ drawn.vw } ${ drawn.vh }` } role="img" aria-label={ __( 'Current signature', 'events-certificates' ) }>
+		<svg className="evcert-signature-field__preview" viewBox={ `0 0 ${ drawn.vw } ${ drawn.vh }` } role="img" aria-label={ __( 'Current signature', 'evcert' ) }>
 			{ drawn.paths.map( ( p, i ) => <path key={ i } d={ p.d } fill={ p.fill && ! p.fill.startsWith( '$' ) ? p.fill : 'currentColor' } fillRule={ p.rule } /> ) }
 		</svg>
 	);
@@ -57,7 +57,7 @@ function UploadTab( { onPicked, onSvg }: { onPicked: ( choice: Choice ) => void;
 				// a file that is too big is not even read.
 				const svg = file.size > SVG_LIMITS.bytes ? null : sanitizeSvg( await file.text(), { pathData: PICTURE_PATH_DATA } );
 				if ( ! svg || ! svg.paths.length ) {
-					setError( __( 'That SVG cannot be used: it is too big, carries scripts or has no filled paths. Paths are what a signature is made of.', 'events-certificates' ) );
+					setError( __( 'That SVG cannot be used: it is too big, carries scripts or has no filled paths. Paths are what a signature is made of.', 'evcert' ) );
 				} else {
 					onSvg( { title: file.name.replace( /\.svg$/i, '' ), ...svg } );
 				}
@@ -65,7 +65,7 @@ function UploadTab( { onPicked, onSvg }: { onPicked: ( choice: Choice ) => void;
 			}
 			// A picture is a file of the Media Library: it is uploaded there and only its ID is kept.
 			if ( ! config.canUpload ) {
-				setError( __( 'You are not allowed to upload files. Choose one from the media library, or use an SVG.', 'events-certificates' ) );
+				setError( __( 'You are not allowed to upload files. Choose one from the media library, or use an SVG.', 'evcert' ) );
 				return;
 			}
 			const body = new FormData();
@@ -73,27 +73,27 @@ function UploadTab( { onPicked, onSvg }: { onPicked: ( choice: Choice ) => void;
 			const made = ( await apiFetch( { path: '/wp/v2/media', method: 'POST', body } ) ) as { id: number; source_url: string; media_details?: { sizes?: { large?: { source_url: string } } } };
 			onPicked( { image: made.media_details?.sizes?.large?.source_url || made.source_url, json: '', attachment: made.id } );
 		} catch ( e ) {
-			setError( __( 'That picture could not be read. Use a PNG, JPEG, GIF, WebP or SVG.', 'events-certificates' ) );
+			setError( __( 'That picture could not be read. Use a PNG, JPEG, GIF, WebP or SVG.', 'evcert' ) );
 		} finally {
 			setBusy( false );
 		}
 	};
 	return (
 		<div className="evcert-signature-upload">
-			<DropZone onFilesDrop={ ( files ) => files[ 0 ] && handle( files[ 0 ] ) } label={ __( 'Drop files to upload', 'events-certificates' ) } />
-			<p className="evcert-signature-upload__title">{ __( 'Drop files to upload', 'events-certificates' ) }</p>
-			<p>{ __( 'or', 'events-certificates' ) }</p>
+			<DropZone onFilesDrop={ ( files ) => files[ 0 ] && handle( files[ 0 ] ) } label={ __( 'Drop files to upload', 'evcert' ) } />
+			<p className="evcert-signature-upload__title">{ __( 'Drop files to upload', 'evcert' ) }</p>
+			<p>{ __( 'or', 'evcert' ) }</p>
 			<FormFileUpload accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml,.svg" onChange={ ( e ) => { const first = e.currentTarget.files?.[ 0 ]; if ( first ) { handle( first ); } e.currentTarget.value = ''; } } render={ ( { openFileDialog } ) => (
 				<Button variant="secondary" __next40pxDefaultSize onClick={ openFileDialog } disabled={ busy }>
-					{ __( 'Select Files', 'events-certificates' ) }
+					{ __( 'Select Files', 'evcert' ) }
 				</Button>
 			) } />
 			{ busy && <Spinner /> }
 			{ error && <p className="evcert-signature-upload__error" role="alert">{ error }</p> }
 			<p className="description">
-				{ sprintf( /* translators: %s: the largest file size WordPress accepts (2 GB). */ __( 'Maximum upload file size: %s.', 'events-certificates' ), config.maxUpload ) }
+				{ sprintf( /* translators: %s: the largest file size WordPress accepts (2 GB). */ __( 'Maximum upload file size: %s.', 'evcert' ), config.maxUpload ) }
 				<br />
-				{ sprintf( /* translators: %s: suggested pixels, e.g. 600 × 220. */ __( 'Suggested image dimensions: %s pixels.', 'events-certificates' ), config.suggested ) }
+				{ sprintf( /* translators: %s: suggested pixels, e.g. 600 × 220. */ __( 'Suggested image dimensions: %s pixels.', 'evcert' ), config.suggested ) }
 			</p>
 		</div>
 	);
@@ -121,7 +121,7 @@ function LibraryTab( { onPicked }: { onPicked: ( choice: Choice ) => void } ) {
 					setItems( ( old ) => ( page > 1 ? [ ...old, ...list ] : list ).filter( ( m ) => 'image/svg+xml' !== m.mime_type ) );
 					setError( '' );
 				} )
-				.catch( () => live && setError( __( 'The media library could not be loaded.', 'events-certificates' ) ) )
+				.catch( () => live && setError( __( 'The media library could not be loaded.', 'evcert' ) ) )
 				.finally( () => live && setBusy( false ) );
 		}, first.current ? 0 : 300 );
 		first.current = false;
@@ -137,7 +137,7 @@ function LibraryTab( { onPicked }: { onPicked: ( choice: Choice ) => void } ) {
 	};
 	return (
 		<div className="evcert-signature-library">
-			<input type="search" className="evcert-signature-library__search" value={ search } placeholder={ __( 'Search media', 'events-certificates' ) } aria-label={ __( 'Search media', 'events-certificates' ) } onChange={ ( e ) => { setPage( 1 ); setSearch( e.target.value ); } } />
+			<input type="search" className="evcert-signature-library__search" value={ search } placeholder={ __( 'Search media', 'evcert' ) } aria-label={ __( 'Search media', 'evcert' ) } onChange={ ( e ) => { setPage( 1 ); setSearch( e.target.value ); } } />
 			{ error && <p className="evcert-signature-upload__error" role="alert">{ error }</p> }
 			<ul className="evcert-signature-library__grid">
 				{ items.map( ( media ) => (
@@ -148,11 +148,11 @@ function LibraryTab( { onPicked }: { onPicked: ( choice: Choice ) => void } ) {
 					</li>
 				) ) }
 			</ul>
-			{ ! busy && ! items.length && ! error && <p className="description">{ __( 'No images found.', 'events-certificates' ) }</p> }
+			{ ! busy && ! items.length && ! error && <p className="description">{ __( 'No images found.', 'evcert' ) }</p> }
 			{ busy && <Spinner /> }
 			{ ! busy && page < pages && (
 				<Button variant="secondary" onClick={ () => setPage( page + 1 ) }>
-					{ __( 'Load more', 'events-certificates' ) }
+					{ __( 'Load more', 'evcert' ) }
 				</Button>
 			) }
 		</div>
@@ -164,15 +164,15 @@ function Chooser( { onChoose, onClose, start }: { onChoose: ( choice: Choice ) =
 	// As the media modal's SVG tab: it starts with the info icon (96 x 96) when there is no drawing yet.
 	const [ draft, setDraft ] = useState< SvgDraft | null >( () => ( start.paths.length ? start : defaultDrawing() ) );
 	const tabs: Array< [ Tab, string ] > = [
-		[ 'upload', __( 'Upload files', 'events-certificates' ) ],
-		[ 'library', __( 'Media Library', 'events-certificates' ) ],
-		[ 'svg', __( 'Edit SVG', 'events-certificates' ) ],
+		[ 'upload', __( 'Upload files', 'evcert' ) ],
+		[ 'library', __( 'Media Library', 'evcert' ) ],
+		[ 'svg', __( 'Edit SVG', 'evcert' ) ],
 	];
 	const usable = ( draft?.paths || [] ).filter( ( p ) => p.d );
 	return (
-		<Modal title={ __( 'Choose a certificate signature', 'events-certificates' ) } size="large" onRequestClose={ onClose } className="evcert-signature-modal">
+		<Modal title={ __( 'Choose a certificate signature', 'evcert' ) } size="large" onRequestClose={ onClose } className="evcert-signature-modal">
 			<ClipboardToast onPaste={ ( next ) => { setDraft( next ); setTab( 'svg' ); } } />
-			<div className="evcert-signature-modal__tabs" role="tablist" aria-label={ __( 'Choose a certificate signature', 'events-certificates' ) }>
+			<div className="evcert-signature-modal__tabs" role="tablist" aria-label={ __( 'Choose a certificate signature', 'evcert' ) }>
 				{ tabs.map( ( [ id, label ] ) => (
 					<button key={ id } type="button" role="tab" id={ `evcert-signature-tab-${ id }` } aria-selected={ tab === id } aria-controls={ `evcert-signature-panel-${ id }` } className={ tab === id ? 'is-active' : '' } onClick={ () => setTab( id ) }>
 						{ label }
@@ -187,10 +187,10 @@ function Chooser( { onChoose, onClose, start }: { onChoose: ( choice: Choice ) =
 						<SvgSource draft={ draft } onChange={ setDraft } design={ PATH_DESIGN } mode="light" base={ start } dropFiles />
 						<div className="evcert-actions evcert-svg-editor__footer">
 							<Button variant="tertiary" __next40pxDefaultSize onClick={ onClose }>
-								{ __( 'Cancel', 'events-certificates' ) }
+								{ __( 'Cancel', 'evcert' ) }
 							</Button>
 							<Button variant="primary" __next40pxDefaultSize disabled={ ! usable.length } accessibleWhenDisabled onClick={ () => draft && onChoose( { image: '', attachment: 0, json: drawingJson( draft, usable ) } ) }>
-								{ __( 'Apply', 'events-certificates' ) }
+								{ __( 'Apply', 'evcert' ) }
 							</Button>
 						</div>
 					</>
@@ -218,18 +218,18 @@ function Field() {
 			<input type="hidden" name={ `${ config.option }[signature_attachment]` } value={ choice.attachment || '' } />
 			{ has && <div className="evcert-signature-field__current"><Preview choice={ choice } /></div> }
 			<div className="site-icon-action-buttons">
-				<button type="button" className="upload-button button-hero button" aria-haspopup="dialog" onClick={ () => ( 'media' === config.chooser && hasMedia() ? openMediaChooser( { title: __( 'Choose a certificate signature', 'events-certificates' ), button: __( 'Set as certificate signature', 'events-certificates' ), suggested: [ 600, 220 ], start, onChoose: pick } ) : setOpen( true ) ) }>
-					{ has ? __( 'Change certificate signature', 'events-certificates' ) : __( 'Choose a certificate signature', 'events-certificates' ) }
+				<button type="button" className="upload-button button-hero button" aria-haspopup="dialog" onClick={ () => ( 'media' === config.chooser && hasMedia() ? openMediaChooser( { title: __( 'Choose a certificate signature', 'evcert' ), button: __( 'Set as certificate signature', 'evcert' ), suggested: [ 600, 220 ], start, onChoose: pick } ) : setOpen( true ) ) }>
+					{ has ? __( 'Change certificate signature', 'evcert' ) : __( 'Choose a certificate signature', 'evcert' ) }
 				</button>
 				{ has && (
 					<button type="button" className="button button-secondary reset remove-site-icon evcert-remove" onClick={ () => setChoice( { image: '', json: '', attachment: 0 } ) }>
-						{ __( 'Remove certificate signature', 'events-certificates' ) }
+						{ __( 'Remove certificate signature', 'evcert' ) }
 					</button>
 				) }
 			</div>
 			<p className="description">
 				{ createInterpolateElement(
-					sprintf( /* translators: %s: suggested pixels wrapped in <code>, e.g. <code>600 by 220</code>. */ __( 'The signature closes each certificate. It should have a transparent background and be at least %s pixels.', 'events-certificates' ), '<code>' + config.suggested.replace( ' × ', ' ' + _x( 'by', 'between the width and the height of a picture', 'events-certificates' ) + ' ' ) + '</code>' ),
+					sprintf( /* translators: %s: suggested pixels wrapped in <code>, e.g. <code>600 by 220</code>. */ __( 'The signature closes each certificate. It should have a transparent background and be at least %s pixels.', 'evcert' ), '<code>' + config.suggested.replace( ' × ', ' ' + _x( 'by', 'between the width and the height of a picture', 'evcert' ) + ' ' ) + '</code>' ),
 					{ code: <code /> }
 				) }
 			</p>

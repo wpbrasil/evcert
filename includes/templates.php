@@ -5,14 +5,14 @@
  * make default and trash. It opens from the Certificates screen's Templates
  * button; each template opens in the design editor. docs/decisions/0013.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Templates;
+namespace Evcert\Templates;
 
-use EventsCertificate\Admin;
-use EventsCertificate\AdminApp;
-use EventsCertificate\Designs;
+use Evcert\Admin;
+use Evcert\AdminApp;
+use Evcert\Designs;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -65,9 +65,9 @@ function action_url( $action, $id = 0 ) {
  * no menu item that opens from Certificates.
  */
 function add_page() {
-	$own   = \EventsCertificate\Environment\own_events() && '' === Admin\menu_parent();
-	$title = __( 'Templates', 'events-certificates' );
-	$hook  = add_submenu_page( $own ? Admin\SLUG : '', __( 'Certificate templates', 'events-certificates' ), $own ? $title : '', Admin\CAPABILITY, SLUG, __NAMESPACE__ . '\render_screen' );
+	$own   = \Evcert\Environment\own_events() && '' === Admin\menu_parent();
+	$title = __( 'Templates', 'evcert' );
+	$hook  = add_submenu_page( $own ? Admin\SLUG : '', __( 'Certificate templates', 'evcert' ), $own ? $title : '', Admin\CAPABILITY, SLUG, __NAMESPACE__ . '\render_screen' );
 	if ( $hook ) {
 		add_action( 'load-' . $hook, __NAMESPACE__ . '\load' );
 	}
@@ -77,8 +77,8 @@ function add_page() {
  * The screen: the list of templates, or a template in the editor (`template` and `action=edit`, one address for both).
  */
 function render_screen() {
-	if ( \EventsCertificate\AdminApp\is_editor_screen() && \EventsCertificate\AdminApp\available() ) {
-		call_user_func( \EventsCertificate\AdminApp\RENDER );
+	if ( \Evcert\AdminApp\is_editor_screen() && \Evcert\AdminApp\available() ) {
+		call_user_func( \Evcert\AdminApp\RENDER );
 
 		return;
 	}
@@ -89,7 +89,7 @@ function render_screen() {
  * The Templates button on the Certificates screen.
  */
 function render_button() {
-	printf( '<a class="page-title-action" href="%s">%s</a>', esc_url( url() ), esc_html__( 'Templates', 'events-certificates' ) );
+	printf( '<a class="page-title-action" href="%s">%s</a>', esc_url( url() ), esc_html__( 'Templates', 'evcert' ) );
 }
 
 /**
@@ -98,11 +98,11 @@ function render_button() {
  */
 function load() {
 	// The editor is on this address too (template and action=edit): it sets its own title and has no menu.
-	if ( \EventsCertificate\AdminApp\is_editor_screen() ) {
+	if ( \Evcert\AdminApp\is_editor_screen() ) {
 		return;
 	}
 	add_action( 'admin_enqueue_scripts', __NAMESPACE__ . '\enqueue' );
-	$GLOBALS['title'] = __( 'Certificate templates', 'events-certificates' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- a page with no menu item has no title of its own.
+	$GLOBALS['title'] = __( 'Certificate templates', 'evcert' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- a page with no menu item has no title of its own.
 	add_filter(
 		'parent_file',
 		static function () {
@@ -120,7 +120,7 @@ function load() {
 	if ( isset( $_POST['evcert_template_add'] ) ) {
 		check_admin_referer( 'evcert_template_add' );
 		if ( ! current_user_can( Admin\CAPABILITY ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to change certificate templates.', 'events-certificates' ) );
+			wp_die( esc_html__( 'Sorry, you are not allowed to change certificate templates.', 'evcert' ) );
 		}
 		$name  = isset( $_POST['template-name'] ) ? sanitize_text_field( wp_unslash( $_POST['template-name'] ) ) : '';
 		$blank = isset( $_POST['template-from'] ) && 'blank' === sanitize_key( wp_unslash( $_POST['template-from'] ) );
@@ -155,10 +155,10 @@ function load() {
 	}
 	check_admin_referer( 'evcert_template_' . $action . '_' . $id );
 	if ( ! current_user_can( Admin\CAPABILITY ) ) {
-		wp_die( esc_html__( 'Sorry, you are not allowed to change certificate templates.', 'events-certificates' ) );
+		wp_die( esc_html__( 'Sorry, you are not allowed to change certificate templates.', 'evcert' ) );
 	}
 	if ( $id && Designs\POST_TYPE !== get_post_type( $id ) ) {
-		wp_die( esc_html__( 'That template no longer exists.', 'events-certificates' ) );
+		wp_die( esc_html__( 'That template no longer exists.', 'evcert' ) );
 	}
 
 	$done = '';
@@ -204,7 +204,7 @@ function load() {
 function empty_trash() {
 	check_admin_referer( 'bulk-templates' );
 	if ( ! current_user_can( Admin\CAPABILITY ) ) {
-		wp_die( esc_html__( 'Sorry, you are not allowed to change certificate templates.', 'events-certificates' ) );
+		wp_die( esc_html__( 'Sorry, you are not allowed to change certificate templates.', 'evcert' ) );
 	}
 	$n = 0;
 	foreach ( Designs\trashed_templates() as $template ) {
@@ -220,7 +220,7 @@ function empty_trash() {
 function bulk() {
 	check_admin_referer( 'bulk-templates' );
 	if ( ! current_user_can( Admin\CAPABILITY ) ) {
-		wp_die( esc_html__( 'Sorry, you are not allowed to change certificate templates.', 'events-certificates' ) );
+		wp_die( esc_html__( 'Sorry, you are not allowed to change certificate templates.', 'evcert' ) );
 	}
 	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- checked above.
 	$action = isset( $_REQUEST['action'] ) && '-1' !== $_REQUEST['action'] ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : '';
@@ -265,7 +265,7 @@ function bulk() {
 function usage() {
 	global $wpdb;
 
-	$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT role, COUNT(*) AS n FROM %i WHERE status = 'issued' GROUP BY role", \EventsCertificate\Certificates\table() ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
+	$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT role, COUNT(*) AS n FROM %i WHERE status = 'issued' GROUP BY role", \Evcert\Certificates\table() ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
 	$counts = array();
 	foreach ( (array) $rows as $row ) {
 		$id            = Designs\for_certificate( array( 'role' => (string) $row['role'] ) );
@@ -285,18 +285,18 @@ function render() {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks a message.
 	$done     = isset( $_GET['evcert_done'] ) ? sanitize_key( wp_unslash( $_GET['evcert_done'] ) ) : '';
 	$messages = array(
-		'added'         => __( 'Template added.', 'events-certificates' ),
-		'default'       => __( 'Default template changed.', 'events-certificates' ),
-		'trashed'       => __( 'Template moved to the Trash.', 'events-certificates' ),
-		'quick'         => __( 'The Quick generator now uses this template.', 'events-certificates' ),
-		'trashed_quick' => __( 'Template moved to the Trash. The Quick generator now uses the default template.', 'events-certificates' ),
-		'restored'      => __( 'Template restored.', 'events-certificates' ),
-		'deleted'       => __( 'Template deleted permanently.', 'events-certificates' ),
+		'added'         => __( 'Template added.', 'evcert' ),
+		'default'       => __( 'Default template changed.', 'evcert' ),
+		'trashed'       => __( 'Template moved to the Trash.', 'evcert' ),
+		'quick'         => __( 'The Quick generator now uses this template.', 'evcert' ),
+		'trashed_quick' => __( 'Template moved to the Trash. The Quick generator now uses the default template.', 'evcert' ),
+		'restored'      => __( 'Template restored.', 'evcert' ),
+		'deleted'       => __( 'Template deleted permanently.', 'evcert' ),
 	);
 	?>
 	<div class="wrap">
-		<h1 class="wp-heading-inline"><?php esc_html_e( 'Certificate templates', 'events-certificates' ); ?></h1>
-		<a class="page-title-action" href="<?php echo esc_url( Admin\page_url() ); ?>"><?php esc_html_e( 'Certificates', 'events-certificates' ); ?></a>
+		<h1 class="wp-heading-inline"><?php esc_html_e( 'Certificate templates', 'evcert' ); ?></h1>
+		<a class="page-title-action" href="<?php echo esc_url( Admin\page_url() ); ?>"><?php esc_html_e( 'Certificates', 'evcert' ); ?></a>
 		<?php
 		/**
 		 * Fires next to the Templates screen title (Export and Import).
@@ -311,28 +311,28 @@ function render() {
 			<div id="col-left">
 				<div class="col-wrap">
 					<div class="form-wrap">
-						<h2><?php esc_html_e( 'Add new template', 'events-certificates' ); ?></h2>
+						<h2><?php esc_html_e( 'Add new template', 'evcert' ); ?></h2>
 						<form id="addtemplate" method="post" action="<?php echo esc_url( url() ); ?>">
 							<input type="hidden" name="evcert_template_add" value="1">
 							<?php wp_nonce_field( 'evcert_template_add' ); ?>
 							<div class="form-field form-required template-name-wrap">
-								<label for="template-name"><?php echo esc_html_x( 'Name', 'template name', 'events-certificates' ); ?></label>
+								<label for="template-name"><?php echo esc_html_x( 'Name', 'template name', 'evcert' ); ?></label>
 								<input name="template-name" id="template-name" type="text" value="" size="40" aria-describedby="template-name-description">
-								<p id="template-name-description"><?php esc_html_e( 'How the template is called in this list. Choose which certificates it draws in the editor.', 'events-certificates' ); ?></p>
+								<p id="template-name-description"><?php esc_html_e( 'How the template is called in this list. Choose which certificates it draws in the editor.', 'evcert' ); ?></p>
 							</div>
 							<div class="form-field template-from-wrap">
-								<label for="template-from"><?php esc_html_e( 'Start from', 'events-certificates' ); ?></label>
+								<label for="template-from"><?php esc_html_e( 'Start from', 'evcert' ); ?></label>
 								<select name="template-from" id="template-from" class="postform" aria-describedby="template-from-description">
-									<option value="0"><?php esc_html_e( 'The Basic design', 'events-certificates' ); ?></option>
-									<option value="blank"><?php esc_html_e( 'A blank design', 'events-certificates' ); ?></option>
+									<option value="0"><?php esc_html_e( 'The Basic design', 'evcert' ); ?></option>
+									<option value="blank"><?php esc_html_e( 'A blank design', 'evcert' ); ?></option>
 									<?php foreach ( Designs\templates() as $template ) : ?>
-										<option value="<?php echo esc_attr( (string) $template->ID ); ?>"><?php echo esc_html( '' !== $template->post_title ? $template->post_title : __( '(no title)', 'events-certificates' ) ); ?></option>
+										<option value="<?php echo esc_attr( (string) $template->ID ); ?>"><?php echo esc_html( '' !== $template->post_title ? $template->post_title : __( '(no title)', 'evcert' ) ); ?></option>
 									<?php endforeach; ?>
 								</select>
-								<p id="template-from-description"><?php esc_html_e( 'A copy of another template keeps its layout and texts. A blank design has only the page and the colors.', 'events-certificates' ); ?></p>
+								<p id="template-from-description"><?php esc_html_e( 'A copy of another template keeps its layout and texts. A blank design has only the page and the colors.', 'evcert' ); ?></p>
 							</div>
 							<p class="submit">
-								<input type="submit" class="button button-primary" value="<?php esc_attr_e( 'Add new template', 'events-certificates' ); ?>">
+								<input type="submit" class="button button-primary" value="<?php esc_attr_e( 'Add new template', 'evcert' ); ?>">
 							</p>
 						</form>
 					</div>
@@ -363,7 +363,7 @@ function render() {
 function enqueue() {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only reads which view is shown.
 	$trash  = isset( $_GET['post_status'] ) && 'trash' === sanitize_key( wp_unslash( $_GET['post_status'] ) );
-	$script = \EventsCertificate\Assets\src( 'templates-list', 'js' );
+	$script = \Evcert\Assets\src( 'templates-list', 'js' );
 	wp_enqueue_script( 'evcert-templates-list', $script['url'], array( 'jquery', 'jquery-ui-sortable' ), $script['version'], true );
 	wp_localize_script(
 		'evcert-templates-list',
@@ -374,13 +374,13 @@ function enqueue() {
 			'sortable' => ! $trash,
 			'roles'    => Designs\role_labels(),
 			'i18n'     => array(
-				'quickEdit' => __( 'Quick Edit', 'events-certificates' ),
-				'name'      => _x( 'Name', 'template name', 'events-certificates' ),
-				'slug'      => __( 'Slug', 'events-certificates' ),
-				'appliesTo' => __( 'Applies to', 'events-certificates' ),
-				'update'    => __( 'Update', 'events-certificates' ),
-				'cancel'    => __( 'Cancel', 'events-certificates' ),
-				'error'     => __( 'Something went wrong. Try again.', 'events-certificates' ),
+				'quickEdit' => __( 'Quick Edit', 'evcert' ),
+				'name'      => _x( 'Name', 'template name', 'evcert' ),
+				'slug'      => __( 'Slug', 'evcert' ),
+				'appliesTo' => __( 'Applies to', 'evcert' ),
+				'update'    => __( 'Update', 'evcert' ),
+				'cancel'    => __( 'Cancel', 'evcert' ),
+				'error'     => __( 'Something went wrong. Try again.', 'evcert' ),
 			),
 		)
 	);

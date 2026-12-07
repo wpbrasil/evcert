@@ -2,12 +2,12 @@
 /**
  * The addresses of a certificate: /certificate/CODE/, /pt-br/ and /pdf/.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Verify;
+use Evcert\Verify;
 
 /**
  * The language and the PDF are path endpoints, not query args.
@@ -39,7 +39,7 @@ class UrlsTest extends Test_Case {
 		$this->languages = static fn ( $installed ) => array_values( array_unique( array_merge( (array) $installed, array( 'pt_BR', 'en_US' ) ) ) );
 		add_filter( 'evcert_installed_languages', $this->languages );
 		// The site added Portuguese and English: with none added only the site's language counts.
-		add_filter( 'pre_option_' . \EventsCertificate\Settings\OPTION, array( $this, 'added_languages' ), 2 );
+		add_filter( 'pre_option_' . \Evcert\Settings\OPTION, array( $this, 'added_languages' ), 2 );
 		$saved                       = $wp_rewrite->extra_rules_top;
 		$wp_rewrite->extra_rules_top = array(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 		Verify\add_rules();
@@ -53,7 +53,7 @@ class UrlsTest extends Test_Case {
 	 * @return array<string, mixed>
 	 */
 	public function added_languages() {
-		return array( 'languages' => array( 'pt_BR', 'en_US' ) ) + \EventsCertificate\Settings\defaults();
+		return array( 'languages' => array( 'pt_BR', 'en_US' ) ) + \Evcert\Settings\defaults();
 	}
 
 	/**
@@ -61,7 +61,7 @@ class UrlsTest extends Test_Case {
 	 */
 	protected function tear_down() {
 		remove_filter( 'evcert_installed_languages', $this->languages );
-		remove_filter( 'pre_option_' . \EventsCertificate\Settings\OPTION, array( $this, 'added_languages' ), 2 );
+		remove_filter( 'pre_option_' . \Evcert\Settings\OPTION, array( $this, 'added_languages' ), 2 );
 		parent::tear_down();
 	}
 
@@ -155,7 +155,7 @@ class UrlsTest extends Test_Case {
 			'code'   => '2611-ABCD-EFGH-JKLM',
 			'locale' => 'pt_BR',
 		);
-		$base = \EventsCertificate\Certificates\url( $cert['code'] );
+		$base = \Evcert\Certificates\url( $cert['code'] );
 
 		$this->assertSame( $base, Verify\page_url( $cert ) );
 		$this->assertSame( $base, Verify\page_url( $cert, 'pt_BR' ), 'The language it was issued in has no segment.' );
@@ -169,7 +169,7 @@ class UrlsTest extends Test_Case {
 	 * Links of earlier builds (?format=pdf, ?evcert_lang=en_US) go to the paths for good.
 	 */
 	public function test_the_old_addresses_redirect_to_the_paths() {
-		$cert = \EventsCertificate\Certificates\issue(
+		$cert = \Evcert\Certificates\issue(
 			array(
 				'name'   => 'Maria Antiga',
 				'locale' => 'pt_BR',
@@ -199,7 +199,7 @@ class UrlsTest extends Test_Case {
 
 			return '';
 		};
-		$base = \EventsCertificate\Certificates\url( $cert['code'] );
+		$base = \Evcert\Certificates\url( $cert['code'] );
 
 		$this->assertSame( '301 ' . $base . 'pdf/', $go( array( 'format' => 'pdf' ) ) );
 		$this->assertSame( '301 ' . $base . 'en-us/', $go( array( 'evcert_lang' => 'en_US' ) ) );

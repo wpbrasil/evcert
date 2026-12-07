@@ -2,13 +2,13 @@
 /**
  * Certificate templates: choice by role, duplicate, default, order.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Designs;
-use EventsCertificate\Templates;
+use Evcert\Designs;
+use Evcert\Templates;
 
 /**
  * Templates tests (they make templates and delete them after).
@@ -139,7 +139,7 @@ class TemplatesTest extends Test_Case {
 	 */
 	public function test_saving_a_template_keeps_the_unit_of_its_margins() {
 		foreach ( array( '24px', '9.5mm', '0.4in' ) as $safe ) {
-			$markup = '<!-- wp:events-certificates/certificate {"page":{"width":"297mm","height":"210mm","safe":"' . $safe . '"}} /-->';
+			$markup = '<!-- wp:evcert/certificate {"page":{"width":"297mm","height":"210mm","safe":"' . $safe . '"}} /-->';
 			$out    = Designs\content( Designs\decode( $markup ) );
 			$this->assertStringContainsString( '"safe":"' . $safe . '"', $out, "safe $safe" );
 			$this->assertStringNotContainsString( 'bleed', $out );
@@ -152,7 +152,7 @@ class TemplatesTest extends Test_Case {
 	 */
 	public function test_saving_keeps_the_unit_of_a_font_size() {
 		$text = static function ( $size ) {
-			return '<!-- wp:events-certificates/certificate {"page":{"width":"297mm","height":"210mm"}} --><!-- wp:events-certificates/certificate-text {"id":"t","inlineStart":10,"blockStart":10,"width":100,"height":20,"size":' . $size . '} /--><!-- /wp:events-certificates/certificate -->';
+			return '<!-- wp:evcert/certificate {"page":{"width":"297mm","height":"210mm"}} --><!-- wp:evcert/certificate-text {"id":"t","inlineStart":10,"blockStart":10,"width":100,"height":20,"size":' . $size . '} /--><!-- /wp:evcert/certificate -->';
 		};
 		foreach ( array( '"4.4mm"', '"18px"', '"0.5in"', '"12.5px"' ) as $size ) {
 			$out = Designs\content( Designs\decode( $text( $size ) ) );
@@ -160,7 +160,7 @@ class TemplatesTest extends Test_Case {
 		}
 		// A size written in pt is read, and written back in px (a pixel is a point here).
 		$this->assertStringContainsString( '"fontSize":"12.5px"', Designs\content( Designs\decode( $text( '"12.5pt"' ) ) ) );
-		$this->assertStringContainsString( '"safe":"24px"', Designs\content( Designs\decode( '<!-- wp:events-certificates/certificate {"page":{"width":"297mm","height":"210mm","safe":"24pt"}} /-->' ) ) );
+		$this->assertStringContainsString( '"safe":"24px"', Designs\content( Designs\decode( '<!-- wp:evcert/certificate {"page":{"width":"297mm","height":"210mm","safe":"24pt"}} /-->' ) ) );
 		// Points are a number in the model and a length with their unit in the file ("13px").
 		$out = Designs\content( Designs\decode( $text( '12.47246' ) ) );
 		$this->assertStringContainsString( '"fontSize":"12.47246px"', $out, 'a number is written with its unit' );
@@ -206,7 +206,7 @@ class TemplatesTest extends Test_Case {
 	 * A text by language is kept when a template is saved: no panel edits it for now, and the certificates print it.
 	 */
 	public function test_saving_keeps_the_text_by_language() {
-		$markup = '<!-- wp:events-certificates/certificate {"page":{"width":"297mm","height":"210mm"}} --><!-- wp:events-certificates/certificate-text {"id":"t","inlineStart":10,"blockStart":10,"width":100,"height":20,"runs":[{"text":"Hello"}],"variants":{"pt_BR":[{"text":"Ola"}]}} /--><!-- /wp:events-certificates/certificate -->';
+		$markup = '<!-- wp:evcert/certificate {"page":{"width":"297mm","height":"210mm"}} --><!-- wp:evcert/certificate-text {"id":"t","inlineStart":10,"blockStart":10,"width":100,"height":20,"runs":[{"text":"Hello"}],"variants":{"pt_BR":[{"text":"Ola"}]}} /--><!-- /wp:evcert/certificate -->';
 		$out    = Designs\content( Designs\decode( $markup ) );
 		$this->assertStringContainsString( '"pt_BR"', $out );
 		$this->assertStringContainsString( 'Ola', $out );
@@ -218,7 +218,7 @@ class TemplatesTest extends Test_Case {
 	public function test_a_blank_design_has_the_page_only() {
 		$id     = Designs\duplicate( 0, 'Blank', true );
 		$design = Designs\decode( (string) get_post( $id )->post_content );
-		$this->assertTrue( \EventsCertificate\Vendor\Camaleaun\Draw\Design::is_markup( (string) get_post( $id )->post_content ), 'Kept as blocks.' );
+		$this->assertTrue( \Evcert\Vendor\Camaleaun\Draw\Design::is_markup( (string) get_post( $id )->post_content ), 'Kept as blocks.' );
 		$base = Designs\base();
 
 		$this->assertSame( array(), $design['elements'] );
@@ -228,12 +228,12 @@ class TemplatesTest extends Test_Case {
 		$this->assertSame( '210mm', $design['page']['height'] );
 		// The same page as the Base design, with no safe margin: nothing is on it to keep inside.
 		$this->assertArrayNotHasKey( 'safe', $design['page'], 'No safe margin written when there is none.' );
-		$this->assertEquals( array_merge( $base['page'], array( 'safe' => 0 ) ), \EventsCertificate\Render\page_in_points( $design )['page'] );
+		$this->assertEquals( array_merge( $base['page'], array( 'safe' => 0 ) ), \Evcert\Render\page_in_points( $design )['page'] );
 		$this->assertSame( array(), $design['colors'], 'No colors: the + of the Colors section brings the first ones back.' );
 		$this->assertSame( array(), $design['palette'], 'No theme either, and not the default one made again when it is read.' );
 		$this->assertNotEmpty( Designs\base()['elements'], 'The Base design is untouched.' );
 		// The file says nothing but the page: no colors, no theme and no background that points at no color.
-		$this->assertSame( '<!-- wp:events-certificates/certificate {"page":{"height":"210mm","width":"297mm"}} /-->', trim( (string) get_post( $id )->post_content ) );
+		$this->assertSame( '<!-- wp:evcert/certificate {"page":{"height":"210mm","width":"297mm"}} /-->', trim( (string) get_post( $id )->post_content ) );
 		$this->assertArrayNotHasKey( 'textAlign', $design['page'] );
 	}
 
@@ -609,7 +609,7 @@ class TemplatesTest extends Test_Case {
 		);
 		$content            = Designs\content( $design );
 
-		$this->assertSame( 2, substr_count( $content, 'wp:events-certificates/certificate-date-of-emission' ) );
+		$this->assertSame( 2, substr_count( $content, 'wp:evcert/certificate-date-of-emission' ) );
 		$this->assertSame( 0, preg_match( '/"(slot|name|runs)"|"id":"text-3"/', $content ), 'The block says the slot and the name; an empty one has no text.' );
 		$this->assertStringContainsString( '"text":"d/m/Y"', $content );
 

@@ -2,12 +2,12 @@
 /**
  * The color of a drawing: its own, the one it takes from its group, or none (docs/decisions/0101).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Render;
+use Evcert\Render;
 
 /**
  * Drawing color tests.

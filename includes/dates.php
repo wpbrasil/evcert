@@ -7,10 +7,10 @@
  * the language): the month and day names come out in the language shown, the
  * order and the clock are the site's.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Dates;
+namespace Evcert\Dates;
 
 defined( 'ABSPATH' ) || exit;
 

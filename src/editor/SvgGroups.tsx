@@ -10,11 +10,11 @@ import { DropdownRow } from './DesignPanel';
 /** The viewBox row: its width and height in the units of the drawing. */
 export function ViewBoxRow( { vw, vh, onChange }: { vw: number; vh: number; onChange: ( patch: { vw?: number; vh?: number } ) => void } ) {
 	return (
-		<DropdownRow label={ __( 'ViewBox', 'events-certificates' ) } value={ `${ vw } × ${ vh }` }>
+		<DropdownRow label={ __( 'ViewBox', 'evcert' ) } value={ `${ vw } × ${ vh }` }>
 			{ () => (
 				<HStack alignment="top">
-					<NumberControl __next40pxDefaultSize step="any" label={ __( 'Width', 'events-certificates' ) } min={ 1 } value={ vw } onChange={ ( v ) => Number( v ) > 0 && onChange( { vw: Number( v ) } ) } />
-					<NumberControl __next40pxDefaultSize step="any" label={ __( 'Height', 'events-certificates' ) } min={ 1 } value={ vh } onChange={ ( v ) => Number( v ) > 0 && onChange( { vh: Number( v ) } ) } />
+					<NumberControl __next40pxDefaultSize step="any" label={ __( 'Width', 'evcert' ) } min={ 1 } value={ vw } onChange={ ( v ) => Number( v ) > 0 && onChange( { vw: Number( v ) } ) } />
+					<NumberControl __next40pxDefaultSize step="any" label={ __( 'Height', 'evcert' ) } min={ 1 } value={ vh } onChange={ ( v ) => Number( v ) > 0 && onChange( { vh: Number( v ) } ) } />
 				</HStack>
 			) }
 		</DropdownRow>

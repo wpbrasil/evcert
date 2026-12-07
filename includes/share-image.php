@@ -5,16 +5,16 @@
  * backend draws no SVG), so the browser draws it — it already shows the
  * certificate exactly — and sends it here, once per language. Only someone
  * entitled to the certificate may send it: an admin, or the attendee with
- * their CampTix edit link. Images are a cache in uploads/events-certificates/share/,
+ * their CampTix edit link. Images are a cache in uploads/evcert/share/,
  * regenerated from the record whenever missing (docs/decisions/0001).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\ShareImage;
+namespace Evcert\ShareImage;
 
-use EventsCertificate\Certificates;
-use EventsCertificate\Code;
+use Evcert\Certificates;
+use Evcert\Code;
 use WP_Error;
 use WP_REST_Request;
 
@@ -43,11 +43,11 @@ function bootstrap() {
  */
 function look( array $cert = array() ) {
 	$now = array(
-		\EventsCertificate\Designs\fingerprint(),
-		\EventsCertificate\Signer\for_certificate( $cert ),
-		\EventsCertificate\Render\event_title( $cert ),
-		\EventsCertificate\Render\event_location( $cert ),
-		\EventsCertificate\Events\of_certificate( $cert ),
+		\Evcert\Designs\fingerprint(),
+		\Evcert\Signer\for_certificate( $cert ),
+		\Evcert\Render\event_title( $cert ),
+		\Evcert\Render\event_location( $cert ),
+		\Evcert\Events\of_certificate( $cert ),
 	);
 
 	return substr( md5( (string) wp_json_encode( $now ) ), 0, 10 );
@@ -63,7 +63,7 @@ function delete_images( $code ) {
 	if ( strlen( $prefix ) < 8 ) {
 		return;
 	}
-	foreach ( (array) glob( \EventsCertificate\Storage\dir( 'share', false ) . '/' . $prefix . '*.png' ) as $file ) {
+	foreach ( (array) glob( \Evcert\Storage\dir( 'share', false ) . '/' . $prefix . '*.png' ) as $file ) {
 		wp_delete_file( $file );
 	}
 }
@@ -80,8 +80,8 @@ function location( $code, $locale ) {
 	$name = sanitize_file_name( strtolower( $code ) . '-' . $locale . '-' . look( $cert ? $cert : array() ) . '.png' );
 
 	return array(
-		'path' => \EventsCertificate\Storage\dir( 'share', false ) . '/' . $name,
-		'url'  => \EventsCertificate\Storage\url( 'share' ) . '/' . $name,
+		'path' => \Evcert\Storage\dir( 'share', false ) . '/' . $name,
+		'url'  => \Evcert\Storage\url( 'share' ) . '/' . $name,
 	);
 }
 
@@ -108,7 +108,7 @@ function url( $code, $locale ) {
  * @return bool
  */
 function can_send( array $cert, $attendee_id = 0, $token = '' ) {
-	if ( current_user_can( \EventsCertificate\Admin\CAPABILITY ) ) {
+	if ( current_user_can( \Evcert\Admin\CAPABILITY ) ) {
 		return true;
 	}
 	if ( 'camptix' !== $cert['source'] || ! $attendee_id || (string) $attendee_id !== (string) $cert['source_ref'] || '' === $token || ! ctype_alnum( $token ) ) {
@@ -141,7 +141,7 @@ function register_route() {
 		array(
 			'methods'             => 'POST',
 			'callback'            => __NAMESPACE__ . '\save',
-			'permission_callback' => 'EventsCertificate\ShareImage\can_save',
+			'permission_callback' => 'Evcert\ShareImage\can_save',
 			'args'                => array(
 				'code'            => array(
 					'type'              => 'string',
@@ -176,26 +176,26 @@ function register_route() {
 function save( WP_REST_Request $request ) {
 	$cert = Certificates\get_by_code( (string) $request['code'] );
 	if ( ! $cert || 'issued' !== $cert['status'] ) {
-		return new WP_Error( 'evcert_not_found', __( 'Certificate not found.', 'events-certificates' ), array( 'status' => 404 ) );
+		return new WP_Error( 'evcert_not_found', __( 'Certificate not found.', 'evcert' ), array( 'status' => 404 ) );
 	}
 	$locale = (string) $request['locale'];
-	if ( ! in_array( $locale, \EventsCertificate\Verify\locales(), true ) ) {
-		return new WP_Error( 'evcert_locale', __( 'Unknown language.', 'events-certificates' ), array( 'status' => 400 ) );
+	if ( ! in_array( $locale, \Evcert\Verify\locales(), true ) ) {
+		return new WP_Error( 'evcert_locale', __( 'Unknown language.', 'evcert' ), array( 'status' => 400 ) );
 	}
 	if ( ! preg_match( '#^data:image/png;base64,([A-Za-z0-9+/=]+)$#', (string) $request['image'], $m ) ) {
-		return new WP_Error( 'evcert_image', __( 'Expected a 1200×630 PNG image.', 'events-certificates' ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_image', __( 'Expected a 1200×630 PNG image.', 'evcert' ), array( 'status' => 400 ) );
 	}
 	$png  = base64_decode( $m[1], true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- decoding an uploaded image, checked below.
 	$info = false !== $png && strlen( $png ) < 3 * MB_IN_BYTES ? getimagesizefromstring( $png ) : false;
 	if ( ! $info || IMAGETYPE_PNG !== $info[2] || WIDTH !== $info[0] || HEIGHT !== $info[1] ) {
-		return new WP_Error( 'evcert_image', __( 'Expected a 1200×630 PNG image.', 'events-certificates' ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_image', __( 'Expected a 1200×630 PNG image.', 'evcert' ), array( 'status' => 400 ) );
 	}
 
 	// Drawn again by GD when available, so only pixels are kept (no extra chunks).
 	if ( function_exists( 'imagecreatefromstring' ) && function_exists( 'imagepng' ) ) {
 		$image = imagecreatefromstring( $png );
 		if ( ! $image ) {
-			return new WP_Error( 'evcert_image', __( 'Expected a 1200×630 PNG image.', 'events-certificates' ), array( 'status' => 400 ) );
+			return new WP_Error( 'evcert_image', __( 'Expected a 1200×630 PNG image.', 'evcert' ), array( 'status' => 400 ) );
 		}
 		imagesavealpha( $image, true );
 		ob_start();
@@ -212,7 +212,7 @@ function save( WP_REST_Request $request ) {
 		}
 	}
 	if ( false === file_put_contents( $where['path'], $png ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- a cache file in uploads.
-		return new WP_Error( 'evcert_write', __( 'The image could not be saved.', 'events-certificates' ), array( 'status' => 500 ) );
+		return new WP_Error( 'evcert_write', __( 'The image could not be saved.', 'evcert' ), array( 'status' => 500 ) );
 	}
 
 	return array( 'url' => url( $cert['code'], $locale ) );

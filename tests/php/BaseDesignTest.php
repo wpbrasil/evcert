@@ -2,13 +2,13 @@
 /**
  * The Base design: the certificate a site starts from.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Designs;
-use EventsCertificate\Render;
+use Evcert\Designs;
+use Evcert\Render;
 
 /**
  * Flush with the page, no wording of its own, and the site (a network, a Playground blueprint) may give another.
@@ -96,7 +96,7 @@ class BaseDesignTest extends Test_Case {
 		$this->assertSame( 'installPlugin', $blueprint['steps'][0]['step'] );
 		// Until the plugin is in the directory the blueprint installs the zip of the release (the playground branch).
 		$this->assertSame( 'url', $blueprint['steps'][0]['pluginData']['resource'] );
-		$this->assertStringContainsString( '/events-certificates.zip', $blueprint['steps'][0]['pluginData']['url'] );
+		$this->assertStringContainsString( '/evcert.zip', $blueprint['steps'][0]['pluginData']['url'] );
 		foreach ( $blueprint['steps'] as $step ) {
 			$this->assertStringNotContainsString( 'evcert_base_design', (string) wp_json_encode( $step ), 'No mu-plugin changes the Base design: the Meetup template says it.' );
 		}

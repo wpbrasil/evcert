@@ -11,13 +11,13 @@
  * a code; correcting the name later issues a new certificate and marks the
  * old one replaced (docs/decisions/0001).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Compat\CampTix;
+namespace Evcert\Compat\CampTix;
 
-use EventsCertificate\Certificates;
-use EventsCertificate\Settings;
+use Evcert\Certificates;
+use Evcert\Settings;
 use WP_Error;
 
 defined( 'ABSPATH' ) || exit;
@@ -56,7 +56,7 @@ const ROLE_META = '_evcert_role';
  * A box on the ticket's screen: which role the certificate of this ticket is for.
  */
 function add_role_box() {
-	add_meta_box( 'evcert-ticket-role', __( 'Certificate', 'events-certificates' ), __NAMESPACE__ . '\render_role_box', TICKET_TYPE, 'side' );
+	add_meta_box( 'evcert-ticket-role', __( 'Certificate', 'evcert' ), __NAMESPACE__ . '\render_role_box', TICKET_TYPE, 'side' );
 }
 
 /**
@@ -67,11 +67,11 @@ function add_role_box() {
 function render_role_box( $ticket ) {
 	$current = (string) get_post_meta( $ticket->ID, ROLE_META, true );
 	wp_nonce_field( 'evcert_ticket_role_' . $ticket->ID, 'evcert_ticket_role_nonce' );
-	echo '<p><label for="evcert_ticket_role">' . esc_html__( 'Role on the certificate', 'events-certificates' ) . '</label></p><p><select name="evcert_ticket_role" id="evcert_ticket_role">';
-	foreach ( \EventsCertificate\Designs\role_labels() as $role => $label ) {
+	echo '<p><label for="evcert_ticket_role">' . esc_html__( 'Role on the certificate', 'evcert' ) . '</label></p><p><select name="evcert_ticket_role" id="evcert_ticket_role">';
+	foreach ( \Evcert\Designs\role_labels() as $role => $label ) {
 		printf( '<option value="%s"%s>%s</option>', esc_attr( $role ), selected( '' !== $current ? $current : 'attendee', $role, false ), esc_html( $label ) );
 	}
-	echo '</select></p><p class="description">' . esc_html__( 'Whoever has this ticket gets a certificate for this role: a speaker ticket, an organizer ticket, a volunteer ticket.', 'events-certificates' ) . '</p>';
+	echo '</select></p><p class="description">' . esc_html__( 'Whoever has this ticket gets a certificate for this role: a speaker ticket, an organizer ticket, a volunteer ticket.', 'evcert' ) . '</p>';
 }
 
 /**
@@ -85,7 +85,7 @@ function save_role_box( $ticket_id ) {
 		return;
 	}
 	$role = isset( $_POST['evcert_ticket_role'] ) ? sanitize_key( wp_unslash( $_POST['evcert_ticket_role'] ) ) : 'attendee';
-	if ( isset( \EventsCertificate\Designs\role_labels()[ $role ] ) && 'attendee' !== $role ) {
+	if ( isset( \Evcert\Designs\role_labels()[ $role ] ) && 'attendee' !== $role ) {
 		update_post_meta( $ticket_id, ROLE_META, $role );
 	} else {
 		delete_post_meta( $ticket_id, ROLE_META );
@@ -131,17 +131,17 @@ function requested_attendee() {
 function unavailable_reason( $attendee ) {
 	$who = Settings\value( 'self_issue' );
 	if ( 'off' === $who ) {
-		return __( 'Certificates for this event are issued by the organizers.', 'events-certificates' );
+		return __( 'Certificates for this event are issued by the organizers.', 'evcert' );
 	}
 	$blocked = blocked( $attendee );
 	if ( $blocked ) {
 		return $blocked->get_error_message();
 	}
 	if ( 'publish' !== $attendee->post_status ) {
-		return __( 'Your ticket isn’t confirmed yet. The certificate is available once it is.', 'events-certificates' );
+		return __( 'Your ticket isn’t confirmed yet. The certificate is available once it is.', 'evcert' );
 	}
 	if ( 'attended' === $who && ! get_post_meta( $attendee->ID, 'tix_attended', true ) ) {
-		return __( 'Certificates are available to attendees marked as present at the event. If you were there, please ask the organizers.', 'events-certificates' );
+		return __( 'Certificates are available to attendees marked as present at the event. If you were there, please ask the organizers.', 'evcert' );
 	}
 
 	return '';
@@ -172,7 +172,7 @@ function certificate_link( $attendee_id ) {
  * @return array<string, mixed>
  */
 function signer_data() {
-	$signer = \EventsCertificate\Signer\current();
+	$signer = \Evcert\Signer\current();
 
 	return $signer ? array(
 		'signer_name'  => $signer['name'],
@@ -234,7 +234,7 @@ function attendee_role( $attendee ) {
 	$ticket_role = (string) get_post_meta( (int) get_post_meta( $attendee->ID, 'tix_ticket_id', true ), ROLE_META, true );
 	$role        = (string) apply_filters( 'evcert_camptix_role', '' !== $ticket_role ? $ticket_role : 'attendee', $attendee );
 
-	return isset( \EventsCertificate\Designs\role_labels()[ $role ] ) ? $role : 'attendee';
+	return isset( \Evcert\Designs\role_labels()[ $role ] ) ? $role : 'attendee';
 }
 
 /**
@@ -253,19 +253,19 @@ function blocked( $attendee ) {
 	}
 	$latest = Certificates\latest_by_source( SOURCE, $attendee->ID, $role );
 	if ( $latest && 'revoked' === $latest['status'] ) {
-		return new WP_Error( 'evcert_revoked', __( 'Your certificate was revoked, so it is not issued again. Please contact the organizers.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_revoked', __( 'Your certificate was revoked, so it is not issued again. Please contact the organizers.', 'evcert' ) );
 	}
 	$twin = Certificates\find_for_person( (string) get_post_meta( $attendee->ID, 'tix_email', true ), event_name(), SOURCE, $role );
 	if ( $twin ) {
 		return new WP_Error(
 			'evcert_exists',
-			\EventsCertificate\Environment\verification_enabled()
+			\Evcert\Environment\verification_enabled()
 				? sprintf(
 					/* translators: %s: certificate code. */
-					__( 'A certificate for this event is already issued to your e-mail address, with the code %s.', 'events-certificates' ),
+					__( 'A certificate for this event is already issued to your e-mail address, with the code %s.', 'evcert' ),
 					$twin['code']
 				)
-				: __( 'A certificate for this event is already issued to your e-mail address.', 'events-certificates' )
+				: __( 'A certificate for this event is already issued to your e-mail address.', 'evcert' )
 		);
 	}
 
@@ -391,7 +391,7 @@ function issue_for_attendee( $attendee, $name ) {
  */
 function handle_post( $attendee ) {
 	if ( ! isset( $_POST['evcert_certificate_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['evcert_certificate_nonce'] ) ), 'evcert_certificate_' . $attendee->ID ) ) {
-		return __( 'The form expired. Please try again.', 'events-certificates' );
+		return __( 'The form expired. Please try again.', 'evcert' );
 	}
 	$name = isset( $_POST['evcert_name'] ) ? sanitize_text_field( wp_unslash( $_POST['evcert_name'] ) ) : '';
 	$done = issue_for_attendee( $attendee, $name );
@@ -404,7 +404,7 @@ function handle_post( $attendee ) {
 
 	// The full document number goes only in this download, never stored (decision 0014).
 	if ( '' !== $done['full'] ) {
-		$bytes = \EventsCertificate\Render\pdf( $done['certificate'], Certificates\design( $done['certificate'] ), array( 'document' => $done['full'] ) );
+		$bytes = \Evcert\Render\pdf( $done['certificate'], Certificates\design( $done['certificate'] ), array( 'document' => $done['full'] ) );
 		nocache_headers();
 		header( 'Content-Type: application/pdf' );
 		header( 'Content-Disposition: attachment; filename="certificate-' . $done['certificate']['code'] . '.pdf"' );
@@ -431,9 +431,9 @@ function shortcode_contents( $contents, $tix_action ) {
 		if ( $attendee && '' === unavailable_reason( $attendee ) ) {
 			$notice   = sprintf(
 				'<div class="tix-notice">%s <a href="%s">%s</a></div>',
-				esc_html__( 'Your certificate is available.', 'events-certificates' ),
+				esc_html__( 'Your certificate is available.', 'evcert' ),
 				esc_url( certificate_link( $attendee->ID ) ),
-				Certificates\find_by_source( SOURCE, $attendee->ID, attendee_role( $attendee ) ) ? esc_html__( 'View certificate', 'events-certificates' ) : esc_html__( 'Get your certificate', 'events-certificates' )
+				Certificates\find_by_source( SOURCE, $attendee->ID, attendee_role( $attendee ) ) ? esc_html__( 'View certificate', 'evcert' ) : esc_html__( 'Get your certificate', 'evcert' )
 			);
 			$contents = preg_replace( '/(<div id="tix">)/', '$1' . $notice, $contents, 1 );
 		}
@@ -445,7 +445,7 @@ function shortcode_contents( $contents, $tix_action ) {
 
 	$attendee = requested_attendee();
 	if ( ! $attendee ) {
-		return '<div id="tix"><div id="tix-errors"><div class="tix-error">' . esc_html__( 'This link isn’t valid. Use the link from your ticket e-mail.', 'events-certificates' ) . '</div></div></div>';
+		return '<div id="tix"><div id="tix-errors"><div class="tix-error">' . esc_html__( 'This link isn’t valid. Use the link from your ticket e-mail.', 'evcert' ) . '</div></div></div>';
 	}
 
 	$error = '';
@@ -478,12 +478,12 @@ function render_step( $attendee, $error = '' ) {
 		<?php if ( $error ) : ?>
 			<div id="tix-errors"><div class="tix-error"><?php echo esc_html( $error ); ?></div></div>
 		<?php elseif ( 'issued' === $done ) : ?>
-			<div id="tix-notices"><div class="tix-notice"><?php esc_html_e( 'Your certificate was issued.', 'events-certificates' ); ?></div></div>
+			<div id="tix-notices"><div class="tix-notice"><?php esc_html_e( 'Your certificate was issued.', 'evcert' ); ?></div></div>
 		<?php elseif ( 'corrected' === $done ) : ?>
-			<div id="tix-notices"><div class="tix-notice"><?php esc_html_e( 'Your certificate was corrected. The previous code now says it was replaced.', 'events-certificates' ); ?></div></div>
+			<div id="tix-notices"><div class="tix-notice"><?php esc_html_e( 'Your certificate was corrected. The previous code now says it was replaced.', 'evcert' ); ?></div></div>
 		<?php endif; ?>
 
-		<h2><?php esc_html_e( 'Certificate', 'events-certificates' ); ?></h2>
+		<h2><?php esc_html_e( 'Certificate', 'evcert' ); ?></h2>
 
 		<?php if ( $reason && ! $current ) : ?>
 			<div id="tix-infos"><div class="tix-info"><?php echo esc_html( $reason ); ?></div></div>
@@ -491,13 +491,13 @@ function render_step( $attendee, $error = '' ) {
 			<?php if ( $current ) : ?>
 				<table class="tix_tickets_table tix-attendee-form evcert-certificate-summary">
 					<tbody>
-						<tr><th colspan="2"><?php echo esc_html( \EventsCertificate\Render\event_title( $current ) ); ?></th></tr>
-						<tr><td class="tix-left"><?php esc_html_e( 'Name', 'events-certificates' ); ?></td><td class="tix-right"><strong><?php echo esc_html( $current['name'] ); ?></strong></td></tr>
-						<?php if ( \EventsCertificate\Environment\verification_enabled() ) : ?>
-							<tr><td class="tix-left"><?php esc_html_e( 'Code', 'events-certificates' ); ?></td><td class="tix-right"><code><?php echo esc_html( $current['code'] ); ?></code></td></tr>
+						<tr><th colspan="2"><?php echo esc_html( \Evcert\Render\event_title( $current ) ); ?></th></tr>
+						<tr><td class="tix-left"><?php esc_html_e( 'Name', 'evcert' ); ?></td><td class="tix-right"><strong><?php echo esc_html( $current['name'] ); ?></strong></td></tr>
+						<?php if ( \Evcert\Environment\verification_enabled() ) : ?>
+							<tr><td class="tix-left"><?php esc_html_e( 'Code', 'evcert' ); ?></td><td class="tix-right"><code><?php echo esc_html( $current['code'] ); ?></code></td></tr>
 						<?php endif; ?>
-						<tr><td class="tix-left"><?php esc_html_e( 'Issued on', 'events-certificates' ); ?></td><td class="tix-right"><?php echo esc_html( wp_date( get_option( 'date_format' ), strtotime( $current['issued_at'] . ' UTC' ) ) ); ?></td></tr>
-						<tr><td class="tix-left"><?php echo esc_html( \EventsCertificate\Environment\verification_enabled() ? __( 'Address', 'events-certificates' ) : __( 'Certificate', 'events-certificates' ) ); ?></td><td class="tix-right"><a href="<?php echo esc_url( own_certificate_link( $attendee, $current['code'] ) ); ?>"><?php echo esc_html( \EventsCertificate\Environment\verification_enabled() ? Certificates\url( $current['code'] ) : __( 'View the certificate', 'events-certificates' ) ); ?></a></td></tr>
+						<tr><td class="tix-left"><?php esc_html_e( 'Issued on', 'evcert' ); ?></td><td class="tix-right"><?php echo esc_html( wp_date( get_option( 'date_format' ), strtotime( $current['issued_at'] . ' UTC' ) ) ); ?></td></tr>
+						<tr><td class="tix-left"><?php echo esc_html( \Evcert\Environment\verification_enabled() ? __( 'Address', 'evcert' ) : __( 'Certificate', 'evcert' ) ); ?></td><td class="tix-right"><a href="<?php echo esc_url( own_certificate_link( $attendee, $current['code'] ) ); ?>"><?php echo esc_html( \Evcert\Environment\verification_enabled() ? Certificates\url( $current['code'] ) : __( 'View the certificate', 'evcert' ) ); ?></a></td></tr>
 					</tbody>
 				</table>
 			<?php endif; ?>
@@ -508,27 +508,27 @@ function render_step( $attendee, $error = '' ) {
 					<?php wp_nonce_field( 'evcert_certificate_' . $attendee->ID, 'evcert_certificate_nonce' ); ?>
 					<table class="tix_tickets_table tix-attendee-form">
 						<tbody>
-							<tr><th colspan="2"><?php echo esc_html( $current ? __( 'Correct the certificate', 'events-certificates' ) : trim( $data['event_title'] . ( $ticket ? ' — ' . $ticket : '' ) ) ); ?></th></tr>
+							<tr><th colspan="2"><?php echo esc_html( $current ? __( 'Correct the certificate', 'evcert' ) : trim( $data['event_title'] . ( $ticket ? ' — ' . $ticket : '' ) ) ); ?></th></tr>
 							<tr>
 								<td class="tix-required tix-left">
 									<label for="evcert_name">
-										<?php esc_html_e( 'Name on the certificate', 'events-certificates' ); ?>
+										<?php esc_html_e( 'Name on the certificate', 'evcert' ); ?>
 										<span aria-hidden="true" class="tix-required-star">*</span>
 									</label>
 								</td>
 								<td class="tix-right">
 									<input id="evcert_name" name="evcert_name" type="text" required value="<?php echo esc_attr( $name ); ?>" />
-									<p class="tix-description"><?php esc_html_e( 'As it should appear: check accents and capital letters.', 'events-certificates' ); ?></p>
+									<p class="tix-description"><?php esc_html_e( 'As it should appear: check accents and capital letters.', 'evcert' ); ?></p>
 								</td>
 							</tr>
 							<?php if ( ! $current ) : ?>
-								<tr><td class="tix-left"><?php esc_html_e( 'E-mail', 'events-certificates' ); ?></td><td class="tix-right"><?php echo esc_html( $data['email'] ); ?></td></tr>
+								<tr><td class="tix-left"><?php esc_html_e( 'E-mail', 'evcert' ); ?></td><td class="tix-right"><?php echo esc_html( $data['email'] ); ?></td></tr>
 							<?php endif; ?>
 							<?php echo Choices\rows( $attendee, $current ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Choices\rows(). ?>
 						</tbody>
 					</table>
 					<p>
-						<input type="submit" value="<?php echo esc_attr( $current ? ( \EventsCertificate\Environment\verification_enabled() ? __( 'Correct and reissue', 'events-certificates' ) : __( 'Save the correction', 'events-certificates' ) ) : __( 'Issue certificate', 'events-certificates' ) ); ?>" style="float: right; cursor: pointer;" />
+						<input type="submit" value="<?php echo esc_attr( $current ? ( \Evcert\Environment\verification_enabled() ? __( 'Correct and reissue', 'evcert' ) : __( 'Save the correction', 'evcert' ) ) : __( 'Issue certificate', 'evcert' ) ); ?>" style="float: right; cursor: pointer;" />
 						<br class="tix-clear" />
 					</p>
 				</form>
@@ -571,5 +571,5 @@ function edit_info_cell( $html, $attendee ) {
 		return $html . sprintf( '<br /><span class="description evcert-certificate-hint">%s</span>', esc_html( $reason ) );
 	}
 
-	return $html . sprintf( '<br /><a href="%s">%s</a>', esc_url( certificate_link( $attendee->ID ) ), esc_html__( 'Certificate', 'events-certificates' ) );
+	return $html . sprintf( '<br /><a href="%s">%s</a>', esc_url( certificate_link( $attendee->ID ) ), esc_html__( 'Certificate', 'evcert' ) );
 }

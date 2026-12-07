@@ -2,12 +2,12 @@
 /**
  * The manifest of what a person does and which ability does it (docs/parity.json, docs/decisions/0064): it lists only abilities that exist, every ability is in it, and an action with none says why.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Abilities;
+use Evcert\Abilities;
 
 /**
  * Parity tests.
@@ -40,7 +40,7 @@ class ParityTest extends Test_Case {
 		foreach ( $this->actions() as $row ) {
 			foreach ( array_filter( array_merge( array( $row['ability'] ?? null ), $row['also'] ?? array() ) ) as $name ) {
 				// The two imports exist only where their plugin is active.
-				if ( Abilities\exists_in_mode( $name ) && ! in_array( $name, array( 'events-certificates/import-wordcamp-people', 'events-certificates/import-gatherpress-event' ), true ) ) {
+				if ( Abilities\exists_in_mode( $name ) && ! in_array( $name, array( 'evcert/import-wordcamp-people', 'evcert/import-gatherpress-event' ), true ) ) {
 					$this->assertArrayHasKey( $name, wp_get_abilities(), $name . ' (' . $row['action'] . ') is not registered.' );
 				}
 			}
@@ -61,7 +61,7 @@ class ParityTest extends Test_Case {
 			}
 		}
 		foreach ( array_keys( wp_get_abilities() ) as $name ) {
-			if ( 0 === strpos( $name, 'events-certificates/' ) ) {
+			if ( 0 === strpos( $name, 'evcert/' ) ) {
 				$this->assertArrayHasKey( $name, $named, $name . ' is not in docs/parity.json: say which action of the interface it does.' );
 			}
 		}
@@ -86,7 +86,7 @@ class ParityTest extends Test_Case {
 			$this->markTestSkipped( 'No Abilities API.' );
 		}
 		$read = array_keys( Abilities\settings_schema()['properties'] );
-		foreach ( array_keys( \EventsCertificate\Settings\defaults() ) as $key ) {
+		foreach ( array_keys( \Evcert\Settings\defaults() ) as $key ) {
 			$this->assertContains( $key, $read, "The setting $key is not in get-settings." );
 		}
 	}

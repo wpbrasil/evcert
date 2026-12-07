@@ -2,12 +2,12 @@
 /**
  * The Events screens: the list, the event's form, its participants and the form to add them.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\EventsAdmin;
+use Evcert\EventsAdmin;
 
 /**
  * Each screen has one job (docs/decisions/0026): a wide list is not on the same screen as a form.
@@ -125,7 +125,7 @@ class EventsScreensTest extends Test_Case {
 	 * The event's form saves the fields it shows, including the ones it did not have.
 	 */
 	public function test_the_form_fields_are_saved() {
-		$id    = \EventsCertificate\Events\save(
+		$id    = \Evcert\Events\save(
 			array(
 				'title'      => 'Form Fields',
 				'start'      => '2026-05-01 10:00',
@@ -136,7 +136,7 @@ class EventsScreensTest extends Test_Case {
 				'show_hours' => '0',
 			)
 		);
-		$event = \EventsCertificate\Events\get( $id );
+		$event = \Evcert\Events\get( $id );
 
 		$this->assertSame( 'Comunidade Teste', $event['community'] );
 		$this->assertSame( 'Centro, Recife, PE', $event['location'], 'The place is the venue and the city.' );
@@ -181,7 +181,7 @@ class EventsScreensTest extends Test_Case {
 	 */
 	public function test_the_form_is_laid_out_for_the_person() {
 		wp_set_current_user( 1 );
-		$id = \EventsCertificate\Events\save(
+		$id = \Evcert\Events\save(
 			array(
 				'title'      => 'Form Layout',
 				'start'      => '2026-05-01 10:00',
@@ -217,7 +217,7 @@ class EventsScreensTest extends Test_Case {
 		$this->post_form( array( 'evcert_length' => 'custom' ) );
 		$posts = get_posts(
 			array(
-				'post_type'   => \EventsCertificate\Events\POST_TYPE,
+				'post_type'   => \Evcert\Events\POST_TYPE,
 				'post_status' => 'any',
 				'numberposts' => 1,
 				'orderby'     => 'ID',
@@ -225,7 +225,7 @@ class EventsScreensTest extends Test_Case {
 			)
 		);
 		$this->assertNotEmpty( $posts, 'An empty form still makes an event.' );
-		$event = \EventsCertificate\Events\get( $posts[0]->ID );
+		$event = \Evcert\Events\get( $posts[0]->ID );
 		$this->assertSame( '', $event['title'] );
 		$this->assertNotSame( '', $event['start'], 'No start is now.' );
 		$this->assertSame( ( new \DateTimeImmutable( $event['start'], wp_timezone() ) )->modify( '+2 hours' )->format( 'Y-m-d H:i' ), $event['end'], 'No end is two hours after.' );
@@ -240,7 +240,7 @@ class EventsScreensTest extends Test_Case {
 			)
 		);
 		$id = $this->event_id_by_title( 'Odd End Event' );
-		$this->assertSame( '2026-05-01 21:00', \EventsCertificate\Events\get( $id )['end'], 'An end before the start is two hours after it.' );
+		$this->assertSame( '2026-05-01 21:00', \Evcert\Events\get( $id )['end'], 'An end before the start is two hours after it.' );
 		\wp_delete_post( $id, true );
 	}
 
@@ -275,7 +275,7 @@ class EventsScreensTest extends Test_Case {
 	 * The form has no hours fields: what an import or an agent stored stays.
 	 */
 	public function test_the_hours_stay_when_the_form_has_no_hours() {
-		$id = \EventsCertificate\Events\save(
+		$id = \Evcert\Events\save(
 			array(
 				'title' => 'Hours Stay',
 				'start' => '2026-05-01 10:00',
@@ -290,8 +290,8 @@ class EventsScreensTest extends Test_Case {
 			$id
 		);
 
-		$this->assertSame( '8', \EventsCertificate\Events\get( $id )['hours'] );
-		$this->assertSame( '0', \EventsCertificate\Events\get( $id )['show_hours'] );
+		$this->assertSame( '8', \Evcert\Events\get( $id )['hours'] );
+		$this->assertSame( '0', \Evcert\Events\get( $id )['show_hours'] );
 		\wp_delete_post( $id, true );
 	}
 
@@ -308,7 +308,7 @@ class EventsScreensTest extends Test_Case {
 			)
 		);
 		$id = $this->event_id_by_title( 'Length Event' );
-		$this->assertSame( '2026-05-01 22:00', \EventsCertificate\Events\get( $id )['end'], 'Three hours from the start.' );
+		$this->assertSame( '2026-05-01 22:00', \Evcert\Events\get( $id )['end'], 'Three hours from the start.' );
 		\wp_delete_post( $id, true );
 
 		$this->post_form(
@@ -320,7 +320,7 @@ class EventsScreensTest extends Test_Case {
 			)
 		);
 		$id = $this->event_id_by_title( 'Custom End Event' );
-		$this->assertSame( '2026-05-02 01:30', \EventsCertificate\Events\get( $id )['end'], 'Its own end time.' );
+		$this->assertSame( '2026-05-02 01:30', \Evcert\Events\get( $id )['end'], 'Its own end time.' );
 		\wp_delete_post( $id, true );
 	}
 
@@ -333,7 +333,7 @@ class EventsScreensTest extends Test_Case {
 	private function event_id_by_title( $title ) {
 		$posts = get_posts(
 			array(
-				'post_type'   => \EventsCertificate\Events\POST_TYPE,
+				'post_type'   => \Evcert\Events\POST_TYPE,
 				'post_status' => 'any',
 				'title'       => $title,
 				'numberposts' => 1,
@@ -350,8 +350,8 @@ class EventsScreensTest extends Test_Case {
 	 */
 	public function test_the_slugs_are_singular() {
 		$this->assertSame( 'evcert-event', EventsAdmin\SLUG );
-		$this->assertSame( 'evcert-certificate', \EventsCertificate\Admin\SLUG );
-		$this->assertSame( 'evcert-options', \EventsCertificate\Admin\SLUG_SETTINGS );
+		$this->assertSame( 'evcert-certificate', \Evcert\Admin\SLUG );
+		$this->assertSame( 'evcert-options', \Evcert\Admin\SLUG_SETTINGS );
 	}
 
 	/**

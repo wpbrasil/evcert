@@ -39,7 +39,7 @@ if [ "$fresh" = "--fresh" ] && [ -d "$path" ]; then
 fi
 if [ ! -f "$path/wp-config.php" ]; then
 	mkdir -p "$path"
-	studio site create --path "$path" --name "Events Certificates demo: $case_$suffix" --skip-browser </dev/null
+	studio site create --path "$path" --name "Evcert demo: $case_$suffix" --skip-browser </dev/null
 fi
 studio site start --path "$path" --skip-browser >/dev/null 2>&1 || true
 
@@ -48,7 +48,7 @@ studio site start --path "$path" --skip-browser >/dev/null 2>&1 || true
 if [ "$case_" = gatherpress ]; then
 	studio wp --path="$path" plugin install gatherpress --version=0.37.0 --activate
 fi
-studio wp --path="$path" plugin activate events-certificates
+studio wp --path="$path" plugin activate evcert
 # A neutral administrator: the admin bar shows no one's name in a screenshot.
 studio wp --path="$path" user update 1 --display_name="Organizer" --nickname="Organizer" >/dev/null
 out="$(studio wp --path="$path" eval-file "$plugin/bin/demo/seed.php" "$case_" "$lang" | tail -1)"

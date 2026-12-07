@@ -10,16 +10,16 @@ that has only the draw block, and the PHP and JS that read and clean a drawing t
 
 ## Decision
 
-- A template is kept as **block markup**: the root `events-certificates/certificate` (page, colors, palette…), `draw/rect`, `draw/ellipse`,
+- A template is kept as **block markup**: the root `evcert/certificate` (page, colors, palette…), `draw/rect`, `draw/ellipse`,
   `draw/line`, `draw/path`, `draw/text`, `draw/image`, `draw/svg` with a `draw/svg-path` inner block for each path,
-  `events-certificates/certificate-qr` and `-verification`, and `events-certificates/certificate-back` (the declaration sheet) with its own
+  `evcert/certificate-qr` and `-verification`, and `evcert/certificate-back` (the declaration sheet) with its own
   blocks. Every key of an element is an attribute of its block, so what goes in comes out the same; a type this version does not know keeps
   its place as `draw/element`.
 - **The reading and cleaning are the `camaleaun/draw` package's** (https://github.com/camaleaun/draw, `packages/php` for Composer,
   `packages/js` for TypeScript, one repository): `Markup` (block comments, no WordPress needed), `Design` (design ↔ blocks), `Clean` (the
   strict cleaning of ADR 0044, with what WordPress decides given as callbacks), `Paths` (the path data parser, the drawing and its preferred
   size) and `Page` (the page with units, ADR 0004's addendum). This plugin takes it with Composer and `evcert deps` moves it under its own
-  namespace (`EventsCertificate\Vendor\Camaleaun\Draw`, ADR 0032), so two plugins can carry the same library; the editor builds the
+  namespace (`Evcert\Vendor\Camaleaun\Draw`, ADR 0032), so two plugins can carry the same library; the editor builds the
   TypeScript from `vendor/camaleaun/draw/packages/js/src` (an alias in `tsconfig.json`), so there is one source for both languages.
 - **Nothing else changed in what reads a design**: `Designs\get()` gives the same array as before (`Designs\decode()` reads markup or the
   JSON of an earlier version), so `render.php`, the PDF and the snapshots are the same. `Designs\keep_json()` cleans what is saved and writes it

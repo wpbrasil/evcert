@@ -4,12 +4,12 @@
  * a day people can declare they attended, the rule that two chosen talks
  * can't overlap (even in part; back to back is fine), and the hours.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Sessions;
+namespace Evcert\Sessions;
 
-use EventsCertificate\Days;
+use Evcert\Days;
 use WP_Error;
 
 defined( 'ABSPATH' ) || exit;
@@ -111,7 +111,7 @@ function pick( array $day, array $ids ) {
 	);
 	if ( ! $chosen ) {
 		/* translators: %s: day of the event. */
-		return new WP_Error( 'evcert_no_talks', sprintf( __( 'Choose at least one talk you attended on %s.', 'events-certificates' ), Days\name( $day ) ) );
+		return new WP_Error( 'evcert_no_talks', sprintf( __( 'Choose at least one talk you attended on %s.', 'evcert' ), Days\name( $day ) ) );
 	}
 	$count = count( $chosen );
 	for ( $i = 0; $i < $count; $i++ ) {
@@ -120,7 +120,7 @@ function pick( array $day, array $ids ) {
 				return new WP_Error(
 					'evcert_overlap',
 					/* translators: 1, 2: talk titles. */
-					sprintf( __( '“%1$s” and “%2$s” happen at the same time: choose one.', 'events-certificates' ), $chosen[ $i ]['title'], $chosen[ $j ]['title'] )
+					sprintf( __( '“%1$s” and “%2$s” happen at the same time: choose one.', 'evcert' ), $chosen[ $i ]['title'], $chosen[ $j ]['title'] )
 				);
 			}
 		}

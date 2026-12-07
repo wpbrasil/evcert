@@ -1,16 +1,16 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "events-certificates/event-schedule",
+	"name": "evcert/event-schedule",
 	"version": "1.0.0",
 	"title": "Generator: date and place",
-	"category": "events-certificates",
+	"category": "evcert",
 	"icon": "clock",
 	"description": "Date, times, venue and city.",
 	"parent": [
-		"events-certificates/event-fields"
+		"evcert/event-fields"
 	],
-	"textdomain": "events-certificates",
+	"textdomain": "evcert",
 	"attributes": {
 		"venue": {
 			"type": "string",

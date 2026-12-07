@@ -13,7 +13,7 @@ export default function RatioLink( { locked, onToggle }: { locked: boolean; onTo
 			size="small"
 			iconSize={ 24 }
 			icon={ aspectRatio }
-			label={ locked ? __( 'Unlock aspect ratio', 'events-certificates' ) : __( 'Lock aspect ratio', 'events-certificates' ) }
+			label={ locked ? __( 'Unlock aspect ratio', 'evcert' ) : __( 'Lock aspect ratio', 'evcert' ) }
 			showTooltip
 			onClick={ onToggle }
 		/>

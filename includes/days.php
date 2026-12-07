@@ -6,10 +6,10 @@
  * (wc-post-types' sessions, grouped by their local date). Presence is kept per
  * day on each attendee (includes/compat/camptix-days.php).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Days;
+namespace Evcert\Days;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -87,7 +87,7 @@ function name( array $day, $locale = '' ) {
 function short_date( array $day ) {
 	$ts = strtotime( $day['date'] . ' 12:00:00 ' . wp_timezone_string() );
 
-	return \EventsCertificate\Dates\short_date( $ts );
+	return \Evcert\Dates\short_date( $ts );
 }
 
 /**

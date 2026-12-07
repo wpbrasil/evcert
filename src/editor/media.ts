@@ -22,9 +22,9 @@ export function openMediaLibrary( onSelect: ( picked: Picked ) => void, current?
 		return;
 	}
 	const frame = window.wp.media( {
-		title: __( 'Select or upload an image', 'events-certificates' ),
+		title: __( 'Select or upload an image', 'evcert' ),
 		library: { type: [ 'image/png', 'image/jpeg', 'image/gif' ] },
-		button: { text: __( 'Select', 'events-certificates' ) },
+		button: { text: __( 'Select', 'evcert' ) },
 		multiple: false,
 	} );
 	if ( current ) {

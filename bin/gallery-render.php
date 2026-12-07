@@ -2,12 +2,12 @@
 /**
  * Draws a template file as an agent would, through the abilities, and writes the PDFs (used by site/scripts/templates.mjs).
  *
- *   studio wp eval-file wp-content/plugins/events-certificates/bin/gallery-render.php <file.html> <out-a.pdf> <out-b.pdf>
+ *   studio wp eval-file wp-content/plugins/evcert/bin/gallery-render.php <file.html> <out-a.pdf> <out-b.pdf>
  *
  * A: the file imported with `import-template`, then `render-template` (pdf). B: the markup read back with `get-template` and written with `create-template`
  * (the way an agent that reads a template and writes another does), then `render-template`. Both templates are deleted after.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -22,10 +22,10 @@ if ( '' === $out_b || ! is_readable( $file ) ) {
 wp_set_current_user( (int) get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) )[0] );
 
 $run = function ( $name, array $input ) {
-	$ability = wp_get_ability( 'events-certificates/' . $name );
+	$ability = wp_get_ability( 'evcert/' . $name );
 	$meta    = $ability->get_meta()['annotations'];
 	$method  = $meta['readonly'] ? 'GET' : ( $meta['destructive'] && $meta['idempotent'] ? 'DELETE' : 'POST' );
-	$request = new WP_REST_Request( $method, '/wp-abilities/v1/abilities/events-certificates/' . $name . '/run' );
+	$request = new WP_REST_Request( $method, '/wp-abilities/v1/abilities/evcert/' . $name . '/run' );
 	if ( 'POST' === $method ) {
 		$request->set_header( 'content-type', 'application/json' );
 		$request->set_body( wp_json_encode( array( 'input' => $input ) ) );

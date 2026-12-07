@@ -2,15 +2,15 @@
 /**
  * What a certificate says, in the language it is shown in.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Certificates;
-use EventsCertificate\Designs;
-use EventsCertificate\Render;
-use EventsCertificate\Verify;
+use Evcert\Certificates;
+use Evcert\Designs;
+use Evcert\Render;
+use Evcert\Verify;
 
 /**
  * The tests run in English; a certificate issued in pt_BR must come out in Portuguese from it
@@ -25,7 +25,7 @@ class I18nTest extends Test_Case {
 	 */
 	protected function set_up() {
 		parent::set_up();
-		if ( ! file_exists( WP_LANG_DIR . '/plugins/events-certificates-pt_BR.mo' ) || ! in_array( 'pt_BR', Verify\locales(), true ) ) {
+		if ( ! file_exists( WP_LANG_DIR . '/plugins/evcert-pt_BR.mo' ) || ! in_array( 'pt_BR', Verify\locales(), true ) ) {
 			$this->markTestSkipped( 'The pt_BR translation of the plugin is not installed.' );
 		}
 		add_filter( 'evcert_is_public_site', '__return_true' );
@@ -200,8 +200,8 @@ class I18nTest extends Test_Case {
 	public function test_the_default_language_is_the_one_it_was_issued_in() {
 		$this->assertSame( 'pt_BR', Render\certificate_locale( array( 'locale' => 'pt_BR' ) ) );
 		$this->assertSame( 'en_US', Render\certificate_locale( array( 'locale' => 'en_US' ) ) );
-		$this->assertSame( \EventsCertificate\Dates\site_locale(), Render\certificate_locale( array( 'locale' => 'xx_XX' ) ) );
-		$this->assertSame( \EventsCertificate\Dates\site_locale(), Render\certificate_locale( array() ) );
+		$this->assertSame( \Evcert\Dates\site_locale(), Render\certificate_locale( array( 'locale' => 'xx_XX' ) ) );
+		$this->assertSame( \Evcert\Dates\site_locale(), Render\certificate_locale( array() ) );
 	}
 
 	/**

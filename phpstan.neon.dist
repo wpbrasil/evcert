@@ -3,7 +3,7 @@
 parameters:
     level: 5
     paths:
-        - events-certificates.php
+        - evcert.php
         - uninstall.php
         - includes
     excludePaths:
@@ -30,7 +30,7 @@ parameters:
         # A list of strings filtered by strlen: the stub wants a callable of a string and the list is typed loosely.
         - message: '#array_filter expects \(callable\(string\): bool\)\|null, ''strlen'' given#'
         # PHP turns the CampTix attendee's post ID into the string the certificate table keeps (no strict types).
-        - message: '#source_ref of function EventsCertificate\\Certificates\\(find|latest)_by_source expects string, int<0, max> given#'
+        - message: '#source_ref of function Evcert\\Certificates\\(find|latest)_by_source expects string, int<0, max> given#'
         # Event::hours_by_role is always an array after Events\get() (a JSON string only in the stored meta).
         - message: '#Parameter \#2 \$array of function array_map expects array, string given#'
           path: includes/abilities.php

@@ -13,7 +13,7 @@
  *
  * Not shipped (bin/ is export-ignored).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
@@ -32,7 +32,7 @@ class Evcert_Tutorial_Css_Command {
 	 * @param array<string, mixed> $assoc_args Options (none).
 	 */
 	public function __invoke( $args, $assoc_args ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- the WP-CLI signature.
-		$ns      = '\EventsCertificate\TutorialStepImage\\';
+		$ns      = '\Evcert\TutorialStepImage\\';
 		$classes = array();
 		$custom  = array();
 		foreach ( array_keys( call_user_func( $ns . 'steps' ) ) as $step ) {

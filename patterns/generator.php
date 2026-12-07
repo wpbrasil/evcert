@@ -6,11 +6,11 @@
  * tutorial drawings in it, are only built when the pattern is read (the inserter, the pattern's page), not on
  * every request.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-echo \EventsCertificate\QuickGenerator\page_content(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- blocks markup, escaped where it is built.
+echo \Evcert\QuickGenerator\page_content(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- blocks markup, escaped where it is built.

@@ -12,10 +12,10 @@
  * - designs: immutable snapshots of the artwork a certificate was issued
  *   with, stored once per hash and shared by every certificate using it.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Install;
+namespace Evcert\Install;
 
 defined( 'ABSPATH' ) || exit;
 

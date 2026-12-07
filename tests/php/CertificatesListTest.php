@@ -2,12 +2,12 @@
 /**
  * The Certificates list: it looks like the posts list.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Admin;
+use Evcert\Admin;
 
 /**
  * Filters in selects, the role as a link, the state beside the name, the date like a post's.

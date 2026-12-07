@@ -4,7 +4,7 @@
  *
  * Copies the runtime packages of composer.lock (dompdf, php-qrcode and what they
  * need) into includes/third-party/ and renames their namespaces to
- * EventsCertificate\Vendor\…, so two plugins with different versions of the same
+ * Evcert\Vendor\…, so two plugins with different versions of the same
  * library don't break each other. Pure functions, no WP-CLI and no WordPress, so
  * they are tested (tests/php/DepsTest.php); bin/deps.php is the command that runs them.
  *
@@ -16,7 +16,7 @@
  *
  * Not shipped (bin/ is export-ignored).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
 // phpcs:disable WordPress.WP.AlternativeFunctions, WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a dev tool run from the command line.
@@ -24,7 +24,7 @@
 /**
  * The namespace the libraries move under.
  */
-const EVCERT_DEPS_PREFIX = 'EventsCertificate\\Vendor';
+const EVCERT_DEPS_PREFIX = 'Evcert\\Vendor';
 
 /**
  * The file's tokens, with the pieces of a name merged into one: array( kind, text ).
@@ -274,7 +274,7 @@ function evcert_deps_autoload_source( array $classmap, array $files ): string {
 		. " * Autoloader of the third-party libraries, made by `evcert deps` (bin/deps.php): do not edit.\n"
 		. " * Their namespaces are renamed under " . EVCERT_DEPS_PREFIX . " (docs/decisions/0032).\n"
 		. " *\n"
-		. " * @package EventsCertificate\n"
+		. " * @package Evcert\n"
 		. " */\n\n"
 		. "defined( 'ABSPATH' ) || exit;\n\n"
 		. "spl_autoload_register(\n"
@@ -300,10 +300,10 @@ function evcert_deps_autoload_source( array $classmap, array $files ): string {
  * @return string
  */
 function evcert_deps_readme( string $name, string $version, array $patches ): string {
-	$text = "# $name $version, changed for Events Certificates\n\n"
+	$text = "# $name $version, changed for Evcert\n\n"
 		. "This copy of $name is the one Composer installs, with its namespaces renamed under " . EVCERT_DEPS_PREFIX . " and the changes\n"
 		. "below, so that it passes Plugin Check inside a WordPress plugin. The patches are in the plugin's repository, patches/composer\n"
-		. "(https://github.com/wpbrasil/events-certificates), and docs/decisions/0107 says why each kind of change was made.\n";
+		. "(https://github.com/wpbrasil/evcert), and docs/decisions/0107 says why each kind of change was made.\n";
 	foreach ( $patches as $description => $file ) {
 		preg_match_all( '#^\+\+\+ b/(\S+)#m', (string) file_get_contents( $file ), $found );
 		$text .= "\n## " . $description . "\n\n" . basename( $file ) . ", files changed:\n\n";

@@ -1,7 +1,7 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "events-certificates/verify",
+	"name": "evcert/verify",
 	"title": "Check a certificate",
 	"category": "widgets",
 	"icon": "awards",
@@ -11,7 +11,7 @@
 		"code",
 		"verify"
 	],
-	"textdomain": "events-certificates",
+	"textdomain": "evcert",
 	"attributes": {
 		"title": {
 			"type": "string",

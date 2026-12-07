@@ -2,12 +2,12 @@
 /**
  * The renderer mirrors the editor's model.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Render;
+use Evcert\Render;
 
 /**
  * Lengths, anchors, corner shapes and fields.
@@ -139,7 +139,7 @@ class RenderTest extends Test_Case {
 				)
 			),
 		);
-		$current = \EventsCertificate\Signer\current();
+		$current = \Evcert\Signer\current();
 		$values  = Render\values( $cert );
 		$this->assertSame( $current ? $current['name'] : 'Recorded Signer', $values['signer_name'] );
 		if ( ! $current ) {
@@ -539,7 +539,7 @@ class RenderTest extends Test_Case {
 	 * A margin may be kept in any unit: the page reads it as points.
 	 */
 	public function test_a_margin_may_be_in_any_unit() {
-		$design = \EventsCertificate\Vendor\Camaleaun\Draw\Page::in_points(
+		$design = \Evcert\Vendor\Camaleaun\Draw\Page::in_points(
 			array(
 				'page' => array(
 					'width'  => '297mm',
@@ -749,10 +749,10 @@ class RenderTest extends Test_Case {
 				),
 			),
 		);
-		$markup = \EventsCertificate\Designs\content( $design );
-		$this->assertStringContainsString( '<!-- wp:events-certificates/certificate-group ', $markup );
+		$markup = \Evcert\Designs\content( $design );
+		$this->assertStringContainsString( '<!-- wp:evcert/certificate-group ', $markup );
 		$this->assertStringNotContainsString( '"children"', $markup );
-		$back = \EventsCertificate\Designs\decode( $markup );
+		$back = \Evcert\Designs\decode( $markup );
 		$box  = $back['elements'][0];
 		$this->assertSame( 'group', $box['type'] );
 		$this->assertSame( 'row', $box['arrange'] );
@@ -1373,7 +1373,7 @@ class RenderTest extends Test_Case {
 				),
 			),
 		);
-		$back   = \EventsCertificate\Designs\decode( \EventsCertificate\Designs\content( $design ) );
+		$back   = \Evcert\Designs\decode( \Evcert\Designs\content( $design ) );
 		$this->assertSame( 'inset', $back['elements'][0]['layout']['h']['mode'] );
 		$this->assertSame( 'calc(100% - 32px)', $back['elements'][0]['layout']['h']['size'] );
 	}

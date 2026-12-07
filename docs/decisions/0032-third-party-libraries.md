@@ -15,7 +15,7 @@ JavaScript libraries of the generator were committed in `assets/vendor/`, one of
   `.gitignore`. Nothing in the plugin is called `vendor` or `vendor-prefixed`; Composer's own `vendor/` stays what
   it is, the development packages and the libraries' sources, never shipped.
 - **PHP: `evcert deps`** (`bin/deps.php`, the work in `bin/deps-lib.php`, tested by `DepsTest`) copies the runtime
-  packages of `composer.lock` and renames them under `EventsCertificate\Vendor\…`, the same names as before, so the
+  packages of `composer.lock` and renames them under `Evcert\Vendor\…`, the same names as before, so the
   plugin's code did not change. It reads the files' tokens, not their text: the namespace, the imports, fully
   qualified names and class names written as strings (`"Dompdf\\Adapter\\GD"`) are rewritten; relative and bare
   names follow their namespace. It writes a small autoloader (a map from class to file, and the files that must

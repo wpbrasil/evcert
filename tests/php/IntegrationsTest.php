@@ -2,14 +2,14 @@
 /**
  * What each combination of the integrations (CampTix, GatherPress) switches on.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Environment;
-use EventsCertificate\QuickGenerator;
+use Evcert\Admin;
+use Evcert\Environment;
+use Evcert\QuickGenerator;
 
 /**
  * Run by composer test:all in the four scenarios: no integration, only CampTix,
@@ -96,10 +96,10 @@ class IntegrationsTest extends Test_Case {
 	 * What each integration adds stays when the other is active too: the ticket page step (CampTix) and the import (GatherPress).
 	 */
 	public function test_integration_features_stay_with_both() {
-		$this->assertSame( Environment\has_camptix(), (bool) has_filter( 'camptix_shortcode_contents', 'EventsCertificate\Compat\CampTix\shortcode_contents' ) );
-		$this->assertSame( Environment\has_camptix(), (bool) has_filter( 'camptix_edit_info_cell_content', 'EventsCertificate\Compat\CampTix\edit_info_cell' ) );
-		$this->assertSame( Environment\has_gatherpress(), (bool) has_action( 'admin_post_evcert_gatherpress_open', 'EventsCertificate\Compat\GatherPress\handle_open' ) );
-		$this->assertSame( Environment\has_gatherpress(), (bool) has_action( 'admin_post_evcert_gatherpress_sync', 'EventsCertificate\Compat\GatherPress\handle_sync' ) );
+		$this->assertSame( Environment\has_camptix(), (bool) has_filter( 'camptix_shortcode_contents', 'Evcert\Compat\CampTix\shortcode_contents' ) );
+		$this->assertSame( Environment\has_camptix(), (bool) has_filter( 'camptix_edit_info_cell_content', 'Evcert\Compat\CampTix\edit_info_cell' ) );
+		$this->assertSame( Environment\has_gatherpress(), (bool) has_action( 'admin_post_evcert_gatherpress_open', 'Evcert\Compat\GatherPress\handle_open' ) );
+		$this->assertSame( Environment\has_gatherpress(), (bool) has_action( 'admin_post_evcert_gatherpress_sync', 'Evcert\Compat\GatherPress\handle_sync' ) );
 	}
 
 	/**
@@ -110,7 +110,7 @@ class IntegrationsTest extends Test_Case {
 			$this->markTestSkipped( 'The Abilities API is not available.' );
 		}
 		// Asking for an ability that is not registered is a notice: ask whether it is.
-		$this->assertSame( Environment\has_gatherpress(), function_exists( 'wp_has_ability' ) ? wp_has_ability( 'events-certificates/import-gatherpress-event' ) : null !== wp_get_ability( 'events-certificates/import-gatherpress-event' ) );
+		$this->assertSame( Environment\has_gatherpress(), function_exists( 'wp_has_ability' ) ? wp_has_ability( 'evcert/import-gatherpress-event' ) : null !== wp_get_ability( 'evcert/import-gatherpress-event' ) );
 	}
 
 	/**
@@ -121,7 +121,7 @@ class IntegrationsTest extends Test_Case {
 			$this->markTestSkipped( 'The Abilities API is not available.' );
 		}
 		wp_set_current_user( 1 );
-		$overview = wp_get_ability( 'events-certificates/get-overview' )->execute( array() );
+		$overview = wp_get_ability( 'evcert/get-overview' )->execute( array() );
 		wp_set_current_user( 0 );
 
 		$this->assertIsArray( $overview );
@@ -141,12 +141,12 @@ class IntegrationsTest extends Test_Case {
 		$this->assertSame( 'camptix' !== $mode, Environment\participants_screens() );
 
 		// Only the link to the templates is at the top of the Certificates screen.
-		$this->assertFalse( has_action( 'evcert_certificates_title_actions', 'EventsCertificate\Compat\CampTix\render_settings_link' ) );
-		$this->assertFalse( has_action( 'evcert_certificates_title_actions', 'EventsCertificate\Compat\GatherPress\render_settings_link' ) );
-		$this->assertFalse( has_action( 'evcert_certificates_title_actions', 'EventsCertificate\EventsAdmin\render_button' ) );
-		$this->assertFalse( has_action( 'evcert_certificates_title_actions', 'EventsCertificate\Generator\render_button' ) );
-		$this->assertFalse( has_action( 'evcert_certificates_title_actions', 'EventsCertificate\QuickGenerator\render_button' ) );
-		$this->assertNotFalse( has_action( 'evcert_certificates_title_actions', 'EventsCertificate\Templates\render_button' ) );
+		$this->assertFalse( has_action( 'evcert_certificates_title_actions', 'Evcert\Compat\CampTix\render_settings_link' ) );
+		$this->assertFalse( has_action( 'evcert_certificates_title_actions', 'Evcert\Compat\GatherPress\render_settings_link' ) );
+		$this->assertFalse( has_action( 'evcert_certificates_title_actions', 'Evcert\EventsAdmin\render_button' ) );
+		$this->assertFalse( has_action( 'evcert_certificates_title_actions', 'Evcert\Generator\render_button' ) );
+		$this->assertFalse( has_action( 'evcert_certificates_title_actions', 'Evcert\QuickGenerator\render_button' ) );
+		$this->assertNotFalse( has_action( 'evcert_certificates_title_actions', 'Evcert\Templates\render_button' ) );
 	}
 
 	/**
@@ -158,7 +158,7 @@ class IntegrationsTest extends Test_Case {
 		}
 		// Asking for an ability that is not registered is a notice: ask whether it is.
 		$has = static function ( $name ) {
-			return function_exists( 'wp_has_ability' ) ? wp_has_ability( 'events-certificates/' . $name ) : null !== wp_get_ability( 'events-certificates/' . $name );
+			return function_exists( 'wp_has_ability' ) ? wp_has_ability( 'evcert/' . $name ) : null !== wp_get_ability( 'evcert/' . $name );
 		};
 
 		$this->assertTrue( $has( 'get-certificates' ) );

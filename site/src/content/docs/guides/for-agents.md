@@ -3,13 +3,13 @@ title: "Working with AI agents"
 description: "Let an AI agent read, create and check certificate templates and issue certificates, through the WordPress Abilities API and MCP."
 ---
 
-Everything an agent needs to **work with templates** is an **ability** of the plugin, so an assistant can read a template, create one from a design, check it, and see the result. The abilities are in the `events-certificates/` namespace and need the management capability; the full list is in [Abilities](../../reference/abilities/).
+Everything an agent needs to **work with templates** is an **ability** of the plugin, so an assistant can read a template, create one from a design, check it, and see the result. The abilities are in the `evcert/` namespace and need the management capability; the full list is in [Abilities](../../reference/abilities/).
 
 To use them from an assistant (Claude, ChatGPT, Cursor…), expose them with the WordPress [MCP Adapter](https://github.com/WordPress/mcp-adapter): every ability of the plugin is marked public to MCP. The assistant works as someone who manages the plugin.
 
 ## The loop to make a template
 
-A template is **block markup**, the way WordPress keeps a page: HTML comments (`<!-- wp:events-certificates/certificate-text {…} /-->`) with the attributes of each block. It is what the plugin saves and what **Export** writes, and it is the only form the abilities read and write.
+A template is **block markup**, the way WordPress keeps a page: HTML comments (`<!-- wp:evcert/certificate-text {…} /-->`) with the attributes of each block. It is what the plugin saves and what **Export** writes, and it is the only form the abilities read and write.
 
 1. **`get-design-schema`**: how a design is written (the root block, the block of each element, the rules and an example that is a design itself), the field keys a text may use (`[[name]]`, `[[event]]`…), the fonts, the roles, the site's languages and the limits.
 2. **`create-template`**, or **`import-template`**: makes a template, from Basic, from a blank one, as a copy, or from the markup the agent brings. The markup is **cleaned** as the editor's save does: what is not allowed (a block that is not ours, an attribute a block does not have, a picture outside the uploads, a path that is not filled) is dropped, and the answer says what and where.

@@ -3,17 +3,17 @@
  * Abilities for what the screens manage beyond the everyday flow (docs/decisions/0064): an event in the Trash, a participant's data, a certificate's Trash and corrections, and the tools of Settings.
  * Same helpers as the others (meta(), can_manage(), register_for_mode(), rest_error()).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Abilities;
+namespace Evcert\Abilities;
 
-use EventsCertificate\Bundle;
-use EventsCertificate\Certificates;
-use EventsCertificate\Events;
-use EventsCertificate\People;
-use EventsCertificate\Restrictions;
-use EventsCertificate\Tools;
+use Evcert\Bundle;
+use Evcert\Certificates;
+use Evcert\Events;
+use Evcert\People;
+use Evcert\Restrictions;
+use Evcert\Tools;
 use WP_Error;
 
 defined( 'ABSPATH' ) || exit;
@@ -26,11 +26,11 @@ defined( 'ABSPATH' ) || exit;
  */
 function event_in_any_state( array $input ) {
 	if ( empty( $input['event_id'] ) ) {
-		return rest_error( new WP_Error( 'evcert_missing_event_id', __( 'Give the "event_id": see events-certificates/get-events.', 'events-certificates' ) ) );
+		return rest_error( new WP_Error( 'evcert_missing_event_id', __( 'Give the "event_id": see evcert/get-events.', 'evcert' ) ) );
 	}
 	$event = Events\get( absint( $input['event_id'] ), true );
 
-	return $event ? $event : rest_error( new WP_Error( 'evcert_invalid_event_id', __( 'There is no such event: see events-certificates/get-events.', 'events-certificates' ) ) );
+	return $event ? $event : rest_error( new WP_Error( 'evcert_invalid_event_id', __( 'There is no such event: see evcert/get-events.', 'evcert' ) ) );
 }
 
 /**
@@ -60,7 +60,7 @@ function trash_event( $input ) {
 		return $event;
 	}
 	if ( ! Events\trash( (int) $event['id'] ) ) {
-		return new WP_Error( 'evcert_not_trashed', __( 'That event is already in the Trash.', 'events-certificates' ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_not_trashed', __( 'That event is already in the Trash.', 'evcert' ), array( 'status' => 400 ) );
 	}
 
 	return event_state( $event['id'], 'trashed' );
@@ -78,7 +78,7 @@ function restore_event( $input ) {
 		return $event;
 	}
 	if ( ! Events\untrash( (int) $event['id'] ) ) {
-		return new WP_Error( 'evcert_not_in_trash', __( 'That event is not in the Trash.', 'events-certificates' ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_not_in_trash', __( 'That event is not in the Trash.', 'evcert' ), array( 'status' => 400 ) );
 	}
 
 	return event_state( $event['id'], 'restored' );
@@ -97,10 +97,10 @@ function delete_event( $input ) {
 		return $event;
 	}
 	if ( 'trash' !== get_post_status( (int) $event['id'] ) ) {
-		return new WP_Error( 'evcert_not_in_trash', __( 'Only an event in the Trash is deleted: events-certificates/trash-event first.', 'events-certificates' ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_not_in_trash', __( 'Only an event in the Trash is deleted: evcert/trash-event first.', 'evcert' ), array( 'status' => 400 ) );
 	}
 	if ( empty( $input['confirm'] ) ) {
-		return new WP_Error( 'evcert_confirm_required', sprintf( /* translators: %s: the event's name. */ __( 'This deletes the event "%s" for good; it cannot be undone. Its certificates stay valid. Send "confirm": true to do it.', 'events-certificates' ), (string) $event['title'] ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_confirm_required', sprintf( /* translators: %s: the event's name. */ __( 'This deletes the event "%s" for good; it cannot be undone. Its certificates stay valid. Send "confirm": true to do it.', 'evcert' ), (string) $event['title'] ), array( 'status' => 400 ) );
 	}
 	Events\delete( (int) $event['id'] );
 
@@ -125,12 +125,12 @@ function update_participant( $input ) {
 	}
 	$person = People\get( (int) ( $input['participant_id'] ?? 0 ) );
 	if ( ! $person || (int) $person['event_id'] !== (int) $event['id'] ) {
-		return rest_error( new WP_Error( 'evcert_invalid_participant_id', __( 'That participant is not in this event: see events-certificates/get-participants.', 'events-certificates' ) ) );
+		return rest_error( new WP_Error( 'evcert_invalid_participant_id', __( 'That participant is not in this event: see evcert/get-participants.', 'evcert' ) ) );
 	}
 	$name  = array_key_exists( 'name', $input ) ? (string) $input['name'] : (string) $person['name'];
 	$email = array_key_exists( 'email', $input ) ? (string) $input['email'] : (string) $person['email'];
 	if ( ! People\update_person( (int) $person['id'], $name, $email ) ) {
-		return new WP_Error( 'evcert_missing_name', __( 'A participant needs a name.', 'events-certificates' ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_missing_name', __( 'A participant needs a name.', 'evcert' ), array( 'status' => 400 ) );
 	}
 
 	return participant_out( People\get( (int) $person['id'] ) );
@@ -160,11 +160,11 @@ function restore_participants( $input ) {
  */
 function certificate_in_any_state( array $input ) {
 	if ( '' === trim( (string) ( $input['code'] ?? '' ) ) ) {
-		return rest_error( new WP_Error( 'evcert_missing_code', __( 'Give the certificate "code".', 'events-certificates' ) ) );
+		return rest_error( new WP_Error( 'evcert_missing_code', __( 'Give the certificate "code".', 'evcert' ) ) );
 	}
 	$cert = Certificates\get_by_code( (string) $input['code'], true );
 
-	return $cert ? $cert : rest_error( new WP_Error( 'evcert_invalid_code', __( 'There is no certificate with that code: see events-certificates/get-certificates.', 'events-certificates' ) ) );
+	return $cert ? $cert : rest_error( new WP_Error( 'evcert_invalid_code', __( 'There is no certificate with that code: see evcert/get-certificates.', 'evcert' ) ) );
 }
 
 /**
@@ -181,7 +181,7 @@ function correct_certificate( $input ) {
 	}
 	$changes = array_intersect_key( $input, array_flip( array( 'name', 'email', 'hours' ) ) );
 	if ( ! $changes ) {
-		return new WP_Error( 'evcert_missing_changes', __( 'Say what to change: "name", "email" and/or "hours".', 'events-certificates' ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_missing_changes', __( 'Say what to change: "name", "email" and/or "hours".', 'evcert' ), array( 'status' => 400 ) );
 	}
 	$new = Certificates\reissue( $cert, $changes );
 	if ( is_wp_error( $new ) ) {
@@ -203,7 +203,7 @@ function trash_certificate( $input ) {
 		return $cert;
 	}
 	if ( ! Certificates\trash( (int) $cert['id'] ) ) {
-		return new WP_Error( 'evcert_not_trashed', __( 'That certificate cannot go to the Trash (it is there already, or it is a draft).', 'events-certificates' ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_not_trashed', __( 'That certificate cannot go to the Trash (it is there already, or it is a draft).', 'evcert' ), array( 'status' => 400 ) );
 	}
 
 	return certificate_out( Certificates\get( (int) $cert['id'] ) );
@@ -241,10 +241,10 @@ function delete_certificate( $input ) {
 		return $cert;
 	}
 	if ( 'trash' !== $cert['status'] ) {
-		return new WP_Error( 'evcert_not_in_trash', __( 'Only a certificate in the Trash is deleted: events-certificates/trash-certificate first.', 'events-certificates' ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_not_in_trash', __( 'Only a certificate in the Trash is deleted: evcert/trash-certificate first.', 'evcert' ), array( 'status' => 400 ) );
 	}
 	if ( empty( $input['confirm'] ) ) {
-		return new WP_Error( 'evcert_confirm_required', __( 'This deletes the certificate for good: its code will not exist any more and it cannot be undone. Send "confirm": true to do it.', 'events-certificates' ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_confirm_required', __( 'This deletes the certificate for good: its code will not exist any more and it cannot be undone. Send "confirm": true to do it.', 'evcert' ), array( 'status' => 400 ) );
 	}
 	Certificates\delete_permanently( (int) $cert['id'] );
 
@@ -264,11 +264,11 @@ function run_tool( $input ) {
 	$input = (array) $input;
 	$tool  = (string) ( $input['tool'] ?? '' );
 	if ( ! isset( Tools\actions()[ $tool ] ) ) {
-		return new WP_Error( 'evcert_invalid_tool', sprintf( /* translators: %s: the tools there are. */ __( 'That tool does not exist. Choose one of: %s.', 'events-certificates' ), implode( ', ', array_keys( Tools\actions() ) ) ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_invalid_tool', sprintf( /* translators: %s: the tools there are. */ __( 'That tool does not exist. Choose one of: %s.', 'evcert' ), implode( ', ', array_keys( Tools\actions() ) ) ), array( 'status' => 400 ) );
 	}
 	// What moves a page to the Trash, or makes a page again, asks first.
 	if ( ( 'quick-page' === $tool || ! empty( $input['trash_existing'] ) ) && empty( $input['confirm'] ) ) {
-		return new WP_Error( 'evcert_confirm_required', __( 'This moves the current page to the Trash and makes a new one. Send "confirm": true to do it.', 'events-certificates' ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_confirm_required', __( 'This moves the current page to the Trash and makes a new one. Send "confirm": true to do it.', 'evcert' ), array( 'status' => 400 ) );
 	}
 
 	return Tools\run(
@@ -293,12 +293,12 @@ function export_data( $input ) {
 	}
 	$asked = Bundle\sections( (array) ( $input['sections'] ?? array() ) );
 	if ( ! $asked ) {
-		return new WP_Error( 'evcert_missing_sections', sprintf( /* translators: %s: the sections there are. */ __( 'Say what to export: "sections", some of %s.', 'events-certificates' ), implode( ', ', Bundle\SECTIONS ) ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_missing_sections', sprintf( /* translators: %s: the sections there are. */ __( 'Say what to export: "sections", some of %s.', 'evcert' ), implode( ', ', Bundle\SECTIONS ) ), array( 'status' => 400 ) );
 	}
 	$event_id = absint( $input['event_id'] ?? 0 );
 
 	return array(
-		'filename' => 'events-certificates-' . gmdate( 'Y-m-d' ) . '.json',
+		'filename' => 'evcert-' . gmdate( 'Y-m-d' ) . '.json',
 		'bundle'   => Bundle\for_file( Bundle\export( $asked, $event_id ) ),
 	);
 }
@@ -317,16 +317,16 @@ function import_data( $input ) {
 	$asked    = Bundle\sections( (array) ( $input['sections'] ?? array() ) );
 	$existing = 'update' === ( $input['existing'] ?? 'skip' ) ? 'update' : 'skip';
 	if ( ! $asked ) {
-		return new WP_Error( 'evcert_missing_sections', sprintf( /* translators: %s: the sections there are. */ __( 'Say what to import: "sections", some of %s.', 'events-certificates' ), implode( ', ', Bundle\SECTIONS ) ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_missing_sections', sprintf( /* translators: %s: the sections there are. */ __( 'Say what to import: "sections", some of %s.', 'evcert' ), implode( ', ', Bundle\SECTIONS ) ), array( 'status' => 400 ) );
 	}
 	if ( ( 'update' === $existing || in_array( 'settings', $asked, true ) ) && empty( $input['confirm'] ) ) {
-		return new WP_Error( 'evcert_confirm_required', __( 'This rewrites what the site already has (data of the same name, or the settings). Send "confirm": true to do it.', 'events-certificates' ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_confirm_required', __( 'This rewrites what the site already has (data of the same name, or the settings). Send "confirm": true to do it.', 'evcert' ), array( 'status' => 400 ) );
 	}
 	// The file is read as the Import screen reads it: size, depth and schema are checked there.
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	$path = wp_tempnam( 'evcert-import.json' );
 	if ( ! $path ) {
-		return new WP_Error( 'evcert_bundle_size', __( 'That file is too big or cannot be read.', 'events-certificates' ), array( 'status' => 500 ) );
+		return new WP_Error( 'evcert_bundle_size', __( 'That file is too big or cannot be read.', 'evcert' ), array( 'status' => 500 ) );
 	}
 	file_put_contents( $path, (string) wp_json_encode( (array) ( $input['bundle'] ?? array() ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- a temporary file the importer reads.
 	$bundle = Bundle\read( $path );
@@ -345,16 +345,16 @@ function register_management() {
 	$event_id  = array(
 		'type'        => 'integer',
 		'minimum'     => 1,
-		'description' => __( 'The event\'s ID (events-certificates/get-events).', 'events-certificates' ),
+		'description' => __( 'The event\'s ID (evcert/get-events).', 'evcert' ),
 	);
 	$code      = array(
 		'type'        => 'string',
 		'pattern'     => CODE_PATTERN,
-		'description' => __( 'The certificate code, XXXX-XXXX-XXXX-XXXX.', 'events-certificates' ),
+		'description' => __( 'The certificate code, XXXX-XXXX-XXXX-XXXX.', 'evcert' ),
 	);
 	$confirm   = array(
 		'type'        => 'boolean',
-		'description' => __( 'true to confirm.', 'events-certificates' ),
+		'description' => __( 'true to confirm.', 'evcert' ),
 	);
 	$event_out = array(
 		'type'       => 'object',
@@ -374,7 +374,7 @@ function register_management() {
 	};
 	$add       = static function ( $name, $label, $description, $input, $callback, $annotations, $output ) {
 		register_for_mode(
-			'events-certificates/' . $name,
+			'evcert/' . $name,
 			array(
 				'label'               => $label,
 				'description'         => $description,
@@ -388,12 +388,12 @@ function register_management() {
 		);
 	};
 
-	$add( 'trash-event', __( 'Trash an event', 'events-certificates' ), __( 'Moves an event to the Trash; its participants and certificates stay and come back with it (events-certificates/restore-event).', 'events-certificates' ), $object( array( 'event_id' => $event_id ), array( 'event_id' ) ), 'trash_event', array( false, false, true ), $event_out );
-	$add( 'restore-event', __( 'Restore an event', 'events-certificates' ), __( 'Takes an event out of the Trash, published again as it was.', 'events-certificates' ), $object( array( 'event_id' => $event_id ), array( 'event_id' ) ), 'restore_event', array( false, false, true ), $event_out );
+	$add( 'trash-event', __( 'Trash an event', 'evcert' ), __( 'Moves an event to the Trash; its participants and certificates stay and come back with it (evcert/restore-event).', 'evcert' ), $object( array( 'event_id' => $event_id ), array( 'event_id' ) ), 'trash_event', array( false, false, true ), $event_out );
+	$add( 'restore-event', __( 'Restore an event', 'evcert' ), __( 'Takes an event out of the Trash, published again as it was.', 'evcert' ), $object( array( 'event_id' => $event_id ), array( 'event_id' ) ), 'restore_event', array( false, false, true ), $event_out );
 	$add(
 		'delete-event',
-		__( 'Delete an event for good', 'events-certificates' ),
-		__( 'Deletes an event that is in the Trash, for good: it cannot be undone. Send "confirm": true. Its participants and the certificates already issued are not touched: a certificate stays valid for who has it.', 'events-certificates' ),
+		__( 'Delete an event for good', 'evcert' ),
+		__( 'Deletes an event that is in the Trash, for good: it cannot be undone. Send "confirm": true. Its participants and the certificates already issued are not touched: a certificate stays valid for who has it.', 'evcert' ),
 		$object(
 			array(
 				'event_id' => $event_id,
@@ -407,15 +407,15 @@ function register_management() {
 	);
 	$add(
 		'update-participant',
-		__( 'Update a participant', 'events-certificates' ),
-		__( 'Changes the name and/or e-mail of a participant of an event (certificates already issued keep what they say: correct one with events-certificates/correct-certificate).', 'events-certificates' ),
+		__( 'Update a participant', 'evcert' ),
+		__( 'Changes the name and/or e-mail of a participant of an event (certificates already issued keep what they say: correct one with evcert/correct-certificate).', 'evcert' ),
 		$object(
 			array(
 				'event_id'       => $event_id,
 				'participant_id' => array(
 					'type'        => 'integer',
 					'minimum'     => 1,
-					'description' => __( 'The participant\'s ID (events-certificates/get-participants).', 'events-certificates' ),
+					'description' => __( 'The participant\'s ID (evcert/get-participants).', 'evcert' ),
 				),
 				'name'           => array( 'type' => 'string' ),
 				'email'          => array( 'type' => 'string' ),
@@ -428,8 +428,8 @@ function register_management() {
 	);
 	$add(
 		'restore-participants',
-		__( 'Restore participants', 'events-certificates' ),
-		__( 'Takes participants out of the event\'s Trash (events-certificates/remove-participants puts them there).', 'events-certificates' ),
+		__( 'Restore participants', 'evcert' ),
+		__( 'Takes participants out of the event\'s Trash (evcert/remove-participants puts them there).', 'evcert' ),
 		$object(
 			array(
 				'event_id'        => $event_id,
@@ -452,8 +452,8 @@ function register_management() {
 	);
 	$add(
 		'correct-certificate',
-		__( 'Correct a certificate', 'events-certificates' ),
-		__( 'Corrects a valid certificate: with verification on, a new one replaces it (a new code, the old one says it was replaced); with it off, the same one is changed where it is. Say the "name", "email" and/or "hours" to change.', 'events-certificates' ),
+		__( 'Correct a certificate', 'evcert' ),
+		__( 'Corrects a valid certificate: with verification on, a new one replaces it (a new code, the old one says it was replaced); with it off, the same one is changed where it is. Say the "name", "email" and/or "hours" to change.', 'evcert' ),
 		$object(
 			array(
 				'code'  => $code,
@@ -467,12 +467,12 @@ function register_management() {
 		array( false, false, false ),
 		certificate_schema()
 	);
-	$add( 'trash-certificate', __( 'Trash a certificate', 'events-certificates' ), __( 'Moves a certificate to the Trash: its code stops answering, as if there were none, and it can come back (events-certificates/restore-certificate).', 'events-certificates' ), $object( array( 'code' => $code ), array( 'code' ) ), 'trash_certificate', array( false, false, true ), certificate_schema() );
-	$add( 'restore-certificate', __( 'Restore a certificate', 'events-certificates' ), __( 'Takes a certificate out of the Trash, back to the status it had. A valid one does not come back when a newer valid one was issued to the same person in the same role meanwhile.', 'events-certificates' ), $object( array( 'code' => $code ), array( 'code' ) ), 'restore_certificate', array( false, false, true ), certificate_schema() );
+	$add( 'trash-certificate', __( 'Trash a certificate', 'evcert' ), __( 'Moves a certificate to the Trash: its code stops answering, as if there were none, and it can come back (evcert/restore-certificate).', 'evcert' ), $object( array( 'code' => $code ), array( 'code' ) ), 'trash_certificate', array( false, false, true ), certificate_schema() );
+	$add( 'restore-certificate', __( 'Restore a certificate', 'evcert' ), __( 'Takes a certificate out of the Trash, back to the status it had. A valid one does not come back when a newer valid one was issued to the same person in the same role meanwhile.', 'evcert' ), $object( array( 'code' => $code ), array( 'code' ) ), 'restore_certificate', array( false, false, true ), certificate_schema() );
 	$add(
 		'delete-certificate',
-		__( 'Delete a certificate for good', 'events-certificates' ),
-		__( 'Deletes a certificate that is in the Trash, for good: its code will not exist any more and it cannot be undone. Send "confirm": true.', 'events-certificates' ),
+		__( 'Delete a certificate for good', 'evcert' ),
+		__( 'Deletes a certificate that is in the Trash, for good: its code will not exist any more and it cannot be undone. Send "confirm": true.', 'evcert' ),
 		$object(
 			array(
 				'code'    => $code,
@@ -492,22 +492,22 @@ function register_management() {
 	);
 	$add(
 		'run-tool',
-		__( 'Run a tool', 'events-certificates' ),
-		__( 'Runs a tool of Settings > Tools: quick-page (makes the Quick generator\'s page again), verify-page and mine-page (make the verification page and the "Get my certificate" page when missing), templates (the starter templates), tables, addresses and cache. What moves a page to the Trash (quick-page, or trash_existing) needs "confirm": true.', 'events-certificates' ),
+		__( 'Run a tool', 'evcert' ),
+		__( 'Runs a tool of Settings > Tools: quick-page (makes the Quick generator\'s page again), verify-page and mine-page (make the verification page and the "Get my certificate" page when missing), templates (the starter templates), tables, addresses and cache. What moves a page to the Trash (quick-page, or trash_existing) needs "confirm": true.', 'evcert' ),
 		$object(
 			array(
 				'tool'           => array(
 					'type'        => 'string',
 					'enum'        => array( 'quick-page', 'verify-page', 'mine-page', 'templates', 'tables', 'addresses', 'cache' ),
-					'description' => __( 'The tool.', 'events-certificates' ),
+					'description' => __( 'The tool.', 'evcert' ),
 				),
 				'trash_existing' => array(
 					'type'        => 'boolean',
-					'description' => __( 'verify-page and mine-page: also when there is one, move it to the Trash and make a new one.', 'events-certificates' ),
+					'description' => __( 'verify-page and mine-page: also when there is one, move it to the Trash and make a new one.', 'evcert' ),
 				),
 				'make_default'   => array(
 					'type'        => 'boolean',
-					'description' => __( 'templates: make Basic the default template and Meetup the Quick generator\'s.', 'events-certificates' ),
+					'description' => __( 'templates: make Basic the default template and Meetup the Quick generator\'s.', 'evcert' ),
 				),
 				'confirm'        => $confirm,
 			),
@@ -531,12 +531,12 @@ function register_management() {
 			'enum' => Bundle\SECTIONS,
 		),
 		'minItems'    => 1,
-		'description' => __( 'templates, events, people, certificates and/or settings; people need the events, certificates need both (they come along).', 'events-certificates' ),
+		'description' => __( 'templates, events, people, certificates and/or settings; people need the events, certificates need both (they come along).', 'evcert' ),
 	);
 	$add(
 		'export-data',
-		__( 'Export the data', 'events-certificates' ),
-		__( 'Exports data of the site as a bundle in JSON, what Settings > Export writes: templates, events, people, certificates and/or settings (the signature, pictures and fonts of a ZIP do not travel). Give "event_id" for one event and what hangs from it. Bring it to another site with events-certificates/import-data.', 'events-certificates' ),
+		__( 'Export the data', 'evcert' ),
+		__( 'Exports data of the site as a bundle in JSON, what Settings > Export writes: templates, events, people, certificates and/or settings (the signature, pictures and fonts of a ZIP do not travel). Give "event_id" for one event and what hangs from it. Bring it to another site with evcert/import-data.', 'evcert' ),
 		$object(
 			array(
 				'sections' => $sections,
@@ -556,20 +556,20 @@ function register_management() {
 	);
 	$add(
 		'import-data',
-		__( 'Import data', 'events-certificates' ),
-		__( 'Brings in a bundle (what events-certificates/export-data gave, or an Export file read as JSON): the sections you choose, and what is there already is skipped. With existing "update" what has the same name is rewritten, and the settings section rewrites the settings: both need "confirm": true. Answers how many were added, updated and skipped, and the conflicts.', 'events-certificates' ),
+		__( 'Import data', 'evcert' ),
+		__( 'Brings in a bundle (what evcert/export-data gave, or an Export file read as JSON): the sections you choose, and what is there already is skipped. With existing "update" what has the same name is rewritten, and the settings section rewrites the settings: both need "confirm": true. Answers how many were added, updated and skipped, and the conflicts.', 'evcert' ),
 		$object(
 			array(
 				'bundle'   => array(
 					'type'        => 'object',
-					'description' => __( 'The bundle.', 'events-certificates' ),
+					'description' => __( 'The bundle.', 'evcert' ),
 				),
 				'sections' => $sections,
 				'existing' => array(
 					'type'        => 'string',
 					'enum'        => array( 'skip', 'update' ),
 					'default'     => 'skip',
-					'description' => __( 'skip: leave what is there; update: rewrite what has the same name.', 'events-certificates' ),
+					'description' => __( 'skip: leave what is there; update: rewrite what has the same name.', 'evcert' ),
 				),
 				'confirm'  => $confirm,
 			),

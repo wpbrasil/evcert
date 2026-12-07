@@ -4,7 +4,7 @@
 import { __ } from '@wordpress/i18n';
 
 /** The name a template shows: its own, trimmed, else the Certificate (a name is not required). */
-export const templateTitle = ( title?: string ): string => ( title ?? '' ).trim() || __( 'Certificate', 'events-certificates' );
+export const templateTitle = ( title?: string ): string => ( title ?? '' ).trim() || __( 'Certificate', 'evcert' );
 
 /** What the Rename dialog keeps of what was typed: the name trimmed, and whether it is another one than the template has (an empty name is allowed). */
 export function renamedTitle( value: string, current: string ): { title: string; changed: boolean } {

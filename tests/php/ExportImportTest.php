@@ -2,18 +2,18 @@
 /**
  * Export and import: one JSON bundle of templates, events, participants, certificates and settings.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Bundle;
-use EventsCertificate\BundleAdmin;
-use EventsCertificate\Certificates;
-use EventsCertificate\Documents;
-use EventsCertificate\Restrictions;
-use EventsCertificate\Events;
-use EventsCertificate\People;
+use Evcert\Bundle;
+use Evcert\BundleAdmin;
+use Evcert\Certificates;
+use Evcert\Documents;
+use Evcert\Restrictions;
+use Evcert\Events;
+use Evcert\People;
 
 /**
  * The bundle keeps codes, remaps ids, is read again as untrusted input and changes nothing the second time.
@@ -57,7 +57,7 @@ class ExportImportTest extends Test_Case {
 		$this->assertNotEmpty( $bundle['snapshots'] );
 		foreach ( $bundle['snapshots'] as $hash => $markup ) {
 			$this->assertIsString( $markup );
-			$this->assertTrue( \EventsCertificate\Vendor\Camaleaun\Draw\Design::is_markup( $markup ) );
+			$this->assertTrue( \Evcert\Vendor\Camaleaun\Draw\Design::is_markup( $markup ) );
 			$this->assertSame( $hash, hash( 'sha256', $markup ) );
 		}
 	}
@@ -227,7 +227,7 @@ class ExportImportTest extends Test_Case {
 	 */
 	public function test_a_hostile_file_is_cleaned() {
 		$event  = Fixtures::event();
-		$good   = \EventsCertificate\Code\generate();
+		$good   = \Evcert\Code\generate();
 		$bundle = array(
 			'$schema'      => Bundle\SCHEMA,
 			'sections'     => array( 'events', 'people', 'certificates' ),
@@ -263,7 +263,7 @@ class ExportImportTest extends Test_Case {
 				array(
 					'context' => 'event',
 					'event'   => 7,
-					'code'    => \EventsCertificate\Code\generate(),
+					'code'    => \Evcert\Code\generate(),
 					'status'  => 'draft',
 					'name'    => 'Draft',
 				),
@@ -356,13 +356,13 @@ class ExportImportTest extends Test_Case {
 		$this->assertSame( 1, $made['templates']['added'] );
 		$post = get_posts(
 			array(
-				'post_type'   => \EventsCertificate\Designs\POST_TYPE,
+				'post_type'   => \Evcert\Designs\POST_TYPE,
 				'title'       => 'A template from another site',
 				'numberposts' => 1,
 			)
 		)[0];
-		$this->assertSame( array( 'speaker' ), \EventsCertificate\Designs\roles( (int) $post->ID ) );
-		$this->assertNotNull( \EventsCertificate\Designs\get( (int) $post->ID )['elements'] );
+		$this->assertSame( array( 'speaker' ), \Evcert\Designs\roles( (int) $post->ID ) );
+		$this->assertNotNull( \Evcert\Designs\get( (int) $post->ID )['elements'] );
 	}
 
 	/**
@@ -426,13 +426,13 @@ class ExportImportTest extends Test_Case {
 		$data = array( 'a' => array( 'b' => 'c' ) );
 		BundleAdmin\store( $key, 'bundle', $data );
 		$file = BundleAdmin\path( $key, 'bundle' );
-		// Data, not code: a JSON file in uploads/events-certificates/tmp (denied to the web), named so its name does not give the key.
-		$this->assertStringStartsWith( wp_get_upload_dir()['basedir'] . '/events-certificates/tmp/', $file );
+		// Data, not code: a JSON file in uploads/evcert/tmp (denied to the web), named so its name does not give the key.
+		$this->assertStringStartsWith( wp_get_upload_dir()['basedir'] . '/evcert/tmp/', $file );
 		$this->assertStringEndsWith( '.json', $file );
 		$this->assertStringNotContainsString( $key, $file );
 		$this->assertStringStartsWith( '{', (string) file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a temporary file.
 		$this->assertSame( '0600', substr( sprintf( '%o', fileperms( $file ) ), -4 ) );
-		$this->assertStringStartsWith( wp_get_upload_dir()['basedir'] . '/events-certificates/tmp/', \EventsCertificate\Bundle\import_dir( $key ) );
+		$this->assertStringStartsWith( wp_get_upload_dir()['basedir'] . '/evcert/tmp/', \Evcert\Bundle\import_dir( $key ) );
 		$this->assertSame( $data, BundleAdmin\stored( $key, 'bundle' ) );
 		$this->assertNull( BundleAdmin\stored( 'short', 'bundle' ) );
 
@@ -475,7 +475,7 @@ class ExportImportTest extends Test_Case {
 
 		$file = Bundle\for_file( $bundle );
 		$this->assertIsString( $file['templates'][0]['design'] );
-		$this->assertTrue( \EventsCertificate\Vendor\Camaleaun\Draw\Design::is_markup( $file['templates'][0]['design'] ) );
+		$this->assertTrue( \Evcert\Vendor\Camaleaun\Draw\Design::is_markup( $file['templates'][0]['design'] ) );
 		$this->assertStringStartsWith( '<!-- wp:', ltrim( $file['templates'][0]['design'] ), 'Blocks, not the JSON of a design.' );
 
 		$path = wp_tempnam( 'evcert-markup.json' );

@@ -51,12 +51,12 @@ writeFileSync(
  * The asset of the @wordpress/boot script module the site provides
  * (written by bin/postbuild.mjs).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
 defined( 'ABSPATH' ) || exit;
 
-return \\EventsCertificate\\AdminApp\\boot_asset();
+return \\Evcert\\AdminApp\\boot_asset();
 `
 );
 
@@ -92,7 +92,7 @@ for ( const file of phpFiles( BUILD ) ) {
 	// The editor opens on the template screen (admin.php?page=evcert-template&template=ID&action=edit): the page's scripts load there too.
 	body = body.replace(
 		/\( isset\( \$_GET\['page'\] \) && 'evcert-editor-wp-admin' === \$_GET\['page'\] \) \|\|/,
-		"( \\EventsCertificate\\AdminApp\\is_editor_screen() ) || ( isset( $_GET['page'] ) && 'evcert-editor-wp-admin' === $_GET['page'] ) ||"
+		"( \\Evcert\\AdminApp\\is_editor_screen() ) || ( isset( $_GET['page'] ) && 'evcert-editor-wp-admin' === $_GET['page'] ) ||"
 	);
 
 	// JSON printed into an inline script with wp_json_encode()'s default flags (they escape the slash), not JSON_HEX_TAG | JSON_UNESCAPED_SLASHES

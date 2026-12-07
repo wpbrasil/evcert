@@ -4,7 +4,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 const site = process.env.SITE || 'https://wpbrasil.github.io';
-const base = process.env.BASE ?? '/events-certificates';
+const base = process.env.BASE ?? '/evcert';
 
 export default defineConfig( {
 	site,

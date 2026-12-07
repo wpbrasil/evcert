@@ -7,10 +7,10 @@
  * has its document with its rule (the CPF for Brazil); a foreigner gives a
  * passport (decision 0027). Filters: evcert_document_catalog, evcert_document_types.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Documents;
+namespace Evcert\Documents;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -174,7 +174,7 @@ function declaration_enabled() {
 	 *
 	 * @param bool $on The setting "declaration" (false by default).
 	 */
-	return (bool) apply_filters( 'evcert_declaration_enabled', (bool) \EventsCertificate\Settings\value( 'declaration' ) );
+	return (bool) apply_filters( 'evcert_declaration_enabled', (bool) \Evcert\Settings\value( 'declaration' ) );
 }
 
 /**
@@ -184,7 +184,7 @@ function declaration_enabled() {
  */
 function enabled() {
 	$catalog = catalog();
-	$chosen  = strtoupper( (string) \EventsCertificate\Settings\value( 'document_country' ) );
+	$chosen  = strtoupper( (string) \Evcert\Settings\value( 'document_country' ) );
 
 	return isset( $catalog[ $chosen ] ) ? array( $chosen => $catalog[ $chosen ] ) : array();
 }
@@ -195,7 +195,7 @@ function enabled() {
  * @return bool
  */
 function foreigner_allowed() {
-	return (bool) \EventsCertificate\Settings\value( 'document_foreigner' ) && array() !== enabled();
+	return (bool) \Evcert\Settings\value( 'document_foreigner' ) && array() !== enabled();
 }
 
 /**
@@ -226,7 +226,7 @@ function types( $country ) {
  */
 function label( $type ) {
 	if ( PASSPORT === $type ) {
-		return __( 'Passport', 'events-certificates' );
+		return __( 'Passport', 'evcert' );
 	}
 	foreach ( known() as $document ) {
 		if ( $document['type'] === $type ) {
@@ -234,7 +234,7 @@ function label( $type ) {
 		}
 	}
 
-	return __( 'Document', 'events-certificates' );
+	return __( 'Document', 'evcert' );
 }
 
 /**

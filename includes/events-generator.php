@@ -8,15 +8,15 @@
  * are on the Events screen; revoking is on Certificates. The Quick generator (includes/generator.php) is the one that
  * takes everything from a form and saves nothing.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\EventsGenerator;
+namespace Evcert\EventsGenerator;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Events;
-use EventsCertificate\EventsAdmin;
-use EventsCertificate\People;
+use Evcert\Admin;
+use Evcert\Events;
+use Evcert\EventsAdmin;
+use Evcert\People;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -47,10 +47,10 @@ function url( array $args = array() ) {
  * The menu item (where the site has its own events: not with CampTix or GatherPress).
  */
 function add_page() {
-	if ( ! \EventsCertificate\Environment\own_events() ) {
+	if ( ! \Evcert\Environment\own_events() ) {
 		return;
 	}
-	$title = __( 'Generator', 'events-certificates' );
+	$title = __( 'Generator', 'evcert' );
 	$hook  = add_submenu_page( Admin\SLUG, $title, $title, Admin\CAPABILITY, SLUG, __NAMESPACE__ . '\render' );
 	if ( $hook ) {
 		add_action( 'load-' . $hook, __NAMESPACE__ . '\load' );
@@ -81,11 +81,11 @@ function load() {
  * The screen's styles: the editor's shell, as the Quick generator has it.
  */
 function enqueue() {
-	$screen = \EventsCertificate\Assets\src( 'editor-screen', 'css' );
+	$screen = \Evcert\Assets\src( 'editor-screen', 'css' );
 	wp_enqueue_style( 'evcert-editor-screen', $screen['url'], array(), $screen['version'] );
 	wp_enqueue_style( 'wp-components' );
 	wp_enqueue_style( 'evcert-quick-generator' );
-	$admin = \EventsCertificate\Assets\src( 'generator', 'css' );
+	$admin = \Evcert\Assets\src( 'generator', 'css' );
 	wp_enqueue_style( 'evcert-generator', $admin['url'], array( 'wp-components', 'evcert-quick-generator' ), $admin['version'] );
 	wp_enqueue_style( 'evcert-generator-sheet' );
 	enqueue_commands();
@@ -101,14 +101,14 @@ function enqueue_commands() {
 		return;
 	}
 	$asset = require $built;
-	wp_register_script( 'evcert-events-generator', plugins_url( 'build-blocks/events-generator.min.js', dirname( __DIR__ ) . '/events-certificates.php' ), $asset['dependencies'], $asset['version'], true );
-	wp_set_script_translations( 'evcert-events-generator', 'events-certificates' );
+	wp_register_script( 'evcert-events-generator', plugins_url( 'build-blocks/events-generator.min.js', dirname( __DIR__ ) . '/evcert.php' ), $asset['dependencies'], $asset['version'], true );
+	wp_set_script_translations( 'evcert-events-generator', 'evcert' );
 
 	$event    = current_event();
 	$urls     = array(
 		'events'       => EventsAdmin\url(),
-		'certificates' => admin_url( 'admin.php?page=' . \EventsCertificate\Admin\SLUG ),
-		'settings'     => \EventsCertificate\Admin\settings_url(),
+		'certificates' => admin_url( 'admin.php?page=' . \Evcert\Admin\SLUG ),
+		'settings'     => \Evcert\Admin\settings_url(),
 	);
 	$events   = array();
 	$can_one  = false;
@@ -209,7 +209,7 @@ function preview( array $person, array $event ) {
 	$cert = People\certificate( $person, $role );
 	$opts = array( 'mode' => 'light' );
 	if ( ! $cert ) {
-		$signer = \EventsCertificate\Signer\for_event( $event );
+		$signer = \Evcert\Signer\for_event( $event );
 		$cert   = array(
 			'context'     => Events\CONTEXT,
 			'event_id'    => (int) $event['id'],
@@ -237,7 +237,7 @@ function preview( array $person, array $event ) {
 		// Not issued yet: no real code, so the verification parts show as placeholders.
 		$opts['preview'] = true;
 	}
-	$design = \EventsCertificate\Certificates\design( $cert );
+	$design = \Evcert\Certificates\design( $cert );
 	$page   = (array) $design['page'];
 	$px     = 96 / 72;
 
@@ -245,8 +245,8 @@ function preview( array $person, array $event ) {
 		'<svg class="evcert-sheet__svg" viewBox="0 0 %1$.2F %2$.2F" role="img" aria-label="%3$s"><foreignobject x="0" y="0" width="%1$.2F" height="%2$.2F">%4$s</foreignobject></svg>',
 		$page['w'] * $px,
 		$page['h'] * $px,
-		esc_attr__( 'Certificate preview', 'events-certificates' ),
-		\EventsCertificate\Render\artwork( $design, \EventsCertificate\Render\values( $cert ), $opts )
+		esc_attr__( 'Certificate preview', 'evcert' ),
+		\Evcert\Render\artwork( $design, \Evcert\Render\values( $cert ), $opts )
 	);
 }
 
@@ -258,9 +258,9 @@ function preview( array $person, array $event ) {
  */
 function status_label( $status ) {
 	$labels = array(
-		'registered' => __( 'Registered', 'events-certificates' ),
-		'attended'   => __( 'Attended', 'events-certificates' ),
-		'no_show'    => __( 'Did not attend', 'events-certificates' ),
+		'registered' => __( 'Registered', 'evcert' ),
+		'attended'   => __( 'Attended', 'evcert' ),
+		'no_show'    => __( 'Did not attend', 'evcert' ),
 	);
 
 	return $labels[ $status ] ?? $status;
@@ -299,17 +299,17 @@ function render() {
 	<div class="wrap evcert-generator evcert-eg">
 		<header class="evcert-generator__header">
 			<div class="evcert-generator__header-left">
-				<a class="evcert-generator__back" href="<?php echo esc_url( EventsAdmin\url() ); ?>" aria-label="<?php esc_attr_e( 'Back to Events', 'events-certificates' ); ?>">
+				<a class="evcert-generator__back" href="<?php echo esc_url( EventsAdmin\url() ); ?>" aria-label="<?php esc_attr_e( 'Back to Events', 'evcert' ); ?>">
 					<svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
 				</a>
-				<?php \EventsCertificate\Generator\modes_nav( 'event' ); ?>
+				<?php \Evcert\Generator\modes_nav( 'event' ); ?>
 			</div>
 			<div class="evcert-generator__header-center">
 				<?php // As the editor's document bar: a click opens the command palette, with the commands of the screen as suggestions. ?>
 				<button type="button" class="evcert-generator__doc-bar" id="evcert-generator-docbar" aria-haspopup="dialog">
 					<h1 class="evcert-generator__doc-heading">
-						<span class="evcert-generator__doc-title"><?php esc_html_e( 'Generator', 'events-certificates' ); ?></span>
-						<span class="evcert-generator__doc-type">· <?php esc_html_e( 'Certificates', 'events-certificates' ); ?></span>
+						<span class="evcert-generator__doc-title"><?php esc_html_e( 'Generator', 'evcert' ); ?></span>
+						<span class="evcert-generator__doc-type">· <?php esc_html_e( 'Certificates', 'evcert' ); ?></span>
 					</h1>
 				</button>
 				<div id="evcert-eg-commands" hidden></div>
@@ -317,9 +317,9 @@ function render() {
 			<div class="evcert-generator__header-right">
 				<div class="evcert-generator__header-actions">
 					<?php if ( $event ) : ?>
-						<button type="submit" form="evcert-events-generator" name="evcert_events_generator" value="current" class="components-button is-tertiary" <?php disabled( ! $ok_one ); ?>><?php esc_html_e( 'Download current', 'events-certificates' ); ?></button>
-						<button type="submit" form="evcert-events-generator" name="evcert_events_generator" value="pdf" class="components-button is-secondary" <?php disabled( ! $any ); ?>><?php esc_html_e( 'Download PDF', 'events-certificates' ); ?></button>
-						<button type="submit" form="evcert-events-generator" name="evcert_events_generator" value="zip" class="components-button is-primary" <?php disabled( ! $any ); ?>><?php esc_html_e( 'Download ZIP', 'events-certificates' ); ?></button>
+						<button type="submit" form="evcert-events-generator" name="evcert_events_generator" value="current" class="components-button is-tertiary" <?php disabled( ! $ok_one ); ?>><?php esc_html_e( 'Download current', 'evcert' ); ?></button>
+						<button type="submit" form="evcert-events-generator" name="evcert_events_generator" value="pdf" class="components-button is-secondary" <?php disabled( ! $any ); ?>><?php esc_html_e( 'Download PDF', 'evcert' ); ?></button>
+						<button type="submit" form="evcert-events-generator" name="evcert_events_generator" value="zip" class="components-button is-primary" <?php disabled( ! $any ); ?>><?php esc_html_e( 'Download ZIP', 'evcert' ); ?></button>
 					<?php endif; ?>
 				</div>
 			</div>
@@ -328,8 +328,8 @@ function render() {
 	if ( ! $event ) {
 		?>
 		<div class="evcert-eg__empty">
-			<p><?php esc_html_e( 'There are no events yet. Add one, then its participants: who came gets a certificate.', 'events-certificates' ); ?></p>
-			<p><a class="button button-primary" href="<?php echo esc_url( EventsAdmin\url( array( 'event' => 'new' ) ) ); ?>"><?php esc_html_e( 'Add event', 'events-certificates' ); ?></a></p>
+			<p><?php esc_html_e( 'There are no events yet. Add one, then its participants: who came gets a certificate.', 'evcert' ); ?></p>
+			<p><a class="button button-primary" href="<?php echo esc_url( EventsAdmin\url( array( 'event' => 'new' ) ) ); ?>"><?php esc_html_e( 'Add event', 'evcert' ); ?></a></p>
 		</div>
 	</div>
 		<?php
@@ -345,18 +345,18 @@ function render() {
 					<div class="evcert-generator__sheet">
 						<?php
 						if ( $current ) {
-							echo wp_kses( preview( $current, $event ), \EventsCertificate\QuickGenerator\svg_allowed(), \EventsCertificate\Render\allowed_protocols() );
+							echo wp_kses( preview( $current, $event ), \Evcert\QuickGenerator\svg_allowed(), \Evcert\Render\allowed_protocols() );
 						} else {
-							echo '<p class="evcert-eg__empty">' . esc_html__( 'No participants yet. Add or import them in Events.', 'events-certificates' ) . '</p>';
+							echo '<p class="evcert-eg__empty">' . esc_html__( 'No participants yet. Add or import them in Events.', 'evcert' ) . '</p>';
 						}
 						?>
 					</div>
 				</div>
-				<aside class="evcert-generator__sidebar" aria-label="<?php esc_attr_e( 'Generator settings', 'events-certificates' ); ?>">
+				<aside class="evcert-generator__sidebar" aria-label="<?php esc_attr_e( 'Generator settings', 'evcert' ); ?>">
 					<div class="evcert-eg__side">
-						<h2 class="evcert-eg__heading"><?php esc_html_e( 'Event', 'events-certificates' ); ?></h2>
+						<h2 class="evcert-eg__heading"><?php esc_html_e( 'Event', 'evcert' ); ?></h2>
 						<p>
-							<label class="screen-reader-text" for="evcert-eg-event"><?php esc_html_e( 'Event', 'events-certificates' ); ?></label>
+							<label class="screen-reader-text" for="evcert-eg-event"><?php esc_html_e( 'Event', 'evcert' ); ?></label>
 							<select id="evcert-eg-event" onchange="location = this.value">
 								<?php foreach ( $events as $item ) : ?>
 									<option value="<?php echo esc_url( url( array( 'event' => (int) $item->ID ) ) ); ?>" <?php selected( (int) $item->ID, (int) $event['id'] ); ?>><?php echo esc_html( $item->post_title ); ?></option>
@@ -364,24 +364,24 @@ function render() {
 							</select>
 						</p>
 						<dl class="evcert-eg__rows">
-							<dt><?php esc_html_e( 'Start', 'events-certificates' ); ?></dt>
-							<dd><?php echo esc_html( \EventsCertificate\Dates\date_text( strtotime( Events\utc( $event['start'] ) . ' UTC' ) ) ); ?></dd>
+							<dt><?php esc_html_e( 'Start', 'evcert' ); ?></dt>
+							<dd><?php echo esc_html( \Evcert\Dates\date_text( strtotime( Events\utc( $event['start'] ) . ' UTC' ) ) ); ?></dd>
 							<?php if ( '' !== $event['location'] ) : ?>
-								<dt><?php esc_html_e( 'Place', 'events-certificates' ); ?></dt>
+								<dt><?php esc_html_e( 'Place', 'evcert' ); ?></dt>
 								<dd><?php echo esc_html( $event['location'] ); ?></dd>
 							<?php endif; ?>
-							<dt><?php esc_html_e( 'Participants', 'events-certificates' ); ?></dt>
+							<dt><?php esc_html_e( 'Participants', 'evcert' ); ?></dt>
 							<dd>
 								<?php
 								/* translators: 1: participants, 2: who attended. */
-								echo esc_html( sprintf( __( '%1$d (%2$d attended)', 'events-certificates' ), (int) $counts['all'], (int) $counts['attended'] ) );
+								echo esc_html( sprintf( __( '%1$d (%2$d attended)', 'evcert' ), (int) $counts['all'], (int) $counts['attended'] ) );
 								?>
 							</dd>
 						</dl>
-						<p><a href="<?php echo esc_url( EventsAdmin\url( array( 'event' => (int) $event['id'] ) ) ); ?>"><?php esc_html_e( 'Edit the event', 'events-certificates' ); ?></a>
-						· <a href="<?php echo esc_url( EventsAdmin\participants_url( (int) $event['id'] ) ); ?>"><?php esc_html_e( 'Manage participants', 'events-certificates' ); ?></a></p>
+						<p><a href="<?php echo esc_url( EventsAdmin\url( array( 'event' => (int) $event['id'] ) ) ); ?>"><?php esc_html_e( 'Edit the event', 'evcert' ); ?></a>
+						· <a href="<?php echo esc_url( EventsAdmin\participants_url( (int) $event['id'] ) ); ?>"><?php esc_html_e( 'Manage participants', 'evcert' ); ?></a></p>
 
-						<h2 class="evcert-eg__heading"><?php esc_html_e( 'Participants', 'events-certificates' ); ?></h2>
+						<h2 class="evcert-eg__heading"><?php esc_html_e( 'Participants', 'evcert' ); ?></h2>
 						<ul class="evcert-eg__people">
 							<?php foreach ( $people as $person ) : ?>
 								<?php $attended = 'attended' === $person['status']; ?>
@@ -403,19 +403,19 @@ function render() {
 									<?php foreach ( array_keys( (array) $person['roles'] ) as $role ) : ?>
 										<?php
 										$issued = People\certificate( $person, (string) $role );
-										$labels = \EventsCertificate\Designs\role_labels();
+										$labels = \Evcert\Designs\role_labels();
 										?>
 										<span class="evcert-eg__tag"><?php echo esc_html( ( $labels[ $role ] ?? $role ) . ( $issued ? ' ✓' : '' ) ); ?></span>
 									<?php endforeach; ?>
 									<?php if ( $attended ) : ?>
 										<?php /* translators: %s: a participant's name. */ ?>
-										<button type="submit" form="evcert-events-generator" name="evcert_events_generator" value="one-<?php echo esc_attr( (string) $person['id'] ); ?>" class="button button-small evcert-eg__pdf" aria-label="<?php echo esc_attr( sprintf( __( 'Download the certificate of %s', 'events-certificates' ), $person['name'] ) ); ?>"><?php esc_html_e( 'PDF', 'events-certificates' ); ?></button>
+										<button type="submit" form="evcert-events-generator" name="evcert_events_generator" value="one-<?php echo esc_attr( (string) $person['id'] ); ?>" class="button button-small evcert-eg__pdf" aria-label="<?php echo esc_attr( sprintf( __( 'Download the certificate of %s', 'evcert' ), $person['name'] ) ); ?>"><?php esc_html_e( 'PDF', 'evcert' ); ?></button>
 									<?php endif; ?>
 								</li>
 							<?php endforeach; ?>
 						</ul>
 
-						<p class="description"><?php esc_html_e( 'Only who attended gets a certificate. Issuing again gives the same certificates; to revoke one, open Certificates.', 'events-certificates' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Only who attended gets a certificate. Issuing again gives the same certificates; to revoke one, open Certificates.', 'evcert' ); ?></p>
 					</div>
 				</aside>
 			</div>

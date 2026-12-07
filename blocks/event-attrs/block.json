@@ -1,16 +1,16 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "events-certificates/event-attrs",
+	"name": "evcert/event-attrs",
 	"version": "1.0.0",
 	"title": "Generator: extras",
-	"category": "events-certificates",
+	"category": "evcert",
 	"icon": "admin-links",
 	"description": "Speakers, event link and the workload.",
 	"parent": [
-		"events-certificates/event-fields"
+		"evcert/event-fields"
 	],
-	"textdomain": "events-certificates",
+	"textdomain": "evcert",
 	"attributes": {
 		"speakers": {
 			"type": "string",

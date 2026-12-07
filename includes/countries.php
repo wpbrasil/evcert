@@ -4,10 +4,10 @@
  * i18n/countries.php), only the ones that have an identification document
  * (includes/documents.php, decision 0027).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Countries;
+namespace Evcert\Countries;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,15 +19,15 @@ defined( 'ABSPATH' ) || exit;
  */
 function all() {
 	$countries = array(
-		'AR' => __( 'Argentina', 'events-certificates' ),
-		'BR' => __( 'Brazil', 'events-certificates' ),
-		'CL' => __( 'Chile', 'events-certificates' ),
-		'CO' => __( 'Colombia', 'events-certificates' ),
-		'ES' => __( 'Spain', 'events-certificates' ),
-		'MX' => __( 'Mexico', 'events-certificates' ),
-		'PE' => __( 'Peru', 'events-certificates' ),
-		'PT' => __( 'Portugal', 'events-certificates' ),
-		'UY' => __( 'Uruguay', 'events-certificates' ),
+		'AR' => __( 'Argentina', 'evcert' ),
+		'BR' => __( 'Brazil', 'evcert' ),
+		'CL' => __( 'Chile', 'evcert' ),
+		'CO' => __( 'Colombia', 'evcert' ),
+		'ES' => __( 'Spain', 'evcert' ),
+		'MX' => __( 'Mexico', 'evcert' ),
+		'PE' => __( 'Peru', 'evcert' ),
+		'PT' => __( 'Portugal', 'evcert' ),
+		'UY' => __( 'Uruguay', 'evcert' ),
 	);
 
 	/**
@@ -67,5 +67,5 @@ function name( $code ) {
 function guess() {
 	$region = strtoupper( (string) substr( (string) strrchr( determine_locale(), '_' ), 1 ) );
 
-	return isset( \EventsCertificate\Documents\enabled()[ $region ] ) && isset( all()[ $region ] ) ? $region : '';
+	return isset( \Evcert\Documents\enabled()[ $region ] ) && isset( all()[ $region ] ) ? $region : '';
 }

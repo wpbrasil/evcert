@@ -6,11 +6,11 @@
 | `plugin-check-zip.sh` | Plugin Check of the release zip installed on a site, with no option: fails on any item, third-party code included (`--wp-env` in CI). |
 | `package.sh` | Makes the release zip from HEAD: `git archive` plus the folders the build makes (`build*/`, `assets/css`, `assets/js`, `assets/third-party`, `includes/third-party`), without source maps. |
 | `install.sh` | After cloning: composer and npm packages, the third-party libraries and the build. |
-| `deps.php`, `deps-lib.php` | `wp --require=bin/deps.php evcert deps`: copies the runtime packages of `composer.lock` into `includes/third-party/` under the `EventsCertificate\Vendor\` prefix, with their autoloader (tested by `DepsTest`). |
+| `deps.php`, `deps-lib.php` | `wp --require=bin/deps.php evcert deps`: copies the runtime packages of `composer.lock` into `includes/third-party/` under the `Evcert\Vendor\` prefix, with their autoloader (tested by `DepsTest`). |
 | `third-party-js.mjs` | Copies jsPDF, JSZip and SheetJS from `node_modules` to `assets/third-party/`, with their licenses, each checked against its SHA-256; `npm run build` runs it. |
 | `vendor/xlsx-0.20.3.tgz` | SheetJS as its own CDN publishes it (https://cdn.sheetjs.com, not on npm); `package.json` installs it from here. |
 | `release.php`, `release-lib.php` | `evcert release`: the release command (see `.github/CONTRIBUTING.md`). |
-| `make-pot.sh` | Regenerates `languages/events-certificates.pot`, with the editor's strings from the built scripts. |
+| `make-pot.sh` | Regenerates `languages/evcert.pot`, with the editor's strings from the built scripts. |
 | `build-assets.mjs` | Sass and ES to `assets/css` and `assets/js` (see below). |
 | `postbuild.mjs` | Run after `npm run build`: makes the PHP that `@wordpress/build` generates pass Plugin Check. |
 
@@ -18,7 +18,7 @@
 
 Not in git: `includes/third-party/` (PHP) and `assets/third-party/` (JS) are made by `bin/install.sh`, or one by one:
 `wp --require=bin/deps.php evcert deps` and `node bin/third-party-js.mjs`. The PHP ones are the runtime packages of
-`composer.lock`, renamed under `EventsCertificate\Vendor\`; the changes a library needs are patches in `patches/composer/`
+`composer.lock`, renamed under `Evcert\Vendor\`; the changes a library needs are patches in `patches/composer/`
 (applied by composer-patches in `vendor/`; a stale one stops `composer install`) and `patches/npm/` (applied to the copy by
 `bin/third-party-js.mjs`); see `docs/decisions/0107-third-party-libraries-are-patched-to-pass-plugin-check.md`.
 

@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="Events Certificates">
-	<description>WordPress Coding Standards for Events Certificates.</description>
+<ruleset name="Evcert">
+	<description>WordPress Coding Standards for Evcert.</description>
 
 	<file>.</file>
 	<exclude-pattern>/vendor/*</exclude-pattern>
@@ -36,7 +36,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="events-certificates"/>
+				<element value="evcert"/>
 			</property>
 		</properties>
 	</rule>
@@ -45,7 +45,7 @@
 		<properties>
 			<property name="prefixes" type="array">
 				<element value="evcert"/>
-				<element value="EventsCertificate"/>
+				<element value="Evcert"/>
 			</property>
 		</properties>
 	</rule>

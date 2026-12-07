@@ -12,11 +12,11 @@ translated sites.
 ## Decision
 
 `includes/admin-app.php` reads the JSON translation file WordPress would look
-for — `languages/plugins/events-certificates-{locale}-{md5("build/routes/editor/content.js")}.json`,
+for — `languages/plugins/evcert-{locale}-{md5("build/routes/editor/content.js")}.json`,
 the file a language pack ships — and gives it to `wp.i18n.setLocaleData()`
 before the editor loads (the module uses the global `wp.i18n`).
 
-Strings stay in English in the code; `languages/events-certificates.pot`
+Strings stay in English in the code; `languages/evcert.pot`
 includes the editor's strings (extracted from the unminified build).
 Translations come from translate.wordpress.org once the plugin is there; until
 then local files live in `wp-content/languages/plugins/`.

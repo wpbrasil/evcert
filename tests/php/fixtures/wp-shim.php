@@ -3,7 +3,7 @@
  * The few WordPress functions the patched third-party libraries call (patches/composer), for the tests that load the
  * libraries in a bare PHP process (DepsTest). Inside WordPress the real ones are used.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
 // phpcs:disable WordPress.WP.AlternativeFunctions, WordPress.NamingConventions.PrefixAllGlobals -- WordPress's own names, outside WordPress.

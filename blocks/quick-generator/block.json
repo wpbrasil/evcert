@@ -1,10 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "events-certificates/quick-generator",
+	"name": "evcert/quick-generator",
 	"version": "1.0.0",
 	"title": "Certificate generator",
-	"category": "events-certificates",
+	"category": "evcert",
 	"icon": "awards",
 	"description": "The whole certificate generator for meetups: form, participants and preview.",
 	"keywords": [
@@ -12,7 +12,7 @@
 		"meetup",
 		"generator"
 	],
-	"textdomain": "events-certificates",
+	"textdomain": "evcert",
 	"attributes": {
 		"community": {
 			"type": "string",

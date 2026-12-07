@@ -1,6 +1,6 @@
 <?php
 /**
- * Export and import: one versioned JSON bundle (`events-certificates/bundle/1`) with the templates, the events, their
+ * Export and import: one versioned JSON bundle (`evcert/bundle/1`) with the templates, the events, their
  * participants, the certificates and the settings, to move them to another site or keep them.
  *
  * What is exported is what the plugin keeps in its own tables and posts (the core's Tools > Export cannot carry the tables).
@@ -8,24 +8,24 @@
  * is their identity: importing twice changes nothing, and a code already there with other content is reported, never written
  * over. Everything is cleaned again on the way in; the file is never trusted (decision 0035).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Bundle;
+namespace Evcert\Bundle;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Certificates;
-use EventsCertificate\Code;
-use EventsCertificate\Days;
-use EventsCertificate\Designs;
-use EventsCertificate\Documents;
-use EventsCertificate\Events;
-use EventsCertificate\Fonts;
-use EventsCertificate\Restrictions;
-use EventsCertificate\Install;
-use EventsCertificate\People;
-use EventsCertificate\Pictures;
-use EventsCertificate\Settings;
+use Evcert\Admin;
+use Evcert\Certificates;
+use Evcert\Code;
+use Evcert\Days;
+use Evcert\Designs;
+use Evcert\Documents;
+use Evcert\Events;
+use Evcert\Fonts;
+use Evcert\Restrictions;
+use Evcert\Install;
+use Evcert\People;
+use Evcert\Pictures;
+use Evcert\Settings;
 use WP_Error;
 
 defined( 'ABSPATH' ) || exit;
@@ -33,7 +33,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The format of the file.
  */
-const SCHEMA = 'events-certificates/bundle/1';
+const SCHEMA = 'evcert/bundle/1';
 
 /**
  * The sections of a bundle. People and certificates need the events (their rows say which event they belong to), and the
@@ -60,7 +60,7 @@ const ZIP_MAX_RATIO    = 100;
 /**
  * The name of the JSON in a ZIP.
  */
-const ZIP_JSON = 'events-certificates.json';
+const ZIP_JSON = 'evcert.json';
 
 /**
  * How deep the JSON of a bundle may be nested (a bundle is a few levels deep; the depth is what a bomb of nested arrays would use).
@@ -111,7 +111,7 @@ function export( array $asked, $event_id = 0, ?array &$files = null, $template_i
 	$sections = sections( $asked );
 	$bundle   = array(
 		'$schema'     => SCHEMA,
-		'plugin'      => \EventsCertificate\VERSION,
+		'plugin'      => \Evcert\VERSION,
 		'exported_at' => gmdate( 'c' ),
 		'site'        => home_url(),
 		'sections'    => $sections,
@@ -247,11 +247,11 @@ function export( array $asked, $event_id = 0, ?array &$files = null, $template_i
 	if ( in_array( 'settings', $sections, true ) ) {
 		$settings = Settings\get();
 		unset( $settings['slug'] ); // Where the check form lives is the other site's.
-		$signature          = get_option( \EventsCertificate\Signer\SIGNATURE_OPTION );
+		$signature          = get_option( \Evcert\Signer\SIGNATURE_OPTION );
 		$bundle['settings'] = array(
 			'values'          => $settings,
 			'signature'       => is_array( $signature ) && Restrictions\allows( 'vectors' ) ? $signature : null,
-			'signature_image' => null === $files ? '' : picture_ref( get_option( \EventsCertificate\Signer\SIGNATURE_ATTACHMENT_OPTION, 0 ), $pictures ),
+			'signature_image' => null === $files ? '' : picture_ref( get_option( \Evcert\Signer\SIGNATURE_ATTACHMENT_OPTION, 0 ), $pictures ),
 			'days'            => Days\all(),
 			// The pepper is what lets a document number typed later be checked against the hash kept on a certificate; without it
 			// those checks stop matching on the other site. It is a secret: the file has to be kept as one.
@@ -655,7 +655,7 @@ function template_zip( $id ) {
 	$files  = array();
 	$bundle = export( array( 'templates' ), 0, $files, (int) $id );
 	if ( empty( $bundle['templates'] ) || empty( $bundle['assets'] ) ) {
-		return new WP_Error( 'evcert_no_files', __( 'This template has no pictures or installed fonts to carry: its HTML file is all it needs.', 'events-certificates' ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_no_files', __( 'This template has no pictures or installed fonts to carry: its HTML file is all it needs.', 'evcert' ), array( 'status' => 400 ) );
 	}
 
 	return make_zip( $bundle, $files );
@@ -697,8 +697,8 @@ function template_zip_link( $id ) {
 function download_template_zip() {
 	$id = isset( $_GET['template'] ) ? absint( $_GET['template'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- checked next.
 	check_admin_referer( 'evcert_template_zip_' . $id );
-	if ( ! current_user_can( \EventsCertificate\Admin\CAPABILITY ) || Designs\POST_TYPE !== get_post_type( $id ) ) {
-		wp_die( esc_html__( 'Sorry, you are not allowed to export this template.', 'events-certificates' ), '', array( 'response' => 403 ) );
+	if ( ! current_user_can( \Evcert\Admin\CAPABILITY ) || Designs\POST_TYPE !== get_post_type( $id ) ) {
+		wp_die( esc_html__( 'Sorry, you are not allowed to export this template.', 'evcert' ), '', array( 'response' => 403 ) );
 	}
 	$path = template_zip( $id );
 	if ( is_wp_error( $path ) ) {
@@ -724,7 +724,7 @@ function download_template_zip() {
 function from_file( array $bundle ) {
 	foreach ( (array) ( $bundle['templates'] ?? array() ) as $i => $template ) {
 		$markup                              = is_string( $template['design'] ?? null ) ? $template['design'] : '';
-		$design                              = \EventsCertificate\Vendor\Camaleaun\Draw\Design::is_markup( $markup ) ? Designs\decode( $markup ) : null;
+		$design                              = \Evcert\Vendor\Camaleaun\Draw\Design::is_markup( $markup ) ? Designs\decode( $markup ) : null;
 		$bundle['templates'][ $i ]['design'] = is_array( $design ) ? $design : array();
 	}
 
@@ -740,13 +740,13 @@ function from_file( array $bundle ) {
  */
 function make_zip( array $bundle, array $files ) {
 	if ( ! class_exists( '\ZipArchive' ) ) {
-		return new WP_Error( 'evcert_bundle_zip', __( 'This server cannot make ZIP files (PHP ZipArchive is missing).', 'events-certificates' ) );
+		return new WP_Error( 'evcert_bundle_zip', __( 'This server cannot make ZIP files (PHP ZipArchive is missing).', 'evcert' ) );
 	}
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	$path = wp_tempnam( 'evcert-export.zip' );
 	$zip  = new \ZipArchive();
 	if ( ! $path || true !== $zip->open( $path, \ZipArchive::OVERWRITE ) ) {
-		return new WP_Error( 'evcert_bundle_zip', __( 'The ZIP file could not be made.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_bundle_zip', __( 'The ZIP file could not be made.', 'evcert' ) );
 	}
 	$zip->addFromString( ZIP_JSON, (string) wp_json_encode( for_file( $bundle ) ) );
 	foreach ( $files as $name => $file ) {
@@ -764,7 +764,7 @@ function make_zip( array $bundle, array $files ) {
  * @return string
  */
 function import_dir( $key ) {
-	return \EventsCertificate\Storage\dir( 'tmp' ) . '/' . \EventsCertificate\Storage\private_name( $key . '|assets' ) . '-assets';
+	return \Evcert\Storage\dir( 'tmp' ) . '/' . \Evcert\Storage\private_name( $key . '|assets' ) . '-assets';
 }
 
 /**
@@ -902,18 +902,18 @@ function looks_like_image( $head, $ext ) {
  */
 function zip_entry_problem( \ZipArchive $zip, $name, array $stat, array $count ) {
 	if ( ( $count[ $name ] ?? 0 ) > 1 ) {
-		return __( 'named twice', 'events-certificates' );
+		return __( 'named twice', 'evcert' );
 	}
 	if ( ! empty( $stat['encryption_method'] ) ) {
-		return __( 'encrypted', 'events-certificates' );
+		return __( 'encrypted', 'evcert' );
 	}
 	$os   = 0;
 	$attr = 0;
 	if ( $zip->getExternalAttributesIndex( (int) $stat['index'], $os, $attr ) && \ZipArchive::OPSYS_UNIX === $os && 0120000 === ( ( $attr >> 16 ) & 0170000 ) ) {
-		return __( 'a link', 'events-certificates' );
+		return __( 'a link', 'evcert' );
 	}
 	if ( (int) $stat['comp_size'] > 0 && (int) $stat['size'] / (int) $stat['comp_size'] > ZIP_MAX_RATIO && (int) $stat['size'] > MB_IN_BYTES ) {
-		return __( 'too compressed', 'events-certificates' );
+		return __( 'too compressed', 'evcert' );
 	}
 
 	return '';
@@ -950,7 +950,7 @@ function clean_assets( array $assets, \ZipArchive $zip, $dir, array &$skipped ) 
 			$entry = (array) $entry;
 			$name  = (string) ( $entry['file'] ?? '' );
 			if ( ++$count > ASSETS_MAX_FILES ) {
-				$skipped[] = __( 'The file has more fonts and pictures than are taken at once; the rest were left out.', 'events-certificates' );
+				$skipped[] = __( 'The file has more fonts and pictures than are taken at once; the rest were left out.', 'evcert' );
 				break 2;
 			}
 			if ( '' === $dir || ! Restrictions\allows( 'fonts' === $kind ? 'fonts' : 'pictures' ) ) {
@@ -959,7 +959,7 @@ function clean_assets( array $assets, \ZipArchive $zip, $dir, array &$skipped ) 
 			$ext = strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );
 			if ( ! preg_match( '#^' . $kind . '/[A-Za-z0-9][A-Za-z0-9._ -]*$#', $name ) || false !== strpos( $name, '..' ) || ! in_array( $ext, $allowed, true ) || preg_match( '/\.(php\d?|phtml|phar|pht|phps|htaccess|cgi|pl|py|sh|jsp|asp|aspx|exe)(\.|$)/i', $name ) ) {
 				/* translators: %s: a file name from the file. */
-				$skipped[] = sprintf( __( '%s was left out: it is not a font or picture with a plain name.', 'events-certificates' ), sanitize_text_field( $name ) );
+				$skipped[] = sprintf( __( '%s was left out: it is not a font or picture with a plain name.', 'evcert' ), sanitize_text_field( $name ) );
 				continue;
 			}
 			$index = $zip->locateName( $name );
@@ -967,18 +967,18 @@ function clean_assets( array $assets, \ZipArchive $zip, $dir, array &$skipped ) 
 			$why   = $stat ? zip_entry_problem( $zip, $name, $stat, $names ) : '';
 			if ( '' !== $why ) {
 				/* translators: 1: a file name from the file, 2: what is wrong with it (encrypted, a link, named twice…). */
-				$skipped[] = sprintf( __( '%1$s was left out: it is %2$s.', 'events-certificates' ), $name, $why );
+				$skipped[] = sprintf( __( '%1$s was left out: it is %2$s.', 'evcert' ), $name, $why );
 				continue;
 			}
 			if ( ! $stat || $stat['size'] > $max || $total + $stat['size'] > ASSETS_MAX_TOTAL ) {
 				/* translators: %s: a file name from the file. */
-				$skipped[] = sprintf( __( '%s was left out: it is missing or too big.', 'events-certificates' ), $name );
+				$skipped[] = sprintf( __( '%s was left out: it is missing or too big.', 'evcert' ), $name );
 				continue;
 			}
 			$stream = $zip->getStream( $name );
 			if ( ! $stream ) {
 				/* translators: %s: a file name from the file. */
-				$skipped[] = sprintf( __( '%s was left out: it could not be read.', 'events-certificates' ), $name );
+				$skipped[] = sprintf( __( '%s was left out: it could not be read.', 'evcert' ), $name );
 				continue;
 			}
 			if ( ! is_dir( $dir ) ) {
@@ -1015,7 +1015,7 @@ function clean_assets( array $assets, \ZipArchive $zip, $dir, array &$skipped ) 
 			if ( ! $ok || (int) ( $entry['size'] ?? -1 ) !== $size || '' === $wanted || ! hash_equals( $wanted, $sha ) || ! $magic ) {
 				wp_delete_file( $target );
 				/* translators: %s: a file name from the file. */
-				$skipped[] = sprintf( __( '%s was left out: it is not what the file says it is.', 'events-certificates' ), $name );
+				$skipped[] = sprintf( __( '%s was left out: it is not what the file says it is.', 'evcert' ), $name );
 				continue;
 			}
 			$total += $size;
@@ -1057,18 +1057,18 @@ function clean_assets( array $assets, \ZipArchive $zip, $dir, array &$skipped ) 
  */
 function read_zip( $path, $dir ) {
 	if ( ! class_exists( '\ZipArchive' ) ) {
-		return new WP_Error( 'evcert_bundle_zip', __( 'This server cannot open ZIP files (PHP ZipArchive is missing).', 'events-certificates' ) );
+		return new WP_Error( 'evcert_bundle_zip', __( 'This server cannot open ZIP files (PHP ZipArchive is missing).', 'evcert' ) );
 	}
 	$zip = new \ZipArchive();
 	if ( true !== $zip->open( $path ) ) {
-		return new WP_Error( 'evcert_bundle_format', __( 'That is not an Events Certificates file.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_bundle_format', __( 'That is not an Evcert file.', 'evcert' ) );
 	}
 	$index  = $zip->locateName( ZIP_JSON );
 	$stat   = false === $index ? false : $zip->statIndex( $index );
 	$bundle = $stat && $stat['size'] <= max_bytes() ? json_decode( (string) $zip->getFromIndex( $index, max_bytes() + 1 ), true, JSON_DEPTH ) : null;
 	if ( ! is_array( $bundle ) || ( $bundle['$schema'] ?? '' ) !== SCHEMA ) {
 		$zip->close();
-		return new WP_Error( 'evcert_bundle_format', __( 'That is not an Events Certificates file.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_bundle_format', __( 'That is not an Evcert file.', 'evcert' ) );
 	}
 	$skipped           = array();
 	$bundle['assets']  = clean_assets( (array) ( $bundle['assets'] ?? array() ), $zip, $dir, $skipped );
@@ -1087,7 +1087,7 @@ function read_zip( $path, $dir ) {
  */
 function read( $path, $dir = '' ) {
 	if ( ! is_readable( $path ) || (int) filesize( $path ) > max_bytes() ) {
-		return new WP_Error( 'evcert_bundle_size', __( 'That file is too big or cannot be read.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_bundle_size', __( 'That file is too big or cannot be read.', 'evcert' ) );
 	}
 	wp_raise_memory_limit( 'admin' );
 	if ( "PK\x03\x04" === (string) file_get_contents( $path, false, null, 0, 4 ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- an upload being checked.
@@ -1099,7 +1099,7 @@ function read( $path, $dir = '' ) {
 	}
 	$bundle = json_decode( (string) file_get_contents( $path ), true, JSON_DEPTH ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- an upload being read.
 	if ( ! is_array( $bundle ) || ( $bundle['$schema'] ?? '' ) !== SCHEMA ) {
-		return new WP_Error( 'evcert_bundle_format', __( 'That is not an Events Certificates file.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_bundle_format', __( 'That is not an Evcert file.', 'evcert' ) );
 	}
 
 	return from_file( $bundle );
@@ -1180,7 +1180,7 @@ function begin( array $bundle, array $asked, $existing = 'skip', $assets = true 
 	}
 	foreach ( left_out( $bundle ) as $feature ) {
 		/* translators: %s: what the site does not allow (e.g. "Fonts in packages"). */
-		$summary['conflicts'][] = sprintf( __( '%s were left out of the import: this site does not allow them.', 'events-certificates' ), Restrictions\labels()[ $feature ] );
+		$summary['conflicts'][] = sprintf( __( '%s were left out of the import: this site does not allow them.', 'evcert' ), Restrictions\labels()[ $feature ] );
 	}
 	if ( in_array( 'certificates', $sections, true ) ) {
 		// The links of "replaced by" and of the participants' roles come after the certificates and before the settings.
@@ -1337,7 +1337,7 @@ function import_template( array $item, $update, array &$templates, array &$summa
 	}
 	if ( $notes ) {
 		/* translators: 1: template name, 2: elements removed, 3: pictures removed, 4: paths removed. */
-		$summary['conflicts'][] = sprintf( __( 'Template "%1$s": removed %2$d elements it may not have, %3$d pictures that are not in this site\'s Media Library and %4$d drawing paths that are not valid.', 'events-certificates' ), $title, (int) ( $notes['elements'] ?? 0 ), (int) ( $notes['pictures'] ?? 0 ), (int) ( $notes['paths'] ?? 0 ) );
+		$summary['conflicts'][] = sprintf( __( 'Template "%1$s": removed %2$d elements it may not have, %3$d pictures that are not in this site\'s Media Library and %4$d drawing paths that are not valid.', 'evcert' ), $title, (int) ( $notes['elements'] ?? 0 ), (int) ( $notes['pictures'] ?? 0 ), (int) ( $notes['paths'] ?? 0 ) );
 	}
 	$json  = Designs\content( restrict_design( $design ) );
 	$found = 0;
@@ -1443,7 +1443,7 @@ function self_key( array $entry ) {
 }
 
 /**
- * A font or a picture of the file: kept by the plugin (uploads/events-certificates/fonts) or made in the Media Library, when the user may (the permissions
+ * A font or a picture of the file: kept by the plugin (uploads/evcert/fonts) or made in the Media Library, when the user may (the permissions
  * WordPress asks for each). A picture already made from the same file (its SHA-256 is in the attachment) is used, not made again.
  *
  * @param array<string, string> $entry The entry (clean_assets()), with its `path`.
@@ -1639,7 +1639,7 @@ function import_certificate( array $item, array $bundle, array &$state ) {
 		$state['maps']['ids'][ $code ] = (int) $there['id'];
 		if ( Certificates\fingerprint( $there ) !== $row['fingerprint'] ) {
 			/* translators: %s: the code of a certificate. */
-			$state['summary']['conflicts'][] = sprintf( __( 'The certificate %s is already here with other content; it was left as it is.', 'events-certificates' ), $code );
+			$state['summary']['conflicts'][] = sprintf( __( 'The certificate %s is already here with other content; it was left as it is.', 'evcert' ), $code );
 		}
 		++$state['summary']['certificates']['skipped'];
 		return;
@@ -1838,7 +1838,7 @@ function import_settings( array $settings, $had_documents, array &$summary ) {
 	$mine   = (string) get_option( Documents\PEPPER_OPTION, '' );
 	if ( '' !== $pepper && $pepper !== $mine ) {
 		if ( $had_documents ) {
-			$summary['conflicts'][] = __( 'This site has certificates checked with its own secret key, so the one in the file was not used: document numbers of the imported certificates will not be matched here.', 'events-certificates' );
+			$summary['conflicts'][] = __( 'This site has certificates checked with its own secret key, so the one in the file was not used: document numbers of the imported certificates will not be matched here.', 'evcert' );
 		} else {
 			update_option( Documents\PEPPER_OPTION, substr( preg_replace( '/[^\x21-\x7E]/', '', $pepper ), 0, 128 ), false );
 		}

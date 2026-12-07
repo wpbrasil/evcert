@@ -5,15 +5,15 @@
  * role (docs/decisions/0025). Someone who is a speaker and a volunteer is one
  * person with two roles and gets two certificates.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Compat\WCPT;
+namespace Evcert\Compat\WCPT;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Events;
-use EventsCertificate\EventsAdmin;
-use EventsCertificate\People;
+use Evcert\Admin;
+use Evcert\Events;
+use Evcert\EventsAdmin;
+use Evcert\People;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -142,10 +142,10 @@ function same_person( array $a, array $b ) {
  */
 function import( $event_id ) {
 	if ( ! Events\get( $event_id ) ) {
-		return new \WP_Error( 'evcert_invalid_event_id', __( 'That event no longer exists.', 'events-certificates' ) );
+		return new \WP_Error( 'evcert_invalid_event_id', __( 'That event no longer exists.', 'evcert' ) );
 	}
 	if ( ! available() ) {
-		return new \WP_Error( 'evcert_no_wordcamp_people', __( 'This site has no WordCamp speakers, organizers or volunteers (wc-post-types).', 'events-certificates' ) );
+		return new \WP_Error( 'evcert_no_wordcamp_people', __( 'This site has no WordCamp speakers, organizers or volunteers (wc-post-types).', 'evcert' ) );
 	}
 
 	return array( 'event' => (int) $event_id ) + People\import( (int) $event_id, people() );
@@ -165,8 +165,8 @@ function render_import( array $event ) {
 		<?php wp_nonce_field( 'evcert_wordcamp_import_' . (int) $event['id'] ); ?>
 		<input type="hidden" name="action" value="evcert_wordcamp_import">
 		<input type="hidden" name="evcert_event_id" value="<?php echo esc_attr( (string) $event['id'] ); ?>">
-		<span><?php esc_html_e( 'From this WordCamp: speakers, organizers and volunteers come in as attended, each with their role.', 'events-certificates' ); ?></span>
-		<button type="submit" class="button"><?php esc_html_e( 'Import speakers, organizers and volunteers', 'events-certificates' ); ?></button>
+		<span><?php esc_html_e( 'From this WordCamp: speakers, organizers and volunteers come in as attended, each with their role.', 'evcert' ); ?></span>
+		<button type="submit" class="button"><?php esc_html_e( 'Import speakers, organizers and volunteers', 'evcert' ); ?></button>
 	</form>
 	<?php
 }
@@ -178,7 +178,7 @@ function handle_import() {
 	$id = isset( $_POST['evcert_event_id'] ) ? absint( $_POST['evcert_event_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- names the nonce, checked on the next line.
 	check_admin_referer( 'evcert_wordcamp_import_' . $id );
 	if ( ! current_user_can( Admin\CAPABILITY ) ) {
-		wp_die( esc_html__( 'Sorry, you are not allowed to manage certificates.', 'events-certificates' ), 403 );
+		wp_die( esc_html__( 'Sorry, you are not allowed to manage certificates.', 'evcert' ), 403 );
 	}
 	$result = import( $id );
 	if ( is_wp_error( $result ) ) {

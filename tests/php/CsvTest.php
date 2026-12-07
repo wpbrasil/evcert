@@ -2,14 +2,14 @@
 /**
  * CSV export and import: tables for a spreadsheet, columns mapped to fields.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Bundle;
-use EventsCertificate\Csv;
-use EventsCertificate\People;
+use Evcert\Bundle;
+use Evcert\Csv;
+use Evcert\People;
 
 /**
  * What a CSV may hold and what becomes of it.

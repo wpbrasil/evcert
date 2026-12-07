@@ -54,7 +54,7 @@ export default function SvgFields( { draft, onChange, design, mode, current = '$
 		<div className="evcert-svg-editor__body">
 			<div className="evcert-svg-editor__preview">
 				{ /* The checkerboard is the drawing's own area: its viewBox's aspect ratio, centred. */ }
-				<svg viewBox={ viewBoxText( draft ) } role="img" aria-label={ title.trim() || __( 'Preview', 'events-certificates' ) } style={ { '--evcert-ratio': vw / vh } as React.CSSProperties }>
+				<svg viewBox={ viewBoxText( draft ) } role="img" aria-label={ title.trim() || __( 'Preview', 'evcert' ) } style={ { '--evcert-ratio': vw / vh } as React.CSSProperties }>
 					{ paths.map( ( p, i ) =>
 						p.d ? <path key={ i } d={ p.d } fill={ color( design, p.fill || current, mode ) } fillRule={ p.rule } opacity={ focus === null || focus === i ? 1 : 0.25 } /> : null
 					) }
@@ -73,7 +73,7 @@ export default function SvgFields( { draft, onChange, design, mode, current = '$
 							locked={ locked }
 							onLock={ () => setLocked( ! locked ) }
 							onChange={ ( side, value ) => onChange( element ? { ...draft, [ side === 'w' ? 'width' : 'height' ]: value || undefined } : sized( draft, side, value, element, locked ) ) }
-							note={ element ? undefined : __( 'The size to show it at, e.g. an icon of 24 × 24 shown at 512 × 512. Empty, it is the viewBox’s; the certificate fits it in its place with this proportion.', 'events-certificates' ) }
+							note={ element ? undefined : __( 'The size to show it at, e.g. an icon of 24 × 24 shown at 512 × 512. Empty, it is the viewBox’s; the certificate fits it in its place with this proportion.', 'evcert' ) }
 						/>
 					}
 					paths={

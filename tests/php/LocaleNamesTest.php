@@ -2,12 +2,12 @@
 /**
  * The names of the languages, in their own language, come from what the site already has: nothing is asked of WordPress.org.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Verify;
+use Evcert\Verify;
 
 /**
  * Language names with no request to another server (the plugin review, Guideline 7).
@@ -51,7 +51,7 @@ class LocaleNamesTest extends Test_Case {
 		// Only what the plugin asks (core checks for updates on admin_init too, as it always does).
 		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_debug_backtrace -- to tell the plugin's requests from core's.
 		foreach ( debug_backtrace( DEBUG_BACKTRACE_IGNORE_ARGS ) as $frame ) {
-			if ( isset( $frame['file'] ) && false !== strpos( $frame['file'], '/events-certificates/includes/' ) ) {
+			if ( isset( $frame['file'] ) && false !== strpos( $frame['file'], '/evcert/includes/' ) ) {
 				$this->requests[] = $url;
 				break;
 			}
@@ -73,8 +73,8 @@ class LocaleNamesTest extends Test_Case {
 	 * WordPress that make a request are not called anywhere in the plugin's PHP).
 	 */
 	public function test_the_plugin_asks_no_server() {
-		$this->assertFalse( has_action( 'admin_init', 'EventsCertificate\\Verify\\store_locale_names' ) );
-		$this->assertFalse( function_exists( 'EventsCertificate\\Verify\\store_locale_names' ) );
+		$this->assertFalse( has_action( 'admin_init', 'Evcert\\Verify\\store_locale_names' ) );
+		$this->assertFalse( function_exists( 'Evcert\\Verify\\store_locale_names' ) );
 
 		$root  = dirname( __DIR__, 2 );
 		$found = array();

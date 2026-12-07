@@ -2,15 +2,15 @@
 /**
  * The Generator of registered events: what it previews and who it issues.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Events;
-use EventsCertificate\Designs;
-use EventsCertificate\EventsGenerator;
-use EventsCertificate\People;
+use Evcert\Events;
+use Evcert\Designs;
+use Evcert\EventsGenerator;
+use Evcert\People;
 
 /**
  * The preview is the real certificate of a person; only who attended is issued.

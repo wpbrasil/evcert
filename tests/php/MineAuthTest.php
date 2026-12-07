@@ -2,13 +2,13 @@
 /**
  * "Get my certificate" by e-mail: the authentication modes, the numeric code, the one-use link and the signed session.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\MineAuth;
-use EventsCertificate\Settings;
+use Evcert\MineAuth;
+use Evcert\Settings;
 
 /**
  * Authentication tests.
@@ -44,10 +44,10 @@ class MineAuthTest extends Test_Case {
 	 * Takes back what the test added, so no mode or mail trap leaks into the next one.
 	 */
 	protected function tear_down() {
-		remove_all_filters( 'pre_option_' . \EventsCertificate\Settings\OPTION, 2 );
+		remove_all_filters( 'pre_option_' . \Evcert\Settings\OPTION, 2 );
 		remove_all_filters( 'pre_wp_mail' );
 		remove_all_filters( 'evcert_mine_email' );
-		unset( $_COOKIE[ \EventsCertificate\MineAuth\COOKIE ] );
+		unset( $_COOKIE[ \Evcert\MineAuth\COOKIE ] );
 		parent::tear_down();
 	}
 
@@ -203,7 +203,7 @@ class MineAuthTest extends Test_Case {
 	 */
 	public function test_settings_field() {
 		ob_start();
-		\EventsCertificate\Admin\render_email_auth_field();
+		\Evcert\Admin\render_email_auth_field();
 		$html = (string) ob_get_clean();
 		$this->assertStringContainsString( 'name="evcert_settings[email_auth]"', $html );
 		foreach ( MineAuth\modes() as $mode ) {

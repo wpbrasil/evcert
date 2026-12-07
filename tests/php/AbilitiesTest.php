@@ -3,10 +3,10 @@
  * Abilities: registered with complete metadata, and the event flow through
  * the REST bridge an MCP client uses.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
 /**
  * Abilities tests (as an administrator; they delete what they make).
@@ -54,12 +54,12 @@ class AbilitiesTest extends Test_Case {
 		global $wpdb;
 
 		foreach ( $this->events as $id ) {
-			foreach ( \EventsCertificate\People\query( $id )['rows'] as $row ) {
+			foreach ( \Evcert\People\query( $id )['rows'] as $row ) {
 				foreach ( array_filter( $row['roles'] ) as $certificate_id ) {
-					$wpdb->delete( \EventsCertificate\Certificates\table(), array( 'id' => (int) $certificate_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					$wpdb->delete( \Evcert\Certificates\table(), array( 'id' => (int) $certificate_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 				}
 			}
-			$wpdb->delete( \EventsCertificate\People\table(), array( 'event_id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->delete( \Evcert\People\table(), array( 'event_id' => $id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			wp_delete_post( $id, true );
 		}
 		wp_set_current_user( $this->user );
@@ -97,12 +97,12 @@ class AbilitiesTest extends Test_Case {
 		$names = array_filter(
 			array_keys( wp_get_abilities() ),
 			static function ( $name ) {
-				return 0 === strpos( $name, 'events-certificates/' );
+				return 0 === strpos( $name, 'evcert/' );
 			}
 		);
 		// Every mode has the certificates, revoking and settings; the events and participants depend on the mode (decision 0026).
 		$this->assertGreaterThanOrEqual( 5, count( $names ) );
-		if ( \EventsCertificate\Environment\own_events() ) {
+		if ( \Evcert\Environment\own_events() ) {
 			$this->assertGreaterThanOrEqual( 14, count( $names ) );
 		}
 		foreach ( $names as $name ) {
@@ -128,7 +128,7 @@ class AbilitiesTest extends Test_Case {
 		}
 		$docs = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a local file of the repository.
 		foreach ( array_keys( wp_get_abilities() ) as $name ) {
-			if ( 0 === strpos( $name, 'events-certificates/' ) ) {
+			if ( 0 === strpos( $name, 'evcert/' ) ) {
 				$this->assertStringContainsString( '`' . $name . '`', $docs, "$name is not in reference/abilities.md." );
 			}
 		}
@@ -139,11 +139,11 @@ class AbilitiesTest extends Test_Case {
 	 * agent can act on.
 	 */
 	public function test_flow() {
-		if ( ! \EventsCertificate\Environment\own_events() ) {
+		if ( ! \Evcert\Environment\own_events() ) {
 			$this->markTestSkipped( 'Events and the quick issue exist only without CampTix and GatherPress.' );
 		}
 		$quick = $this->run_ability(
-			'events-certificates/quick-issue',
+			'evcert/quick-issue',
 			array(
 				'title'        => 'Abilities Meetup',
 				'start'        => '2026-11-01 19:00',
@@ -159,7 +159,7 @@ class AbilitiesTest extends Test_Case {
 		$this->assertSame( 2, $data['event']['participants']['all'] );
 
 		$people = $this->run_ability(
-			'events-certificates/get-participants',
+			'evcert/get-participants',
 			array(
 				'event_id' => $data['event']['id'],
 				'status'   => 'no_show',
@@ -167,18 +167,18 @@ class AbilitiesTest extends Test_Case {
 		)->get_data();
 		$this->assertSame( 'Sara Luz', $people['participants'][0]['name'] );
 		$this->run_ability(
-			'events-certificates/set-participant-status',
+			'evcert/set-participant-status',
 			array(
 				'event_id'        => $data['event']['id'],
 				'participant_ids' => array( $people['participants'][0]['id'] ),
 				'status'          => 'attended',
 			)
 		);
-		$issued = $this->run_ability( 'events-certificates/issue-certificates', array( 'event_id' => $data['event']['id'] ) )->get_data();
+		$issued = $this->run_ability( 'evcert/issue-certificates', array( 'event_id' => $data['event']['id'] ) )->get_data();
 		$this->assertSame( 2, $issued['issued'] );
 
 		$revoked = $this->run_ability(
-			'events-certificates/revoke-certificate',
+			'evcert/revoke-certificate',
 			array(
 				'code'   => $data['certificates'][0]['code'],
 				'reason' => 'Test',
@@ -186,22 +186,22 @@ class AbilitiesTest extends Test_Case {
 		);
 		$this->assertSame( 'revoked', $revoked->get_data()['status'] );
 
-		$this->assertSame( 404, $this->run_ability( 'events-certificates/get-participants', array( 'event_id' => 999999 ) )->get_status() );
-		$this->assertSame( 404, $this->run_ability( 'events-certificates/revoke-certificate', array( 'code' => 'AAAA-AAAA-AAAA-AAAA' ) )->get_status() );
+		$this->assertSame( 404, $this->run_ability( 'evcert/get-participants', array( 'event_id' => 999999 ) )->get_status() );
+		$this->assertSame( 404, $this->run_ability( 'evcert/revoke-certificate', array( 'code' => 'AAAA-AAAA-AAAA-AAAA' ) )->get_status() );
 
 		wp_set_current_user( 0 );
-		$this->assertSame( 401, $this->run_ability( 'events-certificates/get-overview' )->get_status() );
+		$this->assertSame( 401, $this->run_ability( 'evcert/get-overview' )->get_status() );
 	}
 
 	/**
 	 * A person with several roles through REST: one certificate per role, the roles on the participant, a filter by role.
 	 */
 	public function test_roles_through_the_abilities() {
-		if ( ! \EventsCertificate\Environment\own_events() ) {
+		if ( ! \Evcert\Environment\own_events() ) {
 			$this->markTestSkipped( 'Events and the quick issue exist only without CampTix and GatherPress.' );
 		}
 		$quick = $this->run_ability(
-			'events-certificates/quick-issue',
+			'evcert/quick-issue',
 			array(
 				'title'        => 'Roles Meetup',
 				'start'        => '2026-11-01 19:00',
@@ -228,17 +228,17 @@ class AbilitiesTest extends Test_Case {
 		$this->events[] = $event;
 		$this->assertCount( 5, $data['certificates'], 'Ana: three roles; Bruno: two.' );
 
-		$people = $this->run_ability( 'events-certificates/get-participants', array( 'event_id' => $event ) )->get_data()['participants'];
+		$people = $this->run_ability( 'evcert/get-participants', array( 'event_id' => $event ) )->get_data()['participants'];
 		$this->assertCount( 2, $people );
 		$ana = $people[0];
 		$this->assertSame( array( 'speaker', 'organizer', 'volunteer' ), wp_list_pluck( $ana['roles'], 'role' ) );
 		$this->assertSame( 'speaker', $ana['role'] );
 		foreach ( $ana['roles'] as $row ) {
-			$this->assertSame( \EventsCertificate\Designs\role_labels()[ $row['role'] ], $row['certificate']['role'], 'The certificate says the role by its label.' );
+			$this->assertSame( \Evcert\Designs\role_labels()[ $row['role'] ], $row['certificate']['role'], 'The certificate says the role by its label.' );
 		}
 
 		$speakers = $this->run_ability(
-			'events-certificates/get-certificates',
+			'evcert/get-certificates',
 			array(
 				'event_id' => $event,
 				'role'     => 'speaker',
@@ -255,9 +255,9 @@ class AbilitiesTest extends Test_Case {
 				}
 			)
 		)[0]['certificate'];
-		$this->run_ability( 'events-certificates/revoke-certificate', array( 'code' => $volunteer['code'] ) );
+		$this->run_ability( 'evcert/revoke-certificate', array( 'code' => $volunteer['code'] ) );
 		$again = $this->run_ability(
-			'events-certificates/issue-certificates',
+			'evcert/issue-certificates',
 			array(
 				'event_id'        => $event,
 				'participant_ids' => array( $ana['id'] ),

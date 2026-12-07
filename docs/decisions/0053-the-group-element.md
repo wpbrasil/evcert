@@ -9,7 +9,7 @@ A template made by hand from a Figma file stacked rectangles and SVGs that belon
 
 ## Decision
 
-- **The element is `group`** (`draw/group` in the drawing package, `events-certificates/certificate-group` in a certificate file). It is a rectangle (fill, stroke, radius,
+- **The element is `group`** (`draw/group` in the drawing package, `evcert/certificate-group` in a certificate file). It is a rectangle (fill, stroke, radius,
   corner shape) whose inner blocks are what it holds, down to **3 groups deep and 300 elements in all**. The authenticity code and the verification
   have their place on the certificate itself and are not held by a group (`Clean`, the layers' drag and `Group` all refuse them). A signature may be in a group (it is
   where the signer signs, wherever that is; only the old signature picture slot of an image stays out).

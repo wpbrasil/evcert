@@ -1,9 +1,9 @@
 ---
 title: "Introduction"
-description: "What Events Certificates does, what it needs, and where things are in each case: Standalone, GatherPress or WordCamp.org."
+description: "What Evcert does, what it needs, and where things are in each case: Standalone, GatherPress or WordCamp.org."
 ---
 
-Events Certificates makes attendance certificates inside WordPress: you mark who came, and each person gets a **PDF** with their name, the event, the date and what they attended. A certificate can also carry a code that anyone checks on your site; that part is optional.
+Evcert makes attendance certificates inside WordPress: you mark who came, and each person gets a **PDF** with their name, the event, the date and what they attended. A certificate can also carry a code that anyone checks on your site; that part is optional.
 
 ## Pick your case
 

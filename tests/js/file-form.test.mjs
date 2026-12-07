@@ -105,7 +105,7 @@ test( 'an empty template is written as nothing but its page: no colors, no backg
 	const file = toFile( blank );
 	assert.deepEqual( Object.keys( file ), [ 'page', 'elements' ], 'no color key' );
 	assert.deepEqual( file.page, { width: '297mm', height: '210mm' } );
-	assert.equal( sandbox.dialect.toMarkup( sandbox.dialect.toFile( blank ) ).trim(), '<!-- wp:events-certificates/certificate {"page":{"height":"210mm","width":"297mm"}} /-->' );
+	assert.equal( sandbox.dialect.toMarkup( sandbox.dialect.toFile( blank ) ).trim(), '<!-- wp:evcert/certificate {"page":{"height":"210mm","width":"297mm"}} /-->' );
 	// A background that points at a color the design has is kept.
 	const colored = toFile( { ...blank, colors: { background: { name: 'Background', light: '#ffffff' } } } );
 	assert.equal( colored.page.backgroundColor, 'var:preset|color|background' );

@@ -2,14 +2,14 @@
 /**
  * Snapshots of the markup the PDF is made from.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Designs;
-use EventsCertificate\Events;
-use EventsCertificate\Render;
+use Evcert\Designs;
+use Evcert\Events;
+use Evcert\Render;
 
 /**
  * The HTML dompdf receives, for a few certificates, kept in tests/php/snapshots/.
@@ -60,7 +60,7 @@ class SnapshotTest extends Test_Case {
 	 * @param string|null $name The name, or null to put back the one it had.
 	 */
 	private function camptix_event_name( $name ) {
-		$camptix = \EventsCertificate\Compat\CampTix\camptix();
+		$camptix = \Evcert\Compat\CampTix\camptix();
 		if ( ! $camptix ) {
 			return;
 		}
@@ -109,7 +109,7 @@ class SnapshotTest extends Test_Case {
 	 * @param \WP_Query $query Query.
 	 */
 	public function no_organizers( $query ) {
-		if ( \EventsCertificate\Signer\ORGANIZER === $query->get( 'post_type' ) ) {
+		if ( \Evcert\Signer\ORGANIZER === $query->get( 'post_type' ) ) {
 			$query->set( 'post__in', array( 0 ) );
 		}
 	}

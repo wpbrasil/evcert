@@ -15,7 +15,7 @@
  *
  * Not shipped (bin/ is export-ignored).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
@@ -30,7 +30,7 @@ require_once __DIR__ . '/deps-lib.php';
 class Evcert_Deps_Command {
 
 	/**
-	 * Copy the runtime packages under EventsCertificate\Vendor\ into includes/third-party/.
+	 * Copy the runtime packages under Evcert\Vendor\ into includes/third-party/.
 	 *
 	 * ## OPTIONS
 	 *
@@ -58,7 +58,7 @@ class Evcert_Deps_Command {
 		} catch ( RuntimeException $e ) {
 			WP_CLI::error( $e->getMessage() );
 		}
-		WP_CLI::success( sprintf( '%d packages, %d files, %d classes under EventsCertificate\\Vendor in %s.', count( $report['packages'] ), $report['files'], $report['classes'], $target ) );
+		WP_CLI::success( sprintf( '%d packages, %d files, %d classes under Evcert\\Vendor in %s.', count( $report['packages'] ), $report['files'], $report['classes'], $target ) );
 	}
 }
 

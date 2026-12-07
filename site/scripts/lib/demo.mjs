@@ -54,7 +54,7 @@ export function translator( wpLocale ) {
 	if ( ! wpLocale ) {
 		return ( text ) => text;
 	}
-	const file = join( process.env.EVCERT_PLUGIN_LANGUAGES ?? resolve( siteRoot, '../../../languages/plugins' ), `events-certificates-${ wpLocale }.po` );
+	const file = join( process.env.EVCERT_PLUGIN_LANGUAGES ?? resolve( siteRoot, '../../../languages/plugins' ), `evcert-${ wpLocale }.po` );
 	const map = new Map();
 	if ( existsSync( file ) ) {
 		const unquote = ( text ) => [ ...text.matchAll( /"((?:[^"\\]|\\.)*)"/g ) ].map( ( m ) => m[ 1 ] ).join( '' ).replace( /\\n/g, '\n' ).replace( /\\"/g, '"' );
@@ -77,7 +77,7 @@ export function useLocale( site, wpLocale ) {
 	const from = process.env.EVCERT_PLUGIN_LANGUAGES ?? resolve( siteRoot, '../../../languages/plugins' );
 	const to = join( site.path, 'wp-content/languages/plugins' );
 	execFileSync( 'mkdir', [ '-p', to ] );
-	for ( const file of readdirSync( from ).filter( ( name ) => name.startsWith( `events-certificates-${ wpLocale }` ) ) ) {
+	for ( const file of readdirSync( from ).filter( ( name ) => name.startsWith( `evcert-${ wpLocale }` ) ) ) {
 		copyFileSync( join( from, file ), join( to, file ) );
 	}
 	site.wp( 'language', 'core', 'install', wpLocale );

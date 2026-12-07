@@ -11,10 +11,10 @@
  * de Oliveira and Sandra Peres at WordCamp Brasil 2026's Contributor Day,
  * used with their permission. Credits in readme.txt. docs/decisions/0017.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\QuickGenerator;
+namespace Evcert\QuickGenerator;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,7 +27,7 @@ const PAGE_OPTION = 'evcert_quick_generator_page_id';
  * The name the page template is registered with (a block template, plugin//slug) and the bare slug WordPress keeps
  * in the page's _wp_page_template meta (and a classic theme lists).
  */
-const TEMPLATE_NAME = 'events-certificates//quick-generator';
+const TEMPLATE_NAME = 'evcert//quick-generator';
 const TEMPLATE_SLUG = 'quick-generator';
 
 /**
@@ -55,7 +55,7 @@ function bootstrap() {
 	add_action( 'init', __NAMESPACE__ . '\register_shortcode' );
 	add_action( 'admin_init', __NAMESPACE__ . '\ensure_page', 20 );
 	add_action( 'admin_post_evcert_recreate_quick_page', __NAMESPACE__ . '\handle_recreate' );
-	add_filter( 'plugin_action_links_' . plugin_basename( dirname( __DIR__ ) . '/events-certificates.php' ), __NAMESPACE__ . '\action_links' );
+	add_filter( 'plugin_action_links_' . plugin_basename( dirname( __DIR__ ) . '/evcert.php' ), __NAMESPACE__ . '\action_links' );
 	add_action( 'admin_notices', __NAMESPACE__ . '\recreated_notice' );
 	if ( defined( 'WP_CLI' ) && WP_CLI ) {
 		\WP_CLI::add_command( 'evcert quick-page recreate', __NAMESPACE__ . '\cli_recreate' );
@@ -77,7 +77,7 @@ function bootstrap() {
  * @return string
  */
 function url( $file ) {
-	return plugins_url( $file, dirname( __DIR__ ) . '/events-certificates.php' );
+	return plugins_url( $file, dirname( __DIR__ ) . '/evcert.php' );
 }
 
 /**
@@ -85,20 +85,20 @@ function url( $file ) {
  * prints them (only where a block is, or the page) as enqueued files.
  */
 function register_assets() {
-	$version = \EventsCertificate\VERSION;
-	$style   = \EventsCertificate\Assets\src( 'quick-generator', 'css' );
+	$version = \Evcert\VERSION;
+	$style   = \Evcert\Assets\src( 'quick-generator', 'css' );
 	wp_register_style( 'evcert-quick-generator', $style['url'], array(), $style['version'] );
 	// The fonts of the design's sample (the admin screen and the block editor): the same files the PDF uses.
 	wp_register_style( 'evcert-generator-sheet', false, array(), $version );
-	wp_add_inline_style( 'evcert-generator-sheet', \EventsCertificate\Render\fonts_css( false ) );
+	wp_add_inline_style( 'evcert-generator-sheet', \Evcert\Render\fonts_css( false ) );
 	// The design's own fonts (Lora, Inter…) for the preview's canvas: the same files the PDF uses.
-	wp_add_inline_style( 'evcert-quick-generator', \EventsCertificate\Render\fonts_css( false ) );
+	wp_add_inline_style( 'evcert-quick-generator', \Evcert\Render\fonts_css( false ) );
 	// The tutorial's show / hide label, drawn by the stylesheet in the site's language.
-	wp_add_inline_style( 'evcert-quick-generator', '.evcert-app{--evcert-show-hide:' . \EventsCertificate\Assets\css_string( __( 'show / hide', 'events-certificates' ) ) . ';}' );
+	wp_add_inline_style( 'evcert-quick-generator', '.evcert-app{--evcert-show-hide:' . \Evcert\Assets\css_string( __( 'show / hide', 'evcert' ) ) . ';}' );
 	wp_register_script( 'evcert-jspdf', url( 'assets/third-party/jspdf.umd.min.js' ), array(), '4.2.1', true );
 	wp_register_script( 'evcert-jszip', url( 'assets/third-party/jszip.min.js' ), array(), '3.10.1', true );
 	wp_register_script( 'evcert-xlsx', url( 'assets/third-party/xlsx.full.min.js' ), array(), '0.20.3', true );
-	$script = \EventsCertificate\Assets\src( 'quick-generator', 'js' );
+	$script = \Evcert\Assets\src( 'quick-generator', 'js' );
 	wp_register_script( 'evcert-quick-generator', $script['url'], array( 'evcert-jspdf', 'evcert-jszip', 'evcert-xlsx', 'evcert-design' ), $script['version'], true );
 
 	// The editor's scripts are built (src/blocks, src/generator): their dependencies are in their .asset.php.
@@ -117,7 +117,7 @@ function register_assets() {
  */
 function fonts() {
 	$faces = array();
-	foreach ( \EventsCertificate\Fonts\faces() as $face ) {
+	foreach ( \Evcert\Fonts\faces() as $face ) {
 		if ( ! empty( $face['ttf'] ) ) {
 			$faces[ $face['family'] . ':' . $face['weight'] ] = $face['url'];
 		}
@@ -137,79 +137,79 @@ function config() {
 		'locale'     => str_replace( '_', '-', determine_locale() ),
 		// The design the certificates are drawn from, the Quick generator's template (the same one the server draws), its standard texts,
 		// and the site's date and time formats (Settings → General).
-		'design'     => \EventsCertificate\Designs\get( \EventsCertificate\Designs\quick_design_id() ),
-		'phrases'    => \EventsCertificate\Render\phrases(),
+		'design'     => \Evcert\Designs\get( \Evcert\Designs\quick_design_id() ),
+		'phrases'    => \Evcert\Render\phrases(),
 		'dateFormat' => (string) get_option( 'date_format' ),
 		'timeFormat' => (string) get_option( 'time_format' ),
 		// Every face the site ships, "Family:weight" => file: the design's fonts (Lora, Inter…) as well as the generator's own.
 		'fonts'      => fonts(),
 		'i18n'       => array(
-			'participantName'  => _x( 'Participant name', 'name shown on the certificate preview', 'events-certificates' ),
-			'meetupTitle'      => __( 'Meetup title', 'events-certificates' ),
-			'speaker'          => __( 'SPEAKER', 'events-certificates' ),
-			'speakers'         => __( 'SPEAKERS', 'events-certificates' ),
+			'participantName'  => _x( 'Participant name', 'name shown on the certificate preview', 'evcert' ),
+			'meetupTitle'      => __( 'Meetup title', 'evcert' ),
+			'speaker'          => __( 'SPEAKER', 'evcert' ),
+			'speakers'         => __( 'SPEAKERS', 'evcert' ),
 			/* translators: 1: start time, 2: end time. */
-			'fromTo'           => __( 'from %1$s to %2$s', 'events-certificates' ),
+			'fromTo'           => __( 'from %1$s to %2$s', 'evcert' ),
 			/* translators: %s: start time. */
-			'startingAt'       => __( 'starting at %s', 'events-certificates' ),
+			'startingAt'       => __( 'starting at %s', 'evcert' ),
 			/* translators: %s: a date. */
-			'issuedOn'         => __( 'Issued on %s', 'events-certificates' ),
+			'issuedOn'         => __( 'Issued on %s', 'evcert' ),
 			/* translators: 1: the event's hours (from 7pm to 10pm), 2: how long it lasts (3 hours). */
-			'withSpan'         => __( '%1$s (%2$s)', 'events-certificates' ),
-			'oneHour'          => __( '1 hour', 'events-certificates' ),
+			'withSpan'         => __( '%1$s (%2$s)', 'evcert' ),
+			'oneHour'          => __( '1 hour', 'evcert' ),
 			/* translators: %d: number of hours. */
-			'nHours'           => __( '%d hours', 'events-certificates' ),
+			'nHours'           => __( '%d hours', 'evcert' ),
 			/* translators: 1: hours, 2: minutes (two digits), as in 1h30. */
-			'hoursMinutes'     => __( '%1$dh%2$02d', 'events-certificates' ),
+			'hoursMinutes'     => __( '%1$dh%2$02d', 'evcert' ),
 			/* translators: %d: number of minutes. */
-			'nMinutes'         => __( '%d minutes', 'events-certificates' ),
-			'and'              => __( 'and', 'events-certificates' ),
-			'noLogo'           => __( 'no logo', 'events-certificates' ),
-			'noSignature'      => __( 'no signature', 'events-certificates' ),
-			'currentLogo'      => __( 'Current logo', 'events-certificates' ),
-			'currentSignature' => __( 'Current signature', 'events-certificates' ),
-			'imageError'       => __( 'Could not read that image.', 'events-certificates' ),
+			'nMinutes'         => __( '%d minutes', 'evcert' ),
+			'and'              => __( 'and', 'evcert' ),
+			'noLogo'           => __( 'no logo', 'evcert' ),
+			'noSignature'      => __( 'no signature', 'evcert' ),
+			'currentLogo'      => __( 'Current logo', 'evcert' ),
+			'currentSignature' => __( 'Current signature', 'evcert' ),
+			'imageError'       => __( 'Could not read that image.', 'evcert' ),
 			/* translators: %s: person's name. */
-			'include'          => __( 'Include %s', 'events-certificates' ),
-			'nameLabel'        => __( 'Participant name', 'events-certificates' ),
+			'include'          => __( 'Include %s', 'evcert' ),
+			'nameLabel'        => __( 'Participant name', 'evcert' ),
 			/* translators: %s: person's name. */
-			'downloadFor'      => __( 'Download the certificate of %s', 'events-certificates' ),
-			'didNotAttend'     => __( 'did not attend', 'events-certificates' ),
-			'noPeople'         => __( 'No participants yet. Import the Meetup CSV or add names by hand.', 'events-certificates' ),
+			'downloadFor'      => __( 'Download the certificate of %s', 'evcert' ),
+			'didNotAttend'     => __( 'did not attend', 'evcert' ),
+			'noPeople'         => __( 'No participants yet. Import the Meetup CSV or add names by hand.', 'evcert' ),
 			/* translators: 1: people selected, 2: people in the list. */
-			'selectedOf'       => __( '%1$d of %2$d selected', 'events-certificates' ),
-			'selectAll'        => __( 'Select all', 'events-certificates' ),
-			'deselectAll'      => __( 'Deselect all', 'events-certificates' ),
+			'selectedOf'       => __( '%1$d of %2$d selected', 'evcert' ),
+			'selectAll'        => __( 'Select all', 'evcert' ),
+			'deselectAll'      => __( 'Deselect all', 'evcert' ),
 			/* translators: %d: number of people. */
-			'imported'         => __( '%d people imported', 'events-certificates' ),
+			'imported'         => __( '%d people imported', 'evcert' ),
 			/* translators: %d: number of people. */
-			'rsvpNo'           => __( '%d with RSVP "No" left out', 'events-certificates' ),
+			'rsvpNo'           => __( '%d with RSVP "No" left out', 'evcert' ),
 			/* translators: %d: number of people. */
-			'absent'           => __( '%d marked as absent were left unchecked', 'events-certificates' ),
-			'noHeader'         => __( 'No header found; the first column was used.', 'events-certificates' ),
-			'noNames'          => __( 'No names found in that file. Check that it is the Meetup attendee list.', 'events-certificates' ),
-			'readError'        => __( 'Could not read that file. Export it from Meetup again, or save it as .csv.', 'events-certificates' ),
+			'absent'           => __( '%d marked as absent were left unchecked', 'evcert' ),
+			'noHeader'         => __( 'No header found; the first column was used.', 'evcert' ),
+			'noNames'          => __( 'No names found in that file. Check that it is the Meetup attendee list.', 'evcert' ),
+			'readError'        => __( 'Could not read that file. Export it from Meetup again, or save it as .csv.', 'evcert' ),
 			/* translators: %d: number of names. */
-			'added'            => __( '%d name(s) added.', 'events-certificates' ),
+			'added'            => __( '%d name(s) added.', 'evcert' ),
 			/* translators: %s: what is missing (the title, the date). */
-			'fill'             => __( 'Fill in %s of the meetup before generating.', 'events-certificates' ),
-			'theTitle'         => __( 'the title', 'events-certificates' ),
-			'theDate'          => __( 'the date', 'events-certificates' ),
-			'pickOne'          => __( 'Select at least one person.', 'events-certificates' ),
-			'generating'       => __( 'Generating PDF…', 'events-certificates' ),
+			'fill'             => __( 'Fill in %s of the meetup before generating.', 'evcert' ),
+			'theTitle'         => __( 'the title', 'evcert' ),
+			'theDate'          => __( 'the date', 'evcert' ),
+			'pickOne'          => __( 'Select at least one person.', 'evcert' ),
+			'generating'       => __( 'Generating PDF…', 'evcert' ),
 			/* translators: 1: certificates made, 2: certificates to make. */
-			'progress'         => __( 'Generating %1$d of %2$d…', 'events-certificates' ),
+			'progress'         => __( 'Generating %1$d of %2$d…', 'evcert' ),
 			/* translators: %s: person's name. */
-			'pdfReady'         => __( 'Certificate of %s ready.', 'events-certificates' ),
+			'pdfReady'         => __( 'Certificate of %s ready.', 'evcert' ),
 			/* translators: %d: number of pages. */
-			'pdfAllReady'      => __( 'PDF with %d pages ready.', 'events-certificates' ),
+			'pdfAllReady'      => __( 'PDF with %d pages ready.', 'evcert' ),
 			/* translators: %d: number of certificates. */
-			'zipReady'         => __( '%d certificates ready in the ZIP.', 'events-certificates' ),
-			'failed'           => __( 'Could not make the file. Try again.', 'events-certificates' ),
-			'fileOne'          => __( 'certificate', 'events-certificates' ),
-			'fileMany'         => __( 'certificates', 'events-certificates' ),
-			'fileMeetup'       => __( 'meetup', 'events-certificates' ),
-			'fileParticipant'  => __( 'participant', 'events-certificates' ),
+			'zipReady'         => __( '%d certificates ready in the ZIP.', 'evcert' ),
+			'failed'           => __( 'Could not make the file. Try again.', 'evcert' ),
+			'fileOne'          => __( 'certificate', 'evcert' ),
+			'fileMany'         => __( 'certificates', 'evcert' ),
+			'fileMeetup'       => __( 'meetup', 'evcert' ),
+			'fileParticipant'  => __( 'participant', 'evcert' ),
 		),
 	);
 }
@@ -242,7 +242,7 @@ function register_built( $handle, $name ) {
 	}
 	$asset = require $dir . $name . '.min.asset.php';
 	wp_register_script( $handle, url( 'build-blocks/' . $name . '.min.js' ), $asset['dependencies'], $asset['version'], true );
-	wp_set_script_translations( $handle, 'events-certificates' );
+	wp_set_script_translations( $handle, 'evcert' );
 }
 
 /**
@@ -253,8 +253,8 @@ function register_built( $handle, $name ) {
  */
 function add_category( $categories ) {
 	$categories[] = array(
-		'slug'  => 'events-certificates',
-		'title' => __( 'Events Certificates', 'events-certificates' ),
+		'slug'  => 'evcert',
+		'title' => __( 'Evcert', 'evcert' ),
 	);
 
 	return $categories;
@@ -308,7 +308,7 @@ function attribute_defaults() {
 		'logoId'    => 0,
 		'logoUrl'   => '',
 		'signName'  => '',
-		'signRole'  => _x( 'Organizer', 'default role of who signs, in the generator', 'events-certificates' ),
+		'signRole'  => _x( 'Organizer', 'default role of who signs, in the generator', 'evcert' ),
 		'showHours' => true,
 		'accent'    => '#3858e9',
 	);
@@ -382,11 +382,11 @@ function bold( $text ) {
  */
 function examples() {
 	return array(
-		'community' => example( static fn () => _x( 'WordPress NYC Meetup Group', 'Meetup', 'events-certificates' ) ),
-		'title'     => example( static fn () => _x( 'A Case for Community: Open Source Events with GatherPress', 'Meetup', 'events-certificates' ) ),
-		'venue'     => example( static fn () => _x( '166 Crosby Street', 'Meetup', 'events-certificates' ) ),
-		'city'      => example( static fn () => _x( 'New York, NY', 'Meetup', 'events-certificates' ) ),
-		'speakers'  => example( static fn () => _x( 'Mike Auteri', 'Meetup', 'events-certificates' ) ),
+		'community' => example( static fn () => _x( 'WordPress NYC Meetup Group', 'Meetup', 'evcert' ) ),
+		'title'     => example( static fn () => _x( 'A Case for Community: Open Source Events with GatherPress', 'Meetup', 'evcert' ) ),
+		'venue'     => example( static fn () => _x( '166 Crosby Street', 'Meetup', 'evcert' ) ),
+		'city'      => example( static fn () => _x( 'New York, NY', 'Meetup', 'evcert' ) ),
+		'speakers'  => example( static fn () => _x( 'Mike Auteri', 'Meetup', 'evcert' ) ),
 	);
 }
 
@@ -399,9 +399,9 @@ function examples() {
  * @return string
  */
 function example( $sample ) {
-	$text = \EventsCertificate\TutorialStepImage\in_sample( $sample );
+	$text = \Evcert\TutorialStepImage\in_sample( $sample );
 	/* translators: %s: an example of what goes in the field (a name, a place). */
-	return sprintf( __( 'E.g.: %s', 'events-certificates' ), $text );
+	return sprintf( __( 'E.g.: %s', 'evcert' ), $text );
 }
 
 /**
@@ -473,7 +473,7 @@ function event_info_html( array $a ) {
 
 	return field(
 		'community',
-		__( 'Community', 'events-certificates' ),
+		__( 'Community', 'evcert' ),
 		array(
 			'value'       => $a['community'],
 			'placeholder' => examples()['community'],
@@ -482,21 +482,21 @@ function event_info_html( array $a ) {
 		. sprintf(
 			'<div class="logo-field" id="evcert-logo-field" data-src="%1$s"><div class="logo-thumb" id="evcert-logo-thumb"><span>%2$s</span></div><div class="field-stack">%3$s<div><button class="small" type="button" id="evcert-logo-remove" hidden>%4$s</button></div></div></div>',
 			esc_url( $logo ),
-			esc_html__( 'no logo', 'events-certificates' ),
+			esc_html__( 'no logo', 'evcert' ),
 			field(
 				'logo-file',
-				__( 'Community logo', 'events-certificates' ),
+				__( 'Community logo', 'evcert' ),
 				array(
 					'type'   => 'file',
 					'accept' => 'image/png,image/jpeg,image/svg+xml,image/webp',
-					'hint'   => __( 'optional · PNG, JPG or SVG; goes in the top right corner', 'events-certificates' ),
+					'hint'   => __( 'optional · PNG, JPG or SVG; goes in the top right corner', 'evcert' ),
 				)
 			),
-			esc_html__( 'Remove logo', 'events-certificates' )
+			esc_html__( 'Remove logo', 'evcert' )
 		)
 		. field(
 			'title',
-			__( 'Meetup title', 'events-certificates' ),
+			__( 'Meetup title', 'evcert' ),
 			array(
 				'rows'        => 2,
 				'style'       => 'min-height:60px',
@@ -514,13 +514,13 @@ function event_info_html( array $a ) {
  */
 function event_schedule_html( array $a ) {
 	return '<div class="row">'
-		. field( 'date', __( 'Date', 'events-certificates' ), array( 'type' => 'date' ) )
-		. field( 'start', __( 'Start', 'events-certificates' ), array( 'type' => 'time' ) )
-		. field( 'end', __( 'End', 'events-certificates' ), array( 'type' => 'time' ) )
+		. field( 'date', __( 'Date', 'evcert' ), array( 'type' => 'date' ) )
+		. field( 'start', __( 'Start', 'evcert' ), array( 'type' => 'time' ) )
+		. field( 'end', __( 'End', 'evcert' ), array( 'type' => 'time' ) )
 		. '</div><div class="row">'
 		. field(
 			'venue',
-			__( 'Venue', 'events-certificates' ),
+			__( 'Venue', 'evcert' ),
 			array(
 				'value'       => $a['venue'],
 				'placeholder' => examples()['venue'],
@@ -528,7 +528,7 @@ function event_schedule_html( array $a ) {
 		)
 		. field(
 			'city',
-			__( 'City', 'events-certificates' ),
+			__( 'City', 'evcert' ),
 			array(
 				'value'       => $a['city'],
 				'placeholder' => examples()['city'],
@@ -546,24 +546,24 @@ function event_schedule_html( array $a ) {
 function event_attrs_html( array $a ) {
 	return field(
 		'speakers',
-		__( 'Speaker(s)', 'events-certificates' ),
+		__( 'Speaker(s)', 'evcert' ),
 		array(
 			'value'       => $a['speakers'],
-			'hint'        => __( 'optional', 'events-certificates' ),
+			'hint'        => __( 'optional', 'evcert' ),
 			'placeholder' => examples()['speakers'],
 		)
 	)
 		. field(
 			'link',
-			__( 'Event link', 'events-certificates' ),
+			__( 'Event link', 'evcert' ),
 			array(
 				'type'        => 'url',
 				'value'       => $a['link'],
-				'hint'        => __( 'optional, goes in the footer', 'events-certificates' ),
-				'placeholder' => __( 'https://www.meetup.com/your-group/events/…', 'events-certificates' ),
+				'hint'        => __( 'optional, goes in the footer', 'evcert' ),
+				'placeholder' => __( 'https://www.meetup.com/your-group/events/…', 'evcert' ),
 			)
 		)
-		. '<label class="check"><input type="checkbox" id="evcert-show-hours"' . checked( ! empty( $a['showHours'] ), true, false ) . '> ' . esc_html__( 'Show the workload on the certificate', 'events-certificates' ) . '</label>';
+		. '<label class="check"><input type="checkbox" id="evcert-show-hours"' . checked( ! empty( $a['showHours'] ), true, false ) . '> ' . esc_html__( 'Show the workload on the certificate', 'evcert' ) . '</label>';
 }
 
 /**
@@ -575,38 +575,38 @@ function event_attrs_html( array $a ) {
 function signature_html( array $a ) {
 	return panel(
 		'signature',
-		__( '2 · Signature', 'events-certificates' ),
+		__( '2 · Signature', 'evcert' ),
 		'<div class="row">'
 		. field(
 			'sign-name',
-			__( 'Name of who signs', 'events-certificates' ),
+			__( 'Name of who signs', 'evcert' ),
 			array(
 				'value'       => $a['signName'],
-				'placeholder' => __( 'Who signs the certificate', 'events-certificates' ),
+				'placeholder' => __( 'Who signs the certificate', 'evcert' ),
 			)
 		)
 		. field(
 			'sign-role',
-			_x( 'Role', 'role of who signs, in the generator', 'events-certificates' ),
+			_x( 'Role', 'role of who signs, in the generator', 'evcert' ),
 			array(
 				'value'       => $a['signRole'],
-				'placeholder' => __( 'E.g.: Organizer', 'events-certificates' ),
+				'placeholder' => __( 'E.g.: Organizer', 'evcert' ),
 			)
 		)
 		. '</div>'
 		. sprintf(
 			'<div class="sig-preview"><div class="logo-thumb" id="evcert-sign-thumb"><span>%1$s</span></div><div class="field-stack">%2$s<div><button class="small" type="button" id="evcert-sign-remove" hidden>%3$s</button></div></div></div>',
-			esc_html__( 'no signature', 'events-certificates' ),
+			esc_html__( 'no signature', 'evcert' ),
 			field(
 				'sign-file',
-				__( 'Signature image', 'events-certificates' ),
+				__( 'Signature image', 'evcert' ),
 				array(
 					'type'   => 'file',
 					'accept' => 'image/*',
-					'hint'   => __( 'optional · a PNG with a transparent background works best', 'events-certificates' ),
+					'hint'   => __( 'optional · a PNG with a transparent background works best', 'evcert' ),
 				)
 			),
-			esc_html__( 'Remove signature', 'events-certificates' )
+			esc_html__( 'Remove signature', 'evcert' )
 		)
 	);
 }
@@ -619,26 +619,26 @@ function signature_html( array $a ) {
 function people_html() {
 	return panel(
 		'people',
-		__( '3 · Participants', 'events-certificates' ),
+		__( '3 · Participants', 'evcert' ),
 		sprintf(
 			'<div class="drop" id="evcert-drop"><p>%1$s<br>%2$s</p><input type="file" id="evcert-list-file" accept=".csv,.tsv,.xls,.xlsx,.txt"></div>',
-			esc_html__( 'Drop the list exported from Meetup here', 'events-certificates' ),
-			esc_html__( '(.csv, .xls or .xlsx)', 'events-certificates' )
+			esc_html__( 'Drop the list exported from Meetup here', 'evcert' ),
+			esc_html__( '(.csv, .xls or .xlsx)', 'evcert' )
 		)
-		. '<p class="tut-link">' . esc_html__( 'Not sure where to download the list?', 'events-certificates' ) . ' <a href="#evcert-tutorial">' . esc_html__( 'See the step by step on Meetup', 'events-certificates' ) . '</a>.</p>'
+		. '<p class="tut-link">' . esc_html__( 'Not sure where to download the list?', 'evcert' ) . ' <a href="#evcert-tutorial">' . esc_html__( 'See the step by step on Meetup', 'evcert' ) . '</a>.</p>'
 		. '<div class="status" id="evcert-import-status" role="status"></div>'
 		. field(
 			'manual',
-			__( 'Or add names by hand, one per line', 'events-certificates' ),
+			__( 'Or add names by hand, one per line', 'evcert' ),
 			array(
 				'textarea'    => true,
-				'placeholder' => __( "Emily Johnson\nJohn Smith", 'events-certificates' ),
+				'placeholder' => __( "Emily Johnson\nJohn Smith", 'evcert' ),
 			)
 		)
 		. sprintf(
 			'<div class="toolbar"><button class="small" id="evcert-add-manual" type="button">%1$s</button><div class="toolbar toolbar--tight"><span class="count" id="evcert-count"></span><button class="small" id="evcert-toggle-all" type="button">%2$s</button></div></div>',
-			esc_html__( 'Add names', 'events-certificates' ),
-			esc_html__( 'Select all', 'events-certificates' )
+			esc_html__( 'Add names', 'evcert' ),
+			esc_html__( 'Select all', 'evcert' )
 		)
 		. '<div class="people"><table><tbody id="evcert-people-body"></tbody></table></div>'
 	);
@@ -651,9 +651,9 @@ function people_html() {
  */
 function preview_html() {
 	if ( in_editor() ) {
-		$sheet = wp_kses( sheet(), svg_allowed(), \EventsCertificate\Render\allowed_protocols() );
+		$sheet = wp_kses( sheet(), svg_allowed(), \Evcert\Render\allowed_protocols() );
 	} else {
-		$sheet = sprintf( '<canvas id="evcert-canvas" aria-label="%s"></canvas>', esc_attr__( 'Certificate preview', 'events-certificates' ) );
+		$sheet = sprintf( '<canvas id="evcert-canvas" aria-label="%s"></canvas>', esc_attr__( 'Certificate preview', 'evcert' ) );
 		enqueue_app();
 	}
 
@@ -662,11 +662,11 @@ function preview_html() {
 
 	return $layer . sprintf(
 		'<aside class="preview-col" aria-label="%1$s"><div class="sheet">%2$s</div><div class="actions"><button class="primary" id="evcert-btn-zip" type="button">%3$s</button><button id="evcert-btn-all" type="button">%4$s</button><button id="evcert-btn-one" type="button">%5$s</button></div><div class="status" id="evcert-gen-status" role="status"></div></aside>',
-		esc_attr__( 'Preview', 'events-certificates' ),
+		esc_attr__( 'Preview', 'evcert' ),
 		$sheet,
-		esc_html__( 'Download ZIP (one PDF each)', 'events-certificates' ),
-		esc_html__( 'Download single PDF', 'events-certificates' ),
-		esc_html__( 'Download just this one', 'events-certificates' )
+		esc_html__( 'Download ZIP (one PDF each)', 'evcert' ),
+		esc_html__( 'Download single PDF', 'evcert' ),
+		esc_html__( 'Download just this one', 'evcert' )
 	);
 }
 
@@ -677,26 +677,26 @@ function preview_html() {
  */
 function tutorial_data() {
 	// Meetup's own words (the group's language, or English where Meetup keeps them in English) come from its labels, not from the sentences.
-	$meetup = \EventsCertificate\TutorialStepImage\labels();
+	$meetup = \Evcert\TutorialStepImage\labels();
 	$steps  = array(
-		array( __( 'Click on the event', 'events-certificates' ), sprintf( /* translators: %s: Meetup's label of the group's finished meetups. */ __( 'On the group page, under <b>%s</b>, open the meetup that will get the certificates.', 'events-certificates' ), $meetup['past_events'] ) ),
+		array( __( 'Click on the event', 'evcert' ), sprintf( /* translators: %s: Meetup's label of the group's finished meetups. */ __( 'On the group page, under <b>%s</b>, open the meetup that will get the certificates.', 'evcert' ), $meetup['past_events'] ) ),
 		array(
 			/* translators: %s: Meetup's label of the organizer's button to the list of people. */
-			sprintf( __( 'Click on %s', 'events-certificates' ), $meetup['attendees'] ),
+			sprintf( __( 'Click on %s', 'evcert' ), $meetup['attendees'] ),
 			/* translators: 1: Meetup's label of the button to the list of people, 2: Duplicate, 3: Contact, 4: Feedback (Meetup's labels of the other buttons). */
-			sprintf( __( 'On the event page, the <b>%1$s</b> button sits next to %2$s, %3$s and %4$s.', 'events-certificates' ), $meetup['attendees'], $meetup['duplicate'], $meetup['contact'], $meetup['feedback'] ),
+			sprintf( __( 'On the event page, the <b>%1$s</b> button sits next to %2$s, %3$s and %4$s.', 'evcert' ), $meetup['attendees'], $meetup['duplicate'], $meetup['contact'], $meetup['feedback'] ),
 		),
 		array(
 			/* translators: %s: Meetup's label of the Manage button (Meetup keeps it in English). */
-			sprintf( __( 'Click on %s', 'events-certificates' ), $meetup['manage_en'] ),
+			sprintf( __( 'Click on %s', 'evcert' ), $meetup['manage_en'] ),
 			/* translators: 1: Meetup's name of the Attendees screen (in English), 2: Meetup's Manage button (in English). */
-			sprintf( __( 'On the <b>%1$s</b> screen, use the <b>%2$s</b> button (the gear icon) in the top right corner.', 'events-certificates' ), $meetup['attendees_en'], $meetup['manage_en'] ),
+			sprintf( __( 'On the <b>%1$s</b> screen, use the <b>%2$s</b> button (the gear icon) in the top right corner.', 'evcert' ), $meetup['attendees_en'], $meetup['manage_en'] ),
 		),
 		array(
 			/* translators: %s: Meetup's menu item to download the list (Meetup keeps it in English). */
-			sprintf( __( 'Click on %s', 'events-certificates' ), $meetup['attendee_info'] ),
+			sprintf( __( 'Click on %s', 'evcert' ), $meetup['attendee_info'] ),
 			/* translators: %s: Meetup's menu item to download the list (Meetup keeps it in English). */
-			sprintf( __( 'In the menu, choose <b>%s</b>. Meetup downloads a <b>.csv</b> file with the list.', 'events-certificates' ), $meetup['attendee_info'] ),
+			sprintf( __( 'In the menu, choose <b>%s</b>. Meetup downloads a <b>.csv</b> file with the list.', 'evcert' ), $meetup['attendee_info'] ),
 		),
 	);
 	$list   = array();
@@ -705,16 +705,16 @@ function tutorial_data() {
 			'title'   => $step[0],
 			'text'    => bold( $step[1] ),
 			'picture' => array(
-				'html' => \EventsCertificate\TutorialStepImage\render( $i + 1 ),
-				'alt'  => \EventsCertificate\TutorialStepImage\steps()[ $i + 1 ]['title'],
+				'html' => \Evcert\TutorialStepImage\render( $i + 1 ),
+				'alt'  => \Evcert\TutorialStepImage\steps()[ $i + 1 ]['title'],
 			),
 		);
 	}
 
 	return array(
-		'title' => __( 'Before you start: download the attendee list from Meetup', 'events-certificates' ),
-		'intro' => bold( __( 'Log in to Meetup with the group\'s organizer account (only organizers can export). It takes four clicks and Meetup downloads a .csv file. Then just drop that file into <b>3 · Participants</b>, right below.', 'events-certificates' ) ),
-		'hint'  => __( 'Click an image to enlarge it.', 'events-certificates' ),
+		'title' => __( 'Before you start: download the attendee list from Meetup', 'evcert' ),
+		'intro' => bold( __( 'Log in to Meetup with the group\'s organizer account (only organizers can export). It takes four clicks and Meetup downloads a .csv file. Then just drop that file into <b>3 · Participants</b>, right below.', 'evcert' ) ),
+		'hint'  => __( 'Click an image to enlarge it.', 'evcert' ),
 		'steps' => $list,
 	);
 }
@@ -734,7 +734,7 @@ function tutorial_html() {
 	return sprintf(
 		'<details class="tutorial panel" id="evcert-tutorial" open><summary><span class="tut-title">%1$s</span><span class="tut-toggle">%2$s</span></summary><p class="tut-intro">%3$s</p><ol class="tut">%4$s</ol><p class="tut-link">%5$s</p></details>',
 		esc_html( $data['title'] ),
-		esc_html__( 'show / hide', 'events-certificates' ),
+		esc_html__( 'show / hide', 'evcert' ),
 		$data['intro'],
 		$items,
 		esc_html( $data['hint'] )
@@ -749,7 +749,7 @@ function tutorial_html() {
  * @return string
  */
 function render_event_fields( $attributes = array(), $content = '' ) {
-	return app( panel( 'event', __( '1 · Event', 'events-certificates' ), $content ), $attributes );
+	return app( panel( 'event', __( '1 · Event', 'evcert' ), $content ), $attributes );
 }
 
 /**
@@ -840,7 +840,7 @@ function render_quick_generator( $attributes = array() ) {
  * @return string
  */
 function sheet( $accent = '#3858e9' ) {
-	$design = (array) \EventsCertificate\Designs\get( \EventsCertificate\Designs\quick_design_id() );
+	$design = (array) \Evcert\Designs\get( \Evcert\Designs\quick_design_id() );
 	$accent = sanitize_hex_color( $accent ) ? $accent : '#3858e9';
 	if ( '#3858e9' !== $accent && isset( $design['colors']['primary'] ) ) {
 		$design['colors']['primary']['light'] = $accent;
@@ -848,9 +848,9 @@ function sheet( $accent = '#3858e9' ) {
 			$design['colors']['band']['light'] = darken( $accent, 0.5 );
 		}
 	}
-	$values                   = \EventsCertificate\Preview\values( $design );
-	$values['name']           = _x( 'Participant name', 'name shown on the certificate preview', 'events-certificates' );
-	$values['event']          = __( 'Event name', 'events-certificates' );
+	$values                   = \Evcert\Preview\values( $design );
+	$values['name']           = _x( 'Participant name', 'name shown on the certificate preview', 'evcert' );
+	$values['event']          = __( 'Event name', 'evcert' );
 	$values['community']      = '';
 	$values['location']       = '';
 	$values['speakers']       = '';
@@ -865,8 +865,8 @@ function sheet( $accent = '#3858e9' ) {
 		'<svg class="evcert-sheet__svg" viewBox="0 0 %1$.2F %2$.2F" role="img" aria-label="%3$s"><foreignobject x="0" y="0" width="%1$.2F" height="%2$.2F">%4$s</foreignobject></svg>',
 		$page['w'] * $px,
 		$page['h'] * $px,
-		esc_attr__( 'Certificate preview', 'events-certificates' ),
-		\EventsCertificate\Render\artwork( $design, $values, array( 'mode' => 'light' ) )
+		esc_attr__( 'Certificate preview', 'evcert' ),
+		\Evcert\Render\artwork( $design, $values, array( 'mode' => 'light' ) )
 	);
 }
 
@@ -889,7 +889,7 @@ function darken( $hex, $keep ) {
  * @return array<string, array<string, bool>>
  */
 function svg_allowed() {
-	return \EventsCertificate\Render\allowed_html() + array(
+	return \Evcert\Render\allowed_html() + array(
 		'svg'           => array(
 			'class'      => true,
 			'viewbox'    => true,
@@ -909,13 +909,13 @@ function svg_allowed() {
  * Pattern: the generator page, in blocks.
  */
 function register_pattern() {
-	register_block_pattern_category( 'events-certificates', array( 'label' => __( 'Events Certificates', 'events-certificates' ) ) );
+	register_block_pattern_category( 'evcert', array( 'label' => __( 'Evcert', 'evcert' ) ) );
 	register_block_pattern(
-		'events-certificates/generator',
+		'evcert/generator',
 		array(
-			'title'       => __( 'Certificate generator', 'events-certificates' ),
-			'description' => __( 'A page where organizers fill in a meetup, add who attended and download their certificates.', 'events-certificates' ),
-			'categories'  => array( 'events-certificates' ),
+			'title'       => __( 'Certificate generator', 'evcert' ),
+			'description' => __( 'A page where organizers fill in a meetup, add who attended and download their certificates.', 'evcert' ),
+			'categories'  => array( 'evcert' ),
 			// A file, so the content (and the tutorial drawings in it) is built only when the pattern is read.
 			'filePath'    => dirname( __DIR__ ) . '/patterns/generator.php',
 		)
@@ -949,7 +949,7 @@ function block_tag( $name, array $attributes, array $keys ) {
 		}
 	}
 
-	return '<!-- wp:events-certificates/' . $name . ( $set ? ' ' . serialize_block_attributes( $set ) : '' ) . ' /-->';
+	return '<!-- wp:evcert/' . $name . ( $set ? ' ' . serialize_block_attributes( $set ) : '' ) . ' /-->';
 }
 
 /**
@@ -1005,7 +1005,7 @@ function page_content( array $attributes = array(), $with_title = true ) {
 <p>' . strong_tags( $step['text'] ) . '</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:events-certificates/tutorial-step-image {"step":' . ( $i + 1 ) . '} /--></div>
+<!-- wp:evcert/tutorial-step-image {"step":' . ( $i + 1 ) . '} /--></div>
 <!-- /wp:group -->
 
 ';
@@ -1016,12 +1016,12 @@ function page_content( array $attributes = array(), $with_title = true ) {
 <div class="wp-block-group wrap"><!-- wp:group {"tagName":"header","className":"top","layout":{"type":"default"}} -->
 <header class="wp-block-group top"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group">' . $title . '<!-- wp:paragraph -->
-<p>' . esc_html__( 'For meetups of the WordPress community. Fill in the event details, import the attendee list exported from Meetup and download one PDF per person.', 'events-certificates' ) . '</p>
+<p>' . esc_html__( 'For meetups of the WordPress community. Fill in the event details, import the attendee list exported from Meetup and download one PDF per person.', 'evcert' ) . '</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:paragraph {"className":"privacy"} -->
-<p class="privacy"><strong>' . esc_html__( 'Everything runs in your browser.', 'events-certificates' ) . '</strong> ' . esc_html__( 'The list is not sent to any server.', 'events-certificates' ) . '</p>
+<p class="privacy"><strong>' . esc_html__( 'Everything runs in your browser.', 'evcert' ) . '</strong> ' . esc_html__( 'The list is not sent to any server.', 'evcert' ) . '</p>
 <!-- /wp:paragraph --></header>
 <!-- /wp:group -->
 
@@ -1041,15 +1041,15 @@ function page_content( array $attributes = array(), $with_title = true ) {
 
 <!-- wp:group {"className":"grid","layout":{"type":"default"}} -->
 <div class="wp-block-group grid"><!-- wp:group {"className":"stack","layout":{"type":"default"}} -->
-<div class="wp-block-group stack"><!-- wp:events-certificates/event-fields -->
+<div class="wp-block-group stack"><!-- wp:evcert/event-fields -->
 ' . block_tag( 'event-info', $attributes, array( 'community', 'title', 'logoId', 'logoUrl' ) ) . '
 ' . block_tag( 'event-schedule', $attributes, array( 'venue', 'city' ) ) . '
 ' . block_tag( 'event-attrs', $attributes, array( 'speakers', 'link', 'showHours' ) ) . '
-<!-- /wp:events-certificates/event-fields -->
+<!-- /wp:evcert/event-fields -->
 
 ' . block_tag( 'signature', $attributes, array( 'signName', 'signRole' ) ) . '
 
-<!-- wp:events-certificates/people-list /--></div>
+<!-- wp:evcert/people-list /--></div>
 <!-- /wp:group -->
 
 ' . block_tag( 'preview', $attributes, array( 'accent' ) ) . '</div>
@@ -1066,7 +1066,7 @@ function page_content( array $attributes = array(), $with_title = true ) {
  * @return bool
  */
 function wanted() {
-	return 'none' === \EventsCertificate\Environment\integration();
+	return 'none' === \Evcert\Environment\integration();
 }
 
 /**
@@ -1087,7 +1087,7 @@ function page_id() {
  */
 function slug() {
 	/* translators: the address of the generator page, lowercase words joined by hyphens (certificate-generator). */
-	return sanitize_title( _x( 'certificate-generator', 'page slug', 'events-certificates' ) );
+	return sanitize_title( _x( 'certificate-generator', 'page slug', 'evcert' ) );
 }
 
 /**
@@ -1105,7 +1105,7 @@ function blocks_for_page() {
  * WordPress is fully loaded: never on a visitor's request).
  */
 function ensure_page() {
-	if ( wp_doing_ajax() || ! current_user_can( \EventsCertificate\Admin\CAPABILITY ) ) {
+	if ( wp_doing_ajax() || ! current_user_can( \Evcert\Admin\CAPABILITY ) ) {
 		return;
 	}
 	if ( page_id() ) {
@@ -1118,7 +1118,7 @@ function ensure_page() {
 		array(
 			'post_type'    => 'page',
 			'post_status'  => 'publish',
-			'post_title'   => __( 'Certificates of participation', 'events-certificates' ),
+			'post_title'   => __( 'Certificates of participation', 'evcert' ),
 			'post_name'    => slug(),
 			'post_content' => wp_slash( blocks_for_page() ? page_content() : '[evcert_quick_generator]' ),
 		)
@@ -1138,7 +1138,7 @@ function ensure_page() {
  * @return int The new page's ID; 0 when it was not made (not an administrator, or the site does not use it).
  */
 function recreate_page() {
-	if ( ! current_user_can( \EventsCertificate\Admin\CAPABILITY ) || ! wanted() ) {
+	if ( ! current_user_can( \Evcert\Admin\CAPABILITY ) || ! wanted() ) {
 		return 0;
 	}
 	$old = page_id();
@@ -1157,8 +1157,8 @@ function recreate_page() {
  */
 function handle_recreate() {
 	check_admin_referer( 'evcert_recreate_quick_page' );
-	if ( ! current_user_can( \EventsCertificate\Admin\CAPABILITY ) ) {
-		wp_die( esc_html__( 'You are not allowed to do this.', 'events-certificates' ), '', array( 'response' => 403 ) );
+	if ( ! current_user_can( \Evcert\Admin\CAPABILITY ) ) {
+		wp_die( esc_html__( 'You are not allowed to do this.', 'evcert' ), '', array( 'response' => 403 ) );
 	}
 	$id = recreate_page();
 	wp_safe_redirect( add_query_arg( 'evcert_quick_page', $id ? 'recreated' : 'failed', admin_url( 'plugins.php' ) ) );
@@ -1172,14 +1172,14 @@ function handle_recreate() {
  * @return array<string, string>
  */
 function action_links( $links ) {
-	if ( ! wanted() || ! current_user_can( \EventsCertificate\Admin\CAPABILITY ) ) {
+	if ( ! wanted() || ! current_user_can( \Evcert\Admin\CAPABILITY ) ) {
 		return $links;
 	}
 	$links['evcert-quick-page'] = sprintf(
 		'<a href="%1$s" title="%2$s">%3$s</a>',
 		esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=evcert_recreate_quick_page' ), 'evcert_recreate_quick_page' ) ),
-		esc_attr__( 'Moves the generator page to the Trash and makes it again in the language of the site.', 'events-certificates' ),
-		esc_html__( 'Recreate the generator page', 'events-certificates' )
+		esc_attr__( 'Moves the generator page to the Trash and makes it again in the language of the site.', 'evcert' ),
+		esc_html__( 'Recreate the generator page', 'evcert' )
 	);
 
 	return $links;
@@ -1198,12 +1198,12 @@ function recreated_notice() {
 	if ( 'recreated' === $result && page_id() ) {
 		printf(
 			'<div class="notice notice-success is-dismissible"><p>%1$s <a href="%2$s">%3$s</a></p></div>',
-			esc_html__( 'The generator page was made again, in the language of the site.', 'events-certificates' ),
+			esc_html__( 'The generator page was made again, in the language of the site.', 'evcert' ),
 			esc_url( (string) get_permalink( page_id() ) ),
-			esc_html__( 'View the page', 'events-certificates' )
+			esc_html__( 'View the page', 'evcert' )
 		);
 	} elseif ( 'failed' === $result ) {
-		printf( '<div class="notice notice-error is-dismissible"><p>%s</p></div>', esc_html__( 'The generator page could not be made again.', 'events-certificates' ) );
+		printf( '<div class="notice notice-error is-dismissible"><p>%s</p></div>', esc_html__( 'The generator page could not be made again.', 'evcert' ) );
 	}
 }
 
@@ -1231,8 +1231,8 @@ function register_template() {
 	register_block_template(
 		TEMPLATE_NAME,
 		array(
-			'title'       => __( 'Certificate generator (blank canvas)', 'events-certificates' ),
-			'description' => __( 'The page\'s content on its own, with no header or footer: for the certificate generator.', 'events-certificates' ),
+			'title'       => __( 'Certificate generator (blank canvas)', 'evcert' ),
+			'description' => __( 'The page\'s content on its own, with no header or footer: for the certificate generator.', 'evcert' ),
 			'content'     => '<!-- wp:post-content {"layout":{"type":"default"}} /-->',
 			'post_types'  => array( 'page' ),
 		)
@@ -1247,7 +1247,7 @@ function register_template() {
  */
 function page_templates( $templates ) {
 	if ( ! wp_is_block_theme() ) {
-		$templates[ TEMPLATE_SLUG ] = __( 'Certificate generator (blank canvas)', 'events-certificates' );
+		$templates[ TEMPLATE_SLUG ] = __( 'Certificate generator (blank canvas)', 'evcert' );
 	}
 
 	return $templates;

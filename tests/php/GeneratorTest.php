@@ -2,14 +2,14 @@
 /**
  * The admin Generator: what submits the form, which file it sends, and the event it makes.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Events;
-use EventsCertificate\Generator;
-use EventsCertificate\People;
+use Evcert\Events;
+use Evcert\Generator;
+use Evcert\People;
 
 /**
  * The download buttons of the screen must reach the code that issues: they once sent a key it never read.
@@ -224,7 +224,7 @@ class GeneratorTest extends Test_Case {
 		$this->assertSame( '', $items[0][0]['code'], 'No record, no code.' );
 		$this->assertCount( $events, Events\all(), 'No event was made.' );
 
-		$pdf = \EventsCertificate\Render\pdf_many( $items );
+		$pdf = \Evcert\Render\pdf_many( $items );
 		$this->assertSame( '%PDF', substr( $pdf, 0, 4 ) );
 		$this->assertInstanceOf( \WP_Error::class, Generator\items( array( 'title' => 'A fictional meetup' ), $people ), 'The event needs a date.' );
 		$this->assertInstanceOf(

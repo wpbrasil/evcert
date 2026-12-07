@@ -2,15 +2,15 @@
 /**
  * With verification off: no code on the screens, no revoking or replacing; a correction edits the certificate.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Certificates;
-use EventsCertificate\Environment;
-use EventsCertificate\People;
+use Evcert\Admin;
+use Evcert\Certificates;
+use Evcert\Environment;
+use Evcert\People;
 
 /**
  * Verification off is the default; the base class turns it on for the other tests (decision 0028).
@@ -130,7 +130,7 @@ class NoVerificationTest extends Test_Case {
 	public function test_the_people_list_shows_no_code() {
 		$cert   = $this->certificate( 'Maria Pessoas' );
 		$person = People\get( (int) People\query( $this->event )['rows'][0]['id'] );
-		$table  = new \EventsCertificate\EventsAdmin\People_List_Table( $this->event );
+		$table  = new \Evcert\EventsAdmin\People_List_Table( $this->event );
 		$method = new \ReflectionMethod( $table, 'column_certificates' );
 		$method->setAccessible( true );
 		$html = $method->invoke( $table, $person );
@@ -144,9 +144,9 @@ class NoVerificationTest extends Test_Case {
 	 * The ability to revoke only exists with verification on.
 	 */
 	public function test_no_revoke_ability_without_verification() {
-		$this->assertFalse( \EventsCertificate\Abilities\exists_in_mode( 'events-certificates/revoke-certificate' ) );
+		$this->assertFalse( \Evcert\Abilities\exists_in_mode( 'evcert/revoke-certificate' ) );
 		add_filter( 'evcert_verification_enabled', '__return_true' );
-		$this->assertTrue( \EventsCertificate\Abilities\exists_in_mode( 'events-certificates/revoke-certificate' ) );
+		$this->assertTrue( \Evcert\Abilities\exists_in_mode( 'evcert/revoke-certificate' ) );
 		remove_filter( 'evcert_verification_enabled', '__return_true' );
 	}
 

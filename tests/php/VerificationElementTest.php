@@ -2,12 +2,12 @@
 /**
  * The verification element: the QR code, the code and the hint as one element of a design.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Render;
+use Evcert\Render;
 
 /**
  * Stack or row, aligned left, center or right, and hidden where verification is.

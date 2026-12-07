@@ -2,12 +2,12 @@
 /**
  * "Get my certificate": who can get one (the e-mail is on record and was marked present), the block, the shortcode and the page.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Mine;
+use Evcert\Mine;
 
 /**
  * Block, page and lookup tests.
@@ -18,10 +18,10 @@ class MineTest extends Test_Case {
 	 * Takes back what the test added, so no mode or mail trap leaks into the next one.
 	 */
 	protected function tear_down() {
-		remove_all_filters( 'pre_option_' . \EventsCertificate\Settings\OPTION, 2 );
+		remove_all_filters( 'pre_option_' . \Evcert\Settings\OPTION, 2 );
 		remove_all_filters( 'pre_wp_mail' );
 		remove_all_filters( 'evcert_mine_email' );
-		unset( $_COOKIE[ \EventsCertificate\MineAuth\COOKIE ] );
+		unset( $_COOKIE[ \Evcert\MineAuth\COOKIE ] );
 		parent::tear_down();
 	}
 
@@ -40,7 +40,7 @@ class MineTest extends Test_Case {
 	public function test_not_present_is_told() {
 		$this->requires_integration( 'none', 'gatherpress' );
 		$event = Fixtures::event();
-		\EventsCertificate\People\import(
+		\Evcert\People\import(
 			$event,
 			array(
 				array(
@@ -176,14 +176,14 @@ class MineTest extends Test_Case {
 	 */
 	private function mode( $mode ) {
 		add_filter(
-			'pre_option_' . \EventsCertificate\Settings\OPTION,
+			'pre_option_' . \Evcert\Settings\OPTION,
 			function () use ( $mode ) {
-				return array( 'email_auth' => $mode ) + \EventsCertificate\Settings\defaults();
+				return array( 'email_auth' => $mode ) + \Evcert\Settings\defaults();
 			},
 			2
 		);
 		add_filter( 'pre_wp_mail', '__return_true' );
-		unset( $_COOKIE[ \EventsCertificate\MineAuth\COOKIE ] );
+		unset( $_COOKIE[ \Evcert\MineAuth\COOKIE ] );
 	}
 
 	/**
@@ -211,7 +211,7 @@ class MineTest extends Test_Case {
 	public function test_simple_mode_messages() {
 		$this->requires_integration( 'none', 'gatherpress' );
 		$this->mode( 'simple' );
-		\EventsCertificate\People\import(
+		\Evcert\People\import(
 			Fixtures::event(),
 			array(
 				array(
@@ -363,7 +363,7 @@ class MineTest extends Test_Case {
 	 */
 	public function test_portuguese() {
 		switch_to_locale( 'pt_BR' );
-		if ( 'Generate' === __( 'Generate', 'events-certificates' ) ) {
+		if ( 'Generate' === __( 'Generate', 'evcert' ) ) {
 			restore_previous_locale();
 			$this->markTestSkipped( 'The pt_BR translation is not installed here.' );
 		}
@@ -388,7 +388,7 @@ class MineTest extends Test_Case {
 		$this->assertSame( '', (string) $cert['hours'], 'No hours in the simplified view.' );
 
 		ob_start();
-		\EventsCertificate\Verify\render_page( $cert, '', 'en_US', false, true );
+		\Evcert\Verify\render_page( $cert, '', 'en_US', false, true );
 		$html = (string) ob_get_clean();
 		$this->assertStringContainsString( 'Lia Simplificada', $html );
 		$this->assertStringContainsString( 'data-evcert-popover="auth"', $html );

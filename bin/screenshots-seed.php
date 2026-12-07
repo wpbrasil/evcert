@@ -3,13 +3,13 @@
  * Made-up data for the screenshots of the product site (site/scripts/screenshots.mjs): one event with its participants, issued
  * and corrected certificates, a signer and a signature. Run on a throwaway site: studio wp eval "$(sed 1d bin/screenshots-seed.php)"
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-use EventsCertificate\Certificates;
-use EventsCertificate\Events;
-use EventsCertificate\People;
-use EventsCertificate\Settings;
+use Evcert\Certificates;
+use Evcert\Events;
+use Evcert\People;
+use Evcert\Settings;
 
 wp_set_current_user( 1 );
 Settings\update(

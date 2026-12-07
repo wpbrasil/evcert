@@ -2,14 +2,14 @@
 /**
  * Verification (a code and a QR code on the certificates) is off by default.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Environment;
-use EventsCertificate\Render;
-use EventsCertificate\Settings;
+use Evcert\Environment;
+use Evcert\Render;
+use Evcert\Settings;
 
 /**
  * A custom of some countries (decision 0028): the setting or the filter turns it on, and it still needs a public site.
@@ -44,7 +44,7 @@ class VerificationFlagTest extends Test_Case {
 		$this->assertFalse( Render\verifiable() );
 
 		$html = Render\artwork(
-			\EventsCertificate\Designs\base(),
+			\Evcert\Designs\base(),
 			Render\values(
 				array(
 					'name' => 'Ana',
@@ -58,7 +58,7 @@ class VerificationFlagTest extends Test_Case {
 		add_filter( 'evcert_verification_enabled', '__return_true' );
 		$on = substr_count(
 			Render\artwork(
-				\EventsCertificate\Designs\base(),
+				\Evcert\Designs\base(),
 				Render\values(
 					array(
 						'name' => 'Ana',
@@ -80,7 +80,7 @@ class VerificationFlagTest extends Test_Case {
 		$this->assertTrue( Render\verifiable() );
 
 		$html = Render\artwork(
-			\EventsCertificate\Designs\base(),
+			\Evcert\Designs\base(),
 			Render\values(
 				array(
 					'name' => 'Ana',

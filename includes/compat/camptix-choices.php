@@ -10,16 +10,16 @@
  * 0006). Its full number can be printed only in the PDF downloaded right
  * then, after the person agrees that is their responsibility (decision 0014).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Compat\CampTix\Choices;
+namespace Evcert\Compat\CampTix\Choices;
 
-use EventsCertificate\Compat\CampTix\Days as Presence;
-use EventsCertificate\Countries;
-use EventsCertificate\Days;
-use EventsCertificate\Documents;
-use EventsCertificate\Sessions;
+use Evcert\Compat\CampTix\Days as Presence;
+use Evcert\Countries;
+use Evcert\Days;
+use Evcert\Documents;
+use Evcert\Sessions;
 use WP_Error;
 
 defined( 'ABSPATH' ) || exit;
@@ -80,9 +80,9 @@ function rows( $attendee, $current ) {
 	if ( $accepted && ! isset( $accepted[ $chosen['country'] ] ) ) {
 		$chosen['country'] = (string) key( $accepted );
 	}
-	$script = \EventsCertificate\Assets\src( 'certificate-step', 'js' );
+	$script = \Evcert\Assets\src( 'certificate-step', 'js' );
 	wp_enqueue_script( 'evcert-certificate-step', $script['url'], array(), $script['version'], true );
-	wp_register_style( 'evcert-certificate-step', false, array(), \EventsCertificate\VERSION );
+	wp_register_style( 'evcert-certificate-step', false, array(), \Evcert\VERSION );
 	wp_enqueue_style( 'evcert-certificate-step' );
 	wp_add_inline_style( 'evcert-certificate-step', '.evcert-block{display:block}' );
 
@@ -100,19 +100,19 @@ function rows( $attendee, $current ) {
 			<td class="tix-right" data-evcert-day-body>
 				<?php if ( 'table' === $day['mode'] ) : ?>
 					<?php $span = Sessions\day_span( $day ); ?>
-					<label for="evcert-table-<?php echo esc_attr( $day['id'] ); ?>"><?php esc_html_e( 'Your table', 'events-certificates' ); ?> <span aria-hidden="true" class="tix-required-star">*</span></label>
+					<label for="evcert-table-<?php echo esc_attr( $day['id'] ); ?>"><?php esc_html_e( 'Your table', 'evcert' ); ?> <span aria-hidden="true" class="tix-required-star">*</span></label>
 					<?php if ( $span ) : ?>
 						<span class="tix-description"><?php echo esc_html( time_of( $span[0] ) . '–' . time_of( $span[1] ) ); ?></span>
 					<?php endif; ?>
 					<select id="evcert-table-<?php echo esc_attr( $day['id'] ); ?>" name="evcert_table[<?php echo esc_attr( $day['id'] ); ?>]">
-						<option value=""><?php esc_html_e( 'Choose…', 'events-certificates' ); ?></option>
+						<option value=""><?php esc_html_e( 'Choose…', 'evcert' ); ?></option>
 						<?php foreach ( Days\tables( $day ) as $table ) : ?>
 							<option value="<?php echo esc_attr( $table ); ?>" <?php selected( $chosen['table'][ $day['id'] ] ?? '', $table ); ?>><?php echo esc_html( $table ); ?></option>
 						<?php endforeach; ?>
 					</select>
 				<?php else : ?>
 					<fieldset class="evcert-talks">
-						<legend><?php esc_html_e( 'Talks you attended', 'events-certificates' ); ?> <span aria-hidden="true" class="tix-required-star">*</span></legend>
+						<legend><?php esc_html_e( 'Talks you attended', 'evcert' ); ?> <span aria-hidden="true" class="tix-required-star">*</span></legend>
 						<?php foreach ( Sessions\talks( $day ) as $talk ) : ?>
 							<label class="evcert-block">
 								<input type="checkbox" name="evcert_sessions[<?php echo esc_attr( $day['id'] ); ?>][]" value="<?php echo esc_attr( (string) $talk['id'] ); ?>" data-start="<?php echo esc_attr( (string) $talk['start'] ); ?>" data-end="<?php echo esc_attr( (string) $talk['end'] ); ?>" <?php checked( in_array( $talk['id'], $chosen['sessions'], true ) ); ?> />
@@ -122,7 +122,7 @@ function rows( $attendee, $current ) {
 								<?php endif; ?>
 							</label>
 						<?php endforeach; ?>
-						<p class="tix-description"><?php esc_html_e( 'Talks at the same time can’t be chosen together. Your workload is the sum of the talks you choose.', 'events-certificates' ); ?></p>
+						<p class="tix-description"><?php esc_html_e( 'Talks at the same time can’t be chosen together. Your workload is the sum of the talks you choose.', 'evcert' ); ?></p>
 					</fieldset>
 				<?php endif; ?>
 			</td>
@@ -135,24 +135,24 @@ function rows( $attendee, $current ) {
 	}
 	?>
 	<tr>
-		<td class="tix-left"><?php esc_html_e( 'Second page', 'events-certificates' ); ?></td>
+		<td class="tix-left"><?php esc_html_e( 'Second page', 'evcert' ); ?></td>
 		<td class="tix-right">
-			<label><input type="checkbox" name="evcert_page2" value="1" <?php checked( $chosen['page2'] ); ?> data-evcert-page2 /> <?php esc_html_e( 'Add a declaration page with my identification document and the activities', 'events-certificates' ); ?></label>
+			<label><input type="checkbox" name="evcert_page2" value="1" <?php checked( $chosen['page2'] ); ?> data-evcert-page2 /> <?php esc_html_e( 'Add a declaration page with my identification document and the activities', 'evcert' ); ?></label>
 		</td>
 	</tr>
 	<?php if ( $accepted ) : ?>
 		<?php $now = $accepted[ $chosen['country'] ]; ?>
 		<tr data-evcert-page2-body>
-			<td class="tix-left"><label for="evcert-doc" data-evcert-doc-label><?php echo esc_html( $chosen['passport'] ? Documents\label( Documents\PASSPORT ) . ' ' . __( '(optional)', 'events-certificates' ) : $now['label'] ); ?></label></td>
+			<td class="tix-left"><label for="evcert-doc" data-evcert-doc-label><?php echo esc_html( $chosen['passport'] ? Documents\label( Documents\PASSPORT ) . ' ' . __( '(optional)', 'evcert' ) : $now['label'] ); ?></label></td>
 			<td class="tix-right">
 				<input type="hidden" name="evcert_country" value="<?php echo esc_attr( $chosen['country'] ); ?>" data-evcert-country data-label="<?php echo esc_attr( $now['label'] ); ?>" data-mask="<?php echo esc_attr( $now['mask'] ); ?>" data-example="<?php echo esc_attr( $now['example'] ); ?>">
 				<input id="evcert-doc" name="evcert_doc" type="text" autocomplete="off" inputmode="<?php echo esc_attr( $now['mask'] && ! $chosen['passport'] ? 'numeric' : 'text' ); ?>" value="" placeholder="<?php echo esc_attr( $current && ! empty( $current['doc_masked'] ) ? $current['doc_masked'] : ( $chosen['passport'] ? '' : $now['example'] ) ); ?>" data-masked="<?php echo esc_attr( $current && ! empty( $current['doc_masked'] ) ? $current['doc_masked'] : '' ); ?>" data-evcert-doc />
 				<?php if ( Documents\foreigner_allowed() ) : ?>
-					<label class="tix-description"><input type="checkbox" name="evcert_foreigner" value="1" <?php checked( $chosen['passport'] ); ?> data-evcert-foreigner data-label="<?php echo esc_attr( Documents\label( Documents\PASSPORT ) . ' ' . __( '(optional)', 'events-certificates' ) ); ?>" /> <?php esc_html_e( 'Not from the event’s country', 'events-certificates' ); ?></label>
-					<p class="tix-description"><?php esc_html_e( 'Give your passport, or leave it empty.', 'events-certificates' ); ?></p>
+					<label class="tix-description"><input type="checkbox" name="evcert_foreigner" value="1" <?php checked( $chosen['passport'] ); ?> data-evcert-foreigner data-label="<?php echo esc_attr( Documents\label( Documents\PASSPORT ) . ' ' . __( '(optional)', 'evcert' ) ); ?>" /> <?php esc_html_e( 'Not from the event’s country', 'evcert' ); ?></label>
+					<p class="tix-description"><?php esc_html_e( 'Give your passport, or leave it empty.', 'evcert' ); ?></p>
 				<?php endif; ?>
-				<p class="tix-description"><?php esc_html_e( 'Stored so it can’t be read back: the certificate shows only part of it, and anyone holding the document can confirm it matches.', 'events-certificates' ); ?></p>
-				<label class="tix-description"><input type="checkbox" name="evcert_doc_full" value="1" /> <?php esc_html_e( 'Download now the PDF with the full number. I understand showing the full number is my responsibility.', 'events-certificates' ); ?></label>
+				<p class="tix-description"><?php esc_html_e( 'Stored so it can’t be read back: the certificate shows only part of it, and anyone holding the document can confirm it matches.', 'evcert' ); ?></p>
+				<label class="tix-description"><input type="checkbox" name="evcert_doc_full" value="1" /> <?php esc_html_e( 'Download now the PDF with the full number. I understand showing the full number is my responsibility.', 'evcert' ); ?></label>
 			</td>
 		</tr>
 	<?php endif; ?>
@@ -199,7 +199,7 @@ function read( $attendee, $current ) {
 			$table = (string) ( $tables[ $day['id'] ] ?? '' );
 			if ( ! in_array( $table, Days\tables( $day ), true ) ) {
 				/* translators: %s: day of the event. */
-				return new WP_Error( 'evcert_table', sprintf( __( 'Choose your table on %s.', 'events-certificates' ), Days\name( $day ) ) );
+				return new WP_Error( 'evcert_table', sprintf( __( 'Choose your table on %s.', 'evcert' ), Days\name( $day ) ) );
 			}
 			$data['table'][ $day['id'] ]      = $table;
 			$data['table_time'][ $day['id'] ] = Sessions\day_span( $day );
@@ -216,7 +216,7 @@ function read( $attendee, $current ) {
 		}
 	}
 	if ( ! $data['days'] ) {
-		return new WP_Error( 'evcert_days', __( 'Choose at least one day.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_days', __( 'Choose at least one day.', 'evcert' ) );
 	}
 
 	$columns = array();
@@ -231,7 +231,7 @@ function read( $attendee, $current ) {
 			if ( '' !== $number ) {
 				if ( ! Documents\valid( Documents\PASSPORT, $number ) ) {
 					/* translators: %s: document type, e.g. CPF. */
-					return new WP_Error( 'evcert_doc', sprintf( __( 'This %s isn’t valid. Check the number.', 'events-certificates' ), Documents\label( Documents\PASSPORT ) ) );
+					return new WP_Error( 'evcert_doc', sprintf( __( 'This %s isn’t valid. Check the number.', 'evcert' ), Documents\label( Documents\PASSPORT ) ) );
 				}
 				$columns = Documents\columns( Documents\PASSPORT, $number );
 				$full    = $want_full ? Documents\format( Documents\PASSPORT, $number ) : '';
@@ -241,13 +241,13 @@ function read( $attendee, $current ) {
 			if ( '' !== $number ) {
 				if ( ! Documents\valid( $type, $number ) ) {
 					/* translators: %s: document type, e.g. CPF. */
-					return new WP_Error( 'evcert_doc', sprintf( __( 'This %s isn’t valid. Check the number.', 'events-certificates' ), Documents\label( $type ) ) );
+					return new WP_Error( 'evcert_doc', sprintf( __( 'This %s isn’t valid. Check the number.', 'evcert' ), Documents\label( $type ) ) );
 				}
 				$columns = Documents\columns( $type, $number );
 				$full    = $want_full ? Documents\format( $type, $number ) : '';
 			} elseif ( ! $current || empty( $current['doc_hash'] ) ) {
 				/* translators: %s: document type, e.g. CPF. */
-				return new WP_Error( 'evcert_doc', sprintf( __( 'Type your %s for the declaration page.', 'events-certificates' ), Documents\label( $type ) ) );
+				return new WP_Error( 'evcert_doc', sprintf( __( 'Type your %s for the declaration page.', 'evcert' ), Documents\label( $type ) ) );
 			}
 		}
 	}

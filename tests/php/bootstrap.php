@@ -11,7 +11,7 @@
  * plugins must be installed in the site); composer test:all runs all four.
  * Not set: the site as it is.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
 // PHPUnit polyfills (yoast/phpunit-polyfills) for the snake_case fixtures.
@@ -92,13 +92,13 @@ define( 'WP_USE_THEMES', false ); // phpcs:ignore WordPress.NamingConventions.Pr
 require_once $evcert_wp_load;
 
 // The plugin may not be active on that site.
-if ( ! defined( 'EventsCertificate\VERSION' ) ) {
-	require_once dirname( __DIR__, 2 ) . '/events-certificates.php';
+if ( ! defined( 'Evcert\VERSION' ) ) {
+	require_once dirname( __DIR__, 2 ) . '/evcert.php';
 }
 
 // The run must have the integrations it was asked for (a plugin missing from the site would silently test another scenario).
-if ( '' !== $evcert_scenario && \EventsCertificate\Environment\integration() !== $evcert_scenario ) {
-	fwrite( STDERR, "EVCERT_INTEGRATIONS=$evcert_scenario, but the site loaded '" . \EventsCertificate\Environment\integration() . "': is the plugin installed (camptix, gatherpress)?\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite, WordPress.Security.EscapeOutput.OutputNotEscaped
+if ( '' !== $evcert_scenario && \Evcert\Environment\integration() !== $evcert_scenario ) {
+	fwrite( STDERR, "EVCERT_INTEGRATIONS=$evcert_scenario, but the site loaded '" . \Evcert\Environment\integration() . "': is the plugin installed (camptix, gatherpress)?\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite, WordPress.Security.EscapeOutput.OutputNotEscaped
 	exit( 1 );
 }
 

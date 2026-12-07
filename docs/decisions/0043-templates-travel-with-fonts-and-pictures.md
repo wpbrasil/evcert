@@ -11,8 +11,8 @@ Pictures put into a design in the editor, and the logos and signatures of events
 ## Decision
 
 - **The Export screen has a box** "Include the fonts and pictures the templates use", **ticked when the plugin finds any** (it lists them),
-  hidden when there are none and disabled when the server has no `ZipArchive`. Ticked, the file is `events-certificates-DATE.zip`:
-  `events-certificates.json` (the bundle of always), `fonts/` and `images/`. Not ticked, it is the JSON as before.
+  hidden when there are none and disabled when the server has no `ZipArchive`. Ticked, the file is `evcert-DATE.zip`:
+  `evcert.json` (the bundle of always), `fonts/` and `images/`. Not ticked, it is the JSON as before.
 - **What is found** (`Bundle\assets_of()`): the families a template names that are installed and are not the plugin's (every face with a
   readable file), and the pictures of the templates (and of the declaration page) whose address is in this site's uploads. A picture on
   another site is not copied.
@@ -22,9 +22,9 @@ Pictures put into a design in the editor, and the logos and signatures of events
   under `fonts/` or `images/`; an extension of a font (`ttf`, `otf`, `woff`, `woff2`) or of a picture (`png`, `jpg`, `jpeg`, `gif`, `webp`),
   the first bytes of that kind, the size and the SHA-256 the JSON says; at most 200 files, 10 MB a font, 5 MB a picture, 100 MB in all, counted
   while unpacking (a ZIP that says less than it holds is stopped). An SVG is never taken (0005). The files wait in the plugin's private folder in
-  uploads (`uploads/events-certificates/tmp`, 0106) and are deleted with the import.
+  uploads (`uploads/evcert/tmp`, 0106) and are deleted with the import.
 - **The review has the box** "Install the fonts and pictures of the templates", ticked. A new stage `assets` runs before the templates: fonts
-  are kept by the plugin (`Fonts\keep_face()`: the file in `uploads/events-certificates/fonts`, listed in the option `evcert_fonts`; a weight
+  are kept by the plugin (`Fonts\keep_face()`: the file in `uploads/evcert/fonts`, listed in the option `evcert_fonts`; a weight
   the site already has is left as it is; until 0106 they went to the Font Library), pictures to the Media Library (`media_handle_sideload`), **once**: the SHA-256 stays in the
   attachment (`_evcert_asset_sha256`) and a second import uses it. The templates are then written with the pictures' new address and ID
   (`Bundle\rewrite_images()`).

@@ -2,13 +2,13 @@
 /**
  * "Check a certificate": the form block and shortcode, code normalization.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Code;
-use EventsCertificate\VerifyPage;
+use Evcert\Code;
+use Evcert\VerifyPage;
 
 /**
  * Verify page tests.

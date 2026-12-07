@@ -1,4 +1,4 @@
-# 0033 — The tutorial's pictures are blocks inside an SVG: `events-certificates/tutorial-step-image`
+# 0033 — The tutorial's pictures are blocks inside an SVG: `evcert/tutorial-step-image`
 
 **Status:** Accepted (2026-11-25).
 

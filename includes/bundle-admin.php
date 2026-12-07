@@ -4,16 +4,16 @@
  * a card for each, and the import a wizard of four steps (upload the file, review what it has, import in batches with a
  * progress bar, done). The work is includes/bundle.php.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\BundleAdmin;
+namespace Evcert\BundleAdmin;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Bundle;
-use EventsCertificate\Csv;
-use EventsCertificate\Events;
-use EventsCertificate\Restrictions;
+use Evcert\Admin;
+use Evcert\Bundle;
+use Evcert\Csv;
+use Evcert\Events;
+use Evcert\Restrictions;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -29,7 +29,7 @@ const IMPORT = 'evcert-import';
 function bootstrap() {
 	add_action( 'admin_menu', __NAMESPACE__ . '\add_pages' );
 	add_action( 'admin_post_evcert_export', __NAMESPACE__ . '\export' );
-	add_action( 'admin_post_evcert_template_zip', '\EventsCertificate\Bundle\download_template_zip' );
+	add_action( 'admin_post_evcert_template_zip', '\Evcert\Bundle\download_template_zip' );
 	add_action( 'admin_post_evcert_import_upload', __NAMESPACE__ . '\upload' );
 	add_action( 'admin_post_evcert_import_start', __NAMESPACE__ . '\start' );
 	add_action( 'wp_ajax_evcert_import_step', __NAMESPACE__ . '\ajax_step' );
@@ -61,8 +61,8 @@ function bootstrap() {
  */
 function add_pages() {
 	$screens = array(
-		EXPORT => array( __( 'Export', 'events-certificates' ), 'render_export' ),
-		IMPORT => array( __( 'Import', 'events-certificates' ), 'render_import' ),
+		EXPORT => array( __( 'Export', 'evcert' ), 'render_export' ),
+		IMPORT => array( __( 'Import', 'evcert' ), 'render_import' ),
 	);
 	foreach ( $screens as $slug => $screen ) {
 		if ( ! Restrictions\allows( EXPORT === $slug ? 'export' : 'import' ) ) {
@@ -100,7 +100,7 @@ function load( $title ) {
 			return Admin\SLUG;
 		}
 	);
-	$style = \EventsCertificate\Assets\src( 'transfer', 'css' );
+	$style = \Evcert\Assets\src( 'transfer', 'css' );
 	wp_enqueue_style( 'evcert-transfer', $style['url'], array(), $style['version'] );
 }
 
@@ -130,10 +130,10 @@ function render_buttons( $section, $event = 0 ) {
 		'event'   => $event,
 	);
 	if ( Restrictions\allows( 'export' ) ) {
-		printf( '<a class="page-title-action" href="%1$s">%2$s</a>', esc_url( url( EXPORT, $args ) ), esc_html__( 'Export', 'events-certificates' ) );
+		printf( '<a class="page-title-action" href="%1$s">%2$s</a>', esc_url( url( EXPORT, $args ) ), esc_html__( 'Export', 'evcert' ) );
 	}
 	if ( Restrictions\allows( 'import' ) ) {
-		printf( '<a class="page-title-action" href="%1$s">%2$s</a>', esc_url( url( IMPORT, $args ) ), esc_html__( 'Import', 'events-certificates' ) );
+		printf( '<a class="page-title-action" href="%1$s">%2$s</a>', esc_url( url( IMPORT, $args ) ), esc_html__( 'Import', 'evcert' ) );
 	}
 }
 
@@ -144,11 +144,11 @@ function render_buttons( $section, $event = 0 ) {
  */
 function labels() {
 	return array(
-		'templates'    => array( __( 'Templates', 'events-certificates' ), __( 'The certificate templates, with the roles they are for and which one is the default.', 'events-certificates' ) ),
-		'events'       => array( __( 'Events', 'events-certificates' ), __( 'The events, with their logo and signature pictures.', 'events-certificates' ) ),
-		'people'       => array( __( 'Participants', 'events-certificates' ), __( 'The participants of the events, with their status, roles and the Trash. Needs the events.', 'events-certificates' ) ),
-		'certificates' => array( __( 'Certificates', 'events-certificates' ), __( 'The certificates with their codes, in any state, and the participants and events they belong to.', 'events-certificates' ) ),
-		'settings'     => array( __( 'Settings', 'events-certificates' ), __( 'The settings, the signer’s signature, the event days and the secret key that checks document numbers.', 'events-certificates' ) ),
+		'templates'    => array( __( 'Templates', 'evcert' ), __( 'The certificate templates, with the roles they are for and which one is the default.', 'evcert' ) ),
+		'events'       => array( __( 'Events', 'evcert' ), __( 'The events, with their logo and signature pictures.', 'evcert' ) ),
+		'people'       => array( __( 'Participants', 'evcert' ), __( 'The participants of the events, with their status, roles and the Trash. Needs the events.', 'evcert' ) ),
+		'certificates' => array( __( 'Certificates', 'evcert' ), __( 'The certificates with their codes, in any state, and the participants and events they belong to.', 'evcert' ) ),
+		'settings'     => array( __( 'Settings', 'evcert' ), __( 'The settings, the signer’s signature, the event days and the secret key that checks document numbers.', 'evcert' ) ),
 	);
 }
 
@@ -168,7 +168,7 @@ function ticked() {
  */
 function must_manage() {
 	if ( ! current_user_can( Admin\CAPABILITY ) ) {
-		wp_die( esc_html__( 'Sorry, you are not allowed to export or import certificates.', 'events-certificates' ) );
+		wp_die( esc_html__( 'Sorry, you are not allowed to export or import certificates.', 'evcert' ) );
 	}
 }
 
@@ -198,7 +198,7 @@ function render_sections( array $ticked, $counts = null ) {
 			esc_attr( $key ),
 			checked( in_array( $key, $ticked, true ), true, false ),
 			esc_html( $label[0] ),
-			null === $counts ? '<br>' : ' <span class="evcert-sections__count">' . esc_html( sprintf( /* translators: %s: how many are in the file. */ __( '%s in the file', 'events-certificates' ), number_format_i18n( (int) $counts[ $key ] ) ) ) . '</span><br>',
+			null === $counts ? '<br>' : ' <span class="evcert-sections__count">' . esc_html( sprintf( /* translators: %s: how many are in the file. */ __( '%s in the file', 'evcert' ), number_format_i18n( (int) $counts[ $key ] ) ) ) . '</span><br>',
 			esc_html( $label[1] )
 		);
 	}
@@ -215,19 +215,19 @@ function render_export() {
 	$events = Events\all();
 	?>
 	<div class="wrap evcert-transfer">
-		<h1 class="screen-reader-text"><?php esc_html_e( 'Export', 'events-certificates' ); ?></h1>
+		<h1 class="screen-reader-text"><?php esc_html_e( 'Export', 'evcert' ); ?></h1>
 		<form class="evcert-card" method="get" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="evcert_export">
 			<?php wp_nonce_field( 'evcert_export' ); ?>
 			<header>
-				<h2><?php esc_html_e( 'Export to a file', 'events-certificates' ); ?></h2>
-				<p><?php esc_html_e( 'This tool lets you generate and download a file with what you choose: to keep it, or to bring it to another site.', 'events-certificates' ); ?></p>
+				<h2><?php esc_html_e( 'Export to a file', 'evcert' ); ?></h2>
+				<p><?php esc_html_e( 'This tool lets you generate and download a file with what you choose: to keep it, or to bring it to another site.', 'evcert' ); ?></p>
 			</header>
 			<section>
 				<table class="form-table">
 					<tbody>
 						<tr>
-							<th scope="row"><?php esc_html_e( 'What should be exported?', 'events-certificates' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'What should be exported?', 'evcert' ); ?></th>
 							<td class="evcert-sections"><?php render_sections( ticked() ); ?></td>
 						</tr>
 						<?php
@@ -238,22 +238,22 @@ function render_export() {
 						?>
 						<?php if ( $with['families'] || $with['images'] ) : ?>
 							<tr class="evcert-export-assets">
-								<th scope="row"><?php esc_html_e( 'Fonts and pictures', 'events-certificates' ); ?></th>
+								<th scope="row"><?php esc_html_e( 'Fonts and pictures', 'evcert' ); ?></th>
 								<td>
 									<label>
 										<input type="checkbox" name="assets" value="1" <?php checked( class_exists( '\ZipArchive' ) ); ?> <?php disabled( ! class_exists( '\ZipArchive' ) ); ?>>
-										<?php esc_html_e( 'Include the fonts and pictures the templates use', 'events-certificates' ); ?>
+										<?php esc_html_e( 'Include the fonts and pictures the templates use', 'evcert' ); ?>
 									</label>
 									<p class="description">
 										<?php
 										$parts = array();
 										if ( $with['families'] ) {
 											/* translators: %s: font names, e.g. "Inter, Lora". */
-											$parts[] = sprintf( __( 'Fonts: %s', 'events-certificates' ), implode( ', ', array_map( 'esc_html', $with['families'] ) ) );
+											$parts[] = sprintf( __( 'Fonts: %s', 'evcert' ), implode( ', ', array_map( 'esc_html', $with['families'] ) ) );
 										}
 										if ( $with['images'] ) {
 											/* translators: %d: how many pictures. */
-											$parts[] = sprintf( _n( '%d picture of the Media Library', '%d pictures of the Media Library', $with['images'], 'events-certificates' ), $with['images'] );
+											$parts[] = sprintf( _n( '%d picture of the Media Library', '%d pictures of the Media Library', $with['images'], 'evcert' ), $with['images'] );
 										}
 										echo wp_kses( implode( ' · ', $parts ), array() );
 										?>
@@ -261,8 +261,8 @@ function render_export() {
 										<?php
 										echo esc_html(
 											class_exists( '\ZipArchive' )
-												? __( 'The file is then a ZIP with the JSON and the folders fonts and images; the Import installs them. Check that the licenses of the fonts let you share them. Applies when Templates is ticked.', 'events-certificates' )
-												: __( 'This server cannot make ZIP files (PHP ZipArchive is missing), so the fonts and pictures cannot go in the file.', 'events-certificates' )
+												? __( 'The file is then a ZIP with the JSON and the folders fonts and images; the Import installs them. Check that the licenses of the fonts let you share them. Applies when Templates is ticked.', 'evcert' )
+												: __( 'This server cannot make ZIP files (PHP ZipArchive is missing), so the fonts and pictures cannot go in the file.', 'evcert' )
 										);
 										?>
 									</p>
@@ -270,23 +270,23 @@ function render_export() {
 							</tr>
 						<?php endif; ?>
 						<tr>
-							<th scope="row"><?php esc_html_e( 'In which format?', 'events-certificates' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'In which format?', 'evcert' ); ?></th>
 							<td>
-								<label><input type="radio" name="format" value="json" checked> <?php esc_html_e( 'JSON: everything you tick, to move or keep', 'events-certificates' ); ?></label><br>
-								<label><input type="radio" name="format" value="csv"> <?php esc_html_e( 'CSV: one table for a spreadsheet (the first of Events, Participants or Certificates you tick)', 'events-certificates' ); ?></label>
+								<label><input type="radio" name="format" value="json" checked> <?php esc_html_e( 'JSON: everything you tick, to move or keep', 'evcert' ); ?></label><br>
+								<label><input type="radio" name="format" value="csv"> <?php esc_html_e( 'CSV: one table for a spreadsheet (the first of Events, Participants or Certificates you tick)', 'evcert' ); ?></label>
 							</td>
 						</tr>
 						<?php if ( $events ) : ?>
 							<tr>
-								<th scope="row"><label for="evcert-export-event"><?php esc_html_e( 'Which event should be exported?', 'events-certificates' ); ?></label></th>
+								<th scope="row"><label for="evcert-export-event"><?php esc_html_e( 'Which event should be exported?', 'evcert' ); ?></label></th>
 								<td>
 									<select name="event" id="evcert-export-event">
-										<option value="0"><?php esc_html_e( 'Export all events', 'events-certificates' ); ?></option>
+										<option value="0"><?php esc_html_e( 'Export all events', 'evcert' ); ?></option>
 										<?php foreach ( $events as $item ) : ?>
 											<option value="<?php echo esc_attr( (string) $item->ID ); ?>" <?php selected( $event, (int) $item->ID ); ?>><?php echo esc_html( $item->post_title ); ?></option>
 										<?php endforeach; ?>
 									</select>
-									<p class="description"><?php esc_html_e( 'Only for the participants and certificates; the templates and the settings are the site’s.', 'events-certificates' ); ?></p>
+									<p class="description"><?php esc_html_e( 'Only for the participants and certificates; the templates and the settings are the site’s.', 'evcert' ); ?></p>
 								</td>
 							</tr>
 						<?php endif; ?>
@@ -294,8 +294,8 @@ function render_export() {
 				</table>
 			</section>
 			<footer>
-				<p class="description"><?php esc_html_e( 'With the settings the file carries the secret key that checks document numbers: keep the file private.', 'events-certificates' ); ?></p>
-				<button type="submit" class="button button-primary button-large"><?php esc_html_e( 'Generate file', 'events-certificates' ); ?></button>
+				<p class="description"><?php esc_html_e( 'With the settings the file carries the secret key that checks document numbers: keep the file private.', 'evcert' ); ?></p>
+				<button type="submit" class="button button-primary button-large"><?php esc_html_e( 'Generate file', 'evcert' ); ?></button>
 			</footer>
 		</form>
 	</div>
@@ -322,7 +322,7 @@ function export() {
 		$csv = Csv\render( Csv\export_rows( $table[0], $event ) );
 		nocache_headers();
 		header( 'Content-Type: text/csv; charset=utf-8' );
-		header( 'Content-Disposition: attachment; filename="events-certificates-' . $table[0] . '-' . gmdate( 'Y-m-d' ) . '.csv"' );
+		header( 'Content-Disposition: attachment; filename="evcert-' . $table[0] . '-' . gmdate( 'Y-m-d' ) . '.csv"' );
 		header( 'Content-Length: ' . strlen( $csv ) );
 		echo $csv; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a CSV file for download.
 		exit;
@@ -335,17 +335,17 @@ function export() {
 		if ( ! is_wp_error( $zip ) ) {
 			nocache_headers();
 			header( 'Content-Type: application/zip' );
-			header( 'Content-Disposition: attachment; filename="events-certificates-' . gmdate( 'Y-m-d' ) . '.zip"' );
+			header( 'Content-Disposition: attachment; filename="evcert-' . gmdate( 'Y-m-d' ) . '.zip"' );
 			header( 'Content-Length: ' . filesize( $zip ) );
 			readfile( $zip ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile -- a ZIP file for download.
 			wp_delete_file( $zip );
 			exit;
 		}
 	}
-	$json = (string) wp_json_encode( \EventsCertificate\Bundle\for_file( $bundle ) );
+	$json = (string) wp_json_encode( \Evcert\Bundle\for_file( $bundle ) );
 	nocache_headers();
 	header( 'Content-Type: application/json; charset=utf-8' );
-	header( 'Content-Disposition: attachment; filename="events-certificates-' . gmdate( 'Y-m-d' ) . '.json"' );
+	header( 'Content-Disposition: attachment; filename="evcert-' . gmdate( 'Y-m-d' ) . '.json"' );
 	header( 'Content-Length: ' . strlen( $json ) );
 	echo $json; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a JSON file for download.
 	exit;
@@ -360,10 +360,10 @@ function export() {
  */
 function steps() {
 	return array(
-		'upload' => __( 'Upload file', 'events-certificates' ),
-		'review' => __( 'Review', 'events-certificates' ),
-		'import' => __( 'Import', 'events-certificates' ),
-		'done'   => __( 'Done!', 'events-certificates' ),
+		'upload' => __( 'Upload file', 'evcert' ),
+		'review' => __( 'Review', 'evcert' ),
+		'import' => __( 'Import', 'evcert' ),
+		'done'   => __( 'Done!', 'evcert' ),
 	);
 }
 
@@ -382,7 +382,7 @@ function render_import() {
 	}
 	?>
 	<div class="wrap evcert-transfer">
-		<h1 class="screen-reader-text"><?php esc_html_e( 'Import', 'events-certificates' ); ?></h1>
+		<h1 class="screen-reader-text"><?php esc_html_e( 'Import', 'evcert' ); ?></h1>
 		<ol class="evcert-steps">
 			<?php
 			$reached = false;
@@ -428,52 +428,52 @@ function render_upload() {
 		<input type="hidden" name="action" value="evcert_import_upload">
 		<?php wp_nonce_field( 'evcert_import_upload' ); ?>
 		<header>
-			<h2><?php esc_html_e( 'Import from a file', 'events-certificates' ); ?></h2>
-			<p><?php esc_html_e( 'This tool lets you import (or merge) templates, events, participants, certificates and settings from a file made by Export (a JSON, or a ZIP with the fonts and pictures of the templates).', 'events-certificates' ); ?></p>
+			<h2><?php esc_html_e( 'Import from a file', 'evcert' ); ?></h2>
+			<p><?php esc_html_e( 'This tool lets you import (or merge) templates, events, participants, certificates and settings from a file made by Export (a JSON, or a ZIP with the fonts and pictures of the templates).', 'evcert' ); ?></p>
 		</header>
 		<section>
 			<table class="form-table">
 				<tbody>
 					<tr>
-						<th scope="row"><label for="evcert-bundle"><?php esc_html_e( 'Choose a file from your computer:', 'events-certificates' ); ?></label></th>
+						<th scope="row"><label for="evcert-bundle"><?php esc_html_e( 'Choose a file from your computer:', 'evcert' ); ?></label></th>
 						<td>
 							<input type="file" id="evcert-bundle" name="evcert_bundle" accept="<?php echo esc_attr( Restrictions\allows( 'zip' ) ? '.json,application/json,.zip,application/zip,.csv,text/csv' : '.json,application/json,.csv,text/csv' ); ?>" required>
 							<br><small>
 								<?php
 								/* translators: %s: the largest file size, e.g. 20 MB. */
-								echo esc_html( sprintf( __( 'Maximum size: %s', 'events-certificates' ), size_format( Bundle\max_bytes() ) ) );
+								echo esc_html( sprintf( __( 'Maximum size: %s', 'evcert' ), size_format( Bundle\max_bytes() ) ) );
 								?>
 							</small>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="evcert-csv-kind"><?php esc_html_e( 'If it is a CSV file', 'events-certificates' ); ?></label></th>
+						<th scope="row"><label for="evcert-csv-kind"><?php esc_html_e( 'If it is a CSV file', 'evcert' ); ?></label></th>
 						<td>
 							<select name="kind" id="evcert-csv-kind">
-								<option value="people"><?php esc_html_e( 'It has participants', 'events-certificates' ); ?></option>
-								<option value="events"><?php esc_html_e( 'It has events', 'events-certificates' ); ?></option>
+								<option value="people"><?php esc_html_e( 'It has participants', 'evcert' ); ?></option>
+								<option value="events"><?php esc_html_e( 'It has events', 'evcert' ); ?></option>
 							</select>
-							<select name="event" aria-label="<?php esc_attr_e( 'The event of the participants', 'events-certificates' ); ?>">
-								<option value="0"><?php esc_html_e( 'The event is in a column', 'events-certificates' ); ?></option>
+							<select name="event" aria-label="<?php esc_attr_e( 'The event of the participants', 'evcert' ); ?>">
+								<option value="0"><?php esc_html_e( 'The event is in a column', 'evcert' ); ?></option>
 								<?php foreach ( Events\all() as $item ) : ?>
 									<option value="<?php echo esc_attr( (string) $item->ID ); ?>"><?php echo esc_html( $item->post_title ); ?></option>
 								<?php endforeach; ?>
 							</select>
-							<p class="description"><?php esc_html_e( 'The first row is the column names; the next step maps them to fields. A JSON file made by Export needs none of this.', 'events-certificates' ); ?></p>
+							<p class="description"><?php esc_html_e( 'The first row is the column names; the next step maps them to fields. A JSON file made by Export needs none of this.', 'evcert' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="evcert-update-existing"><?php esc_html_e( 'Update existing', 'events-certificates' ); ?></label></th>
+						<th scope="row"><label for="evcert-update-existing"><?php esc_html_e( 'Update existing', 'evcert' ); ?></label></th>
 						<td>
 							<input type="checkbox" id="evcert-update-existing" name="existing" value="update">
-							<label for="evcert-update-existing"><?php esc_html_e( 'Templates, events and participants that are already here will be updated. A certificate is found by its code and never written over.', 'events-certificates' ); ?></label>
+							<label for="evcert-update-existing"><?php esc_html_e( 'Templates, events and participants that are already here will be updated. A certificate is found by its code and never written over.', 'evcert' ); ?></label>
 						</td>
 					</tr>
 				</tbody>
 			</table>
 		</section>
 		<footer>
-			<button type="submit" class="button button-primary button-large"><?php esc_html_e( 'Continue', 'events-certificates' ); ?></button>
+			<button type="submit" class="button button-primary button-large"><?php esc_html_e( 'Continue', 'evcert' ); ?></button>
 		</footer>
 	</form>
 	<?php
@@ -506,13 +506,13 @@ function render_review( $key ) {
 		<input type="hidden" name="key" value="<?php echo esc_attr( $key ); ?>">
 		<?php wp_nonce_field( 'evcert_import_start_' . $key ); ?>
 		<header>
-			<h2><?php esc_html_e( 'What is in the file', 'events-certificates' ); ?></h2>
+			<h2><?php esc_html_e( 'What is in the file', 'evcert' ); ?></h2>
 			<p>
 				<?php
 				echo esc_html(
 					sprintf(
 						/* translators: 1: file name, 2: the site it came from, 3: the date. */
-						__( '%1$s, made by %2$s on %3$s.', 'events-certificates' ),
+						__( '%1$s, made by %2$s on %3$s.', 'evcert' ),
 						(string) ( $meta['name'] ?? '' ),
 						(string) ( $bundle['site'] ?? '' ),
 						(string) ( $bundle['exported_at'] ?? '' )
@@ -525,7 +525,7 @@ function render_review( $key ) {
 			<table class="form-table">
 				<tbody>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'What should be imported?', 'events-certificates' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'What should be imported?', 'evcert' ); ?></th>
 						<td class="evcert-sections"><?php render_sections( array_keys( $counts ), $counts ); ?></td>
 					</tr>
 					<?php
@@ -537,36 +537,36 @@ function render_review( $key ) {
 					?>
 					<?php if ( $brought['fonts'] || $brought['images'] ) : ?>
 						<tr>
-							<th scope="row"><?php esc_html_e( 'Fonts and pictures', 'events-certificates' ); ?></th>
+							<th scope="row"><?php esc_html_e( 'Fonts and pictures', 'evcert' ); ?></th>
 							<td>
 								<label>
 									<input type="checkbox" name="install_assets" value="1" <?php checked( $may ); ?> <?php disabled( ! $may ); ?>>
-									<?php esc_html_e( 'Install the fonts and pictures of the templates', 'events-certificates' ); ?>
+									<?php esc_html_e( 'Install the fonts and pictures of the templates', 'evcert' ); ?>
 								</label>
 								<p class="description">
 									<?php
 									$names = array_values( array_unique( array_map( static fn ( $font ) => (string) ( '' !== $font['label'] ? $font['label'] : $font['family'] ), $brought['fonts'] ) ) );
 									/* translators: 1: font names, 2: how many pictures. */
-									echo esc_html( sprintf( _n( 'In the file: fonts %1$s; %2$d picture.', 'In the file: fonts %1$s; %2$d pictures.', count( $brought['images'] ), 'events-certificates' ), $names ? implode( ', ', $names ) : '–', count( $brought['images'] ) ) );
+									echo esc_html( sprintf( _n( 'In the file: fonts %1$s; %2$d picture.', 'In the file: fonts %1$s; %2$d pictures.', count( $brought['images'] ), 'evcert' ), $names ? implode( ', ', $names ) : '–', count( $brought['images'] ) ) );
 									?>
 									<br>
-									<?php echo esc_html( $may ? __( 'Fonts are kept by the plugin (in the uploads folder) and pictures go to the Media Library; one that is already there is left as it is.', 'events-certificates' ) : __( 'Installing fonts and pictures needs the permission to edit the theme and to upload files, which you do not have.', 'events-certificates' ) ); ?>
+									<?php echo esc_html( $may ? __( 'Fonts are kept by the plugin (in the uploads folder) and pictures go to the Media Library; one that is already there is left as it is.', 'evcert' ) : __( 'Installing fonts and pictures needs the permission to edit the theme and to upload files, which you do not have.', 'evcert' ) ); ?>
 								</p>
 							</td>
 						</tr>
 					<?php endif; ?>
 					<?php if ( ! empty( $counts['settings'] ) ) : ?>
 						<tr>
-							<th scope="row"><?php esc_html_e( 'Secret key', 'events-certificates' ); ?></th>
-							<td><p class="description"><?php esc_html_e( 'The settings carry the secret key that checks document numbers. It is taken only if no certificate here is checked with a key of its own.', 'events-certificates' ); ?></p></td>
+							<th scope="row"><?php esc_html_e( 'Secret key', 'evcert' ); ?></th>
+							<td><p class="description"><?php esc_html_e( 'The settings carry the secret key that checks document numbers. It is taken only if no certificate here is checked with a key of its own.', 'evcert' ); ?></p></td>
 						</tr>
 					<?php endif; ?>
 				</tbody>
 			</table>
 		</section>
 		<footer>
-			<a class="button button-large" href="<?php echo esc_url( url( IMPORT ) ); ?>"><?php esc_html_e( 'Choose another file', 'events-certificates' ); ?></a>
-			<button type="submit" class="button button-primary button-large"><?php esc_html_e( 'Run the importer', 'events-certificates' ); ?></button>
+			<a class="button button-large" href="<?php echo esc_url( url( IMPORT ) ); ?>"><?php esc_html_e( 'Choose another file', 'evcert' ); ?></a>
+			<button type="submit" class="button button-primary button-large"><?php esc_html_e( 'Run the importer', 'evcert' ); ?></button>
 		</footer>
 	</form>
 	<?php
@@ -587,13 +587,13 @@ function render_mapping( $key, array $csv ) {
 		<input type="hidden" name="key" value="<?php echo esc_attr( $key ); ?>">
 		<?php wp_nonce_field( 'evcert_import_start_' . $key ); ?>
 		<header>
-			<h2><?php esc_html_e( 'Map CSV fields to fields', 'events-certificates' ); ?></h2>
+			<h2><?php esc_html_e( 'Map CSV fields to fields', 'evcert' ); ?></h2>
 			<p>
 				<?php
 				echo esc_html(
 					sprintf(
 						/* translators: 1: file name, 2: how many rows. */
-						__( '%1$s has %2$s rows. Choose the field each column fills; the ones you leave out are not imported.', 'events-certificates' ),
+						__( '%1$s has %2$s rows. Choose the field each column fills; the ones you leave out are not imported.', 'evcert' ),
 						(string) ( $meta['name'] ?? '' ),
 						number_format_i18n( count( (array) $csv['rows'] ) )
 					)
@@ -604,7 +604,7 @@ function render_mapping( $key, array $csv ) {
 		<section>
 			<table class="widefat striped evcert-mapping">
 				<thead>
-					<tr><th><?php esc_html_e( 'Column name', 'events-certificates' ); ?></th><th><?php esc_html_e( 'Example', 'events-certificates' ); ?></th><th><?php esc_html_e( 'Map to field', 'events-certificates' ); ?></th></tr>
+					<tr><th><?php esc_html_e( 'Column name', 'evcert' ); ?></th><th><?php esc_html_e( 'Example', 'evcert' ); ?></th><th><?php esc_html_e( 'Map to field', 'evcert' ); ?></th></tr>
 				</thead>
 				<tbody>
 					<?php foreach ( (array) $csv['headers'] as $column => $header ) : ?>
@@ -614,7 +614,7 @@ function render_mapping( $key, array $csv ) {
 							<td><?php echo esc_html( (string) ( $csv['rows'][0][ $column ] ?? '' ) ); ?></td>
 							<td>
 								<select name="mapping[<?php echo esc_attr( (string) $column ); ?>]" aria-label="<?php echo esc_attr( (string) $header ); ?>">
-									<option value=""><?php esc_html_e( 'Do not import', 'events-certificates' ); ?></option>
+									<option value=""><?php esc_html_e( 'Do not import', 'evcert' ); ?></option>
 									<?php foreach ( $fields as $field => $info ) : ?>
 										<option value="<?php echo esc_attr( $field ); ?>" <?php selected( $guess, $field ); ?>><?php echo esc_html( $info[0] . ( $info[2] ? ' *' : '' ) ); ?></option>
 									<?php endforeach; ?>
@@ -624,11 +624,11 @@ function render_mapping( $key, array $csv ) {
 					<?php endforeach; ?>
 				</tbody>
 			</table>
-			<p class="description"><?php esc_html_e( '* required', 'events-certificates' ); ?></p>
+			<p class="description"><?php esc_html_e( '* required', 'evcert' ); ?></p>
 		</section>
 		<footer>
-			<a class="button button-large" href="<?php echo esc_url( url( IMPORT ) ); ?>"><?php esc_html_e( 'Choose another file', 'events-certificates' ); ?></a>
-			<button type="submit" class="button button-primary button-large"><?php esc_html_e( 'Run the importer', 'events-certificates' ); ?></button>
+			<a class="button button-large" href="<?php echo esc_url( url( IMPORT ) ); ?>"><?php esc_html_e( 'Choose another file', 'evcert' ); ?></a>
+			<button type="submit" class="button button-primary button-large"><?php esc_html_e( 'Run the importer', 'evcert' ); ?></button>
 		</footer>
 	</form>
 	<?php
@@ -644,7 +644,7 @@ function render_progress( $key ) {
 		wp_safe_redirect( url( IMPORT ) );
 		exit;
 	}
-	$script = \EventsCertificate\Assets\src( 'import', 'js' );
+	$script = \Evcert\Assets\src( 'import', 'js' );
 	wp_enqueue_script( 'evcert-import', $script['url'], array(), $script['version'], true );
 	wp_add_inline_script(
 		'evcert-import',
@@ -654,7 +654,7 @@ function render_progress( $key ) {
 				'key'    => $key,
 				'nonce'  => wp_create_nonce( 'evcert_import_step_' . $key ),
 				'next'   => step_url( 'done', $key ),
-				'failed' => __( 'The import stopped. What was done stays; reload this page to go on.', 'events-certificates' ),
+				'failed' => __( 'The import stopped. What was done stays; reload this page to go on.', 'evcert' ),
 			)
 		) . ';',
 		'before'
@@ -663,8 +663,8 @@ function render_progress( $key ) {
 	<div class="evcert-card">
 		<header>
 			<span class="spinner is-active"></span>
-			<h2><?php esc_html_e( 'Importing', 'events-certificates' ); ?></h2>
-			<p><?php esc_html_e( 'The file is being imported…', 'events-certificates' ); ?></p>
+			<h2><?php esc_html_e( 'Importing', 'evcert' ); ?></h2>
+			<p><?php esc_html_e( 'The file is being imported…', 'evcert' ); ?></p>
 		</header>
 		<section>
 			<progress class="evcert-progress" id="evcert-import-progress" max="100" value="0"></progress>
@@ -702,12 +702,12 @@ function render_done( $key ) {
 	<div class="evcert-card">
 		<section class="evcert-done">
 			<p>
-				<strong><?php esc_html_e( 'Import complete!', 'events-certificates' ); ?></strong>
+				<strong><?php esc_html_e( 'Import complete!', 'evcert' ); ?></strong>
 				<?php
 				echo esc_html(
 					sprintf(
 						/* translators: 1: how many were added, 2: updated, 3: left as they were. */
-						__( '%1$d added, %2$d updated, %3$d left as they were.', 'events-certificates' ),
+						__( '%1$d added, %2$d updated, %3$d left as they were.', 'evcert' ),
 						$totals['added'],
 						$totals['updated'],
 						$totals['skipped']
@@ -722,7 +722,7 @@ function render_done( $key ) {
 						echo esc_html(
 							sprintf(
 								/* translators: 1: a section (Events), 2: how many were added, 3: updated, 4: left as they were. */
-								__( '%1$s: %2$d added, %3$d updated, %4$d left as they were.', 'events-certificates' ),
+								__( '%1$s: %2$d added, %3$d updated, %4$d left as they were.', 'evcert' ),
 								$labels[ $section ][0] ?? $section,
 								(int) ( $summary[ $section ]['added'] ?? 0 ),
 								(int) ( $summary[ $section ]['updated'] ?? 0 ),
@@ -738,36 +738,36 @@ function render_done( $key ) {
 			$parts  = array();
 			if ( ! empty( $assets['fonts'] ) ) {
 				/* translators: %d: how many fonts. */
-				$parts[] = sprintf( _n( '%d font installed', '%d fonts installed', (int) $assets['fonts'], 'events-certificates' ), (int) $assets['fonts'] );
+				$parts[] = sprintf( _n( '%d font installed', '%d fonts installed', (int) $assets['fonts'], 'evcert' ), (int) $assets['fonts'] );
 			}
 			if ( ! empty( $assets['images'] ) ) {
 				/* translators: %d: how many pictures. */
-				$parts[] = sprintf( _n( '%d picture added', '%d pictures added', (int) $assets['images'], 'events-certificates' ), (int) $assets['images'] );
+				$parts[] = sprintf( _n( '%d picture added', '%d pictures added', (int) $assets['images'], 'evcert' ), (int) $assets['images'] );
 			}
 			if ( ! empty( $assets['skipped'] ) ) {
 				/* translators: %d: how many were already here. */
-				$parts[] = sprintf( __( '%d already there', 'events-certificates' ), (int) $assets['skipped'] );
+				$parts[] = sprintf( __( '%d already there', 'evcert' ), (int) $assets['skipped'] );
 			}
 			if ( ! empty( $assets['denied'] ) ) {
 				/* translators: %d: how many were not installed. */
-				$parts[] = sprintf( __( '%d not installed for lack of permission', 'events-certificates' ), (int) $assets['denied'] );
+				$parts[] = sprintf( __( '%d not installed for lack of permission', 'evcert' ), (int) $assets['denied'] );
 			}
 			if ( ! empty( $assets['failed'] ) ) {
 				/* translators: %d: how many failed. */
-				$parts[] = sprintf( __( '%d failed', 'events-certificates' ), (int) $assets['failed'] );
+				$parts[] = sprintf( __( '%d failed', 'evcert' ), (int) $assets['failed'] );
 			}
 			if ( $parts ) :
 				?>
 				<p>
 					<?php
 					/* translators: %s: what happened to the fonts and pictures, e.g. "6 fonts installed, 1 picture added". */
-					echo esc_html( sprintf( __( 'Fonts and pictures: %s.', 'events-certificates' ), implode( ', ', $parts ) ) );
+					echo esc_html( sprintf( __( 'Fonts and pictures: %s.', 'evcert' ), implode( ', ', $parts ) ) );
 					?>
 				</p>
 			<?php endif; ?>
 			<?php if ( $conflicts ) : ?>
 				<details>
-					<summary><?php esc_html_e( 'View import log', 'events-certificates' ); ?></summary>
+					<summary><?php esc_html_e( 'View import log', 'evcert' ); ?></summary>
 					<ul>
 						<?php foreach ( $conflicts as $message ) : ?>
 							<li><?php echo esc_html( (string) $message ); ?></li>
@@ -777,8 +777,8 @@ function render_done( $key ) {
 			<?php endif; ?>
 		</section>
 		<footer>
-			<a class="button button-large" href="<?php echo esc_url( url( IMPORT ) ); ?>"><?php esc_html_e( 'Import another file', 'events-certificates' ); ?></a>
-			<a class="button button-primary button-large" href="<?php echo esc_url( Admin\page_url() ); ?>"><?php esc_html_e( 'View certificates', 'events-certificates' ); ?></a>
+			<a class="button button-large" href="<?php echo esc_url( url( IMPORT ) ); ?>"><?php esc_html_e( 'Import another file', 'evcert' ); ?></a>
+			<a class="button button-primary button-large" href="<?php echo esc_url( Admin\page_url() ); ?>"><?php esc_html_e( 'View certificates', 'evcert' ); ?></a>
 		</footer>
 	</div>
 	<?php
@@ -830,7 +830,7 @@ function upload() {
 	);
 	$kinds = Restrictions\allows( 'zip' ) ? array( 'json', 'zip', 'csv' ) : array( 'json', 'csv' );
 	if ( UPLOAD_ERR_OK !== $error || ! is_uploaded_file( $tmp ) || ! in_array( $type['ext'], $kinds, true ) ) {
-		fail( __( 'Send the .json or .zip file made by Export, or a .csv file.', 'events-certificates' ) );
+		fail( __( 'Send the .json or .zip file made by Export, or a .csv file.', 'evcert' ) );
 	}
 	forget_old();
 	$key = strtolower( wp_generate_password( 24, false ) );
@@ -886,7 +886,7 @@ function start() {
 			)
 		);
 		if ( array_diff( $needed, $mapping ) ) {
-			set_transient( 'evcert_import_error_' . get_current_user_id(), __( 'Map the required fields (marked with *): a column for each.', 'events-certificates' ), MINUTE_IN_SECONDS );
+			set_transient( 'evcert_import_error_' . get_current_user_id(), __( 'Map the required fields (marked with *): a column for each.', 'evcert' ), MINUTE_IN_SECONDS );
 			wp_safe_redirect( step_url( 'review', $key ) );
 			exit;
 		}
@@ -898,11 +898,11 @@ function start() {
 	}
 	$bundle = $mine ? stored( $key, 'bundle' ) : null;
 	if ( ! is_array( $bundle ) ) {
-		fail( __( 'That import is no longer there: send the file again.', 'events-certificates' ) );
+		fail( __( 'That import is no longer there: send the file again.', 'evcert' ) );
 	}
 	$sections = isset( $_POST['sections'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['sections'] ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked above.
 	if ( ! Bundle\sections( $sections ) ) {
-		set_transient( 'evcert_import_error_' . get_current_user_id(), __( 'Choose what to import.', 'events-certificates' ), MINUTE_IN_SECONDS );
+		set_transient( 'evcert_import_error_' . get_current_user_id(), __( 'Choose what to import.', 'evcert' ), MINUTE_IN_SECONDS );
 		wp_safe_redirect( step_url( 'review', $key ) );
 		exit;
 	}
@@ -992,7 +992,7 @@ function owns( $key ) {
  * @return string
  */
 function path( $key, $part ) {
-	return \EventsCertificate\Storage\dir( 'tmp' ) . '/' . \EventsCertificate\Storage\private_name( $key . '|' . $part ) . '.json';
+	return \Evcert\Storage\dir( 'tmp' ) . '/' . \Evcert\Storage\private_name( $key . '|' . $part ) . '.json';
 }
 
 /**
@@ -1043,7 +1043,7 @@ function discard( $key ) {
  * Throws away what imports left more than a day ago.
  */
 function forget_old() {
-	$tmp = \EventsCertificate\Storage\dir( 'tmp' );
+	$tmp = \Evcert\Storage\dir( 'tmp' );
 	foreach ( (array) glob( $tmp . '/*.json' ) as $file ) {
 		if ( is_file( $file ) && filemtime( $file ) < time() - DAY_IN_SECONDS ) {
 			wp_delete_file( $file );

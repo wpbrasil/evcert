@@ -46,7 +46,7 @@ const labelOf = ( s: Swatch ): string => stockName( swatchName( s ) );
 const nameOf = ( v: ColorVar ): string => stockName( v.name );
 
 /** "Color N". */
-const colorName = ( n: number ): string => sprintf( /* translators: %d: a number. */ __( 'Color %d', 'events-certificates' ), n );
+const colorName = ( n: number ): string => sprintf( /* translators: %d: a number. */ __( 'Color %d', 'evcert' ), n );
 
 /** What a circle shows: nothing for none/transparent. */
 const shown = ( value?: string ): string | undefined => ( value && value !== 'transparent' && value !== 'none' ? value : undefined );
@@ -96,7 +96,7 @@ function ColorPopover( { v, design, mode, onChange }: { v: ColorVar; design: Des
 				{ ! dark && (
 					<div className="evcert-color-popover__footer">
 						<Button variant="tertiary" size="small" disabled={ ! canClear( own ) } accessibleWhenDisabled onClick={ () => onChange( setRoleValue( v, 'light' ) ) }>
-							{ __( 'Clear', 'events-certificates' ) }
+							{ __( 'Clear', 'evcert' ) }
 						</Button>
 					</div>
 				) }
@@ -104,10 +104,10 @@ function ColorPopover( { v, design, mode, onChange }: { v: ColorVar; design: Des
 					<div className="evcert-colors__dark-note">
 						{ own ? (
 							<Button variant="tertiary" onClick={ () => onChange( setRoleValue( v, 'dark' ) ) }>
-								{ __( 'Use the Light color', 'events-certificates' ) }
+								{ __( 'Use the Light color', 'evcert' ) }
 							</Button>
 						) : (
-							<p className="evcert-meta">{ __( 'No color of its own in the dark mode: it uses the Light one.', 'events-certificates' ) }</p>
+							<p className="evcert-meta">{ __( 'No color of its own in the dark mode: it uses the Light one.', 'evcert' ) }</p>
 						) }
 					</div>
 				) }
@@ -123,8 +123,8 @@ function ColorPopover( { v, design, mode, onChange }: { v: ColorVar; design: Des
 			className="evcert-colors__tabs"
 			initialTabName={ mode }
 			tabs={ [
-				{ name: 'light', title: __( 'Light', 'events-certificates' ) },
-				{ name: 'dark', title: __( 'Dark', 'events-certificates' ) },
+				{ name: 'light', title: __( 'Light', 'evcert' ) },
+				{ name: 'dark', title: __( 'Dark', 'evcert' ) },
 			] }
 		>
 			{ body }
@@ -166,12 +166,12 @@ function GroupHeader( { title, details, onDone, onAdd, addLabel, afterTitle, men
 			<HStack justify="flex-end" spacing={ 0 } expanded={ false }>
 				{ details && onDone && (
 					<Button size="small" className="evcert-colors__done" onClick={ onDone }>
-							{ __( 'Done', 'events-certificates' ) }
+							{ __( 'Done', 'evcert' ) }
 						</Button>
 				) }
 				{ onAdd && <Button size="small" icon={ plus } label={ addLabel } onClick={ onAdd } /> }
 				{ menu && (
-					<DropdownMenu icon={ moreVertical } toggleProps={ { size: 'small' } } label={ sprintf( /* translators: %s: the name of a group of colors. */ __( '%s options', 'events-certificates' ), title ) } popoverProps={ { placement: 'bottom-end' } }>
+					<DropdownMenu icon={ moreVertical } toggleProps={ { size: 'small' } } label={ sprintf( /* translators: %s: the name of a group of colors. */ __( '%s options', 'evcert' ), title ) } popoverProps={ { placement: 'bottom-end' } }>
 						{ ( { onClose } ) => menu( onClose ) }
 					</DropdownMenu>
 				) }
@@ -190,7 +190,7 @@ function ThemeGroup( { palette, colors, onPalette, onRename, extra }: { palette:
 		<Dropdown
 			popoverProps={ { placement: 'left-start', offset: 36, shift: true } }
 			renderToggle={ ( { isOpen, onToggle } ) => (
-				<Button className="evcert-colors__swatch" onClick={ onToggle } aria-expanded={ isOpen } label={ sprintf( /* translators: %s: color name. */ __( 'Edit %s', 'events-certificates' ), labelOf( s ) ) } showTooltip>
+				<Button className="evcert-colors__swatch" onClick={ onToggle } aria-expanded={ isOpen } label={ sprintf( /* translators: %s: color name. */ __( 'Edit %s', 'evcert' ), labelOf( s ) ) } showTooltip>
 					<ColorIndicator colorValue={ s.color } />
 				</Button>
 			) }
@@ -211,7 +211,7 @@ function ThemeGroup( { palette, colors, onPalette, onRename, extra }: { palette:
 					style={ { backgroundColor: s.color, color: s.color } }
 					onClick={ onToggle }
 					aria-expanded={ isOpen }
-					label={ sprintf( /* translators: %s: color name. */ __( 'Edit %s', 'events-certificates' ), labelOf( s ) ) }
+					label={ sprintf( /* translators: %s: color name. */ __( 'Edit %s', 'evcert' ), labelOf( s ) ) }
 					showTooltip
 				/>
 			) }
@@ -225,14 +225,14 @@ function ThemeGroup( { palette, colors, onPalette, onRename, extra }: { palette:
 	return (
 		<VStack spacing={ 2 }>
 			<GroupHeader
-				title={ __( 'Theme', 'events-certificates' ) }
+				title={ __( 'Theme', 'evcert' ) }
 				details={ details }
 				onDone={ () => setDetails( false ) }
 				onAdd={ () => {
 						onPalette( [ ...palette, nextSwatch( palette, colorName, colors ) ] );
 						setDetails( true );
 					} }
-				addLabel={ __( 'Add color', 'events-certificates' ) }
+				addLabel={ __( 'Add color', 'evcert' ) }
 				afterTitle={ extra }
 				menu={
 					palette.length
@@ -245,7 +245,7 @@ function ThemeGroup( { palette, colors, onPalette, onRename, extra }: { palette:
 												close();
 											} }
 										>
-											{ __( 'Show details', 'events-certificates' ) }
+											{ __( 'Show details', 'evcert' ) }
 										</MenuItem>
 									) }
 									<MenuItem
@@ -255,7 +255,7 @@ function ThemeGroup( { palette, colors, onPalette, onRename, extra }: { palette:
 											close();
 										} }
 									>
-										{ __( 'Remove all colors', 'events-certificates' ) }
+										{ __( 'Remove all colors', 'evcert' ) }
 									</MenuItem>
 								</MenuGroup>
 						  )
@@ -269,9 +269,9 @@ function ThemeGroup( { palette, colors, onPalette, onRename, extra }: { palette:
 							<HStack justify="flex-start" spacing={ 2 }>
 								{ picker( s ) }
 								<div className="evcert-colors__swatch-name">
-									<TextControl __nextHasNoMarginBottom hideLabelFromVision label={ sprintf( /* translators: %s: color name. */ __( 'Name of %s', 'events-certificates' ), labelOf( s ) ) } value={ labelOf( s ) } onChange={ ( name ) => onRename( s.slug, name ) } />
+									<TextControl __nextHasNoMarginBottom hideLabelFromVision label={ sprintf( /* translators: %s: color name. */ __( 'Name of %s', 'evcert' ), labelOf( s ) ) } value={ labelOf( s ) } onChange={ ( name ) => onRename( s.slug, name ) } />
 								</div>
-								<Button size="small" icon={ lineSolid } label={ sprintf( /* translators: %s: color name. */ __( 'Remove color: %s', 'events-certificates' ), labelOf( s ) ) } onClick={ () => onPalette( palette.filter( ( o ) => o.slug !== s.slug ) ) } />
+								<Button size="small" icon={ lineSolid } label={ sprintf( /* translators: %s: color name. */ __( 'Remove color: %s', 'evcert' ), labelOf( s ) ) } onClick={ () => onPalette( palette.filter( ( o ) => o.slug !== s.slug ) ) } />
 							</HStack>
 						</Item>
 					) ) }
@@ -335,7 +335,7 @@ export default function ColorsSection( { design, mode, onChange }: Props ) {
 			next = { ...next, colors: rest };
 		}
 		onChange( next );
-		setNotice( used.length ? sprintf( /* translators: %s: color names. */ __( 'Elements that used %s now use its Light color.', 'events-certificates' ), used.join( ', ' ) ) : '' );
+		setNotice( used.length ? sprintf( /* translators: %s: color names. */ __( 'Elements that used %s now use its Light color.', 'evcert' ), used.join( ', ' ) ) : '' );
 	};
 
 	const add = () => {
@@ -347,7 +347,7 @@ export default function ColorsSection( { design, mode, onChange }: Props ) {
 	return (
 		<PanelBody className="evcert-panel">
 			{ /* Always open: no toggle, only the heading. */ }
-			<h2 className="evcert-panel__title">{ __( 'Colors', 'events-certificates' ) }</h2>
+			<h2 className="evcert-panel__title">{ __( 'Colors', 'evcert' ) }</h2>
 			<VStack spacing={ 4 } className="evcert-colors">
 				{ notice && (
 					<Notice status="info" onRemove={ () => setNotice( '' ) }>
@@ -359,11 +359,11 @@ export default function ColorsSection( { design, mode, onChange }: Props ) {
 
 				<VStack spacing={ 2 }>
 					<GroupHeader
-						title={ __( 'Elements', 'events-certificates' ) }
+						title={ __( 'Elements', 'evcert' ) }
 						details={ details }
 						onDone={ () => setDetails( false ) }
 						onAdd={ add }
-						addLabel={ __( 'Add color', 'events-certificates' ) }
+						addLabel={ __( 'Add color', 'evcert' ) }
 						menu={
 							entries.length
 								? ( close ) => (
@@ -375,7 +375,7 @@ export default function ColorsSection( { design, mode, onChange }: Props ) {
 														close();
 													} }
 												>
-													{ __( 'Show details', 'events-certificates' ) }
+													{ __( 'Show details', 'evcert' ) }
 												</MenuItem>
 											) }
 											<MenuItem
@@ -385,7 +385,7 @@ export default function ColorsSection( { design, mode, onChange }: Props ) {
 													close();
 												} }
 											>
-												{ __( 'Remove all colors', 'events-certificates' ) }
+												{ __( 'Remove all colors', 'evcert' ) }
 											</MenuItem>
 										</MenuGroup>
 								  )
@@ -402,9 +402,9 @@ export default function ColorsSection( { design, mode, onChange }: Props ) {
 									{ details && (
 										<>
 											<div className="evcert-colors__swatch-name">
-												<TextControl __nextHasNoMarginBottom hideLabelFromVision label={ sprintf( /* translators: %s: color name. */ __( 'Name of %s', 'events-certificates' ), nameOf( v ) ) } value={ nameOf( v ) } onChange={ ( name ) => onChange( renameColor( design, key, name ) ) } />
+												<TextControl __nextHasNoMarginBottom hideLabelFromVision label={ sprintf( /* translators: %s: color name. */ __( 'Name of %s', 'evcert' ), nameOf( v ) ) } value={ nameOf( v ) } onChange={ ( name ) => onChange( renameColor( design, key, name ) ) } />
 											</div>
-											<Button size="small" icon={ lineSolid } label={ sprintf( /* translators: %s: color name. */ __( 'Remove color: %s', 'events-certificates' ), nameOf( v ) ) } onClick={ () => remove( [ key ] ) } />
+											<Button size="small" icon={ lineSolid } label={ sprintf( /* translators: %s: color name. */ __( 'Remove color: %s', 'evcert' ), nameOf( v ) ) } onClick={ () => remove( [ key ] ) } />
 										</>
 									) }
 								</HStack>

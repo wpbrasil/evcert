@@ -61,7 +61,7 @@ const full = title === site.name ? title : `${ title } · ${ site.name }`;
 		<main id="main"><slot /></main>
 		<Lightbox />
 		<footer class="bottom">
-			<div class="wrap">Events Certificates { site.version && `${ site.version } · ` }{ fill( strings.footer, { requires: site.requires, php: site.php } ) }</div>
+			<div class="wrap">Evcert { site.version && `${ site.version } · ` }{ fill( strings.footer, { requires: site.requires, php: site.php } ) }</div>
 		</footer>
 	</body>
 </html>

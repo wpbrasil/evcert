@@ -27,7 +27,7 @@ const banner = async ( file, w, h ) => {
 	const s = h / 250;
 	const size = 150 * s;
 	const x = 40 * s;
-	const name = 'Events Certificates';
+	const name = 'Evcert';
 	const line = 'Attendance certificates for your events';
 	await png( file, w, h, mark( x, ( h - size ) / 2, size ) + words( name, x + size + 28 * s, h / 2 - 2 * s, 44 * s, '#fff' ) + words( line, x + size + 28 * s, h / 2 + 40 * s, 22 * s, '#dbe4ff' ), '#3858e9' );
 };
@@ -40,7 +40,7 @@ await banner( resolve( org, 'banner-772x250.png' ), 772, 250 );
 await banner( resolve( org, 'banner-1544x500.png' ), 1544, 500 );
 
 // The social image, 1200 x 630.
-const title = 'Events Certificates';
+const title = 'Evcert';
 const sub = 'Attendance certificates for your events, made in WordPress';
 await png(
 	resolve( site, 'public/og-image.png' ),

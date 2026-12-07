@@ -28,58 +28,58 @@ export type FieldInfo = { label: string; group?: 'text'; formats?: { key: string
 
 export function fields(): Record< string, FieldInfo > {
 	const dateFormats = [
-		{ key: 'site', label: __( 'Site default', 'events-certificates' ) },
-		{ key: 'long', label: __( 'Long (5 November 2026)', 'events-certificates' ) },
-		{ key: 'medium', label: __( 'Medium (5 Nov 2026)', 'events-certificates' ) },
-		{ key: 'short', label: __( 'Short (05/11/2026)', 'events-certificates' ) },
-		{ key: 'month', label: __( 'Month and year', 'events-certificates' ) },
-		{ key: 'iso', label: __( 'ISO (2026-11-05)', 'events-certificates' ) },
+		{ key: 'site', label: __( 'Site default', 'evcert' ) },
+		{ key: 'long', label: __( 'Long (5 November 2026)', 'evcert' ) },
+		{ key: 'medium', label: __( 'Medium (5 Nov 2026)', 'evcert' ) },
+		{ key: 'short', label: __( 'Short (05/11/2026)', 'evcert' ) },
+		{ key: 'month', label: __( 'Month and year', 'evcert' ) },
+		{ key: 'iso', label: __( 'ISO (2026-11-05)', 'evcert' ) },
 	];
 	return {
-		name: { label: __( 'Participant name', 'events-certificates' ) },
-		event: { label: __( 'Event', 'events-certificates' ) },
-		community: { label: __( 'Community', 'events-certificates' ) },
-		speakers: { label: __( 'Speakers', 'events-certificates' ) },
-		event_time: { label: __( 'Event time', 'events-certificates' ) },
-		event_link: { label: __( 'Event link', 'events-certificates' ) },
-		issued_on: { label: __( 'Issued on (date)', 'events-certificates' ) },
-		location: { label: __( 'Location', 'events-certificates' ) },
-		event_date: { label: __( 'Event date', 'events-certificates' ), formats: dateFormats },
-		issued_date: { label: __( 'Date of issue', 'events-certificates' ), formats: dateFormats },
+		name: { label: __( 'Participant name', 'evcert' ) },
+		event: { label: __( 'Event', 'evcert' ) },
+		community: { label: __( 'Community', 'evcert' ) },
+		speakers: { label: __( 'Speakers', 'evcert' ) },
+		event_time: { label: __( 'Event time', 'evcert' ) },
+		event_link: { label: __( 'Event link', 'evcert' ) },
+		issued_on: { label: __( 'Issued on (date)', 'evcert' ) },
+		location: { label: __( 'Location', 'evcert' ) },
+		event_date: { label: __( 'Event date', 'evcert' ), formats: dateFormats },
+		issued_date: { label: __( 'Date of issue', 'evcert' ), formats: dateFormats },
 		hours: {
-			label: __( 'Workload', 'events-certificates' ),
+			label: __( 'Workload', 'evcert' ),
 			formats: [
-				{ key: 'long', label: __( '8 hours', 'events-certificates' ) },
-				{ key: 'short', label: __( '8h', 'events-certificates' ) },
+				{ key: 'long', label: __( '8 hours', 'evcert' ) },
+				{ key: 'short', label: __( '8h', 'evcert' ) },
 			],
 		},
-		role: { label: __( 'Role', 'events-certificates' ) },
-		details: { label: __( 'Details (talk title)', 'events-certificates' ) },
-		signer_name: { label: __( 'Signer name', 'events-certificates' ) },
-		signer_role: { label: __( 'Signer role', 'events-certificates' ) },
-		code: { label: __( 'Certificate code', 'events-certificates' ) },
-		verify_url: { label: __( 'Verification address', 'events-certificates' ) },
-		document: { label: __( 'Document (masked)', 'events-certificates' ) },
-		day: { label: __( 'Days', 'events-certificates' ) },
-		table: { label: __( 'Table', 'events-certificates' ) },
-		sessions: { label: __( 'Talks attended', 'events-certificates' ) },
-		declaration_statement: { label: __( 'Declaration statement', 'events-certificates' ) },
-		activities: { label: __( 'Activities', 'events-certificates' ) },
-		declaration_title: { label: __( 'Declaration of participation', 'events-certificates' ), group: 'text' },
-		declaration_note: { label: __( 'Activities and workload declared by the participant. The event confirms only their presence on each day; sessions are chosen freely and are not checked one by one.', 'events-certificates' ), group: 'text' },
-		band_text: { label: __( 'Band text', 'events-certificates' ), group: 'text' },
-		took_part_text: { label: __( 'took part in', 'events-certificates' ), group: 'text' },
-		hours_label: { label: __( 'Workload', 'events-certificates' ), group: 'text' },
-		date_label: { label: __( 'DATE', 'events-certificates' ), group: 'text' },
-		time_label: { label: __( 'TIME', 'events-certificates' ), group: 'text' },
-		venue_label: { label: __( 'VENUE', 'events-certificates' ), group: 'text' },
-		speakers_label: { label: __( 'SPEAKER', 'events-certificates' ) },
-		title_text: { label: __( 'Certificate of participation', 'events-certificates' ), group: 'text' },
-		title_plain: { label: __( 'Certificate', 'events-certificates' ), group: 'text' },
-		intro_text: { label: __( 'This is to certify that', 'events-certificates' ), group: 'text' },
-		issued_label: { label: __( 'Date of emission', 'events-certificates' ), group: 'text' },
-		place_date_label: { label: __( 'Place and date', 'events-certificates' ), group: 'text' },
-		verify_hint: { label: __( 'Use the code above to verify at:', 'events-certificates' ), group: 'text' },
+		role: { label: __( 'Role', 'evcert' ) },
+		details: { label: __( 'Details (talk title)', 'evcert' ) },
+		signer_name: { label: __( 'Signer name', 'evcert' ) },
+		signer_role: { label: __( 'Signer role', 'evcert' ) },
+		code: { label: __( 'Certificate code', 'evcert' ) },
+		verify_url: { label: __( 'Verification address', 'evcert' ) },
+		document: { label: __( 'Document (masked)', 'evcert' ) },
+		day: { label: __( 'Days', 'evcert' ) },
+		table: { label: __( 'Table', 'evcert' ) },
+		sessions: { label: __( 'Talks attended', 'evcert' ) },
+		declaration_statement: { label: __( 'Declaration statement', 'evcert' ) },
+		activities: { label: __( 'Activities', 'evcert' ) },
+		declaration_title: { label: __( 'Declaration of participation', 'evcert' ), group: 'text' },
+		declaration_note: { label: __( 'Activities and workload declared by the participant. The event confirms only their presence on each day; sessions are chosen freely and are not checked one by one.', 'evcert' ), group: 'text' },
+		band_text: { label: __( 'Band text', 'evcert' ), group: 'text' },
+		took_part_text: { label: __( 'took part in', 'evcert' ), group: 'text' },
+		hours_label: { label: __( 'Workload', 'evcert' ), group: 'text' },
+		date_label: { label: __( 'DATE', 'evcert' ), group: 'text' },
+		time_label: { label: __( 'TIME', 'evcert' ), group: 'text' },
+		venue_label: { label: __( 'VENUE', 'evcert' ), group: 'text' },
+		speakers_label: { label: __( 'SPEAKER', 'evcert' ) },
+		title_text: { label: __( 'Certificate of participation', 'evcert' ), group: 'text' },
+		title_plain: { label: __( 'Certificate', 'evcert' ), group: 'text' },
+		intro_text: { label: __( 'This is to certify that', 'evcert' ), group: 'text' },
+		issued_label: { label: __( 'Date of emission', 'evcert' ), group: 'text' },
+		place_date_label: { label: __( 'Place and date', 'evcert' ), group: 'text' },
+		verify_hint: { label: __( 'Use the code above to verify at:', 'evcert' ), group: 'text' },
 	};
 }
 
@@ -549,7 +549,7 @@ export default function FieldText( { label, runs, onChange, sample, locale, inli
 								<TextControl
 									__next40pxDefaultSize
 									__nextHasNoMarginBottom
-									label={ __( 'Preview value', 'events-certificates' ) }
+									label={ __( 'Preview value', 'evcert' ) }
 									value={ preview.overrides[ chipField ] || '' }
 									placeholder={ preview.defaults[ chipField ] }
 									onChange={ ( v ) => preview.set( chipField, v ) }
@@ -560,7 +560,7 @@ export default function FieldText( { label, runs, onChange, sample, locale, inli
 							{ chipInfo.formats && (
 								<SelectControl
 									__next40pxDefaultSize
-									label={ __( 'Format', 'events-certificates' ) }
+									label={ __( 'Format', 'evcert' ) }
 									value={ chip.el.dataset.format || chipInfo.formats[ 0 ].key }
 									options={ chipInfo.formats.map( ( f ) => ( { label: `${ f.label } — ${ fieldValue( chipField, f.key, sample, locale ) }`, value: f.key } ) ) }
 									onChange={ ( format ) => {
@@ -579,7 +579,7 @@ export default function FieldText( { label, runs, onChange, sample, locale, inli
 									emit();
 								} }
 							>
-								{ __( 'Remove field', 'events-certificates' ) }
+								{ __( 'Remove field', 'evcert' ) }
 							</Button>
 						</div>
 					</Popover>
@@ -640,23 +640,23 @@ export default function FieldText( { label, runs, onChange, sample, locale, inli
 		<div className="evcert-field-text">
 			<div className="evcert-field-text-label">{ label }</div>
 			<div className="evcert-field-text-toolbar">
-				<Button size="small" onMouseDown={ ( e: { preventDefault: () => void } ) => e.preventDefault() } onClick={ () => { document.execCommand( 'bold' ); emit(); } } label={ __( 'Bold', 'events-certificates' ) } shortcut="⌘B">
+				<Button size="small" onMouseDown={ ( e: { preventDefault: () => void } ) => e.preventDefault() } onClick={ () => { document.execCommand( 'bold' ); emit(); } } label={ __( 'Bold', 'evcert' ) } shortcut="⌘B">
 					<strong>B</strong>
 				</Button>
-				<Button size="small" onMouseDown={ ( e: { preventDefault: () => void } ) => e.preventDefault() } onClick={ () => { document.execCommand( 'italic' ); emit(); } } label={ __( 'Italic', 'events-certificates' ) } shortcut="⌘I">
+				<Button size="small" onMouseDown={ ( e: { preventDefault: () => void } ) => e.preventDefault() } onClick={ () => { document.execCommand( 'italic' ); emit(); } } label={ __( 'Italic', 'evcert' ) } shortcut="⌘I">
 					<em>I</em>
 				</Button>
 				<Dropdown
 					popoverProps={ { placement: 'bottom-start' } }
 					renderToggle={ ( { isOpen, onToggle } ) => (
 						<Button size="small" variant="secondary" onMouseDown={ ( e: { preventDefault: () => void } ) => e.preventDefault() } onClick={ onToggle } aria-expanded={ isOpen }>
-							{ __( '+ Field', 'events-certificates' ) }
+							{ __( '+ Field', 'evcert' ) }
 						</Button>
 					) }
 					renderContent={ ( { onClose } ) => (
 						<>
 							{ [ false, true ].map( ( isText ) => (
-								<MenuGroup key={ String( isText ) } label={ isText ? __( 'Translated texts', 'events-certificates' ) : __( 'Insert a field', 'events-certificates' ) }>
+								<MenuGroup key={ String( isText ) } label={ isText ? __( 'Translated texts', 'evcert' ) : __( 'Insert a field', 'evcert' ) }>
 									{ Object.entries( info )
 										.filter( ( [ , f ] ) => ( f.group === 'text' ) === isText )
 										.map( ( [ key, f ] ) => (

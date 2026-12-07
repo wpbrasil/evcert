@@ -441,8 +441,8 @@ function Variations( { group, onChoose }: { group: GroupEl; onChoose: ( arrange:
 	const options = VARIATIONS;
 	return (
 		<foreignObject x={ 0 } y={ 0 } width={ Math.max( 0, group.w ) } height={ Math.max( 0, group.h ) } onPointerDown={ ( event ) => event.stopPropagation() }>
-			<div className="evcert-variations" role="group" aria-label={ __( 'Choose a layout for the group', 'events-certificates' ) }>
-				<p className="evcert-variations__title">{ __( 'Group: choose a layout', 'events-certificates' ) }</p>
+			<div className="evcert-variations" role="group" aria-label={ __( 'Choose a layout for the group', 'evcert' ) }>
+				<p className="evcert-variations__title">{ __( 'Group: choose a layout', 'evcert' ) }</p>
 				<div className="evcert-variations__list">
 					{ options.map( ( o ) => (
 						<Button key={ o.label } className="evcert-variations__option" icon={ o.icon } iconSize={ 24 } label={ o.label } showTooltip onClick={ () => onChoose( o.arrange ) }>

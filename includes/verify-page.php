@@ -9,14 +9,14 @@
  * The form sends ?evcert_code=; a code on record goes to its certificate,
  * anything else comes back to the form with a message and what was typed.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\VerifyPage;
+namespace Evcert\VerifyPage;
 
-use EventsCertificate\Certificates;
-use EventsCertificate\Code;
-use EventsCertificate\Settings;
+use Evcert\Certificates;
+use Evcert\Code;
+use Evcert\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -33,7 +33,7 @@ const CODE_ARG = 'evcert_code';
 /**
  * Block name.
  */
-const BLOCK = 'events-certificates/verify';
+const BLOCK = 'evcert/verify';
 
 /**
  * Hooks.
@@ -140,7 +140,7 @@ function form( array $attributes ) {
 	$typed   = isset( $_GET[ CODE_ARG ] ) ? sanitize_text_field( wp_unslash( $_GET[ CODE_ARG ] ) ) : '';
 	$shown   = '' !== $typed && '' !== Code\normalize( $typed ) ? Code\normalize( $typed ) : $typed;
 	$title   = trim( (string) ( $attributes['title'] ?? '' ) );
-	$title   = '' !== $title ? $title : __( 'Check a certificate', 'events-certificates' );
+	$title   = '' !== $title ? $title : __( 'Check a certificate', 'evcert' );
 	$wrapper = function_exists( 'get_block_wrapper_attributes' ) && \WP_Block_Supports::$block_to_render ? get_block_wrapper_attributes( array( 'class' => 'evcert-verify-form' ) ) : 'class="evcert-verify-form"';
 
 	ob_start();
@@ -148,7 +148,7 @@ function form( array $attributes ) {
 	<div <?php echo $wrapper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() escapes. ?>>
 		<div id="tix" class="evcert-tix">
 			<?php if ( '' !== $typed ) : ?>
-				<div id="tix-errors"><div class="tix-error"><?php esc_html_e( 'No certificate has this code. Check it and try again.', 'events-certificates' ); ?></div></div>
+				<div id="tix-errors"><div class="tix-error"><?php esc_html_e( 'No certificate has this code. Check it and try again.', 'evcert' ); ?></div></div>
 			<?php endif; ?>
 			<form method="get" action="<?php echo esc_url( remove_query_arg( CODE_ARG ) ); ?>">
 				<table class="tix_tickets_table tix-attendee-form">
@@ -157,7 +157,7 @@ function form( array $attributes ) {
 						<tr>
 							<td class="tix-required tix-left">
 								<label for="evcert-code-field">
-									<?php esc_html_e( 'Certificate code', 'events-certificates' ); ?>
+									<?php esc_html_e( 'Certificate code', 'evcert' ); ?>
 									<span aria-hidden="true" class="tix-required-star">*</span>
 								</label>
 							</td>
@@ -173,7 +173,7 @@ function form( array $attributes ) {
 					</tbody>
 				</table>
 				<p class="tix-submit">
-					<input type="submit" value="<?php esc_attr_e( 'Check', 'events-certificates' ); ?>" />
+					<input type="submit" value="<?php esc_attr_e( 'Check', 'evcert' ); ?>" />
 					<br class="tix-clear" />
 				</p>
 			</form>
@@ -189,7 +189,7 @@ function form( array $attributes ) {
  * left alone (choose it in Settings); a deleted page isn't made again.
  */
 function ensure_page() {
-	if ( false !== get_option( OPTION ) || ! current_user_can( \EventsCertificate\Admin\CAPABILITY ) || wp_doing_ajax() ) {
+	if ( false !== get_option( OPTION ) || ! current_user_can( \Evcert\Admin\CAPABILITY ) || wp_doing_ajax() ) {
 		return;
 	}
 	$slug = (string) Settings\value( 'slug' );
@@ -201,7 +201,7 @@ function ensure_page() {
 		array(
 			'post_type'    => 'page',
 			'post_status'  => 'publish',
-			'post_title'   => __( 'Certificate', 'events-certificates' ),
+			'post_title'   => __( 'Certificate', 'evcert' ),
 			'post_name'    => $slug,
 			'post_content' => '<!-- wp:' . BLOCK . ' /-->',
 		),

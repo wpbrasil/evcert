@@ -75,14 +75,14 @@ type Props = {
 function fontOptions( current?: string ) {
 	const options = [
 		// The default: a text that names no font (a serif); the file does not say it.
-		{ value: '', label: __( 'Default', 'events-certificates' ) },
+		{ value: '', label: __( 'Default', 'evcert' ) },
 		...fontFamilies().map( ( f ) => ( {
 			value: f.value,
-			label: f.pdf ? f.label : sprintf( /* translators: 1: a font, 2: the font the PDF uses instead. */ __( '%1$s (the PDF uses %2$s)', 'events-certificates' ), f.label, fontLabel( f.fallback ) ),
+			label: f.pdf ? f.label : sprintf( /* translators: 1: a font, 2: the font the PDF uses instead. */ __( '%1$s (the PDF uses %2$s)', 'evcert' ), f.label, fontLabel( f.fallback ) ),
 		} ) ),
 	];
 	if ( current && ! options.some( ( o ) => o.value === current ) ) {
-		options.push( { value: current, label: sprintf( /* translators: 1: a font, 2: the font used instead. */ __( '%1$s (not installed: %2$s is used)', 'events-certificates' ), current, fontLabel( fallbackOf( current ) ) ) } );
+		options.push( { value: current, label: sprintf( /* translators: 1: a font, 2: the font used instead. */ __( '%1$s (not installed: %2$s is used)', 'evcert' ), current, fontLabel( fallbackOf( current ) ) ) } );
 	}
 	return options;
 }
@@ -96,15 +96,15 @@ const RADIUS_UNITS = [
 ];
 /** The alignments of the text a group gives its texts. */
 const TEXT_ALIGN_OPTIONS = () => [
-	{ value: 'left', label: __( 'Align text left', 'events-certificates' ), icon: alignLeft },
-	{ value: 'center', label: __( 'Align text center', 'events-certificates' ), icon: alignCenter },
-	{ value: 'right', label: __( 'Align text right', 'events-certificates' ), icon: alignRight },
+	{ value: 'left', label: __( 'Align text left', 'evcert' ), icon: alignLeft },
+	{ value: 'center', label: __( 'Align text center', 'evcert' ), icon: alignCenter },
+	{ value: 'right', label: __( 'Align text right', 'evcert' ), icon: alignRight },
 ];
 const STROKE_UNITS = [ { value: 'px', label: 'px', step: 1 } ];
 
 /** The shape of a corner (or of all of them): each is an icon in a list, and the one chosen is the icon of the button. */
 function CornerShapeMenu( { shape, label, onChange }: { shape: CornerShape; label: string; onChange: ( shape: CornerShape ) => void } ) {
-	const shapes = [ [ 'round', __( 'Round', 'events-certificates' ) ], [ 'scoop', __( 'Scoop', 'events-certificates' ) ], [ 'bevel', __( 'Bevel', 'events-certificates' ) ], [ 'notch', __( 'Notch', 'events-certificates' ) ], [ 'squircle', __( 'Squircle', 'events-certificates' ) ] ] as const;
+	const shapes = [ [ 'round', __( 'Round', 'evcert' ) ], [ 'scoop', __( 'Scoop', 'evcert' ) ], [ 'bevel', __( 'Bevel', 'evcert' ) ], [ 'notch', __( 'Notch', 'evcert' ) ], [ 'squircle', __( 'Squircle', 'evcert' ) ] ] as const;
 	return (
 		<DropdownMenu
 			className="evcert-corner-shape"
@@ -161,34 +161,34 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 	};
 	const required = !! el.slot && REQUIRED_SLOTS.includes( el.slot );
 	const typeLabel = {
-		text: el.slot === DATE_OF_EMISSION ? __( 'Date of emission', 'events-certificates' ) : __( 'Text', 'events-certificates' ),
-		line: __( 'Line', 'events-certificates' ),
-		rect: __( 'Rectangle', 'events-certificates' ),
-		ellipse: __( 'Ellipse', 'events-certificates' ),
-		group: __( 'Group', 'events-certificates' ),
-		path: __( 'Shape', 'events-certificates' ),
-		image: __( 'Image', 'events-certificates' ),
-		svg: __( 'SVG', 'events-certificates' ),
-		signature: __( 'Signature', 'events-certificates' ),
-		qr: __( 'Authenticity', 'events-certificates' ),
-		verification: __( 'Verification', 'events-certificates' ),
+		text: el.slot === DATE_OF_EMISSION ? __( 'Date of emission', 'evcert' ) : __( 'Text', 'evcert' ),
+		line: __( 'Line', 'evcert' ),
+		rect: __( 'Rectangle', 'evcert' ),
+		ellipse: __( 'Ellipse', 'evcert' ),
+		group: __( 'Group', 'evcert' ),
+		path: __( 'Shape', 'evcert' ),
+		image: __( 'Image', 'evcert' ),
+		svg: __( 'SVG', 'evcert' ),
+		signature: __( 'Signature', 'evcert' ),
+		qr: __( 'Authenticity', 'evcert' ),
+		verification: __( 'Verification', 'evcert' ),
 	}[ el.type ];
 	const anchors = ( part: 'position' | 'anchor' | 'width' | 'height', own = false ) => (
 		<Anchors part={ part } el={ el } stored={ stored || el } page={ space } inGroup={ !! holder } flowed={ flowed } onChange={ onChange } onBox={ onBox } own={ own } />
 	);
 	const isDate = el.type === 'text' && el.slot === DATE_OF_EMISSION;
 	const description = isDate
-		? __( "The date the certificate is issued, in the site's date format or in the one you write.", 'events-certificates' )
+		? __( "The date the certificate is issued, in the site's date format or in the one you write.", 'evcert' )
 		: required
-		? __( 'Required on every certificate: it can be moved and styled, not deleted.', 'events-certificates' )
+		? __( 'Required on every certificate: it can be moved and styled, not deleted.', 'evcert' )
 		: el.type === 'qr' || el.type === 'verification'
-		? __( 'The QR code, the code and the hint anyone can use to check the certificate.', 'events-certificates' )
+		? __( 'The QR code, the code and the hint anyone can use to check the certificate.', 'evcert' )
 		: el.type === 'signature'
-		? __( "Where the signer's signature is drawn (from Settings or the event), upright and as large as it fits. It has no drawing of its own.", 'events-certificates' )
+		? __( "Where the signer's signature is drawn (from Settings or the event), upright and as large as it fits. It has no drawing of its own.", 'evcert' )
 		: el.type === 'text'
-		? __( 'Text with fields that each certificate fills in.', 'events-certificates' )
+		? __( 'Text with fields that each certificate fills in.', 'evcert' )
 		: el.type === 'group'
-		? ( { row: __( 'Arrange blocks horizontally.', 'events-certificates' ), stack: __( 'Arrange blocks vertically.', 'events-certificates' ), grid: __( 'Arrange blocks in a grid.', 'events-certificates' ) } as Record< string, string > )[ ( el as { arrange?: string } ).arrange || '' ] || __( 'Gather blocks in a container.', 'events-certificates' )
+		? ( { row: __( 'Arrange blocks horizontally.', 'evcert' ), stack: __( 'Arrange blocks vertically.', 'evcert' ), grid: __( 'Arrange blocks in a grid.', 'evcert' ) } as Record< string, string > )[ ( el as { arrange?: string } ).arrange || '' ] || __( 'Gather blocks in a container.', 'evcert' )
 		: '';
 
 	return (
@@ -210,7 +210,7 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 						__nextHasNoMarginBottom
 						hideLabelFromVision
 						isAdaptiveWidth
-						label={ __( 'Transform to variation', 'events-certificates' ) }
+						label={ __( 'Transform to variation', 'evcert' ) }
 						value={ ( el as { arrange?: string } ).arrange || 'group' }
 						onChange={ ( v ) => onChange( { arrange: v === 'group' ? undefined : v } as Partial< Element > ) }
 					>
@@ -223,10 +223,10 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 
 			{ /* Position first, then the dimensions, as the design tools have them. Each panel starts with its one line (Inline and Block; Width and Height) and nothing else: what is rarely used waits in the panel's menu, as the core's tools panels have it (docs/decisions/0068). */ }
 			{ tab === 'art' && ( el.type === 'line' || ! flowed ) && (
-				<ToolsPanel dropdownMenuProps={ PANEL_MENU } label={ __( 'Position', 'events-certificates' ) } resetAll={ () => onChange( { layout: undefined, x: el.x, y: el.y, w: el.w, h: el.h } as Partial< Element > ) } className="dimensions-block-support-panel evcert-position-panel">
+				<ToolsPanel dropdownMenuProps={ PANEL_MENU } label={ __( 'Position', 'evcert' ) } resetAll={ () => onChange( { layout: undefined, x: el.x, y: el.y, w: el.w, h: el.h } as Partial< Element > ) } className="dimensions-block-support-panel evcert-position-panel">
 					{ el.type !== 'line' && (
 						<ToolsPanelItem
-							label={ __( 'Position', 'events-certificates' ) }
+							label={ __( 'Position', 'evcert' ) }
 							hasValue={ () => !! liveRef.current.stored?.layout && ( liveRef.current.stored.layout.h.mode !== 'start' || liveRef.current.stored.layout.v.mode !== 'start' ) }
 							onDeselect={ () => onChange( { layout: undefined, x: el.x, y: el.y, w: el.w, h: el.h } as Partial< Element > ) }
 							isShownByDefault
@@ -238,7 +238,7 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 					{ /* With no safe margin the page and the margin are the same box: there is nothing to choose, so the Anchor is not offered (and not in a group, which is measured from its parent). */ }
 					{ el.type !== 'line' && ! holder && design.page.safe > 0 && (
 						<ToolsPanelItem
-							label={ __( 'Anchor', 'events-certificates' ) }
+							label={ __( 'Anchor', 'evcert' ) }
 							hasValue={ () => liveRef.current.stored?.layout?.ref === 'safe' }
 							onDeselect={ () => onChange( { layout: layoutFrom( { ...( stored?.layout as Layout ), ref: 'page' }, { x: el.x as number, y: el.y as number, w: el.w as number, h: el.h as number }, space as Design[ 'page' ] ) } as Partial< Element > ) }
 						>
@@ -246,7 +246,7 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 						</ToolsPanelItem>
 					) }
 					{ el.type === 'line' && (
-						<ToolsPanelItem label={ __( 'Position', 'events-certificates' ) } hasValue={ () => false } isShownByDefault>
+						<ToolsPanelItem label={ __( 'Position', 'evcert' ) } hasValue={ () => false } isShownByDefault>
 							<LineFields el={ el } onChange={ onChange } />
 						</ToolsPanelItem>
 					) }
@@ -258,12 +258,12 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 			) }
 
 			{ tab === 'art' && (
-				<ToolsPanel dropdownMenuProps={ PANEL_MENU } label={ __( 'Dimensions', 'events-certificates' ) } resetAll={ () => onChange( { grow: undefined, lock: undefined, ...( el.type === 'group' ? { padding: undefined, gap: undefined } : {} ) } as Partial< Element > ) } className={ `dimensions-block-support-panel${ canLockRatio( el.type ) ? ' evcert-has-lock' : '' } evcert-dimensions-panel` }>
+				<ToolsPanel dropdownMenuProps={ PANEL_MENU } label={ __( 'Dimensions', 'evcert' ) } resetAll={ () => onChange( { grow: undefined, lock: undefined, ...( el.type === 'group' ? { padding: undefined, gap: undefined } : {} ) } as Partial< Element > ) } className={ `dimensions-block-support-panel${ canLockRatio( el.type ) ? ' evcert-has-lock' : '' } evcert-dimensions-panel` }>
 					{ el.type !== 'line' && (
 						<>
 							<ToolsPanelItem
 								className="single-column"
-								label={ __( 'Width', 'events-certificates' ) }
+								label={ __( 'Width', 'evcert' ) }
 								hasValue={ () => liveRef.current.el.type === 'svg' && ! sizeEmpty( liveRef.current.stored, 'w' ) }
 								onDeselect={ () => liveRef.current.el.type === 'svg' && liveRef.current.stored.vw !== undefined && onChange( clearSizePatch( { ...liveRef.current.stored, x: liveRef.current.el.x, y: liveRef.current.el.y, w: liveRef.current.el.w, h: liveRef.current.el.h }, 'w', space as never ) as Partial< Element > ) }
 								isShownByDefault
@@ -272,7 +272,7 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 							</ToolsPanelItem>
 							<ToolsPanelItem
 								className="single-column"
-								label={ __( 'Height', 'events-certificates' ) }
+								label={ __( 'Height', 'evcert' ) }
 								hasValue={ () => ( liveRef.current.el.type === 'text' && heightMode( ( liveRef.current.stored || liveRef.current.el ) as never ) !== 'auto' ) || ( liveRef.current.el.type === 'svg' && ! sizeEmpty( liveRef.current.stored, 'h' ) ) }
 								onDeselect={ () => {
 									const box = { x: el.x as number, y: el.y as number, w: el.w as number, h: el.h as number };
@@ -293,21 +293,21 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 					) }
 					{ /* The space of a group, as the core's Dimensions: the padding (four sides, linked or not) and the block spacing between what a row, a stack or a grid places; text fields, no slider. */ }
 					{ el.type === 'group' && (
-						<ToolsPanelItem label={ __( 'Padding', 'events-certificates' ) } hasValue={ () => !! liveRef.current.el.padding } onDeselect={ () => onChange( { padding: undefined } as Partial< Element > ) } isShownByDefault>
+						<ToolsPanelItem label={ __( 'Padding', 'evcert' ) } hasValue={ () => !! liveRef.current.el.padding } onDeselect={ () => onChange( { padding: undefined } as Partial< Element > ) } isShownByDefault>
 							<PaddingControl key={ el.id } value={ ( el as GroupEl ).padding } onChange={ ( padding ) => onChange( { padding } as Partial< Element > ) } />
 						</ToolsPanelItem>
 					) }
 					{ el.type === 'group' && !! ( el as GroupEl ).arrange && (
-						<ToolsPanelItem label={ __( 'Block spacing', 'events-certificates' ) } hasValue={ () => !! liveRef.current.el.gap } onDeselect={ () => onChange( { gap: undefined } as Partial< Element > ) } isShownByDefault>
+						<ToolsPanelItem label={ __( 'Block spacing', 'evcert' ) } hasValue={ () => !! liveRef.current.el.gap } onDeselect={ () => onChange( { gap: undefined } as Partial< Element > ) } isShownByDefault>
 							<GapControl value={ ( el as GroupEl ).gap } onChange={ ( gap ) => onChange( { gap } as Partial< Element > ) } />
 						</ToolsPanelItem>
 					) }
 					{ /* In a row or a stack: what is in it may share the room that is left (Fill) or keep its own size (Fit), as the children of a flex layout of the core. */ }
 					{ holder && ( holder.arrange === 'row' || holder.arrange === 'stack' ) && (
-						<ToolsPanelItem label={ __( 'Fit or Fill', 'events-certificates' ) } hasValue={ () => !! liveRef.current.el.grow } onDeselect={ () => onChange( { grow: undefined } ) }>
-							<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={ __( 'Size', 'events-certificates' ) } value={ el.grow ? 'fill' : 'fit' } onChange={ ( v ) => onChange( { grow: v === 'fill' ? 1 : undefined } ) }>
-								<ToggleGroupControlOption value="fit" label={ __( 'Fit', 'events-certificates' ) } />
-								<ToggleGroupControlOption value="fill" label={ __( 'Fill', 'events-certificates' ) } />
+						<ToolsPanelItem label={ __( 'Fit or Fill', 'evcert' ) } hasValue={ () => !! liveRef.current.el.grow } onDeselect={ () => onChange( { grow: undefined } ) }>
+							<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={ __( 'Size', 'evcert' ) } value={ el.grow ? 'fill' : 'fit' } onChange={ ( v ) => onChange( { grow: v === 'fill' ? 1 : undefined } ) }>
+								<ToggleGroupControlOption value="fit" label={ __( 'Fit', 'evcert' ) } />
+								<ToggleGroupControlOption value="fill" label={ __( 'Fill', 'evcert' ) } />
 							</ToggleGroupControl>
 						</ToolsPanelItem>
 					) }
@@ -318,48 +318,48 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 			{ tab === 'art' && ( el.type === 'text' || el.type === 'group' ) && (
 				<ToolsPanel
 					dropdownMenuProps={ PANEL_MENU }
-					label={ __( 'Typography', 'events-certificates' ) }
+					label={ __( 'Typography', 'evcert' ) }
 					resetAll={ () => onChange( { color: undefined, font: undefined, size: undefined, weight: undefined, lh: undefined, ls: undefined, upper: undefined, fit: false, ...( el.type === 'group' ? { textAlign: undefined } : {} ) } as Partial< Element > ) }
 					className="typography-block-support-panel evcert-typography-panel"
 				>
-					<ToolsPanelItem label={ __( 'Color', 'events-certificates' ) } isShownByDefault hasValue={ () => textColorSet( liveRef.current.stored ) } onDeselect={ () => onChange( { color: undefined } ) }>
+					<ToolsPanelItem label={ __( 'Color', 'evcert' ) } isShownByDefault hasValue={ () => textColorSet( liveRef.current.stored ) } onDeselect={ () => onChange( { color: undefined } ) }>
 						<div className="evcert-color-items">
-							<ColorItem label={ __( 'Color', 'events-certificates' ) } value={ el.color } clearTo="" design={ design } mode={ mode } onChange={ ( c ) => onChange( { color: c || undefined } ) } />
+							<ColorItem label={ __( 'Color', 'evcert' ) } value={ el.color } clearTo="" design={ design } mode={ mode } onChange={ ( c ) => onChange( { color: c || undefined } ) } />
 						</div>
 					</ToolsPanelItem>
-					<ToolsPanelItem label={ __( 'Font', 'events-certificates' ) } hasValue={ () => liveRef.current.stored.font !== undefined } onDeselect={ () => onChange( { font: undefined } ) }>
+					<ToolsPanelItem label={ __( 'Font', 'evcert' ) } hasValue={ () => liveRef.current.stored.font !== undefined } onDeselect={ () => onChange( { font: undefined } ) }>
 						{ /* The first option is the default (a serif): the font is left out of the file. */ }
-						<SelectControl __next40pxDefaultSize __nextHasNoMarginBottom label={ __( 'Font', 'events-certificates' ) } value={ el.font ?? '' } options={ fontOptions( el.font ) } onChange={ ( font ) => onChange( { font: font || undefined } ) } />
+						<SelectControl __next40pxDefaultSize __nextHasNoMarginBottom label={ __( 'Font', 'evcert' ) } value={ el.font ?? '' } options={ fontOptions( el.font ) } onChange={ ( font ) => onChange( { font: font || undefined } ) } />
 					</ToolsPanelItem>
-					<ToolsPanelItem label={ __( 'Size', 'events-certificates' ) } isShownByDefault hasValue={ () => liveRef.current.stored.size !== undefined } onDeselect={ () => onChange( { size: undefined } ) }>
+					<ToolsPanelItem label={ __( 'Size', 'evcert' ) } isShownByDefault hasValue={ () => liveRef.current.stored.size !== undefined } onDeselect={ () => onChange( { size: undefined } ) }>
 						<FontSize size={ el.size } onChange={ ( size ) => onChange( { size: size === 16 ? undefined : size } as Partial< Element > ) } />
 					</ToolsPanelItem>
-					<ToolsPanelItem label={ __( 'Appearance', 'events-certificates' ) } hasValue={ () => weightSet( liveRef.current.stored ) } onDeselect={ () => onChange( { weight: undefined } ) }>
+					<ToolsPanelItem label={ __( 'Appearance', 'evcert' ) } hasValue={ () => weightSet( liveRef.current.stored ) } onDeselect={ () => onChange( { weight: undefined } ) }>
 						<SelectControl
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
-							label={ __( 'Appearance', 'events-certificates' ) }
+							label={ __( 'Appearance', 'evcert' ) }
 							value={ String( el.weight ?? 400 ) as any }
-							options={ [ { label: __( 'Regular', 'events-certificates' ), value: '400' }, { label: __( 'Medium', 'events-certificates' ), value: '500' }, { label: __( 'Semi Bold', 'events-certificates' ), value: '600' } ] }
+							options={ [ { label: __( 'Regular', 'evcert' ), value: '400' }, { label: __( 'Medium', 'evcert' ), value: '500' }, { label: __( 'Semi Bold', 'evcert' ), value: '600' } ] }
 							onChange={ ( weight ) => onChange( { weight: Number( weight ) === 400 ? undefined : Number( weight ) } ) }
 						/>
 					</ToolsPanelItem>
 					{ /* Empty by default: what none is, is the placeholder. A line height is - (no unit: a multiplier of the size, the default) or %, px, pt…; a letter spacing is % of the size (the default) or px, pt… */ }
-					<ToolsPanelItem className="single-column" label={ __( 'Line height', 'events-certificates' ) } hasValue={ () => liveRef.current.stored.lh !== undefined } onDeselect={ () => onChange( { lh: undefined } ) }>
-						<TypeLength label={ __( 'Line height', 'events-certificates' ) } value={ el.lh } units={ LINE_HEIGHT_UNITS } defaultUnit="-" placeholder="1.2" onChange={ ( lh ) => onChange( { lh } ) } />
+					<ToolsPanelItem className="single-column" label={ __( 'Line height', 'evcert' ) } hasValue={ () => liveRef.current.stored.lh !== undefined } onDeselect={ () => onChange( { lh: undefined } ) }>
+						<TypeLength label={ __( 'Line height', 'evcert' ) } value={ el.lh } units={ LINE_HEIGHT_UNITS } defaultUnit="-" placeholder="1.2" onChange={ ( lh ) => onChange( { lh } ) } />
 					</ToolsPanelItem>
-					<ToolsPanelItem className="single-column" label={ __( 'Letter spacing', 'events-certificates' ) } hasValue={ () => liveRef.current.stored.ls !== undefined } onDeselect={ () => onChange( { ls: undefined } ) }>
-						<TypeLength label={ __( 'Letter spacing', 'events-certificates' ) } value={ el.ls } units={ LETTER_SPACING_UNITS } defaultUnit="%" placeholder="0" onChange={ ( ls ) => onChange( { ls } ) } />
+					<ToolsPanelItem className="single-column" label={ __( 'Letter spacing', 'evcert' ) } hasValue={ () => liveRef.current.stored.ls !== undefined } onDeselect={ () => onChange( { ls: undefined } ) }>
+						<TypeLength label={ __( 'Letter spacing', 'evcert' ) } value={ el.ls } units={ LETTER_SPACING_UNITS } defaultUnit="%" placeholder="0" onChange={ ( ls ) => onChange( { ls } ) } />
 					</ToolsPanelItem>
-					<ToolsPanelItem label={ __( 'Letter case', 'events-certificates' ) } hasValue={ () => !! liveRef.current.stored.upper } onDeselect={ () => onChange( { upper: undefined } as Partial< Element > ) }>
-						<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isDeselectable label={ __( 'Letter case', 'events-certificates' ) } value={ el.upper ? 'uppercase' : 'none' } onChange={ ( v ) => onChange( { upper: v === 'uppercase' } ) }>
-							<ToggleGroupControlOptionIcon value="none" icon={ reset } label={ __( 'None', 'events-certificates' ) } />
-							<ToggleGroupControlOptionIcon value="uppercase" icon={ formatUppercase } label={ __( 'Uppercase', 'events-certificates' ) } />
+					<ToolsPanelItem label={ __( 'Letter case', 'evcert' ) } hasValue={ () => !! liveRef.current.stored.upper } onDeselect={ () => onChange( { upper: undefined } as Partial< Element > ) }>
+						<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isDeselectable label={ __( 'Letter case', 'evcert' ) } value={ el.upper ? 'uppercase' : 'none' } onChange={ ( v ) => onChange( { upper: v === 'uppercase' } ) }>
+							<ToggleGroupControlOptionIcon value="none" icon={ reset } label={ __( 'None', 'evcert' ) } />
+							<ToggleGroupControlOptionIcon value="uppercase" icon={ formatUppercase } label={ __( 'Uppercase', 'evcert' ) } />
 						</ToggleGroupControl>
 					</ToolsPanelItem>
 					{ el.type === 'group' && (
-						<ToolsPanelItem label={ __( 'Text alignment', 'events-certificates' ) } hasValue={ () => liveRef.current.stored.textAlign !== undefined } onDeselect={ () => onChange( { textAlign: undefined } as Partial< Element > ) }>
-							<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom label={ __( 'Text alignment', 'events-certificates' ) } value={ ( el as GroupEl ).textAlign ?? '' } onChange={ ( v ) => onChange( { textAlign: v || undefined } as Partial< Element > ) } isDeselectable>
+						<ToolsPanelItem label={ __( 'Text alignment', 'evcert' ) } hasValue={ () => liveRef.current.stored.textAlign !== undefined } onDeselect={ () => onChange( { textAlign: undefined } as Partial< Element > ) }>
+							<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom label={ __( 'Text alignment', 'evcert' ) } value={ ( el as GroupEl ).textAlign ?? '' } onChange={ ( v ) => onChange( { textAlign: v || undefined } as Partial< Element > ) } isDeselectable>
 								{ TEXT_ALIGN_OPTIONS().map( ( o ) => (
 									<ToggleGroupControlOptionIcon key={ o.value } value={ o.value } icon={ o.icon } label={ o.label } />
 								) ) }
@@ -367,8 +367,8 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 						</ToolsPanelItem>
 					) }
 					{ el.type === 'text' && (
-					<ToolsPanelItem label={ __( 'Shrink to fit', 'events-certificates' ) } hasValue={ () => !! liveRef.current.el.fit } onDeselect={ () => onChange( { fit: false } ) }>
-						<ToggleControl __nextHasNoMarginBottom label={ __( 'Shrink to fit (one line)', 'events-certificates' ) } checked={ !! ( el as { fit?: boolean } ).fit } onChange={ ( fit ) => onChange( { fit } ) } />
+					<ToolsPanelItem label={ __( 'Shrink to fit', 'evcert' ) } hasValue={ () => !! liveRef.current.el.fit } onDeselect={ () => onChange( { fit: false } ) }>
+						<ToggleControl __nextHasNoMarginBottom label={ __( 'Shrink to fit (one line)', 'evcert' ) } checked={ !! ( el as { fit?: boolean } ).fit } onChange={ ( fit ) => onChange( { fit } ) } />
 					</ToolsPanelItem>
 					) }
 				</ToolsPanel>
@@ -376,13 +376,13 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 
 			{ /* In a row or a stack: what is in it may share the room that is left (Fill) or keep its own size (Fit), as the core's children of a flex layout. */ }
 			{ tab === 'art' && [ 'rect', 'group', 'ellipse', 'path', 'svg', 'signature' ].includes( el.type ) && (
-				<ToolsPanel dropdownMenuProps={ PANEL_MENU } label={ el.type === 'svg' || el.type === 'signature' ? __( 'Color', 'events-certificates' ) : __( 'Background', 'events-certificates' ) } resetAll={ () => ( el.type === 'svg' || el.type === 'signature' ? onChange( { color: undefined } as Partial< Element > ) : undefined ) } className="color-block-support-panel">
+				<ToolsPanel dropdownMenuProps={ PANEL_MENU } label={ el.type === 'svg' || el.type === 'signature' ? __( 'Color', 'evcert' ) : __( 'Background', 'evcert' ) } resetAll={ () => ( el.type === 'svg' || el.type === 'signature' ? onChange( { color: undefined } as Partial< Element > ) : undefined ) } className="color-block-support-panel">
 					<div className="evcert-color-items">
-						{ ( el.type === 'rect' || el.type === 'group' || el.type === 'ellipse' || el.type === 'path' ) && <ColorItem label={ __( 'Color', 'events-certificates' ) } value={ el.fill } clearTo="" design={ design } mode={ mode } onChange={ ( fill ) => onChange( { fill } as Partial< Element > ) } /> }
+						{ ( el.type === 'rect' || el.type === 'group' || el.type === 'ellipse' || el.type === 'path' ) && <ColorItem label={ __( 'Color', 'evcert' ) } value={ el.fill } clearTo="" design={ design } mode={ mode } onChange={ ( fill ) => onChange( { fill } as Partial< Element > ) } /> }
 						{ /* A drawing's color is its own, the one it takes from its group (no color said: Clear and the reset give it back), or none (#00000000). The item shows what is stored, not what it took: nothing stored is the empty circle, "Inherited" (docs/decisions/0101). */ }
 						{ ( el.type === 'svg' || el.type === 'signature' ) && (
-							<ToolsPanelItem label={ __( 'Color', 'events-certificates' ) } isShownByDefault hasValue={ () => drawingColorSet( ( liveRef.current.stored || liveRef.current.el ) as { color?: string } ) } onDeselect={ () => onChange( { color: undefined } as Partial< Element > ) }>
-								<ColorItem label={ __( 'Color', 'events-certificates' ) } value={ ( stored as { color?: string } | undefined )?.color } clearTo="" drawing emptyLabel={ __( 'Inherited', 'events-certificates' ) } design={ design } mode={ mode } onChange={ ( c ) => onChange( { color: c || undefined } as Partial< Element > ) } />
+							<ToolsPanelItem label={ __( 'Color', 'evcert' ) } isShownByDefault hasValue={ () => drawingColorSet( ( liveRef.current.stored || liveRef.current.el ) as { color?: string } ) } onDeselect={ () => onChange( { color: undefined } as Partial< Element > ) }>
+								<ColorItem label={ __( 'Color', 'evcert' ) } value={ ( stored as { color?: string } | undefined )?.color } clearTo="" drawing emptyLabel={ __( 'Inherited', 'evcert' ) } design={ design } mode={ mode } onChange={ ( c ) => onChange( { color: c || undefined } as Partial< Element > ) } />
 							</ToolsPanelItem>
 						) }
 					</div>
@@ -390,46 +390,46 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 			) }
 
 			{ tab === 'art' && ( el.type === 'rect' || el.type === 'group' || el.type === 'ellipse' || el.type === 'path' || el.type === 'line' ) && (
-				<ToolsPanel dropdownMenuProps={ PANEL_MENU } label={ el.type === 'line' ? __( 'Line', 'events-certificates' ) : __( 'Border', 'events-certificates' ) } resetAll={ () => onChange( { strokeWidth: el.type === 'line' ? 1 : undefined, ...( el.type === 'line' ? { dash: 'solid' } : {} ), ...( el.type === 'rect' || el.type === 'group' ? { radius: [ 0, 0, 0, 0 ], corner: 'round' } : {} ) } as Partial< Element > ) } className="border-block-support-panel">
+				<ToolsPanel dropdownMenuProps={ PANEL_MENU } label={ el.type === 'line' ? __( 'Line', 'evcert' ) : __( 'Border', 'evcert' ) } resetAll={ () => onChange( { strokeWidth: el.type === 'line' ? 1 : undefined, ...( el.type === 'line' ? { dash: 'solid' } : {} ), ...( el.type === 'rect' || el.type === 'group' ? { radius: [ 0, 0, 0, 0 ], corner: 'round' } : {} ) } as Partial< Element > ) } className="border-block-support-panel">
 					{ /* The stroke's color and width on one row, as the core's Border (color, width and slider; no link here: a stroke has one width). */ }
-					<ToolsPanelItem label={ el.type === 'line' ? __( 'Line', 'events-certificates' ) : __( 'Border', 'events-certificates' ) } hasValue={ () => strokeWidthSet( liveRef.current.el as never ) || !! ( liveRef.current.el as any ).stroke } onDeselect={ () => onChange( { stroke: '', strokeWidth: el.type === 'line' ? 1 : undefined } as Partial< Element > ) } isShownByDefault>
+					<ToolsPanelItem label={ el.type === 'line' ? __( 'Line', 'evcert' ) : __( 'Border', 'evcert' ) } hasValue={ () => strokeWidthSet( liveRef.current.el as never ) || !! ( liveRef.current.el as any ).stroke } onDeselect={ () => onChange( { stroke: '', strokeWidth: el.type === 'line' ? 1 : undefined } as Partial< Element > ) } isShownByDefault>
 						<div className="evcert-border-row">
 							<HStack className="evcert-radius__header">
-								<span className="evcert-radius__legend">{ el.type === 'line' ? __( 'Line', 'events-certificates' ) : __( 'Border', 'events-certificates' ) }</span>
+								<span className="evcert-radius__legend">{ el.type === 'line' ? __( 'Line', 'evcert' ) : __( 'Border', 'evcert' ) }</span>
 							</HStack>
 							<HStack className="evcert-radius__linked evcert-border-row__line" alignment="center" spacing={ 4 }>
-							<UnitControl prefix={ <ColorItem compact label={ el.type === 'line' ? __( 'Line', 'events-certificates' ) : __( 'Stroke', 'events-certificates' ) } value={ ( el as any ).stroke } clearTo="" design={ design } mode={ mode } // A stroke chosen with no width yet gets the width of 1 (a stroke with none would not show); clearing the width goes back to empty.
-									onChange={ ( stroke ) => onChange( { stroke, ...( stroke && ! ( el as any ).strokeWidth && el.type !== 'line' ? { strokeWidth: 1 } : {} ) } as Partial< Element > ) } /> } step="any" spinFactor={ 1 } __next40pxDefaultSize label={ __( 'Width', 'events-certificates' ) } hideLabelFromVision units={ STROKE_UNITS } min={ 0 } unit="px" value={ ( el as any ).strokeWidth ? `${ ( el as any ).strokeWidth }px` : '' } onChange={ ( v ) => onChange( { strokeWidth: Math.max( 0, parseFloat( v || '0' ) || 0 ) || ( el.type === 'line' ? 0 : undefined ) } as Partial< Element > ) } />
-							<RangeControl __next40pxDefaultSize __nextHasNoMarginBottom label={ __( 'Width', 'events-certificates' ) } hideLabelFromVision withInputField={ false } value={ ( el as any ).strokeWidth || 0 } min={ 0 } max={ 60 } step={ 1 } onChange={ ( v ) => onChange( { strokeWidth: v || ( el.type === 'line' ? 0 : undefined ) } as Partial< Element > ) } />
+							<UnitControl prefix={ <ColorItem compact label={ el.type === 'line' ? __( 'Line', 'evcert' ) : __( 'Stroke', 'evcert' ) } value={ ( el as any ).stroke } clearTo="" design={ design } mode={ mode } // A stroke chosen with no width yet gets the width of 1 (a stroke with none would not show); clearing the width goes back to empty.
+									onChange={ ( stroke ) => onChange( { stroke, ...( stroke && ! ( el as any ).strokeWidth && el.type !== 'line' ? { strokeWidth: 1 } : {} ) } as Partial< Element > ) } /> } step="any" spinFactor={ 1 } __next40pxDefaultSize label={ __( 'Width', 'evcert' ) } hideLabelFromVision units={ STROKE_UNITS } min={ 0 } unit="px" value={ ( el as any ).strokeWidth ? `${ ( el as any ).strokeWidth }px` : '' } onChange={ ( v ) => onChange( { strokeWidth: Math.max( 0, parseFloat( v || '0' ) || 0 ) || ( el.type === 'line' ? 0 : undefined ) } as Partial< Element > ) } />
+							<RangeControl __next40pxDefaultSize __nextHasNoMarginBottom label={ __( 'Width', 'evcert' ) } hideLabelFromVision withInputField={ false } value={ ( el as any ).strokeWidth || 0 } min={ 0 } max={ 60 } step={ 1 } onChange={ ( v ) => onChange( { strokeWidth: v || ( el.type === 'line' ? 0 : undefined ) } as Partial< Element > ) } />
 							</HStack>
 						</div>
 					</ToolsPanelItem>
 					{ el.type === 'line' && (
-						<ToolsPanelItem label={ __( 'Style', 'events-certificates' ) } hasValue={ () => ( liveRef.current.el.dash || 'solid' ) !== 'solid' } onDeselect={ () => onChange( { dash: 'solid' } as Partial< Element > ) } isShownByDefault>
-							<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={ __( 'Style', 'events-certificates' ) } value={ el.dash || 'solid' } onChange={ ( v ) => onChange( { dash: v } as Partial< Element > ) }>
-								<ToggleGroupControlOption value="solid" label={ __( 'Solid', 'events-certificates' ) } />
-								<ToggleGroupControlOption value="dashed" label={ __( 'Dashed', 'events-certificates' ) } />
-								<ToggleGroupControlOption value="dotted" label={ __( 'Dotted', 'events-certificates' ) } />
+						<ToolsPanelItem label={ __( 'Style', 'evcert' ) } hasValue={ () => ( liveRef.current.el.dash || 'solid' ) !== 'solid' } onDeselect={ () => onChange( { dash: 'solid' } as Partial< Element > ) } isShownByDefault>
+							<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={ __( 'Style', 'evcert' ) } value={ el.dash || 'solid' } onChange={ ( v ) => onChange( { dash: v } as Partial< Element > ) }>
+								<ToggleGroupControlOption value="solid" label={ __( 'Solid', 'evcert' ) } />
+								<ToggleGroupControlOption value="dashed" label={ __( 'Dashed', 'evcert' ) } />
+								<ToggleGroupControlOption value="dotted" label={ __( 'Dotted', 'evcert' ) } />
 							</ToggleGroupControl>
 						</ToolsPanelItem>
 					) }
 					{ ( el.type === 'rect' || el.type === 'group' ) && (
-						<ToolsPanelItem label={ __( 'Radius', 'events-certificates' ) } hasValue={ () => radiusSet( liveRef.current.el as never ) || !! liveRef.current.el.corner } onDeselect={ () => onChange( { radius: [ 0, 0, 0, 0 ], corner: undefined } as Partial< Element > ) }>
+						<ToolsPanelItem label={ __( 'Radius', 'evcert' ) } hasValue={ () => radiusSet( liveRef.current.el as never ) || !! liveRef.current.el.corner } onDeselect={ () => onChange( { radius: [ 0, 0, 0, 0 ], corner: undefined } as Partial< Element > ) }>
 							<div className="evcert-radius">
 								<HStack className="evcert-radius__header">
-									<span className="evcert-radius__legend">{ __( 'Radius', 'events-certificates' ) }</span>
+									<span className="evcert-radius__legend">{ __( 'Radius', 'evcert' ) }</span>
 									<HStack className="evcert-radius__tools" spacing={ 1 } expanded={ false }>
 										{ /* The shape of the corners is one for all of them, linked or not. */ }
-										<CornerShapeMenu shape={ cornerShapeOf( el.corner, 0 ) } label={ __( 'Corner shape', 'events-certificates' ) } onChange={ ( shape ) => onChange( { corner: cornerPatch( el.corner, 'all', shape ) } as Partial< Element > ) } />
-										<Button size="small" icon={ linked ? link : linkOff } label={ linked ? __( 'Unlink radii', 'events-certificates' ) : __( 'Link radii', 'events-certificates' ) } onClick={ () => setLinked( ! linked ) } />
+										<CornerShapeMenu shape={ cornerShapeOf( el.corner, 0 ) } label={ __( 'Corner shape', 'evcert' ) } onChange={ ( shape ) => onChange( { corner: cornerPatch( el.corner, 'all', shape ) } as Partial< Element > ) } />
+										<Button size="small" icon={ linked ? link : linkOff } label={ linked ? __( 'Unlink radii', 'evcert' ) : __( 'Link radii', 'evcert' ) } onClick={ () => setLinked( ! linked ) } />
 									</HStack>
 								</HStack>
 								{ /* As the core's: an icon, the field and the slider on a row; one row for all corners, or one for each when unlinked (top left, top right, bottom left, bottom right). */ }
 								{ linked ? (
-									<RadiusRow icon={ cornerAll } label={ __( 'All corners', 'events-certificates' ) } value={ ( el.radius || [ 0 ] )[ 0 ] } onText={ setAllRadii } onNumber={ ( n ) => setAllRadii( `${ n }${ radiusUnit( ( el.radius || [ 0 ] )[ 0 ] ) }` ) } />
+									<RadiusRow icon={ cornerAll } label={ __( 'All corners', 'evcert' ) } value={ ( el.radius || [ 0 ] )[ 0 ] } onText={ setAllRadii } onNumber={ ( n ) => setAllRadii( `${ n }${ radiusUnit( ( el.radius || [ 0 ] )[ 0 ] ) }` ) } />
 								) : (
 									<VStack className="evcert-radius__corners" spacing={ 2 }>
-										{ [ [ cornerTopLeft, 0, __( 'Top left', 'events-certificates' ) ], [ cornerTopRight, 1, __( 'Top right', 'events-certificates' ) ], [ cornerBottomLeft, 3, __( 'Bottom left', 'events-certificates' ) ], [ cornerBottomRight, 2, __( 'Bottom right', 'events-certificates' ) ] ].map( ( [ icon, i, label ] ) => (
+										{ [ [ cornerTopLeft, 0, __( 'Top left', 'evcert' ) ], [ cornerTopRight, 1, __( 'Top right', 'evcert' ) ], [ cornerBottomLeft, 3, __( 'Bottom left', 'evcert' ) ], [ cornerBottomRight, 2, __( 'Bottom right', 'evcert' ) ] ].map( ( [ icon, i, label ] ) => (
 											<RadiusRow key={ i as number } icon={ icon as never } label={ label as string } value={ ( el.radius || [ 0, 0, 0, 0 ] )[ i as number ] } onText={ ( v ) => setRadius( i as number, v ) } onNumber={ ( n ) => setRadius( i as number, `${ n }${ radiusUnit( ( el.radius || [ 0, 0, 0, 0 ] )[ i as number ] ) }` ) } />
 										) ) }
 									</VStack>
@@ -442,11 +442,11 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 
 			{ /* Appearance: how the block is seen, not where it is or how big (the core's Dimensions has none of these): the opacity and the turn, none shown until it is turned on from the panel's menu (or the block has one), for every block but a line (docs/decisions/0100, 0094). */ }
 			{ tab === 'art' && (
-				<ToolsPanel dropdownMenuProps={ PANEL_MENU } label={ __( 'Appearance', 'events-certificates' ) } resetAll={ () => onChange( { rotation: undefined, opacity: undefined } as Partial< Element > ) } className="evcert-appearance-panel">
+				<ToolsPanel dropdownMenuProps={ PANEL_MENU } label={ __( 'Appearance', 'evcert' ) } resetAll={ () => onChange( { rotation: undefined, opacity: undefined } as Partial< Element > ) } className="evcert-appearance-panel">
 					{ appearanceItems( el ).rotation && (
-						<ToolsPanelItem label={ __( 'Rotation', 'events-certificates' ) } hasValue={ () => rotationSet( liveRef.current.el ) } onDeselect={ () => onChange( { rotation: undefined } ) }>
+						<ToolsPanelItem label={ __( 'Rotation', 'evcert' ) } hasValue={ () => rotationSet( liveRef.current.el ) } onDeselect={ () => onChange( { rotation: undefined } ) }>
 							<SteppedRange
-								label={ __( 'Rotation', 'events-certificates' ) }
+								label={ __( 'Rotation', 'evcert' ) }
 								index={ stepIndex( withDefault( el.rotation, 0 ), ROTATION_STEPS, 360 ) }
 								nearest={ nearestStep( withDefault( el.rotation, 0 ), ROTATION_STEPS, 360 ) }
 								names={ ROTATION_STEPS.map( ( d ) => `${ d }°` ) }
@@ -455,7 +455,7 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 								field={
 									<UnitControl
 										__next40pxDefaultSize
-										label={ __( 'Rotation', 'events-certificates' ) }
+										label={ __( 'Rotation', 'evcert' ) }
 										hideLabelFromVision
 										min={ 0 }
 										max={ 359 }
@@ -474,9 +474,9 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 							/>
 						</ToolsPanelItem>
 					) }
-					<ToolsPanelItem label={ __( 'Opacity', 'events-certificates' ) } hasValue={ () => opacitySet( liveRef.current.el ) } onDeselect={ () => onChange( { opacity: undefined } ) }>
+					<ToolsPanelItem label={ __( 'Opacity', 'evcert' ) } hasValue={ () => opacitySet( liveRef.current.el ) } onDeselect={ () => onChange( { opacity: undefined } ) }>
 						<SteppedRange
-							label={ __( 'Opacity', 'events-certificates' ) }
+							label={ __( 'Opacity', 'evcert' ) }
 							index={ stepIndex( withDefault( el.opacity, 1 ), OPACITY_STEPS ) }
 							nearest={ nearestStep( withDefault( el.opacity, 1 ), OPACITY_STEPS ) }
 							names={ OPACITY_STEPS.map( ( o ) => `${ Math.round( o * 100 ) }%` ) }
@@ -485,7 +485,7 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 							field={
 								<UnitControl
 									__next40pxDefaultSize
-									label={ __( 'Opacity', 'events-certificates' ) }
+									label={ __( 'Opacity', 'evcert' ) }
 									hideLabelFromVision
 									min={ 0 }
 									max={ 100 }
@@ -522,7 +522,7 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 									key={ i }
 									__next40pxDefaultSize
 									__nextHasNoMarginBottom
-									label={ sprintf( /* translators: %s: field name, e.g. Date of issue. */ __( 'Format: %s', 'events-certificates' ), info[ field ].label ) }
+									label={ sprintf( /* translators: %s: field name, e.g. Date of issue. */ __( 'Format: %s', 'evcert' ), info[ field ].label ) }
 									value={ ( r as { format?: string } ).format || info[ field ].formats![ 0 ].key }
 									options={ info[ field ].formats!.map( ( f ) => ( { label: `${ f.label } — ${ fieldValue( field, f.key, sample, locale ) }`, value: f.key } ) ) }
 									onChange={ ( format ) => onChange( { runs: runs.map( ( x, j ) => ( j === i ? { ...x, format } : x ) ), text: undefined } as Partial< Element > ) }
@@ -538,12 +538,12 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 					<TextControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'Date format', 'events-certificates' ) }
+						label={ __( 'Date format', 'evcert' ) }
 						placeholder={ sample.date_format || 'F j, Y' }
 						value={ runsIn( el, language ).map( ( r ) => ( 'text' in r ? r.text : '' ) ).join( '' ) }
 						help={ createInterpolateElement(
 							/* translators: %s: the date as it is shown, e.g. October 31, 2026. <a>: link to the WordPress documentation of date formats. */
-							sprintf( __( 'Shown as %s. Empty: the format of Settings → General. Write the letters as WordPress does, with a backslash before a letter that is a word (<a>documentation</a>).', 'events-certificates' ), fieldValue( 'issued_date', runsOf( el ).map( ( r ) => ( 'text' in r ? r.text : '' ) ).join( '' ) || undefined, sample, locale ) ),
+							sprintf( __( 'Shown as %s. Empty: the format of Settings → General. Write the letters as WordPress does, with a backslash before a letter that is a word (<a>documentation</a>).', 'evcert' ), fieldValue( 'issued_date', runsOf( el ).map( ( r ) => ( 'text' in r ? r.text : '' ) ).join( '' ) || undefined, sample, locale ) ),
 							// eslint-disable-next-line jsx-a11y/anchor-has-content
 							{ a: <a href="https://wordpress.org/documentation/article/customize-date-and-time-format/" target="_blank" rel="noreferrer" /> }
 						) }
@@ -560,30 +560,30 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 			) }
 
 			{ tab === 'art' && el.type === 'image' && (
-				<ToolsPanel dropdownMenuProps={ PANEL_MENU } label={ __( 'Settings', 'events-certificates' ) } resetAll={ () => onChange( { ratio: 'auto', fit: 'cover' } as Partial< Element > ) }>
-					<ToolsPanelItem label={ __( 'Alternative text', 'events-certificates' ) } hasValue={ () => !! liveRef.current.el.alt } onDeselect={ () => onChange( { alt: '' } as Partial< Element > ) } isShownByDefault>
+				<ToolsPanel dropdownMenuProps={ PANEL_MENU } label={ __( 'Settings', 'evcert' ) } resetAll={ () => onChange( { ratio: 'auto', fit: 'cover' } as Partial< Element > ) }>
+					<ToolsPanelItem label={ __( 'Alternative text', 'evcert' ) } hasValue={ () => !! liveRef.current.el.alt } onDeselect={ () => onChange( { alt: '' } as Partial< Element > ) } isShownByDefault>
 						<TextareaControl
 							__nextHasNoMarginBottom
-							label={ __( 'Alternative text', 'events-certificates' ) }
+							label={ __( 'Alternative text', 'evcert' ) }
 							value={ el.alt || '' }
 							onChange={ ( alt ) => onChange( { alt } as Partial< Element > ) }
 						/>
 					</ToolsPanelItem>
-					<ToolsPanelItem label={ __( 'Aspect ratio', 'events-certificates' ) } hasValue={ () => ( liveRef.current.el.ratio || 'auto' ) !== 'auto' } onDeselect={ () => onChange( { ratio: 'auto' } as Partial< Element > ) } isShownByDefault>
+					<ToolsPanelItem label={ __( 'Aspect ratio', 'evcert' ) } hasValue={ () => ( liveRef.current.el.ratio || 'auto' ) !== 'auto' } onDeselect={ () => onChange( { ratio: 'auto' } as Partial< Element > ) } isShownByDefault>
 						<SelectControl
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
-							label={ __( 'Aspect ratio', 'events-certificates' ) }
+							label={ __( 'Aspect ratio', 'evcert' ) }
 							value={ ( el.ratio || 'auto' ) as any }
 							options={ [
-								{ label: __( 'Original', 'events-certificates' ), value: 'auto' },
-								{ label: __( 'Square - 1:1', 'events-certificates' ), value: '1' },
-								{ label: __( 'Standard - 4:3', 'events-certificates' ), value: '4/3' },
-								{ label: __( 'Portrait - 3:4', 'events-certificates' ), value: '3/4' },
-								{ label: __( 'Classic - 3:2', 'events-certificates' ), value: '3/2' },
-								{ label: __( 'Classic Portrait - 2:3', 'events-certificates' ), value: '2/3' },
-								{ label: __( 'Wide - 16:9', 'events-certificates' ), value: '16/9' },
-								{ label: __( 'Tall - 9:16', 'events-certificates' ), value: '9/16' },
+								{ label: __( 'Original', 'evcert' ), value: 'auto' },
+								{ label: __( 'Square - 1:1', 'evcert' ), value: '1' },
+								{ label: __( 'Standard - 4:3', 'evcert' ), value: '4/3' },
+								{ label: __( 'Portrait - 3:4', 'evcert' ), value: '3/4' },
+								{ label: __( 'Classic - 3:2', 'evcert' ), value: '3/2' },
+								{ label: __( 'Classic Portrait - 2:3', 'evcert' ), value: '2/3' },
+								{ label: __( 'Wide - 16:9', 'evcert' ), value: '16/9' },
+								{ label: __( 'Tall - 9:16', 'evcert' ), value: '9/16' },
 							] }
 							onChange={ async ( ratio ) => {
 								const b = boxOf( el );
@@ -601,17 +601,17 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 							} }
 						/>
 					</ToolsPanelItem>
-					<ToolsPanelItem label={ __( 'Scale', 'events-certificates' ) } hasValue={ () => liveRef.current.el.fit === 'contain' } onDeselect={ () => onChange( { fit: 'cover' } as Partial< Element > ) } isShownByDefault>
+					<ToolsPanelItem label={ __( 'Scale', 'evcert' ) } hasValue={ () => liveRef.current.el.fit === 'contain' } onDeselect={ () => onChange( { fit: 'cover' } as Partial< Element > ) } isShownByDefault>
 						<ToggleGroupControl
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
 							isBlock
-							label={ __( 'Scale', 'events-certificates' ) }
+							label={ __( 'Scale', 'evcert' ) }
 							value={ el.fit || 'cover' }
 							onChange={ ( fit ) => onChange( { fit } as Partial< Element > ) }
 						>
-							<ToggleGroupControlOption value="cover" label={ __( 'Cover', 'events-certificates' ) } />
-							<ToggleGroupControlOption value="contain" label={ __( 'Contain', 'events-certificates' ) } />
+							<ToggleGroupControlOption value="cover" label={ __( 'Cover', 'evcert' ) } />
+							<ToggleGroupControlOption value="contain" label={ __( 'Contain', 'evcert' ) } />
 						</ToggleGroupControl>
 					</ToolsPanelItem>
 				</ToolsPanel>
@@ -619,35 +619,35 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 
 			{ tab === 'art' && el.type === 'svg' && <SvgSidebar el={ el } design={ design } mode={ mode } onChange={ ( patch ) => onChange( patch as Partial< Element > ) } /> }
 			{ tab === 'art' && el.type === 'verification' && (
-				<ToolsPanel dropdownMenuProps={ PANEL_MENU } label={ __( 'Verification', 'events-certificates' ) } resetAll={ () => onChange( { arrange: 'stack', align: 'center', qr: 44, gap: 2 } as Partial< Element > ) }>
-					<ToolsPanelItem label={ __( 'Layout', 'events-certificates' ) } hasValue={ () => ( liveRef.current.el.arrange || 'stack' ) !== 'stack' } onDeselect={ () => onChange( { arrange: 'stack' } as Partial< Element > ) } isShownByDefault>
-						<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom label={ __( 'Layout', 'events-certificates' ) } value={ el.arrange || 'stack' } onChange={ ( v ) => onChange( { arrange: v as 'stack' } as Partial< Element > ) }>
-							<ToggleGroupControlOption value="stack" label={ __( 'Stack', 'events-certificates' ) } />
-							<ToggleGroupControlOption value="row" label={ __( 'Row', 'events-certificates' ) } />
+				<ToolsPanel dropdownMenuProps={ PANEL_MENU } label={ __( 'Verification', 'evcert' ) } resetAll={ () => onChange( { arrange: 'stack', align: 'center', qr: 44, gap: 2 } as Partial< Element > ) }>
+					<ToolsPanelItem label={ __( 'Layout', 'evcert' ) } hasValue={ () => ( liveRef.current.el.arrange || 'stack' ) !== 'stack' } onDeselect={ () => onChange( { arrange: 'stack' } as Partial< Element > ) } isShownByDefault>
+						<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom label={ __( 'Layout', 'evcert' ) } value={ el.arrange || 'stack' } onChange={ ( v ) => onChange( { arrange: v as 'stack' } as Partial< Element > ) }>
+							<ToggleGroupControlOption value="stack" label={ __( 'Stack', 'evcert' ) } />
+							<ToggleGroupControlOption value="row" label={ __( 'Row', 'evcert' ) } />
 						</ToggleGroupControl>
 					</ToolsPanelItem>
-					<ToolsPanelItem label={ __( 'Alignment', 'events-certificates' ) } hasValue={ () => ( liveRef.current.el.align || 'center' ) !== 'center' } onDeselect={ () => onChange( { align: 'center' } as Partial< Element > ) } isShownByDefault>
-						<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom label={ __( 'Alignment', 'events-certificates' ) } value={ el.align || 'center' } onChange={ ( v ) => onChange( { align: v as 'left' } as Partial< Element > ) }>
-							<ToggleGroupControlOptionIcon value="left" icon={ alignLeft } label={ __( 'Left', 'events-certificates' ) } />
-							<ToggleGroupControlOptionIcon value="center" icon={ alignCenter } label={ __( 'Center', 'events-certificates' ) } />
-							<ToggleGroupControlOptionIcon value="right" icon={ alignRight } label={ __( 'Right', 'events-certificates' ) } />
+					<ToolsPanelItem label={ __( 'Alignment', 'evcert' ) } hasValue={ () => ( liveRef.current.el.align || 'center' ) !== 'center' } onDeselect={ () => onChange( { align: 'center' } as Partial< Element > ) } isShownByDefault>
+						<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom label={ __( 'Alignment', 'evcert' ) } value={ el.align || 'center' } onChange={ ( v ) => onChange( { align: v as 'left' } as Partial< Element > ) }>
+							<ToggleGroupControlOptionIcon value="left" icon={ alignLeft } label={ __( 'Left', 'evcert' ) } />
+							<ToggleGroupControlOptionIcon value="center" icon={ alignCenter } label={ __( 'Center', 'evcert' ) } />
+							<ToggleGroupControlOptionIcon value="right" icon={ alignRight } label={ __( 'Right', 'evcert' ) } />
 						</ToggleGroupControl>
 					</ToolsPanelItem>
-					<ToolsPanelItem className="single-column" label={ __( 'QR code size', 'events-certificates' ) } hasValue={ () => ( liveRef.current.el.qr ?? 44 ) !== 44 } onDeselect={ () => onChange( { qr: 44 } as Partial< Element > ) } isShownByDefault>
-						<NumberControl __next40pxDefaultSize step="any" label={ __( 'QR code size', 'events-certificates' ) } min={ 8 } value={ el.qr ?? 44 } onChange={ ( v ) => onChange( { qr: Math.max( 8, Number( v ) || 44 ) } as Partial< Element > ) } />
+					<ToolsPanelItem className="single-column" label={ __( 'QR code size', 'evcert' ) } hasValue={ () => ( liveRef.current.el.qr ?? 44 ) !== 44 } onDeselect={ () => onChange( { qr: 44 } as Partial< Element > ) } isShownByDefault>
+						<NumberControl __next40pxDefaultSize step="any" label={ __( 'QR code size', 'evcert' ) } min={ 8 } value={ el.qr ?? 44 } onChange={ ( v ) => onChange( { qr: Math.max( 8, Number( v ) || 44 ) } as Partial< Element > ) } />
 					</ToolsPanelItem>
-					<ToolsPanelItem className="single-column" label={ __( 'Gap', 'events-certificates' ) } hasValue={ () => ( liveRef.current.el.gap ?? 2 ) !== 2 } onDeselect={ () => onChange( { gap: 2 } as Partial< Element > ) } isShownByDefault>
-						<NumberControl __next40pxDefaultSize step="any" spinFactor={ 0.1 } label={ __( 'Gap', 'events-certificates' ) } min={ 0 } value={ el.gap ?? 2 } onChange={ ( v ) => onChange( { gap: Math.max( 0, Number( v ) || 0 ) } as Partial< Element > ) } />
+					<ToolsPanelItem className="single-column" label={ __( 'Gap', 'evcert' ) } hasValue={ () => ( liveRef.current.el.gap ?? 2 ) !== 2 } onDeselect={ () => onChange( { gap: 2 } as Partial< Element > ) } isShownByDefault>
+						<NumberControl __next40pxDefaultSize step="any" spinFactor={ 0.1 } label={ __( 'Gap', 'evcert' ) } min={ 0 } value={ el.gap ?? 2 } onChange={ ( v ) => onChange( { gap: Math.max( 0, Number( v ) || 0 ) } as Partial< Element > ) } />
 					</ToolsPanelItem>
-					<ToolsPanelItem className="single-column" label={ __( 'Code size', 'events-certificates' ) } hasValue={ () => ( liveRef.current.el.code?.size ?? 6.5 ) !== 6.5 } onDeselect={ () => onChange( { code: { ...el.code, size: 6.5 } } as Partial< Element > ) } isShownByDefault>
-						<NumberControl __next40pxDefaultSize label={ __( 'Code size', 'events-certificates' ) } step="any" spinFactor={ 0.5 } min={ 3 } value={ el.code?.size ?? 6.5 } onChange={ ( v ) => onChange( { code: { ...el.code, size: Math.max( 3, Number( v ) || 6.5 ) } } as Partial< Element > ) } />
+					<ToolsPanelItem className="single-column" label={ __( 'Code size', 'evcert' ) } hasValue={ () => ( liveRef.current.el.code?.size ?? 6.5 ) !== 6.5 } onDeselect={ () => onChange( { code: { ...el.code, size: 6.5 } } as Partial< Element > ) } isShownByDefault>
+						<NumberControl __next40pxDefaultSize label={ __( 'Code size', 'evcert' ) } step="any" spinFactor={ 0.5 } min={ 3 } value={ el.code?.size ?? 6.5 } onChange={ ( v ) => onChange( { code: { ...el.code, size: Math.max( 3, Number( v ) || 6.5 ) } } as Partial< Element > ) } />
 					</ToolsPanelItem>
-					<ToolsPanelItem className="single-column" label={ __( 'Hint size', 'events-certificates' ) } hasValue={ () => ( liveRef.current.el.hint?.size ?? 6 ) !== 6 } onDeselect={ () => onChange( { hint: { ...el.hint, size: 6 } } as Partial< Element > ) } isShownByDefault>
-						<NumberControl __next40pxDefaultSize label={ __( 'Hint size', 'events-certificates' ) } step="any" spinFactor={ 0.5 } min={ 3 } value={ el.hint?.size ?? 6 } onChange={ ( v ) => onChange( { hint: { ...el.hint, size: Math.max( 3, Number( v ) || 6 ) } } as Partial< Element > ) } />
+					<ToolsPanelItem className="single-column" label={ __( 'Hint size', 'evcert' ) } hasValue={ () => ( liveRef.current.el.hint?.size ?? 6 ) !== 6 } onDeselect={ () => onChange( { hint: { ...el.hint, size: 6 } } as Partial< Element > ) } isShownByDefault>
+						<NumberControl __next40pxDefaultSize label={ __( 'Hint size', 'evcert' ) } step="any" spinFactor={ 0.5 } min={ 3 } value={ el.hint?.size ?? 6 } onChange={ ( v ) => onChange( { hint: { ...el.hint, size: Math.max( 3, Number( v ) || 6 ) } } as Partial< Element > ) } />
 					</ToolsPanelItem>
 					<div className="evcert-color-items">
-						<ColorItem label={ __( 'Code color', 'events-certificates' ) } value={ el.code?.color || '$muted' } clearTo="$muted" design={ design } mode={ mode } onChange={ ( c ) => onChange( { code: { ...el.code, color: c } } as Partial< Element > ) } />
-						<ColorItem label={ __( 'Hint color', 'events-certificates' ) } value={ el.hint?.color || '$muted' } clearTo="$muted" design={ design } mode={ mode } onChange={ ( c ) => onChange( { hint: { ...el.hint, color: c } } as Partial< Element > ) } />
+						<ColorItem label={ __( 'Code color', 'evcert' ) } value={ el.code?.color || '$muted' } clearTo="$muted" design={ design } mode={ mode } onChange={ ( c ) => onChange( { code: { ...el.code, color: c } } as Partial< Element > ) } />
+						<ColorItem label={ __( 'Hint color', 'evcert' ) } value={ el.hint?.color || '$muted' } clearTo="$muted" design={ design } mode={ mode } onChange={ ( c ) => onChange( { hint: { ...el.hint, color: c } } as Partial< Element > ) } />
 					</div>
 				</ToolsPanel>
 			) }
@@ -658,14 +658,14 @@ export default function Inspector( { el, stored, design, mode, tab, locale, lang
 
 const AXIS_LABELS = () => ( {
 	h: {
-		start: [ __( 'From left', 'events-certificates' ) ],
-		center: [ __( 'From center', 'events-certificates' ) ],
-		end: [ __( 'From right', 'events-certificates' ) ],
+		start: [ __( 'From left', 'evcert' ) ],
+		center: [ __( 'From center', 'evcert' ) ],
+		end: [ __( 'From right', 'evcert' ) ],
 	},
 	v: {
-		start: [ __( 'From top', 'events-certificates' ) ],
-		center: [ __( 'From center', 'events-certificates' ) ],
-		end: [ __( 'From bottom', 'events-certificates' ) ],
+		start: [ __( 'From top', 'evcert' ) ],
+		center: [ __( 'From center', 'evcert' ) ],
+		end: [ __( 'From bottom', 'evcert' ) ],
 	},
 } );
 
@@ -698,7 +698,7 @@ function LengthField( { label, value, total, onChange, locked, menu, before, dis
 			size="small"
 			icon={ settings }
 			isPressed={ custom }
-			label={ custom ? __( 'Use a value and unit', 'events-certificates' ) : __( 'Set custom value (calc)', 'events-certificates' ) }
+			label={ custom ? __( 'Use a value and unit', 'evcert' ) : __( 'Set custom value (calc)', 'evcert' ) }
 			onClick={ () => {
 				if ( custom && ! SIMPLE.test( value ) ) {
 					onChange( `${ Math.round( parseLen( value, total ) * 100 ) / 100 }px` );
@@ -727,7 +727,7 @@ function LengthField( { label, value, total, onChange, locked, menu, before, dis
 					hideLabelFromVision
 					value={ shown }
 					className={ valid ? '' : 'is-invalid' }
-					help={ valid ? `= ${ Math.round( parseLen( shown, total ) * 10 ) / 10 } px` : __( 'Use px, mm, % or calc(100% - 20px).', 'events-certificates' ) }
+					help={ valid ? `= ${ Math.round( parseLen( shown, total ) * 10 ) / 10 } px` : __( 'Use px, mm, % or calc(100% - 20px).', 'evcert' ) }
 					onFocus={ () => { setText( value ); setFocused( true ); } }
 					onBlur={ () => { commitText(); setFocused( false ); } }
 					onKeyDown={ ( event: { key: string } ) => event.key === 'Enter' && commitText() }
@@ -787,7 +787,7 @@ function Anchors( { part, el, stored, page, onChange, onBox, withSize = true, in
 	const setMode = ( axis: 'h' | 'v', mode: AxisMode ) =>
 		set( { ...layout, [ axis ]: anchorAxis( mode, axis === 'h' ? b.x : b.y, axis === 'h' ? b.w : b.h, layout[ axis ], axis === 'h' ? ref.x : ref.y, axis === 'h' ? ref.w : ref.h ) } );
 	const setRef = ( r: 'page' | 'safe' ) => set( layoutFrom( { ...layout, ref: r }, b, page ) );
-	const target = inGroup ? __( 'group', 'events-certificates' ) : layout.ref === 'safe' ? __( 'margin', 'events-certificates' ) : __( 'page', 'events-certificates' );
+	const target = inGroup ? __( 'group', 'evcert' ) : layout.ref === 'safe' ? __( 'margin', 'evcert' ) : __( 'page', 'evcert' );
 	const ratio = lockedRatio( stored );
 	const side = ratio ? lockedSide( layout ) : null;
 	// X, Y, the width and the height go through the box of the element: the anchors are written again from it, in the units they had. A locked ratio moves the other side with it.
@@ -859,7 +859,7 @@ function Anchors( { part, el, stored, page, onChange, onBox, withSize = true, in
 					<Button
 						size="small"
 						icon={ side === 'w' ? justifyStretch : justifyStretchVertical }
-						label={ side === 'w' ? __( 'Fill the width', 'events-certificates' ) : __( 'Fill the height', 'events-certificates' ) }
+						label={ side === 'w' ? __( 'Fill the width', 'evcert' ) : __( 'Fill the height', 'evcert' ) }
 						{ ...( sized.unit === '%' && Number.parseFloat( String( sized.value ) ) === 100 ? { 'aria-hidden': true, tabIndex: -1, style: { visibility: 'hidden' as const } } : {} ) }
 						disabled={ disabled }
 						onClick={ () => {
@@ -876,7 +876,7 @@ function Anchors( { part, el, stored, page, onChange, onBox, withSize = true, in
 						<Button
 							size="small"
 							icon={ reset }
-							label={ __( 'Auto height', 'events-certificates' ) }
+							label={ __( 'Auto height', 'evcert' ) }
 							{ ...( side === 'h' && ! textAuto ? {} : { 'aria-hidden': true, tabIndex: -1, style: { visibility: 'hidden' as const } } ) }
 							onClick={ side === 'h' ? () => onChange( heightPatch( stored as never, b, page as never, 'auto' ) as Partial< Element > ) : undefined }
 						/>
@@ -892,7 +892,7 @@ function Anchors( { part, el, stored, page, onChange, onBox, withSize = true, in
 				disabled={ disabled }
 				units={ SIZE_UNITS }
 				// A text with no height is as tall as its lines: the field is empty and says Auto (the core's dimensions say Auto, not the number); clearing it makes the text Auto again.
-				placeholder={ empty ? ( stored.type === 'text' ? __( 'Auto', 'events-certificates' ) : String( Math.round( b[ side ] * 100 ) / 100 ) ) : undefined }
+				placeholder={ empty ? ( stored.type === 'text' ? __( 'Auto', 'evcert' ) : String( Math.round( b[ side ] * 100 ) / 100 ) ) : undefined }
 				value={ empty ? '' : `${ sized.value }${ sized.unit }` }
 				onChange={ commit }
 			/>
@@ -904,7 +904,7 @@ function Anchors( { part, el, stored, page, onChange, onBox, withSize = true, in
 		<div className="evcert-anchors">
 			{ part === 'position' && ! flowed && (() => {
 				// Inline and Block go with the anchor of their axis, as the Corner shape does: the menu in the corner of the field has the icon of the anchor in use. Fill is only in the Layout panel (Justification and Alignment).
-				const anchorLabels = { h: [ [ 'start', __( 'From start', 'events-certificates' ) ], [ 'center', __( 'Center offset', 'events-certificates' ) ], [ 'end', __( 'From end', 'events-certificates' ) ], [ 'inset', __( 'Inset', 'events-certificates' ) ] ], v: [ [ 'start', __( 'From start', 'events-certificates' ) ], [ 'center', __( 'Center offset', 'events-certificates' ) ], [ 'end', __( 'From end', 'events-certificates' ) ], [ 'inset', __( 'Inset', 'events-certificates' ) ] ] } as const;
+				const anchorLabels = { h: [ [ 'start', __( 'From start', 'evcert' ) ], [ 'center', __( 'Center offset', 'evcert' ) ], [ 'end', __( 'From end', 'evcert' ) ], [ 'inset', __( 'Inset', 'evcert' ) ] ], v: [ [ 'start', __( 'From start', 'evcert' ) ], [ 'center', __( 'Center offset', 'evcert' ) ], [ 'end', __( 'From end', 'evcert' ) ], [ 'inset', __( 'Inset', 'evcert' ) ] ] } as const;
 				// An axis that says no size (the height of an Auto text, a drawing as big as its viewBox) has no box to be inset in; an inset whose size is no longer the box less the start twice is shown as what it is (from the start).
 				const shown = ( axis: 'h' | 'v' ) => shownMode( layout[ axis ], axis === 'h' ? b.w : b.h, axis === 'h' ? ref.w : ref.h );
 				const noSize = ( axis: 'h' | 'v' ) => layout[ axis ].size === undefined;
@@ -913,7 +913,7 @@ function Anchors( { part, el, stored, page, onChange, onBox, withSize = true, in
 					<DropdownMenu
 						className="evcert-anchor-menu"
 						icon={ anchorIcons[ axis ][ shown( axis ) === 'inset' ? 'inset' : shown( axis ) ] }
-						label={ axis === 'h' ? __( 'Inline measured from', 'events-certificates' ) : __( 'Block measured from', 'events-certificates' ) }
+						label={ axis === 'h' ? __( 'Inline measured from', 'evcert' ) : __( 'Block measured from', 'evcert' ) }
 						popoverProps={ { placement: 'bottom-end', className: 'evcert-menu-fill' } }
 						toggleProps={ { size: 'small' } }
 						controls={ anchorLabels[ axis ].map( ( [ value, title ] ) => ( { title, icon: anchorIcons[ axis ][ value ], isActive: shown( axis ) === value, isDisabled: value === 'inset' && noSize( axis ), role: 'menuitemradio', onClick: () => chooseAnchor( axis, value ) } ) ) }
@@ -943,7 +943,7 @@ function Anchors( { part, el, stored, page, onChange, onBox, withSize = true, in
 						<Button
 							size="small"
 							icon={ reset }
-							label={ mode === 'inset' ? __( 'Zero inset', 'events-certificates' ) : mode === 'center' ? __( 'Zero center offset', 'events-certificates' ) : mode === 'end' ? __( 'Zero from end', 'events-certificates' ) : __( 'Zero from start', 'events-certificates' ) }
+							label={ mode === 'inset' ? __( 'Zero inset', 'evcert' ) : mode === 'center' ? __( 'Zero center offset', 'evcert' ) : mode === 'end' ? __( 'Zero from end', 'evcert' ) : __( 'Zero from start', 'evcert' ) }
 							{ ...( atZero ? { 'aria-hidden': true, tabIndex: -1, style: { visibility: 'hidden' as const } } : {} ) }
 							onClick={ () => {
 								const patch = axisResetPatch( !! stored.layout, layout, axis, ref, sizeOf( axis ), totalOf( axis ) );
@@ -960,13 +960,13 @@ function Anchors( { part, el, stored, page, onChange, onBox, withSize = true, in
 				return (
 					<>
 						<div className="evcert-grid-2 evcert-anchors__position">
-							{ positionField( 'h', __( 'Inline', 'events-certificates' ) ) }
-							{ positionField( 'v', __( 'Block', 'events-certificates' ) ) }
+							{ positionField( 'h', __( 'Inline', 'evcert' ) ) }
+							{ positionField( 'v', __( 'Block', 'evcert' ) ) }
 						</div>
 					</>
 				);
 			} )() }
-			{ part === 'width' && withSize && sizeField( 'w', __( 'Width', 'events-certificates' ), off.w ) }
+			{ part === 'width' && withSize && sizeField( 'w', __( 'Width', 'evcert' ), off.w ) }
 			{ part === 'height' && withSize && (
 				<div className="evcert-size-height">
 					{ canLock && (
@@ -974,15 +974,15 @@ function Anchors( { part, el, stored, page, onChange, onBox, withSize = true, in
 							<RatioLink locked={ !! stored.lock } onToggle={ toggleLock } />
 						</span>
 					) }
-					{ sizeField( 'h', __( 'Height', 'events-certificates' ), stored.type === 'text' ? false : off.h ) }
+					{ sizeField( 'h', __( 'Height', 'evcert' ), stored.type === 'text' ? false : off.h ) }
 				</div>
 			) }
 			{ part === 'anchor' && ! flowed && (
 				<div className="evcert-anchors__anchor">
 					{ /* With no safe margin the page and the margin are the same box: nothing to choose, so nothing is selected (what is stored stays). */ }
-					<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={ __( 'Anchor', 'events-certificates' ) } value={ sameBox ? undefined : layout.ref || 'page' } onChange={ ( v ) => ! sameBox && setRef( v as 'page' | 'safe' ) }>
-						<ToggleGroupControlOption value="page" label={ __( 'Page', 'events-certificates' ) } disabled={ sameBox } />
-						<ToggleGroupControlOption value="safe" label={ __( 'Safe', 'events-certificates' ) } aria-label={ __( 'Safe margin', 'events-certificates' ) } disabled={ sameBox } showTooltip />
+					<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom isBlock label={ __( 'Anchor', 'evcert' ) } value={ sameBox ? undefined : layout.ref || 'page' } onChange={ ( v ) => ! sameBox && setRef( v as 'page' | 'safe' ) }>
+						<ToggleGroupControlOption value="page" label={ __( 'Page', 'evcert' ) } disabled={ sameBox } />
+						<ToggleGroupControlOption value="safe" label={ __( 'Safe', 'evcert' ) } aria-label={ __( 'Safe margin', 'evcert' ) } disabled={ sameBox } showTooltip />
 					</ToggleGroupControl>
 				</div>
 			) }

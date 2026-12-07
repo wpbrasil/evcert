@@ -9,10 +9,10 @@
  * (light and dark), and the editor's own title field is left out: the page's
  * title is the heading of the app (a Post Title block in its content).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\DesignTokens;
+namespace Evcert\DesignTokens;
 
 defined( 'ABSPATH' ) || exit;
 

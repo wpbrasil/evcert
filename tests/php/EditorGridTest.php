@@ -2,12 +2,12 @@
 /**
  * Grid is out of the editor's screens by default and kept in the code: the option and the filter `evcert_editor_grid` turn it on.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\AdminApp;
+use Evcert\AdminApp;
 
 /**
  * Editor grid flag tests.

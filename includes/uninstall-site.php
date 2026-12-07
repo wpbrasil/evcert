@@ -3,7 +3,7 @@
  * Uninstall of one site. Kept apart from the plugin's code, which isn't
  * loaded when WordPress runs uninstall.php.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -78,13 +78,13 @@ if ( ! function_exists( 'evcert_uninstall_site' ) ) {
 
 if ( ! function_exists( 'evcert_uninstall_files' ) ) {
 	/**
-	 * Removes the plugin's folder in uploads (uploads/events-certificates, includes/storage.php): always what imports left and the
+	 * Removes the plugin's folder in uploads (uploads/evcert, includes/storage.php): always what imports left and the
 	 * caches (share images, the PDF engine's font metrics); with "delete all data" also the fonts imports brought, and the folder.
 	 *
 	 * @param bool $all Whether all data is deleted.
 	 */
 	function evcert_uninstall_files( $all ) {
-		$base = untrailingslashit( wp_get_upload_dir()['basedir'] ) . '/events-certificates';
+		$base = untrailingslashit( wp_get_upload_dir()['basedir'] ) . '/evcert';
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		if ( ! WP_Filesystem() ) {
 			return;

@@ -40,12 +40,12 @@ export default function LineFields( { el, onChange }: { el: LineEl; onChange: ( 
 	return (
 		<div className="evcert-line-fields">
 			<HStack alignment="top">
-				{ field( 'x', __( 'Inline', 'events-certificates' ) ) }
-				{ field( 'y', __( 'Block', 'events-certificates' ) ) }
+				{ field( 'x', __( 'Inline', 'evcert' ) ) }
+				{ field( 'y', __( 'Block', 'evcert' ) ) }
 			</HStack>
 			<HStack alignment="top">
-				{ field( 'w', __( 'Width', 'events-certificates' ) ) }
-				{ field( 'h', __( 'Height', 'events-certificates' ) ) }
+				{ field( 'w', __( 'Width', 'evcert' ) ) }
+				{ field( 'h', __( 'Height', 'evcert' ) ) }
 			</HStack>
 		</div>
 	);

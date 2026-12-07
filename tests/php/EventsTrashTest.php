@@ -2,12 +2,12 @@
 /**
  * Events in the Trash: they come back, or are deleted for good only from there.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Events;
+use Evcert\Events;
 
 /**
  * Trash, restore and delete permanently.

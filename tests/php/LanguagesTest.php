@@ -2,13 +2,13 @@
 /**
  * The languages certificates are shown in: all the installed ones by default, or the ones the site chose.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Settings;
-use EventsCertificate\Verify;
+use Evcert\Settings;
+use Evcert\Verify;
 
 /**
  * Languages tests.
@@ -114,7 +114,7 @@ class LanguagesTest extends Test_Case {
 			}
 		);
 		ob_start();
-		\EventsCertificate\Admin\render_languages_field();
+		\Evcert\Admin\render_languages_field();
 		$html = (string) ob_get_clean();
 		remove_filter( 'locale', $portuguese, 99 );
 		$this->assertStringContainsString( '<option value="en_US">', $html, 'English is offered to add.' );

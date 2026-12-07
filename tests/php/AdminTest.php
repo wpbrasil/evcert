@@ -2,14 +2,14 @@
 /**
  * Admin screens and settings.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Compat\CampTix;
-use EventsCertificate\Settings;
+use Evcert\Admin;
+use Evcert\Compat\CampTix;
+use Evcert\Settings;
 
 /**
  * Admin tests.
@@ -24,7 +24,7 @@ class AdminTest extends Test_Case {
 			);
 		};
 		add_filter( 'pre_option_' . Settings\OPTION, $saved, 5 );
-		remove_filter( 'pre_option_' . Settings\OPTION, '\EventsCertificate\Settings\defaults', 1 );
+		remove_filter( 'pre_option_' . Settings\OPTION, '\Evcert\Settings\defaults', 1 );
 
 		$kept = Admin\sanitize_posted( null );
 		$this->assertSame( 'certificado', $kept['slug'] );

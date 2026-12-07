@@ -11,7 +11,7 @@
  *   translation of "New York" into another city changes nothing.
  * - The words and formats of Meetup's own screens are not here: they are translated in every language (labels()).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -30,15 +30,15 @@ return array(
 	),
 	'group'       => array(
 		/* translators: Sample of the tutorial's pictures (name of the group). Only Brazilian Portuguese changes it, to your group's; every other language shows the English one. */
-		'name'    => _x( 'WordPress NYC Meetup Group', 'Meetup', 'events-certificates' ),
+		'name'    => _x( 'WordPress NYC Meetup Group', 'Meetup', 'evcert' ),
 		'rating'  => $evcert_br ? 4.9 : 4.7,
 		'reviews' => $evcert_br ? 555 : 1219,
 	),
 	'venue'       => array(
 		/* translators: Sample of the tutorial's pictures (name of the venue). Only Brazilian Portuguese changes it, to your group's; every other language shows the English one. */
-		'name'    => _x( '166 Crosby Street', 'Meetup', 'events-certificates' ),
+		'name'    => _x( '166 Crosby Street', 'Meetup', 'evcert' ),
 		/* translators: Sample of the tutorial's pictures (address of the venue). Only Brazilian Portuguese changes it, to your group's; every other language shows the English one. */
-		'address' => _x( '166 Crosby St, New York, NY 10012, USA · New York, NY', 'Meetup sample: address of the venue', 'events-certificates' ),
+		'address' => _x( '166 Crosby St, New York, NY 10012, USA · New York, NY', 'Meetup sample: address of the venue', 'evcert' ),
 	),
 	'hero'        => $evcert_br ? 487615981 : 446074100,
 	/* translators: Sample of the tutorial's pictures (description of the first event, one paragraph a line). Only Brazilian Portuguese changes it, to your group's; every other language shows the English one. */
@@ -48,15 +48,15 @@ return array(
 Mike Auteri decided to do something about it. He brought the idea to the WordPress community and spent years building GatherPress, while navigating the very real challenges of adoption across a global community. Along the way, GatherPress has found its way into communities well beyond WordPress.
 Now the WordPress Foundation is building its events platform on GatherPress, and that work is moving quickly. Mike will share the story of how we got here, what the team has learned, and where we go next.',
 		'Meetup sample: description of the first event, one paragraph a line',
-		'events-certificates'
+		'evcert'
 	),
 	'events'      => array(
 		array(
 			/* translators: Sample of the tutorial's pictures (title of event 1). Only Brazilian Portuguese changes it, to your group's; every other language shows the English one. */
-			'title'     => _x( 'A Case for Community: Open Source Events with GatherPress', 'Meetup', 'events-certificates' ),
+			'title'     => _x( 'A Case for Community: Open Source Events with GatherPress', 'Meetup', 'evcert' ),
 			'at'        => $evcert_br ? '20261027T2200' : '20261027T2200',
 			/* translators: Sample of the tutorial's pictures (place of event 1, as the list shows it). Only Brazilian Portuguese changes it, to your group's; every other language shows the English one. */
-			'place'     => _x( '166 Crosby Street, 166 Crosby St, New York, NY 10012, USA, New York, NY, US', 'Meetup sample: place of event 1, as the list shows it', 'events-certificates' ),
+			'place'     => _x( '166 Crosby Street, 166 Crosby St, New York, NY 10012, USA, New York, NY, US', 'Meetup sample: place of event 1, as the list shows it', 'evcert' ),
 			'attendees' => $evcert_br ? 40 : 20,
 			'photo'     => $evcert_br ? 536487429 : 536309234,
 			'avatars'   => array(
@@ -67,10 +67,10 @@ Now the WordPress Foundation is building its events platform on GatherPress, and
 		),
 		array(
 			/* translators: Sample of the tutorial's pictures (title of event 2). Only Brazilian Portuguese changes it, to your group's; every other language shows the English one. */
-			'title'     => _x( 'Pints, Prompts & Page Builders - An Open Source AI Meetup', 'Meetup sample: title of event 2', 'events-certificates' ),
+			'title'     => _x( 'Pints, Prompts & Page Builders - An Open Source AI Meetup', 'Meetup sample: title of event 2', 'evcert' ),
 			'at'        => $evcert_br ? '20260901T2200' : '20260825T2130',
 			/* translators: Sample of the tutorial's pictures (place of event 2, as the list shows it). Only Brazilian Portuguese changes it, to your group's; every other language shows the English one. */
-			'place'     => _x( '166 Crosby St, New York, NY, US', 'Meetup sample: place of event 2, as the list shows it', 'events-certificates' ),
+			'place'     => _x( '166 Crosby St, New York, NY, US', 'Meetup sample: place of event 2, as the list shows it', 'evcert' ),
 			'attendees' => $evcert_br ? 20 : 41,
 			'photo'     => $evcert_br ? 535827939 : 535504383,
 			'avatars'   => array(

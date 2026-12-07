@@ -91,14 +91,14 @@ export function colorLabel( design: Design, value?: unknown, emptyLabel?: string
 	const variable = key ? design.colors[ key ] : null;
 	const swatch = key && ! variable ? ( design.palette || [] ).find( ( s ) => s.slug === key ) : null;
 	if ( v.toLowerCase() === 'transparent' || /^#(?:[0-9a-f]{3}0|[0-9a-f]{6}00)$/i.test( v ) ) {
-		return __( 'Transparent', 'events-certificates' );
+		return __( 'Transparent', 'evcert' );
 	}
 	// No color of its own, said by the caller (a drawing that follows its group: "Inherited"); else the current color.
 	if ( emptyLabel && ( ! v || v.toLowerCase() === 'currentcolor' ) ) {
 		return emptyLabel;
 	}
 	if ( v.toLowerCase() === 'currentcolor' ) {
-		return __( 'Current color', 'events-certificates' );
+		return __( 'Current color', 'evcert' );
 	}
-	return variable ? stockName( variable.name ) : swatch ? stockName( swatchName( swatch ) ) : key === 'background' ? __( 'Transparent', 'events-certificates' ) : key ? __( 'Default', 'events-certificates' ) : v || __( 'None', 'events-certificates' );
+	return variable ? stockName( variable.name ) : swatch ? stockName( swatchName( swatch ) ) : key === 'background' ? __( 'Transparent', 'evcert' ) : key ? __( 'Default', 'evcert' ) : v || __( 'None', 'evcert' );
 }

@@ -8,7 +8,7 @@
 # What it makes:
 #   vendor/                  Composer's packages: development tools and the libraries' sources (never shipped)
 #   node_modules/            npm's packages
-#   includes/third-party/    dompdf, php-qrcode and what they need, under EventsCertificate\Vendor (bin/deps.php)
+#   includes/third-party/    dompdf, php-qrcode and what they need, under Evcert\Vendor (bin/deps.php)
 #   assets/third-party/      jsPDF, JSZip and SheetJS, with their licenses (bin/third-party-js.mjs)
 #   build/, build-signer/, build-blocks/, assets/css, assets/js   the editor and the stylesheets
 #

@@ -1,7 +1,7 @@
 {
-	"name": "events-certificates",
+	"name": "evcert",
 	"private": true,
-	"description": "Development tools for the Events Certificates plugin.",
+	"description": "Development tools for the Evcert plugin.",
 	"license": "GPL-2.0-or-later",
 	"scripts": {
 		"build": "wp-build && node bin/build-signer.mjs && node bin/build-blocks.mjs && node bin/build-assets.mjs && node bin/third-party-js.mjs && node bin/postbuild.mjs",

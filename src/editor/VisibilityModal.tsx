@@ -35,7 +35,7 @@ export default function VisibilityModal( { count, initial, onApply, onClose }: P
 		</li>
 	);
 	return (
-		<Modal title={ count > 1 ? __( 'Hide blocks', 'events-certificates' ) : __( 'Hide block', 'events-certificates' ) } onRequestClose={ onClose } overlayClassName="block-editor-block-visibility-modal" size="small">
+		<Modal title={ count > 1 ? __( 'Hide blocks', 'evcert' ) : __( 'Hide block', 'evcert' ) } onRequestClose={ onClose } overlayClassName="block-editor-block-visibility-modal" size="small">
 			<form
 				onSubmit={ ( event ) => {
 					event.preventDefault();
@@ -46,22 +46,22 @@ export default function VisibilityModal( { count, initial, onApply, onClose }: P
 				} }
 			>
 				<fieldset className="evcert-visibility-modal__options">
-					<legend>{ count > 1 ? __( 'Select where you want to hide the blocks. Changes will apply to all selected blocks.', 'events-certificates' ) : __( 'Select where you want to hide the block.', 'events-certificates' ) }</legend>
+					<legend>{ count > 1 ? __( 'Select where you want to hide the blocks. Changes will apply to all selected blocks.', 'evcert' ) : __( 'Select where you want to hide the block.', 'evcert' ) }</legend>
 					{ /* eslint-disable-next-line jsx-a11y/no-redundant-roles */ }
 					<ul role="list" className="evcert-visibility-modal__list">
-						{ item( 'edit', __( 'Hide in the editor', 'events-certificates' ) ) }
-						{ item( 'view', __( 'Omit from the certificate', 'events-certificates' ) ) }
+						{ item( 'edit', __( 'Hide in the editor', 'evcert' ) ) }
+						{ item( 'view', __( 'Omit from the certificate', 'evcert' ) ) }
 					</ul>
 				</fieldset>
 				<Flex className="block-editor-block-lock-modal__actions" justify="flex-end" expanded={ false }>
 					<FlexItem>
 						<Button variant="tertiary" onClick={ onClose } __next40pxDefaultSize>
-							{ __( 'Cancel', 'events-certificates' ) }
+							{ __( 'Cancel', 'evcert' ) }
 						</Button>
 					</FlexItem>
 					<FlexItem>
 						<Button variant="primary" type="submit" accessibleWhenDisabled disabled={ ! dirty } __next40pxDefaultSize>
-							{ __( 'Apply', 'events-certificates' ) }
+							{ __( 'Apply', 'evcert' ) }
 						</Button>
 					</FlexItem>
 				</Flex>

@@ -2,14 +2,14 @@
 /**
  * One person, several roles, one certificate per role.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Certificates;
-use EventsCertificate\Install;
-use EventsCertificate\People;
+use Evcert\Certificates;
+use Evcert\Install;
+use Evcert\People;
 
 /**
  * A participant who is also a speaker and an organizer gets a certificate of each (docs/decisions/0025).

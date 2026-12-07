@@ -8,49 +8,49 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T10:50:29+00:00\n"
-"Project-Id-Version: Events Certificates 0.71\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/events-certificates\n"
-"X-Domain: events-certificates\n"
+"POT-Creation-Date: 2026-12-07T13:40:35+00:00\n"
+"Project-Id-Version: Evcert 0.71\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/evcert\n"
+"X-Domain: evcert\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: events-certificates.php:3
+#: evcert.php:3
 #: includes/abilities.php:64
 #: includes/quick-generator.php:257
 #: includes/quick-generator.php:912
 #: includes/tutorial-step-image.php:95
-msgid "Events Certificates"
+msgid "Evcert"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: events-certificates.php:4
-msgid "https://github.com/wpbrasil/events-certificates"
+#: evcert.php:4
+msgid "https://github.com/wpbrasil/evcert"
 msgstr ""
 
 #. Description of the plugin
-#: events-certificates.php:5
+#: evcert.php:5
 msgid "Attendance certificates for meetups, courses and WordCamps, with an optional code and QR code anyone can verify. Participants can be typed, pasted or imported from a Meetup CSV, GatherPress or WordCamp.org's CampTix."
 msgstr ""
 
 #. Author of the plugin
-#: events-certificates.php:9
+#: evcert.php:9
 msgid "camaleaun"
 msgstr ""
 
 #. Author URI of the plugin
-#: events-certificates.php:10
+#: evcert.php:10
 msgid "https://profiles.wordpress.org/camaleaun/"
 msgstr ""
 
 #: includes/abilities-admin.php:29
 #: includes/abilities.php:585
-msgid "Give the \"event_id\": see events-certificates/get-events."
+msgid "Give the \"event_id\": see evcert/get-events."
 msgstr ""
 
 #: includes/abilities-admin.php:33
 #: includes/abilities.php:589
-msgid "There is no such event: see events-certificates/get-events."
+msgid "There is no such event: see evcert/get-events."
 msgstr ""
 
 #: includes/abilities-admin.php:63
@@ -62,7 +62,7 @@ msgid "That event is not in the Trash."
 msgstr ""
 
 #: includes/abilities-admin.php:100
-msgid "Only an event in the Trash is deleted: events-certificates/trash-event first."
+msgid "Only an event in the Trash is deleted: evcert/trash-event first."
 msgstr ""
 
 #. translators: %s: the event's name.
@@ -72,7 +72,7 @@ msgid "This deletes the event \"%s\" for good; it cannot be undone. Its certific
 msgstr ""
 
 #: includes/abilities-admin.php:128
-msgid "That participant is not in this event: see events-certificates/get-participants."
+msgid "That participant is not in this event: see evcert/get-participants."
 msgstr ""
 
 #: includes/abilities-admin.php:133
@@ -86,7 +86,7 @@ msgstr ""
 
 #: includes/abilities-admin.php:167
 #: includes/abilities.php:1574
-msgid "There is no certificate with that code: see events-certificates/get-certificates."
+msgid "There is no certificate with that code: see evcert/get-certificates."
 msgstr ""
 
 #: includes/abilities-admin.php:184
@@ -98,7 +98,7 @@ msgid "That certificate cannot go to the Trash (it is there already, or it is a 
 msgstr ""
 
 #: includes/abilities-admin.php:244
-msgid "Only a certificate in the Trash is deleted: events-certificates/trash-certificate first."
+msgid "Only a certificate in the Trash is deleted: evcert/trash-certificate first."
 msgstr ""
 
 #: includes/abilities-admin.php:247
@@ -139,7 +139,7 @@ msgstr ""
 
 #: includes/abilities-admin.php:348
 #: includes/abilities.php:653
-msgid "The event's ID (events-certificates/get-events)."
+msgid "The event's ID (evcert/get-events)."
 msgstr ""
 
 #: includes/abilities-admin.php:353
@@ -156,7 +156,7 @@ msgid "Trash an event"
 msgstr ""
 
 #: includes/abilities-admin.php:391
-msgid "Moves an event to the Trash; its participants and certificates stay and come back with it (events-certificates/restore-event)."
+msgid "Moves an event to the Trash; its participants and certificates stay and come back with it (evcert/restore-event)."
 msgstr ""
 
 #: includes/abilities-admin.php:392
@@ -180,11 +180,11 @@ msgid "Update a participant"
 msgstr ""
 
 #: includes/abilities-admin.php:411
-msgid "Changes the name and/or e-mail of a participant of an event (certificates already issued keep what they say: correct one with events-certificates/correct-certificate)."
+msgid "Changes the name and/or e-mail of a participant of an event (certificates already issued keep what they say: correct one with evcert/correct-certificate)."
 msgstr ""
 
 #: includes/abilities-admin.php:418
-msgid "The participant's ID (events-certificates/get-participants)."
+msgid "The participant's ID (evcert/get-participants)."
 msgstr ""
 
 #: includes/abilities-admin.php:431
@@ -192,7 +192,7 @@ msgid "Restore participants"
 msgstr ""
 
 #: includes/abilities-admin.php:432
-msgid "Takes participants out of the event's Trash (events-certificates/remove-participants puts them there)."
+msgid "Takes participants out of the event's Trash (evcert/remove-participants puts them there)."
 msgstr ""
 
 #: includes/abilities-admin.php:455
@@ -208,7 +208,7 @@ msgid "Trash a certificate"
 msgstr ""
 
 #: includes/abilities-admin.php:470
-msgid "Moves a certificate to the Trash: its code stops answering, as if there were none, and it can come back (events-certificates/restore-certificate)."
+msgid "Moves a certificate to the Trash: its code stops answering, as if there were none, and it can come back (evcert/restore-certificate)."
 msgstr ""
 
 #: includes/abilities-admin.php:471
@@ -256,7 +256,7 @@ msgid "Export the data"
 msgstr ""
 
 #: includes/abilities-admin.php:539
-msgid "Exports data of the site as a bundle in JSON, what Settings > Export writes: templates, events, people, certificates and/or settings (the signature, pictures and fonts of a ZIP do not travel). Give \"event_id\" for one event and what hangs from it. Bring it to another site with events-certificates/import-data."
+msgid "Exports data of the site as a bundle in JSON, what Settings > Export writes: templates, events, people, certificates and/or settings (the signature, pictures and fonts of a ZIP do not travel). Give \"event_id\" for one event and what hangs from it. Bring it to another site with evcert/import-data."
 msgstr ""
 
 #: includes/abilities-admin.php:559
@@ -264,7 +264,7 @@ msgid "Import data"
 msgstr ""
 
 #: includes/abilities-admin.php:560
-msgid "Brings in a bundle (what events-certificates/export-data gave, or an Export file read as JSON): the sections you choose, and what is there already is skipped. With existing \"update\" what has the same name is rewritten, and the settings section rewrites the settings: both need \"confirm\": true. Answers how many were added, updated and skipped, and the conflicts."
+msgid "Brings in a bundle (what evcert/export-data gave, or an Export file read as JSON): the sections you choose, and what is there already is skipped. With existing \"update\" what has the same name is rewritten, and the settings section rewrites the settings: both need \"confirm\": true. Answers how many were added, updated and skipped, and the conflicts."
 msgstr ""
 
 #: includes/abilities-admin.php:565
@@ -280,11 +280,11 @@ msgstr ""
 #: includes/abilities-templates.php:444
 #: includes/abilities-templates.php:556
 #: includes/abilities-templates.php:807
-msgid "That is not a template. List them with events-certificates/get-templates."
+msgid "That is not a template. List them with evcert/get-templates."
 msgstr ""
 
 #: includes/abilities-templates.php:291
-msgid "Give the \"markup\" of the design: block markup, the file the editor's Export writes (see events-certificates/get-design-schema)."
+msgid "Give the \"markup\" of the design: block markup, the file the editor's Export writes (see evcert/get-design-schema)."
 msgstr ""
 
 #: includes/abilities-templates.php:305
@@ -296,13 +296,13 @@ msgid "Not a design: it needs a root block with its elements inside, at most 300
 msgstr ""
 
 #: includes/abilities-templates.php:353
-msgid "The template changed since you read it. Read it again with events-certificates/get-template and apply your change to that."
+msgid "The template changed since you read it. Read it again with evcert/get-template and apply your change to that."
 msgstr ""
 
 #. translators: %s: roles that do not exist.
 #: includes/abilities-templates.php:359
 #, php-format
-msgid "These roles do not exist: %s. See events-certificates/get-design-schema."
+msgid "These roles do not exist: %s. See evcert/get-design-schema."
 msgstr ""
 
 #: includes/abilities-templates.php:414
@@ -310,7 +310,7 @@ msgid "This host cannot make a PNG (it needs Imagick with Ghostscript). Ask for 
 msgstr ""
 
 #: includes/abilities-templates.php:457
-msgid "Give a template \"id\" (events-certificates/get-templates) or the \"markup\" of a design."
+msgid "Give a template \"id\" (evcert/get-templates) or the \"markup\" of a design."
 msgstr ""
 
 #. translators: %s: the languages the site offers.
@@ -328,7 +328,7 @@ msgid "A PDF and a PNG are always light."
 msgstr ""
 
 #: includes/abilities-templates.php:596
-msgid "To copy, give \"copy_of\": the ID of the template to copy (events-certificates/get-templates)."
+msgid "To copy, give \"copy_of\": the ID of the template to copy (evcert/get-templates)."
 msgstr ""
 
 #: includes/abilities-templates.php:602
@@ -349,7 +349,7 @@ msgid "That template is not in the Trash."
 msgstr ""
 
 #: includes/abilities-templates.php:717
-msgid "Only a template in the Trash is deleted: events-certificates/trash-template first."
+msgid "Only a template in the Trash is deleted: evcert/trash-template first."
 msgstr ""
 
 #. translators: %s: the template's name.
@@ -385,7 +385,7 @@ msgid "Get the design schema"
 msgstr ""
 
 #: includes/abilities-templates.php:963
-msgid "Start here to work with a certificate template. A design is block markup (HTML comments with the attributes of a block, the file the editor's Export writes): this gives how it is written (the blocks, the rules and an example that is a design itself), the field keys a text may use, the fonts, the roles, the languages (the site's first) and the limits. A design that does not fit is cleaned: what is not allowed is dropped and reported. Then events-certificates/get-templates."
+msgid "Start here to work with a certificate template. A design is block markup (HTML comments with the attributes of a block, the file the editor's Export writes): this gives how it is written (the blocks, the rules and an example that is a design itself), the field keys a text may use, the fonts, the roles, the languages (the site's first) and the limits. A design that does not fit is cleaned: what is not allowed is dropped and reported. Then evcert/get-templates."
 msgstr ""
 
 #: includes/abilities-templates.php:1000
@@ -393,7 +393,7 @@ msgid "Get certificate templates"
 msgstr ""
 
 #: includes/abilities-templates.php:1001
-msgid "Lists the certificate templates (the designs), in the Templates screen's order, with the roles each applies to, which one is the default and which the Quick generator draws, how many certificates each draws now, when it changed and where to edit it. Then events-certificates/get-template to read one whole."
+msgid "Lists the certificate templates (the designs), in the Templates screen's order, with the roles each applies to, which one is the default and which the Quick generator draws, how many certificates each draws now, when it changed and where to edit it. Then evcert/get-template to read one whole."
 msgstr ""
 
 #: includes/abilities-templates.php:1010
@@ -405,7 +405,7 @@ msgid "Get a certificate template"
 msgstr ""
 
 #: includes/abilities-templates.php:1034
-msgid "Reads one certificate template whole as block markup (the form it is kept in and the file Export writes), with its roles, whether it is the default or the Quick generator's, and where to edit it. Shape a design with events-certificates/get-design-schema."
+msgid "Reads one certificate template whole as block markup (the form it is kept in and the file Export writes), with its roles, whether it is the default or the Quick generator's, and where to edit it. Shape a design with evcert/get-design-schema."
 msgstr ""
 
 #: includes/abilities-templates.php:1043
@@ -414,11 +414,11 @@ msgstr ""
 #: includes/abilities-templates.php:1217
 #: includes/abilities-templates.php:1283
 #: includes/abilities-templates.php:1455
-msgid "The template's ID (events-certificates/get-templates)."
+msgid "The template's ID (evcert/get-templates)."
 msgstr ""
 
 #: includes/abilities-templates.php:1065
-msgid "The design as block markup: the form it is kept in and the file Export writes (see events-certificates/get-design-schema)."
+msgid "The design as block markup: the form it is kept in and the file Export writes (see evcert/get-design-schema)."
 msgstr ""
 
 #: includes/abilities-templates.php:1092
@@ -426,7 +426,7 @@ msgid "Validate a certificate design"
 msgstr ""
 
 #: includes/abilities-templates.php:1093
-msgid "Checks the markup of a design the way saving does and changes nothing: says whether it is a design, gives the markup that would be kept (cleaned), what was dropped (an unknown block, a picture outside the uploads, a path that is not filled, an attribute that is not allowed) and where. Fix what it reports, then events-certificates/update-template."
+msgid "Checks the markup of a design the way saving does and changes nothing: says whether it is a design, gives the markup that would be kept (cleaned), what was dropped (an unknown block, a picture outside the uploads, a path that is not filled, an attribute that is not allowed) and where. Fix what it reports, then evcert/update-template."
 msgstr ""
 
 #: includes/abilities-templates.php:1113
@@ -434,7 +434,7 @@ msgid "Update a certificate template"
 msgstr ""
 
 #: includes/abilities-templates.php:1114
-msgid "Changes a certificate template: its title, the roles it applies to and/or its whole design as block markup (replacing the one it has). The markup is cleaned as the editor's save does, and what was dropped is reported. Use dry_run to see the result without writing, and if_modified (the \"modified\" you read) so a change made meanwhile is not overwritten. Look at the result with events-certificates/render-template."
+msgid "Changes a certificate template: its title, the roles it applies to and/or its whole design as block markup (replacing the one it has). The markup is cleaned as the editor's save does, and what was dropped is reported. Use dry_run to see the result without writing, and if_modified (the \"modified\" you read) so a change made meanwhile is not overwritten. Look at the result with evcert/render-template."
 msgstr ""
 
 #: includes/abilities-templates.php:1128
@@ -442,7 +442,7 @@ msgid "The slug (made unique; the title's when empty), as Quick Edit has it."
 msgstr ""
 
 #: includes/abilities-templates.php:1133
-msgid "The roles it applies to (none: everyone else); see events-certificates/get-design-schema."
+msgid "The roles it applies to (none: everyone else); see evcert/get-design-schema."
 msgstr ""
 
 #: includes/abilities-templates.php:1138
@@ -460,11 +460,11 @@ msgid "Change a part of a certificate template"
 msgstr ""
 
 #: includes/abilities-templates.php:1163
-msgid "Changes elements of a template by their id, without sending the design whole: \"set\" merges attributes (null takes one away), \"insert\" puts an element at an index of the page or of a group, \"remove\" and \"move\". All or nothing: if one operation cannot be done nothing is changed and the error says which (400, by its place in the list). Saved as events-certificates/update-template saves (cleaned; dry_run and if_modified work the same). Read the elements and their ids with events-certificates/get-template and look at the result with events-certificates/render-template."
+msgid "Changes elements of a template by their id, without sending the design whole: \"set\" merges attributes (null takes one away), \"insert\" puts an element at an index of the page or of a group, \"remove\" and \"move\". All or nothing: if one operation cannot be done nothing is changed and the error says which (400, by its place in the list). Saved as evcert/update-template saves (cleaned; dry_run and if_modified work the same). Read the elements and their ids with evcert/get-template and look at the result with evcert/render-template."
 msgstr ""
 
 #: includes/abilities-templates.php:1178
-msgid "The operations, in order: { op: \"set\", id, attrs }, { op: \"insert\", element, parent?, index? }, { op: \"remove\", id }, { op: \"move\", id, parent?, index? }. The attributes are those of the design model (x, y, w, h, fill, runs…), see events-certificates/get-design-schema."
+msgid "The operations, in order: { op: \"set\", id, attrs }, { op: \"insert\", element, parent?, index? }, { op: \"remove\", id }, { op: \"move\", id, parent?, index? }. The attributes are those of the design model (x, y, w, h, fill, runs…), see evcert/get-design-schema."
 msgstr ""
 
 #: includes/abilities-templates.php:1208
@@ -472,11 +472,11 @@ msgid "See a certificate template"
 msgstr ""
 
 #: includes/abilities-templates.php:1209
-msgid "Draws a template (by id) or the markup of a design as a certificate with the preview data, in one of the site's languages, light or dark, front or declaration page: \"html\" (the certificate's markup), \"pdf\" (base64) or \"png\" (base64, only where the host has Imagick with Ghostscript). Use it after events-certificates/update-template to check the result, and give \"sample\" to try other words."
+msgid "Draws a template (by id) or the markup of a design as a certificate with the preview data, in one of the site's languages, light or dark, front or declaration page: \"html\" (the certificate's markup), \"pdf\" (base64) or \"png\" (base64, only where the host has Imagick with Ghostscript). Use it after evcert/update-template to check the result, and give \"sample\" to try other words."
 msgstr ""
 
 #: includes/abilities-templates.php:1226
-msgid "One of the site's languages (events-certificates/get-design-schema); the site's own when omitted."
+msgid "One of the site's languages (evcert/get-design-schema); the site's own when omitted."
 msgstr ""
 
 #: includes/abilities-templates.php:1232
@@ -496,7 +496,7 @@ msgid "Create a certificate template"
 msgstr ""
 
 #: includes/abilities-templates.php:1317
-msgid "Makes a certificate template, last in the list: from the Basic design (default), a blank one, a copy of another, or the block markup of a design you bring, which is cleaned and whose dropped parts are reported. Name it, say the roles it applies to, then refine it with events-certificates/update-template and look at it with events-certificates/render-template."
+msgid "Makes a certificate template, last in the list: from the Basic design (default), a blank one, a copy of another, or the block markup of a design you bring, which is cleaned and whose dropped parts are reported. Name it, say the roles it applies to, then refine it with evcert/update-template and look at it with evcert/render-template."
 msgstr ""
 
 #: includes/abilities-templates.php:1326
@@ -532,7 +532,7 @@ msgid "Trash a template"
 msgstr ""
 
 #: includes/abilities-templates.php:1393
-msgid "Moves a template to the Trash (events-certificates/restore-template brings it back). The default template stays: make another one the default first."
+msgid "Moves a template to the Trash (evcert/restore-template brings it back). The default template stays: make another one the default first."
 msgstr ""
 
 #: includes/abilities-templates.php:1400
@@ -568,7 +568,7 @@ msgid "Export a template as a file"
 msgstr ""
 
 #: includes/abilities-templates.php:1446
-msgid "Gives a template as the file the editor's Export writes (block markup, certificate.<name>.html), to keep, share or bring to another site with events-certificates/import-template. Not the data export: a single template is always allowed."
+msgid "Gives a template as the file the editor's Export writes (block markup, certificate.<name>.html), to keep, share or bring to another site with evcert/import-template. Not the data export: a single template is always allowed."
 msgstr ""
 
 #: includes/abilities-templates.php:1461
@@ -584,7 +584,7 @@ msgid "Import a template from a file"
 msgstr ""
 
 #: includes/abilities-templates.php:1488
-msgid "Makes a template from the file the editor's Export wrote (its block markup), last in the list; with \"id\" it rewrites that template instead. The design is cleaned as the editor's save does and what was dropped is reported. Then events-certificates/render-template to look at it."
+msgid "Makes a template from the file the editor's Export wrote (its block markup), last in the list; with \"id\" it rewrites that template instead. The design is cleaned as the editor's save does and what was dropped is reported. Then evcert/render-template to look at it."
 msgstr ""
 
 #: includes/abilities-templates.php:1495
@@ -592,7 +592,7 @@ msgid "The block markup of the file."
 msgstr ""
 
 #: includes/abilities-templates.php:1499
-msgid "Instead of \"markup\": the ZIP of a template with its files (events-certificates/export-template, format zip), as base64."
+msgid "Instead of \"markup\": the ZIP of a template with its files (evcert/export-template, format zip), as base64."
 msgstr ""
 
 #: includes/abilities-templates.php:1505
@@ -700,7 +700,7 @@ msgid "Or CSV text, such as Meetup's \"Attendee details\" export: a \"Name\" col
 msgstr ""
 
 #: includes/abilities.php:662
-msgid "Participant IDs (events-certificates/get-participants)."
+msgid "Participant IDs (evcert/get-participants)."
 msgstr ""
 
 #: includes/abilities.php:668
@@ -716,7 +716,7 @@ msgid "Get events"
 msgstr ""
 
 #: includes/abilities.php:683
-msgid "Lists the events certificates are issued for, newest first, with their dates, place, signer and how many participants registered, attended, didn't come and got certificates."
+msgid "Lists the events that certificates are issued for, newest first, with their dates, place, signer and how many participants registered, attended, didn't come and got certificates."
 msgstr ""
 
 #: includes/abilities.php:692
@@ -764,7 +764,7 @@ msgid "Create event"
 msgstr ""
 
 #: includes/abilities.php:808
-msgid "Adds an event to issue certificates for. Then add its participants (events-certificates/add-participants). For a list of people who all came, events-certificates/quick-issue does everything at once."
+msgid "Adds an event to issue certificates for. Then add its participants (evcert/add-participants). For a list of people who all came, evcert/quick-issue does everything at once."
 msgstr ""
 
 #: includes/abilities.php:826
@@ -796,7 +796,7 @@ msgid "Set participant status"
 msgstr ""
 
 #: includes/abilities.php:882
-msgid "Marks participants of an event as attended (check-in), no_show or registered. Certificates already issued stay valid; revoke one with events-certificates/revoke-certificate."
+msgid "Marks participants of an event as attended (check-in), no_show or registered. Certificates already issued stay valid; revoke one with evcert/revoke-certificate."
 msgstr ""
 
 #: includes/abilities.php:913
@@ -910,7 +910,7 @@ msgid "Send the link too with the 4 and 6-digit codes."
 msgstr ""
 
 #: includes/abilities.php:1131
-msgid "The languages added to the site's own, from the installed ones (events-certificates/get-design-schema lists them as locales); none: only the site's language."
+msgid "The languages added to the site's own, from the installed ones (evcert/get-design-schema lists them as locales); none: only the site's language."
 msgstr ""
 
 #: includes/abilities.php:1146
@@ -918,7 +918,7 @@ msgid "Import WordCamp people"
 msgstr ""
 
 #: includes/abilities.php:1147
-msgid "Imports into an event the speakers, organizers and volunteers this WordCamp site keeps (wc-post-types): they come in as attended, each with their role; someone with two roles is one person with both, and importing again adds roles, never removes. Then issue certificates with events-certificates/issue-certificates (one per role)."
+msgid "Imports into an event the speakers, organizers and volunteers this WordCamp site keeps (wc-post-types): they come in as attended, each with their role; someone with two roles is one person with both, and importing again adds roles, never removes. Then issue certificates with evcert/issue-certificates (one per role)."
 msgstr ""
 
 #: includes/abilities.php:1176
@@ -926,11 +926,11 @@ msgid "Import GatherPress event"
 msgstr ""
 
 #: includes/abilities.php:1177
-msgid "Imports a GatherPress event and its RSVPs (or syncs it again): \"attending\" ones come in as registered, checked-in ones as attended; waiting list and \"not attending\" stay out; nobody is demoted. Then issue certificates with events-certificates/issue-certificates. GatherPress event IDs are its gatherpress_event posts."
+msgid "Imports a GatherPress event and its RSVPs (or syncs it again): \"attending\" ones come in as registered, checked-in ones as attended; waiting list and \"not attending\" stay out; nobody is demoted. Then issue certificates with evcert/issue-certificates. GatherPress event IDs are its gatherpress_event posts."
 msgstr ""
 
 #: includes/abilities.php:1279
-msgid "To certify an event: events-certificates/create-event, then add-participants (a list or a Meetup CSV), set-participant-status to \"attended\" for who came, and issue-certificates; or quick-issue for all at once. get-certificates lists codes with their verification and PDF addresses. When \"verifiable\" is false the site is not public, so certificates carry no QR code or code."
+msgid "To certify an event: evcert/create-event, then add-participants (a list or a Meetup CSV), set-participant-status to \"attended\" for who came, and issue-certificates; or quick-issue for all at once. get-certificates lists codes with their verification and PDF addresses. When \"verifiable\" is false the site is not public, so certificates carry no QR code or code."
 msgstr ""
 
 #: includes/abilities.php:1459
@@ -943,7 +943,7 @@ msgstr ""
 
 #: includes/abilities.php:1498
 #: includes/abilities.php:1520
-msgid "Give the \"participant_ids\": see events-certificates/get-participants."
+msgid "Give the \"participant_ids\": see evcert/get-participants."
 msgstr ""
 
 #: includes/abilities.php:1577
@@ -2157,7 +2157,7 @@ msgstr ""
 #: includes/bundle.php:1064
 #: includes/bundle.php:1071
 #: includes/bundle.php:1102
-msgid "That is not an Events Certificates file."
+msgid "That is not an Evcert file."
 msgstr ""
 
 #. translators: %s: what the site does not allow (e.g. "Fonts in packages").
@@ -3123,13 +3123,13 @@ msgid "Passport"
 msgstr ""
 
 #: includes/environment.php:222
-msgid "Events Certificates cannot make PDFs or QR codes: the libraries it brings are missing. Install the plugin again from WordPress.org."
+msgid "Evcert cannot make PDFs or QR codes: the libraries it brings are missing. Install the plugin again from WordPress.org."
 msgstr ""
 
 #. translators: %s: names of PHP extensions, comma-separated (e.g. "dom, mbstring").
 #: includes/environment.php:226
 #, php-format
-msgid "Events Certificates cannot make PDFs or QR codes: the PHP extensions %s are not turned on. Ask your host to turn them on."
+msgid "Evcert cannot make PDFs or QR codes: the PHP extensions %s are not turned on. Ask your host to turn them on."
 msgstr ""
 
 #: includes/events-admin.php:229

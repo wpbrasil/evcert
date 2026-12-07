@@ -28,7 +28,7 @@ Same libraries, one for one (fewer packages is a later plan).
   - php-font-lib's font type under a namespace prefix, the one change before (in `evcert_deps_patches()`), is now a patch too.
 - **Each changed library says so**: the copy step writes a `README.md` into it (what was changed and why, the files each patch
   touches, from `composer.json`'s `extra.patches`), and the changed files of the LGPL libraries (dompdf, php-font-lib, php-svg-lib)
-  start with a "Modified for Events Certificates" line. composer-patches' `PATCHES.txt` and every hidden file are left out.
+  start with a "Modified for Evcert" line. composer-patches' `PATCHES.txt` and every hidden file are left out.
 - **The generated autoloader** starts with `defined( 'ABSPATH' ) || exit;`.
 - **JS**: the changes are in `patches/npm/<name>@<version>.json` (`file`, `replace`, `with`, `why`), applied by
   `bin/third-party-js.mjs` to the copy after the SHA-256 check of the published file (never to `node_modules`); a patch for a

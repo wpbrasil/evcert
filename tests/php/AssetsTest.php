@@ -2,12 +2,12 @@
 /**
  * Which stylesheet and script files load.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Assets;
+use Evcert\Assets;
 
 /**
  * The built files load minified, except with SCRIPT_DEBUG or on a local environment.

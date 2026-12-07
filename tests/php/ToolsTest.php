@@ -2,16 +2,16 @@
 /**
  * The Tools: actions that make again what the plugin makes once, never deleting what a person made.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Designs;
-use EventsCertificate\Mine;
-use EventsCertificate\QuickGenerator;
-use EventsCertificate\Tools;
-use EventsCertificate\VerifyPage;
+use Evcert\Designs;
+use Evcert\Mine;
+use Evcert\QuickGenerator;
+use Evcert\Tools;
+use Evcert\VerifyPage;
 
 /**
  * Each action is a function the Tools tab and WP-CLI both call.
@@ -226,9 +226,9 @@ class ToolsTest extends Test_Case {
 		$this->assertSame( 'done', Tools\run( 'addresses' )['status'] );
 
 		$uploads = wp_get_upload_dir();
-		wp_mkdir_p( $uploads['basedir'] . '/events-certificates/share' );
-		file_put_contents( $uploads['basedir'] . '/events-certificates/share/test.png', 'x' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- a file for the test.
-		$this->assertContains( $uploads['basedir'] . '/events-certificates/share/test.png', Tools\cache_files() );
+		wp_mkdir_p( $uploads['basedir'] . '/evcert/share' );
+		file_put_contents( $uploads['basedir'] . '/evcert/share/test.png', 'x' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- a file for the test.
+		$this->assertContains( $uploads['basedir'] . '/evcert/share/test.png', Tools\cache_files() );
 		$this->assertSame( 'done', Tools\run( 'cache' )['status'] );
 		$this->assertSame( array(), Tools\cache_files(), 'The caches are empty.' );
 		$this->assertSame( $pepper, get_option( 'evcert_doc_pepper' ), 'The pepper stays: the documents\' hashes depend on it.' );

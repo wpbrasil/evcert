@@ -2,14 +2,14 @@
 /**
  * The declaration page's parts: documents (CPF), countries, overlapping talks, hours.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Countries;
-use EventsCertificate\Documents;
-use EventsCertificate\Sessions;
+use Evcert\Countries;
+use Evcert\Documents;
+use Evcert\Sessions;
 
 /**
  * Declaration tests.
@@ -45,7 +45,7 @@ class DeclarationTest extends Test_Case {
 				)
 			);
 		};
-		add_filter( 'pre_option_' . \EventsCertificate\Settings\OPTION, $this->enabled, 2 );
+		add_filter( 'pre_option_' . \Evcert\Settings\OPTION, $this->enabled, 2 );
 	}
 
 	/**
@@ -60,7 +60,7 @@ class DeclarationTest extends Test_Case {
 	 */
 	protected function tear_down() {
 		if ( $this->enabled ) {
-			remove_filter( 'pre_option_' . \EventsCertificate\Settings\OPTION, $this->enabled, 2 );
+			remove_filter( 'pre_option_' . \Evcert\Settings\OPTION, $this->enabled, 2 );
 		}
 		parent::tear_down();
 	}
@@ -69,8 +69,8 @@ class DeclarationTest extends Test_Case {
 	 * No country is chosen by default: no document is asked until the site picks one, and a foreigner is not offered.
 	 */
 	public function test_no_document_unless_a_country_is_chosen() {
-		$this->assertSame( '', \EventsCertificate\Settings\defaults()['document_country'] );
-		$this->assertFalse( \EventsCertificate\Settings\defaults()['document_foreigner'] );
+		$this->assertSame( '', \Evcert\Settings\defaults()['document_country'] );
+		$this->assertFalse( \Evcert\Settings\defaults()['document_foreigner'] );
 		$this->assertSame( array(), Documents\enabled() );
 		$this->assertSame( array(), Documents\types( 'BR' ) );
 
@@ -84,15 +84,15 @@ class DeclarationTest extends Test_Case {
 	 * One country at most, and only one of the catalogue (Brazil's alone unless the flag is on).
 	 */
 	public function test_the_setting_keeps_one_catalogue_country() {
-		$this->assertSame( 'BR', \EventsCertificate\Settings\sanitize( array( 'document_country' => 'br' ) )['document_country'] );
-		$this->assertSame( '', \EventsCertificate\Settings\sanitize( array( 'document_country' => 'XX' ) )['document_country'], 'Not in the catalogue.' );
-		$this->assertSame( '', \EventsCertificate\Settings\sanitize( array( 'document_country' => 'PT' ) )['document_country'], 'Only Brazil is offered by default.' );
-		$this->assertSame( '', \EventsCertificate\Settings\sanitize( array() )['document_country'], 'None by default.' );
-		$this->assertTrue( \EventsCertificate\Settings\sanitize( array( 'document_foreigner' => '1' ) )['document_foreigner'] );
-		$this->assertFalse( \EventsCertificate\Settings\sanitize( array() )['document_foreigner'] );
+		$this->assertSame( 'BR', \Evcert\Settings\sanitize( array( 'document_country' => 'br' ) )['document_country'] );
+		$this->assertSame( '', \Evcert\Settings\sanitize( array( 'document_country' => 'XX' ) )['document_country'], 'Not in the catalogue.' );
+		$this->assertSame( '', \Evcert\Settings\sanitize( array( 'document_country' => 'PT' ) )['document_country'], 'Only Brazil is offered by default.' );
+		$this->assertSame( '', \Evcert\Settings\sanitize( array() )['document_country'], 'None by default.' );
+		$this->assertTrue( \Evcert\Settings\sanitize( array( 'document_foreigner' => '1' ) )['document_foreigner'] );
+		$this->assertFalse( \Evcert\Settings\sanitize( array() )['document_foreigner'] );
 
 		add_filter( 'evcert_more_document_countries', '__return_true' );
-		$pt = \EventsCertificate\Settings\sanitize( array( 'document_country' => 'pt' ) )['document_country'];
+		$pt = \Evcert\Settings\sanitize( array( 'document_country' => 'pt' ) )['document_country'];
 		remove_filter( 'evcert_more_document_countries', '__return_true' );
 		$this->assertSame( 'PT', $pt, 'With the other countries on.' );
 	}
@@ -323,8 +323,8 @@ class DeclarationTest extends Test_Case {
 				),
 			),
 		);
-		$values = \EventsCertificate\Render\values( $cert );
-		$html   = \EventsCertificate\Render\declaration( $cert, $design, $values, array( 'document' => '529.982.247-25' ) );
+		$values = \Evcert\Render\values( $cert );
+		$html   = \Evcert\Render\declaration( $cert, $design, $values, array( 'document' => '529.982.247-25' ) );
 		$this->assertStringContainsString( 'Ana Lima', $html );
 		$this->assertStringContainsString( '529.982.247-25', $html );
 		$this->assertStringNotContainsString( 'evcert-page--declaration', $html ); // Not the standard page.
@@ -345,7 +345,7 @@ class DeclarationTest extends Test_Case {
 	public function test_the_settings_section_says_it_is_optional() {
 		require_once ABSPATH . 'wp-admin/includes/template.php';
 		ob_start();
-		\EventsCertificate\Admin\render_document_section();
+		\Evcert\Admin\render_document_section();
 		$html = ob_get_clean();
 
 		$this->assertStringContainsString( 'Optional.', $html );

@@ -40,13 +40,13 @@ export function optionsMenu( input: MenuInput ): MenuSection[] {
 
 	out.push( {
 		entries: [
-			{ id: 'copy', label: __( 'Copy', 'events-certificates' ), shortcut: keys.primary( 'c' ) },
-			{ id: 'cut', label: __( 'Cut', 'events-certificates' ), shortcut: keys.primary( 'x' ), disabled: required },
-			{ id: 'duplicate', label: __( 'Duplicate', 'events-certificates' ), shortcut: keys.primaryShift( 'd' ) },
+			{ id: 'copy', label: __( 'Copy', 'evcert' ), shortcut: keys.primary( 'c' ) },
+			{ id: 'cut', label: __( 'Cut', 'evcert' ), shortcut: keys.primary( 'x' ), disabled: required },
+			{ id: 'duplicate', label: __( 'Duplicate', 'evcert' ), shortcut: keys.primaryShift( 'd' ) },
 			...( one
 				? ( [
-						{ id: 'add-before', label: __( 'Add before', 'events-certificates' ), shortcut: keys.primaryAlt( 't' ) },
-						{ id: 'add-after', label: __( 'Add after', 'events-certificates' ), shortcut: keys.primaryAlt( 'y' ) },
+						{ id: 'add-before', label: __( 'Add before', 'evcert' ), shortcut: keys.primaryAlt( 't' ) },
+						{ id: 'add-after', label: __( 'Add after', 'evcert' ), shortcut: keys.primaryAlt( 'y' ) },
 				  ] as MenuEntry[] )
 				: [] ),
 		],
@@ -54,46 +54,46 @@ export function optionsMenu( input: MenuInput ): MenuSection[] {
 
 	if ( count > 1 ) {
 		out.push( {
-			label: __( 'Align', 'events-certificates' ),
+			label: __( 'Align', 'evcert' ),
 			entries: [
-				{ id: 'align-left', label: __( 'Align left', 'events-certificates' ) },
-				{ id: 'align-center', label: __( 'Align center', 'events-certificates' ) },
-				{ id: 'align-right', label: __( 'Align right', 'events-certificates' ) },
-				{ id: 'align-top', label: __( 'Align top', 'events-certificates' ) },
-				{ id: 'align-middle', label: __( 'Align middle', 'events-certificates' ) },
-				{ id: 'align-bottom', label: __( 'Align bottom', 'events-certificates' ) },
+				{ id: 'align-left', label: __( 'Align left', 'evcert' ) },
+				{ id: 'align-center', label: __( 'Align center', 'evcert' ) },
+				{ id: 'align-right', label: __( 'Align right', 'evcert' ) },
+				{ id: 'align-top', label: __( 'Align top', 'evcert' ) },
+				{ id: 'align-middle', label: __( 'Align middle', 'evcert' ) },
+				{ id: 'align-bottom', label: __( 'Align bottom', 'evcert' ) },
 			],
 		} );
 	}
 
 	const manage: MenuEntry[] = [];
 	if ( one && oneGroup ) {
-		manage.push( { id: 'ungroup', label: __( 'Ungroup', 'events-certificates' ), shortcut: keys.primaryShift( 'g' ) } );
+		manage.push( { id: 'ungroup', label: __( 'Ungroup', 'evcert' ), shortcut: keys.primaryShift( 'g' ) } );
 	} else if ( canGroup ) {
-		manage.push( { id: 'group', label: __( 'Group', 'events-certificates' ), shortcut: keys.primary( 'g' ) } );
+		manage.push( { id: 'group', label: __( 'Group', 'evcert' ), shortcut: keys.primary( 'g' ) } );
 		if ( ! one ) {
 			manage.push(
-				{ id: 'row', label: __( 'Row', 'events-certificates' ) },
-				{ id: 'stack', label: __( 'Stack', 'events-certificates' ) },
-				...( input.grid ? [ { id: 'grid' as const, label: __( 'Grid', 'events-certificates' ) } ] : [] )
+				{ id: 'row', label: __( 'Row', 'evcert' ) },
+				{ id: 'stack', label: __( 'Stack', 'evcert' ) },
+				...( input.grid ? [ { id: 'grid' as const, label: __( 'Grid', 'evcert' ) } ] : [] )
 			);
 		}
 	}
-	manage.push( { id: 'lock', label: allLocked ? __( 'Unlock', 'events-certificates' ) : __( 'Lock', 'events-certificates' ) } );
+	manage.push( { id: 'lock', label: allLocked ? __( 'Unlock', 'evcert' ) : __( 'Lock', 'evcert' ) } );
 	if ( one ) {
-		manage.push( { id: 'rename', label: __( 'Rename', 'events-certificates' ), shortcut: keys.primaryAlt( 'r' ) } );
+		manage.push( { id: 'rename', label: __( 'Rename', 'evcert' ), shortcut: keys.primaryAlt( 'r' ) } );
 	}
-	manage.push( { id: 'visibility', label: hiddenAnywhere ? __( 'Show', 'events-certificates' ) : __( 'Hide', 'events-certificates' ), shortcut: keys.primaryShift( 'h' ) } );
+	manage.push( { id: 'visibility', label: hiddenAnywhere ? __( 'Show', 'evcert' ) : __( 'Hide', 'evcert' ), shortcut: keys.primaryShift( 'h' ) } );
 	out.push( { entries: manage } );
 
 	out.push( {
 		entries: [
 			{
 				id: 'delete',
-				label: __( 'Delete', 'events-certificates' ),
+				label: __( 'Delete', 'evcert' ),
 				shortcut: keys.access( 'z' ),
 				disabled: required,
-				info: required ? ( one ? __( 'Required: it can be moved, not deleted.', 'events-certificates' ) : __( 'Required: they can be moved, not deleted.', 'events-certificates' ) ) : undefined,
+				info: required ? ( one ? __( 'Required: it can be moved, not deleted.', 'evcert' ) : __( 'Required: they can be moved, not deleted.', 'evcert' ) ) : undefined,
 			},
 		],
 	} );

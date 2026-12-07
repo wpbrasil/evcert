@@ -14,7 +14,7 @@ const directory = resolve( here, '../../.wordpress-org/blueprints' );
 // The site's own blueprints (and the translation files they write) live apart: the directory's blueprints stay plain.
 const siteOut = resolve( here, '../playground' );
 const seed = readFileSync( resolve( here, '../../bin/demo/seed.php' ), 'utf8' ).replace( /^<\?php\s*/, '' );
-const zip = `https://raw.githubusercontent.com/${ product.repo }/playground/events-certificates.zip`;
+const zip = `https://raw.githubusercontent.com/${ product.repo }/playground/evcert.zip`;
 
 const languages = readdirSync( resolve( siteOut, 'pt_BR' ) ).sort();
 // The address comes from the folder's real place in the repository, so it cannot name a path that does not exist.

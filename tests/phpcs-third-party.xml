@@ -4,7 +4,7 @@
 	the sniffs Plugin Check reports on them must find nothing (docs/decisions/0107). A library update that brings new items fails
 	`composer phpcs:third-party` (part of composer check) before it reaches a release. The final gate is bin/plugin-check-zip.sh.
 -->
-<ruleset name="Events Certificates third-party">
+<ruleset name="Evcert third-party">
 	<file>../includes/third-party</file>
 	<arg name="extensions" value="php"/>
 	<arg value="sp"/>
@@ -17,8 +17,7 @@
 		<properties>
 			<property name="prefixes" type="array">
 				<element value="evcert"/>
-				<element value="events_certificates"/>
-				<element value="EventsCertificate"/>
+				<element value="Evcert"/>
 			</property>
 		</properties>
 	</rule>

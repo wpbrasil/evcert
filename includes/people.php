@@ -10,14 +10,14 @@
  * carries them as 'roles' (role => certificate ID, 0 while it has none; the
  * order they were given in) and 'role' (the first, the primary one).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\People;
+namespace Evcert\People;
 
-use EventsCertificate\Certificates;
-use EventsCertificate\Events;
-use EventsCertificate\Install;
+use Evcert\Certificates;
+use Evcert\Events;
+use Evcert\Install;
 use WP_Error;
 
 defined( 'ABSPATH' ) || exit;
@@ -98,9 +98,9 @@ function has_certificate( array $person ) {
  */
 function status_labels() {
 	return array(
-		'registered' => __( 'Registered', 'events-certificates' ),
-		'attended'   => __( 'Attended', 'events-certificates' ),
-		'no_show'    => __( 'No-show', 'events-certificates' ),
+		'registered' => __( 'Registered', 'evcert' ),
+		'attended'   => __( 'Attended', 'evcert' ),
+		'no_show'    => __( 'No-show', 'evcert' ),
 	);
 }
 
@@ -214,7 +214,7 @@ function roles_from( $given ) {
 	$roles = array();
 	foreach ( (array) $parts as $part ) {
 		$part = trim( (string) $part );
-		$role = isset( \EventsCertificate\Designs\role_labels()[ sanitize_key( $part ) ] ) ? sanitize_key( $part ) : role_from( $part );
+		$role = isset( \Evcert\Designs\role_labels()[ sanitize_key( $part ) ] ) ? sanitize_key( $part ) : role_from( $part );
 		if ( '' !== $role && ! in_array( $role, $roles, true ) ) {
 			$roles[] = $role;
 		}
@@ -284,12 +284,12 @@ function add( $event_id, array $person ) {
 	global $wpdb;
 
 	if ( ! Events\get( $event_id ) ) {
-		return new WP_Error( 'evcert_invalid_event_id', __( 'That event no longer exists.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_invalid_event_id', __( 'That event no longer exists.', 'evcert' ) );
 	}
 	$given = $person;
 	$row   = clean( $person );
 	if ( '' === $row['name'] ) {
-		return new WP_Error( 'evcert_missing_name', __( 'The name on the certificate is required.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_missing_name', __( 'The name on the certificate is required.', 'evcert' ) );
 	}
 	$now      = current_time( 'mysql', true );
 	$existing = find( $event_id, $row );
@@ -329,7 +329,7 @@ function add( $event_id, array $person ) {
 		'updated_at' => $now,
 	);
 	if ( ! $wpdb->insert( table(), $row ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
-		return new WP_Error( 'evcert_person_failed', __( 'The participant could not be saved.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_person_failed', __( 'The participant could not be saved.', 'evcert' ) );
 	}
 	$id = (int) $wpdb->insert_id;
 	add_roles( $id, $roles );
@@ -619,25 +619,25 @@ function certificate( array $person, $role = '' ) {
 function issue( array $person, $role = '' ) {
 	$role = '' !== $role ? $role : (string) ( $person['role'] ?? '' );
 	if ( ! isset( $person['roles'][ $role ] ) ) {
-		return new WP_Error( 'evcert_invalid_role', __( 'That person does not have that role.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_invalid_role', __( 'That person does not have that role.', 'evcert' ) );
 	}
 	$current = certificate( $person, $role );
 	if ( $current ) {
 		return $current;
 	}
 	if ( ! empty( $person['deleted_at'] ) ) {
-		return new WP_Error( 'evcert_trashed', __( 'That participant is in the Trash.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_trashed', __( 'That participant is in the Trash.', 'evcert' ) );
 	}
 	$latest = latest_certificate( $person, $role );
 	if ( $latest && 'revoked' === $latest['status'] ) {
-		return new WP_Error( 'evcert_revoked', __( 'That certificate was revoked, so it is not issued again.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_revoked', __( 'That certificate was revoked, so it is not issued again.', 'evcert' ) );
 	}
 	if ( 'attended' !== $person['status'] ) {
-		return new WP_Error( 'evcert_invalid_status', __( 'Only participants who attended get a certificate.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_invalid_status', __( 'Only participants who attended get a certificate.', 'evcert' ) );
 	}
 	$event = Events\get( (int) $person['event_id'] );
 	if ( ! $event ) {
-		return new WP_Error( 'evcert_invalid_event_id', __( 'That event no longer exists.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_invalid_event_id', __( 'That event no longer exists.', 'evcert' ) );
 	}
 	// CampTix and GatherPress together: the ticket page may have issued this person's certificate already.
 	$twin = Certificates\find_for_person( (string) $person['email'], (string) $event['title'], SOURCE, $role );
@@ -646,7 +646,7 @@ function issue( array $person, $role = '' ) {
 
 		return $twin;
 	}
-	$signer = \EventsCertificate\Signer\for_event( $event );
+	$signer = \Evcert\Signer\for_event( $event );
 	$cert   = Certificates\issue(
 		array(
 			'context'        => Events\CONTEXT,
@@ -786,7 +786,7 @@ function certificates( $event_id, array $ids = array() ) {
  */
 function role_from( $typed ) {
 	$typed = strtolower( trim( $typed ) );
-	foreach ( \EventsCertificate\Designs\role_labels() as $key => $label ) {
+	foreach ( \Evcert\Designs\role_labels() as $key => $label ) {
 		if ( strtolower( $key ) === $typed || ( function_exists( 'mb_strtolower' ) ? mb_strtolower( $label ) : strtolower( $label ) ) === ( function_exists( 'mb_strtolower' ) ? mb_strtolower( $typed ) : $typed ) ) {
 			return $key;
 		}
@@ -916,7 +916,7 @@ function parse_rows( array $rows ) {
 function read_csv( $path ) {
 	$text = is_readable( $path ) && filesize( $path ) < 5 * MB_IN_BYTES ? (string) file_get_contents( $path ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- an uploaded file, read once.
 	if ( '' === $text ) {
-		return new WP_Error( 'evcert_csv', __( 'The file is empty or too large (up to 5 MB).', 'events-certificates' ) );
+		return new WP_Error( 'evcert_csv', __( 'The file is empty or too large (up to 5 MB).', 'evcert' ) );
 	}
 
 	return parse_csv_text( $text );
@@ -931,7 +931,7 @@ function read_csv( $path ) {
 function parse_csv_text( $text ) {
 	$text = (string) $text;
 	if ( '' === trim( $text ) || strlen( $text ) > 5 * MB_IN_BYTES ) {
-		return new WP_Error( 'evcert_csv', __( 'The file is empty or too large (up to 5 MB).', 'events-certificates' ) );
+		return new WP_Error( 'evcert_csv', __( 'The file is empty or too large (up to 5 MB).', 'evcert' ) );
 	}
 	if ( 0 === strpos( $text, "\xEF\xBB\xBF" ) ) {
 		$text = substr( $text, 3 );
@@ -949,7 +949,7 @@ function parse_csv_text( $text ) {
 	$rows   = array();
 	$stream = fopen( 'php://temp', 'r+' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- a memory stream, not a file.
 	if ( ! $stream ) {
-		return new WP_Error( 'evcert_csv', __( 'The file could not be read.', 'events-certificates' ) );
+		return new WP_Error( 'evcert_csv', __( 'The file could not be read.', 'evcert' ) );
 	}
 	fwrite( $stream, $text ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- a memory stream.
 	rewind( $stream );

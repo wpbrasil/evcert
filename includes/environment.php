@@ -9,12 +9,12 @@
  * from outside without asking a third party, so this is a heuristic, with a
  * setting and a filter to override it.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Environment;
+namespace Evcert\Environment;
 
-use EventsCertificate\Settings;
+use Evcert\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -192,7 +192,7 @@ function is_public() {
  */
 function missing_requirements() {
 	$missing = array();
-	if ( ! class_exists( '\EventsCertificate\Vendor\Dompdf\Dompdf' ) ) {
+	if ( ! class_exists( '\Evcert\Vendor\Dompdf\Dompdf' ) ) {
 		$missing[] = 'libraries';
 	}
 	foreach ( array( 'dom', 'mbstring', 'iconv' ) as $extension ) {
@@ -219,11 +219,11 @@ function requirements_message( array $missing ) {
 	$extensions = array_values( array_diff( $missing, array( 'libraries' ) ) );
 	$parts      = array();
 	if ( in_array( 'libraries', $missing, true ) ) {
-		$parts[] = __( 'Events Certificates cannot make PDFs or QR codes: the libraries it brings are missing. Install the plugin again from WordPress.org.', 'events-certificates' );
+		$parts[] = __( 'Evcert cannot make PDFs or QR codes: the libraries it brings are missing. Install the plugin again from WordPress.org.', 'evcert' );
 	}
 	if ( $extensions ) {
 		/* translators: %s: names of PHP extensions, comma-separated (e.g. "dom, mbstring"). */
-		$parts[] = sprintf( __( 'Events Certificates cannot make PDFs or QR codes: the PHP extensions %s are not turned on. Ask your host to turn them on.', 'events-certificates' ), implode( ', ', $extensions ) );
+		$parts[] = sprintf( __( 'Evcert cannot make PDFs or QR codes: the PHP extensions %s are not turned on. Ask your host to turn them on.', 'evcert' ), implode( ', ', $extensions ) );
 	}
 
 	return implode( ' ', $parts );

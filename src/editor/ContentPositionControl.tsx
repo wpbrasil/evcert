@@ -15,14 +15,14 @@ export default function ContentPositionControl( { el, onPatch }: { el: Element; 
 			renderToggle={ ( { isOpen, onToggle } ) => (
 				<ToolbarButton
 					icon={ <AlignmentMatrixControl.Icon value={ value } /> }
-					label={ __( 'Change content position', 'events-certificates' ) }
+					label={ __( 'Change content position', 'evcert' ) }
 					aria-expanded={ isOpen }
 					onClick={ onToggle }
 				/>
 			) }
 			renderContent={ () => (
 				<div className="evcert-content-position-popover">
-					<AlignmentMatrixControl label={ __( 'Content position', 'events-certificates' ) } width={ 80 } value={ value } onChange={ ( next: string ) => onPatch( contentPatch( next, TEXT_ALIGN ) as Partial< Element > ) } />
+					<AlignmentMatrixControl label={ __( 'Content position', 'evcert' ) } width={ 80 } value={ value } onChange={ ( next: string ) => onPatch( contentPatch( next, TEXT_ALIGN ) as Partial< Element > ) } />
 				</div>
 			) }
 		/>

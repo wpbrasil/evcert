@@ -3,10 +3,10 @@
  * Settings: one option, read through sanitize() so callers always get every
  * key with a valid value (unknown keys dropped, missing ones defaulted).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Settings;
+namespace Evcert\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -94,10 +94,10 @@ function sanitize( $value ) {
 
 	// One country of the catalogue, in capitals; none by default.
 	$country                   = array_key_exists( 'document_country', $value ) ? strtoupper( sanitize_text_field( (string) $value['document_country'] ) ) : '';
-	$clean['document_country'] = isset( \EventsCertificate\Documents\catalog()[ $country ] ) ? $country : '';
+	$clean['document_country'] = isset( \Evcert\Documents\catalog()[ $country ] ) ? $country : '';
 
 	$auth                = array_key_exists( 'email_auth', $value ) ? (string) $value['email_auth'] : '';
-	$clean['email_auth'] = in_array( $auth, \EventsCertificate\MineAuth\modes(), true ) ? $auth : $defaults['email_auth'];
+	$clean['email_auth'] = in_array( $auth, \Evcert\MineAuth\modes(), true ) ? $auth : $defaults['email_auth'];
 
 	$languages = array();
 	foreach ( is_array( $value['languages'] ?? null ) ? $value['languages'] : array() as $locale ) {

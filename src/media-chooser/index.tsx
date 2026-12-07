@@ -145,7 +145,7 @@ export function ClipboardToast( { onPaste, modal }: { onPaste: ( draft: SvgDraft
 	const hold = { onMouseEnter: () => setPaused( true ), onMouseLeave: () => setPaused( false ), onFocus: () => setPaused( true ), onBlur: () => setPaused( false ) };
 	return (
 		<div className={ `evcert-toast${ toast.kind === 'error' ? ' is-error' : '' }${ leaving ? ' is-leaving' : '' }` } role={ toast.kind === 'error' ? 'alert' : 'status' } { ...hold }>
-			<span>{ toast.kind === 'error' ? toast.text : __( 'You have an SVG copied. Paste it as the signature?', 'events-certificates' ) }</span>
+			<span>{ toast.kind === 'error' ? toast.text : __( 'You have an SVG copied. Paste it as the signature?', 'evcert' ) }</span>
 			{ toast.kind === 'offer' && (
 				<button
 					type="button"
@@ -158,10 +158,10 @@ export function ClipboardToast( { onPaste, modal }: { onPaste: ( draft: SvgDraft
 						dismiss();
 					} }
 				>
-					{ __( 'Paste', 'events-certificates' ) }
+					{ __( 'Paste', 'evcert' ) }
 				</button>
 			) }
-			<button type="button" className="evcert-toast__close" aria-label={ __( 'Close', 'events-certificates' ) } onClick={ dismiss }>
+			<button type="button" className="evcert-toast__close" aria-label={ __( 'Close', 'evcert' ) } onClick={ dismiss }>
 				×
 			</button>
 		</div>
@@ -187,10 +187,10 @@ function SvgTab( { start, onChoose, onClose }: { start: SvgDraft; onChoose: ( ch
 			</div>
 			<div className="evcert-actions evcert-svg-editor__footer">
 				<Button variant="tertiary" __next40pxDefaultSize onClick={ onClose }>
-					{ __( 'Cancel', 'events-certificates' ) }
+					{ __( 'Cancel', 'evcert' ) }
 				</Button>
 				<Button variant="primary" __next40pxDefaultSize disabled={ ! usable.length } accessibleWhenDisabled onClick={ () => draft && onChoose( { image: '', attachment: 0, json: drawingJson( draft, usable ) } ) }>
-					{ __( 'Apply', 'events-certificates' ) }
+					{ __( 'Apply', 'evcert' ) }
 				</Button>
 			</div>
 		</>
@@ -236,7 +236,7 @@ export function openMediaChooser( { title, button, suggested, start, onChoose }:
 	} );
 	// The third tab.
 	frame.on( 'router:render:browse', ( router: { set: ( tabs: Record< string, { text: string; priority: number } > ) => void } ) => {
-		router.set( { 'evcert-svg': { text: __( 'SVG', 'events-certificates' ), priority: 60 } } );
+		router.set( { 'evcert-svg': { text: __( 'SVG', 'evcert' ), priority: 60 } } );
 	} );
 	frame.on( 'content:create:evcert-svg', () => {
 		const View = media.View.extend( {
@@ -282,7 +282,7 @@ export function openMediaChooser( { title, button, suggested, start, onChoose }:
 			if ( draft ) {
 				showDraft( draft );
 			} else {
-				window.dispatchEvent( new CustomEvent( 'evcert:svg-problem', { detail: __( 'That SVG could not be used: only filled <path d="…"> elements are read (strokes are not drawn yet), so shapes, text and strokes must be converted to filled paths first, and it must be a small file.', 'events-certificates' ) } ) );
+				window.dispatchEvent( new CustomEvent( 'evcert:svg-problem', { detail: __( 'That SVG could not be used: only filled <path d="…"> elements are read (strokes are not drawn yet), so shapes, text and strokes must be converted to filled paths first, and it must be a small file.', 'evcert' ) } ) );
 			}
 		} );
 	};

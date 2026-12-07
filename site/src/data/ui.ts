@@ -31,7 +31,7 @@ export const ui = {
 	faq: 'FAQ',
 	changelog: 'Changelog',
 	docsGroups: { Start: 'Start', Guides: 'Guides', Cases: 'Cases', 'Use cases': 'Use cases', Reference: 'Reference' },
-	docsIntro: 'Guides and reference for Events Certificates: events, generators, templates, verification, export and import.',
+	docsIntro: 'Guides and reference for Evcert: events, generators, templates, verification, export and import.',
 	notTranslated: 'This page is not translated yet: it is shown in English.',
 	outdated: 'This translation may be out of date: the English page changed after it was written.',
 	translateIt: 'Translate this page',

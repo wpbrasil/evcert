@@ -32,17 +32,17 @@ export default function FontSize( { size, onChange }: Props ) {
 	const shown = fontSizeShown( size );
 	const slider = fontSizeSlider( unit );
 
-	const { options, selected } = fontSizeOptions( size, { default: __( 'Default', 'events-certificates' ), custom: __( 'Custom', 'events-certificates' ) } );
+	const { options, selected } = fontSizeOptions( size, { default: __( 'Default', 'evcert' ), custom: __( 'Custom', 'evcert' ) } );
 
 	return (
 		<fieldset className="components-font-size-picker evcert-font-size" aria-labelledby={ id }>
 			<HStack className="components-font-size-picker__header evcert-font-size__header">
 				<BaseControl.VisualLabel id={ id } className="evcert-font-size__label">
-					{ __( 'Font size', 'events-certificates' ) }
+					{ __( 'Font size', 'evcert' ) }
 				</BaseControl.VisualLabel>
 				<Button
 					className="evcert-font-size__toggle"
-					label={ custom ? __( 'Use size preset', 'events-certificates' ) : __( 'Set custom size', 'events-certificates' ) }
+					label={ custom ? __( 'Use size preset', 'evcert' ) : __( 'Set custom size', 'evcert' ) }
 					icon={ settings }
 					isPressed={ custom }
 					size="small"
@@ -56,7 +56,7 @@ export default function FontSize( { size, onChange }: Props ) {
 						className="evcert-font-size__select"
 						popoverProps={ { placement: 'bottom-start', flip: true, resize: true, offset: 4, className: 'evcert-font-size__popover' } }
 						renderToggle={ ( { isOpen, onToggle } ) => (
-							<Button className="evcert-font-size__select-button" aria-haspopup="listbox" aria-expanded={ isOpen } aria-label={ __( 'Size', 'events-certificates' ) } onClick={ onToggle }>
+							<Button className="evcert-font-size__select-button" aria-haspopup="listbox" aria-expanded={ isOpen } aria-label={ __( 'Size', 'evcert' ) } onClick={ onToggle }>
 								<span>{ ( options.find( ( o ) => o.key === selected ) || options[ 0 ] ).name }</span>
 								<Icon icon={ chevronDown } size={ 18 } />
 							</Button>
@@ -93,7 +93,7 @@ export default function FontSize( { size, onChange }: Props ) {
 							<UnitControl
 								key={ `${ unit }-${ synced }` }
 								__next40pxDefaultSize
-								label={ __( 'Size', 'events-certificates' ) }
+								label={ __( 'Size', 'evcert' ) }
 								labelPosition="top"
 								hideLabelFromVision
 								step="any"
@@ -118,7 +118,7 @@ export default function FontSize( { size, onChange }: Props ) {
 									__next40pxDefaultSize
 									__nextHasNoMarginBottom
 									className="components-font-size-picker__custom-input"
-									label={ __( 'Size', 'events-certificates' ) }
+									label={ __( 'Size', 'evcert' ) }
 									hideLabelFromVision
 									withInputField={ false }
 									{ ...slider }

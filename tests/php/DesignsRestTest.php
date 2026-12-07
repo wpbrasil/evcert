@@ -2,12 +2,12 @@
 /**
  * The templates through the REST API of WordPress: what the screen refuses, the API refuses too.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Designs;
+use Evcert\Designs;
 use WP_REST_Request;
 
 /**

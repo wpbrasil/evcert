@@ -1,5 +1,5 @@
 {
-    "name": "wpbrasil/events-certificates",
+    "name": "wpbrasil/evcert",
     "description": "Verifiable attendance certificates for events.",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
@@ -13,7 +13,7 @@
         "php": ">=7.4",
         "dompdf/dompdf": "^3.1",
         "chillerlan/php-qrcode": "^4.4",
-        "camaleaun/draw": "^0.49.0",
+        "camaleaun/draw": "^0.50.0",
         "cweagans/composer-patches": "^1.7.3"
     },
     "require-dev": {
@@ -81,7 +81,7 @@
         "phpcs": "WordPress Coding Standards and PHP 7.4+ compatibility.",
         "phpcbf": "Fix what PHPCS can fix automatically.",
         "test": "PHPUnit tests (loads the WordPress site the plugin is installed in; set WP_LOAD for another).",
-        "check-pot": "Fail when languages/events-certificates.pot is out of date (run npm run build first).",
+        "check-pot": "Fail when languages/evcert.pot is out of date (run npm run build first).",
         "check": "Lint, PHPCS, the translation template and tests.",
         "phpcs:third-party": "The third-party libraries as they ship pass the sniffs Plugin Check reports (needs evcert deps first)."
     },

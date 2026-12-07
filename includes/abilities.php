@@ -14,17 +14,17 @@
  * evcert_invalid_<field> (fix the input and retry), evcert_not_initialized
  * (tell a person). docs/decisions/0016.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Abilities;
+namespace Evcert\Abilities;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Certificates;
-use EventsCertificate\Events;
-use EventsCertificate\People;
-use EventsCertificate\Render;
-use EventsCertificate\Settings;
+use Evcert\Admin;
+use Evcert\Certificates;
+use Evcert\Events;
+use Evcert\People;
+use Evcert\Render;
+use Evcert\Settings;
 use WP_Error;
 
 defined( 'ABSPATH' ) || exit;
@@ -32,7 +32,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Category.
  */
-const CATEGORY = 'events-certificates';
+const CATEGORY = 'evcert';
 
 /**
  * The format of event times in input and output.
@@ -61,8 +61,8 @@ function register_category() {
 	wp_register_ability_category(
 		CATEGORY,
 		array(
-			'label'       => __( 'Events Certificates', 'events-certificates' ),
-			'description' => __( 'Attendance certificates anyone can verify by code: events, their participants (registered, attended, no-show) and the certificates of who attended.', 'events-certificates' ),
+			'label'       => __( 'Evcert', 'evcert' ),
+			'description' => __( 'Attendance certificates anyone can verify by code: events, their participants (registered, attended, no-show) and the certificates of who attended.', 'evcert' ),
 		)
 	);
 }
@@ -125,13 +125,13 @@ function paging_input( $size = 50 ) {
 			'minimum'     => 1,
 			'maximum'     => 500,
 			'default'     => $size,
-			'description' => __( 'How many per page.', 'events-certificates' ),
+			'description' => __( 'How many per page.', 'evcert' ),
 		),
 		'page'     => array(
 			'type'        => 'integer',
 			'minimum'     => 1,
 			'default'     => 1,
-			'description' => __( 'Page number, from 1.', 'events-certificates' ),
+			'description' => __( 'Page number, from 1.', 'evcert' ),
 		),
 	);
 }
@@ -196,53 +196,53 @@ function event_input() {
 		'title'         => array(
 			'type'        => 'string',
 			'minLength'   => 1,
-			'description' => __( 'The event\'s name, as certificates show it, e.g. "WordPress Meetup: Blocks in practice".', 'events-certificates' ),
+			'description' => __( 'The event\'s name, as certificates show it, e.g. "WordPress Meetup: Blocks in practice".', 'evcert' ),
 		),
 		'start'         => array(
 			'type'        => 'string',
 			'pattern'     => TIME_PATTERN,
-			'description' => __( 'When it starts, "YYYY-MM-DD HH:MM" in the site\'s time zone (see get-overview).', 'events-certificates' ),
+			'description' => __( 'When it starts, "YYYY-MM-DD HH:MM" in the site\'s time zone (see get-overview).', 'evcert' ),
 		),
 		'end'           => array(
 			'type'        => 'string',
 			'pattern'     => TIME_PATTERN,
-			'description' => __( 'When it ends, "YYYY-MM-DD HH:MM" in the site\'s time zone. Defaults to the start.', 'events-certificates' ),
+			'description' => __( 'When it ends, "YYYY-MM-DD HH:MM" in the site\'s time zone. Defaults to the start.', 'evcert' ),
 		),
 		'location'      => array(
 			'type'        => 'string',
-			'description' => __( 'Where it happens, e.g. "Recife, PE".', 'events-certificates' ),
+			'description' => __( 'Where it happens, e.g. "Recife, PE".', 'evcert' ),
 		),
 		'community'     => array(
 			'type'        => 'string',
-			'description' => __( 'The community or group that holds it, e.g. "WordPress Curitiba".', 'events-certificates' ),
+			'description' => __( 'The community or group that holds it, e.g. "WordPress Curitiba".', 'evcert' ),
 		),
 		'venue'         => array(
 			'type'        => 'string',
-			'description' => __( 'The venue, e.g. "Community Hall". With the city it makes the place the certificates show.', 'events-certificates' ),
+			'description' => __( 'The venue, e.g. "Community Hall". With the city it makes the place the certificates show.', 'evcert' ),
 		),
 		'city'          => array(
 			'type'        => 'string',
-			'description' => __( 'The city, e.g. "Curitiba, PR".', 'events-certificates' ),
+			'description' => __( 'The city, e.g. "Curitiba, PR".', 'evcert' ),
 		),
 		'speakers'      => array(
 			'type'        => 'string',
-			'description' => __( 'The speakers, as they go on the certificates (optional).', 'events-certificates' ),
+			'description' => __( 'The speakers, as they go on the certificates (optional).', 'evcert' ),
 		),
 		'show_hours'    => array(
 			'type'        => 'boolean',
 			'default'     => true,
-			'description' => __( 'Show the workload (from start to end) on the certificates.', 'events-certificates' ),
+			'description' => __( 'Show the workload (from start to end) on the certificates.', 'evcert' ),
 		),
 		'link'          => array(
 			'type'        => 'string',
 			'format'      => 'uri',
-			'description' => __( 'The event\'s page (Meetup, GatherPress…).', 'events-certificates' ),
+			'description' => __( 'The event\'s page (Meetup, GatherPress…).', 'evcert' ),
 		),
 		'hours'         => array(
 			'type'        => 'number',
 			'minimum'     => 0,
 			'maximum'     => 999,
-			'description' => __( 'Workload in hours on the certificates. Omit to count from start to end.', 'events-certificates' ),
+			'description' => __( 'Workload in hours on the certificates. Omit to count from start to end.', 'evcert' ),
 		),
 		'hours_by_role' => array(
 			'type'                 => 'object',
@@ -251,15 +251,15 @@ function event_input() {
 				'minimum' => 0,
 				'maximum' => 999,
 			),
-			'description'          => __( 'Workload in hours by role (attendee, speaker, organizer, volunteer, sponsor): an organizer\'s 40, a volunteer\'s 8. A role left out uses the event\'s hours.', 'events-certificates' ),
+			'description'          => __( 'Workload in hours by role (attendee, speaker, organizer, volunteer, sponsor): an organizer\'s 40, a volunteer\'s 8. A role left out uses the event\'s hours.', 'evcert' ),
 		),
 		'signer_name'   => array(
 			'type'        => 'string',
-			'description' => __( 'Who signs this event\'s certificates. Omit to use the site\'s signer (get-settings).', 'events-certificates' ),
+			'description' => __( 'Who signs this event\'s certificates. Omit to use the site\'s signer (get-settings).', 'evcert' ),
 		),
 		'signer_role'   => array(
 			'type'        => 'string',
-			'description' => __( 'The signer\'s role, e.g. "Meetup organizer".', 'events-certificates' ),
+			'description' => __( 'The signer\'s role, e.g. "Meetup organizer".', 'evcert' ),
 		),
 	);
 }
@@ -339,7 +339,7 @@ function event_out( array $event ) {
 		'source'               => 'gatherpress' === $event['source'] ? 'gatherpress' : 'manual',
 		'gatherpress_event_id' => 'gatherpress' === $event['source'] ? (int) $event['source_ref'] : 0,
 		'participants'         => array_map( 'intval', array_diff_key( $counts, array( 'roles' => true ) ) ),
-		'admin_url'            => \EventsCertificate\EventsAdmin\participants_url( (int) $event['id'] ),
+		'admin_url'            => \Evcert\EventsAdmin\participants_url( (int) $event['id'] ),
 	);
 }
 
@@ -356,7 +356,7 @@ function certificate_schema() {
 			'code'           => array( 'type' => 'string' ),
 			'status'         => array(
 				'type' => 'string',
-				// A certificate in the Trash says so (events-certificates/trash-certificate).
+				// A certificate in the Trash says so (evcert/trash-certificate).
 				'enum' => array( 'issued', 'replaced', 'revoked', 'trash' ),
 			),
 			'name'           => array( 'type' => 'string' ),
@@ -411,7 +411,7 @@ function certificate_out( array $cert ) {
 		'issued_at'      => gmdate( 'c', (int) strtotime( (string) $cert['issued_at'] . ' UTC' ) ),
 		'revoked_reason' => (string) $cert['revoked_reason'],
 		'url'            => $url,
-		'pdf_url'        => \EventsCertificate\Verify\pdf_url( $cert ),
+		'pdf_url'        => \Evcert\Verify\pdf_url( $cert ),
 		'verifiable'     => Render\verifiable(),
 	);
 }
@@ -530,7 +530,7 @@ function people_input() {
 		'participants' => array(
 			'type'        => 'array',
 			'default'     => array(),
-			'description' => __( 'People to add. The same person (same e-mail, or same name) is updated, not added twice.', 'events-certificates' ),
+			'description' => __( 'People to add. The same person (same e-mail, or same name) is updated, not added twice.', 'evcert' ),
 			'items'       => array(
 				'type'                 => 'object',
 				'required'             => array( 'name' ),
@@ -539,7 +539,7 @@ function people_input() {
 					'name'           => array(
 						'type'        => 'string',
 						'minLength'   => 1,
-						'description' => __( 'The name exactly as it goes on the certificate.', 'events-certificates' ),
+						'description' => __( 'The name exactly as it goes on the certificate.', 'evcert' ),
 					),
 					'email'          => array(
 						'type'   => 'string',
@@ -547,21 +547,21 @@ function people_input() {
 					),
 					'role'           => array(
 						'type'        => 'string',
-						'description' => __( 'attendee, speaker, organizer, volunteer or sponsor (or their translated names); several with / or +. Templates are chosen by role.', 'events-certificates' ),
+						'description' => __( 'attendee, speaker, organizer, volunteer or sponsor (or their translated names); several with / or +. Templates are chosen by role.', 'evcert' ),
 					),
 					'roles'          => array(
 						'type'        => 'array',
 						'items'       => array( 'type' => 'string' ),
-						'description' => __( 'Several roles of the same person, each with its own certificate: a speaker who is also an organizer. A person already on the list gains them, never loses one.', 'events-certificates' ),
+						'description' => __( 'Several roles of the same person, each with its own certificate: a speaker who is also an organizer. A person already on the list gains them, never loses one.', 'evcert' ),
 					),
 					'status'         => array(
 						'type'        => 'string',
 						'enum'        => People\STATUSES,
-						'description' => __( 'registered (default), attended or no_show. Only attended ones get certificates.', 'events-certificates' ),
+						'description' => __( 'registered (default), attended or no_show. Only attended ones get certificates.', 'evcert' ),
 					),
 					'wporg_username' => array(
 						'type'        => 'string',
-						'description' => __( 'WordPress.org username, for the avatar.', 'events-certificates' ),
+						'description' => __( 'WordPress.org username, for the avatar.', 'evcert' ),
 					),
 				),
 			),
@@ -569,7 +569,7 @@ function people_input() {
 		'csv'          => array(
 			'type'        => 'string',
 			'default'     => '',
-			'description' => __( 'Or CSV text, such as Meetup\'s "Attendee details" export: a "Name" column (and optionally "Email"); RSVP "No" rows are left out and rows marked absent come in as no_show. Up to 5 MB.', 'events-certificates' ),
+			'description' => __( 'Or CSV text, such as Meetup\'s "Attendee details" export: a "Name" column (and optionally "Email"); RSVP "No" rows are left out and rows marked absent come in as no_show. Up to 5 MB.', 'evcert' ),
 		),
 	);
 }
@@ -582,11 +582,11 @@ function people_input() {
  */
 function event_of( array $input ) {
 	if ( empty( $input['event_id'] ) ) {
-		return rest_error( new WP_Error( 'evcert_missing_event_id', __( 'Give the "event_id": see events-certificates/get-events.', 'events-certificates' ) ) );
+		return rest_error( new WP_Error( 'evcert_missing_event_id', __( 'Give the "event_id": see evcert/get-events.', 'evcert' ) ) );
 	}
 	$event = Events\get( absint( $input['event_id'] ) );
 
-	return $event ? $event : rest_error( new WP_Error( 'evcert_invalid_event_id', __( 'There is no such event: see events-certificates/get-events.', 'events-certificates' ) ) );
+	return $event ? $event : rest_error( new WP_Error( 'evcert_invalid_event_id', __( 'There is no such event: see evcert/get-events.', 'evcert' ) ) );
 }
 
 /**
@@ -616,16 +616,16 @@ function rest_error( WP_Error $error ) {
  * @return bool
  */
 function exists_in_mode( $name ) {
-	$short = substr( $name, strlen( 'events-certificates/' ) );
+	$short = substr( $name, strlen( 'evcert/' ) );
 	// Without verification nothing is revoked or replaced (decision 0028).
 	if ( 'revoke-certificate' === $short ) {
-		return \EventsCertificate\Environment\verification_enabled();
+		return \Evcert\Environment\verification_enabled();
 	}
 	if ( in_array( $short, array( 'create-event', 'update-event', 'quick-issue', 'trash-event', 'restore-event', 'delete-event' ), true ) ) {
-		return \EventsCertificate\Environment\own_events();
+		return \Evcert\Environment\own_events();
 	}
 	if ( in_array( $short, array( 'get-events', 'get-participants', 'add-participants', 'set-participant-status', 'remove-participants', 'issue-certificates', 'import-wordcamp-people', 'update-participant', 'restore-participants' ), true ) ) {
-		return \EventsCertificate\Environment\participants_screens();
+		return \Evcert\Environment\participants_screens();
 	}
 
 	return true;
@@ -650,7 +650,7 @@ function register() {
 	$event_id = array(
 		'type'        => 'integer',
 		'minimum'     => 1,
-		'description' => __( 'The event\'s ID (events-certificates/get-events).', 'events-certificates' ),
+		'description' => __( 'The event\'s ID (evcert/get-events).', 'evcert' ),
 	);
 	$ids      = array(
 		'type'        => 'array',
@@ -659,14 +659,14 @@ function register() {
 			'minimum' => 1,
 		),
 		'minItems'    => 1,
-		'description' => __( 'Participant IDs (events-certificates/get-participants).', 'events-certificates' ),
+		'description' => __( 'Participant IDs (evcert/get-participants).', 'evcert' ),
 	);
 
 	register_for_mode(
-		'events-certificates/get-overview',
+		'evcert/get-overview',
 		array(
-			'label'               => __( 'Get certificates overview', 'events-certificates' ),
-			'description'         => __( 'Start here. Says whether certificates can be verified on this site (a public address) and where; who signs; how many certificates exist by status; the events and templates; the integrations active (GatherPress, CampTix); the site\'s time zone for event times; and the usual order of the other abilities.', 'events-certificates' ),
+			'label'               => __( 'Get certificates overview', 'evcert' ),
+			'description'         => __( 'Start here. Says whether certificates can be verified on this site (a public address) and where; who signs; how many certificates exist by status; the events and templates; the integrations active (GatherPress, CampTix); the site\'s time zone for event times; and the usual order of the other abilities.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => no_input(),
 			'output_schema'       => array( 'type' => 'object' ),
@@ -677,10 +677,10 @@ function register() {
 	);
 
 	register_for_mode(
-		'events-certificates/get-events',
+		'evcert/get-events',
 		array(
-			'label'               => __( 'Get events', 'events-certificates' ),
-			'description'         => __( 'Lists the events certificates are issued for, newest first, with their dates, place, signer and how many participants registered, attended, didn\'t come and got certificates.', 'events-certificates' ),
+			'label'               => __( 'Get events', 'evcert' ),
+			'description'         => __( 'Lists the events that certificates are issued for, newest first, with their dates, place, signer and how many participants registered, attended, didn\'t come and got certificates.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -689,7 +689,7 @@ function register() {
 				'properties'           => array(
 					'search' => array(
 						'type'        => 'string',
-						'description' => __( 'Words in the event\'s name.', 'events-certificates' ),
+						'description' => __( 'Words in the event\'s name.', 'evcert' ),
 					),
 				) + paging_input( 20 ),
 			),
@@ -709,10 +709,10 @@ function register() {
 	);
 
 	register_for_mode(
-		'events-certificates/get-participants',
+		'evcert/get-participants',
 		array(
-			'label'               => __( 'Get participants', 'events-certificates' ),
-			'description'         => __( 'Lists an event\'s participants with their status (registered, attended, no_show) and certificate, if any (code, verification and PDF addresses). Filter by status, or "certified" for those with a certificate.', 'events-certificates' ),
+			'label'               => __( 'Get participants', 'evcert' ),
+			'description'         => __( 'Lists an event\'s participants with their status (registered, attended, no_show) and certificate, if any (code, verification and PDF addresses). Filter by status, or "certified" for those with a certificate.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -726,7 +726,7 @@ function register() {
 					),
 					'search'   => array(
 						'type'        => 'string',
-						'description' => __( 'Part of a name or e-mail.', 'events-certificates' ),
+						'description' => __( 'Part of a name or e-mail.', 'evcert' ),
 					),
 				) + paging_input( 100 ),
 			),
@@ -746,10 +746,10 @@ function register() {
 	);
 
 	register_for_mode(
-		'events-certificates/get-certificates',
+		'evcert/get-certificates',
 		array(
-			'label'               => __( 'Get certificates', 'events-certificates' ),
-			'description'         => __( 'Lists or searches certificates (by name, e-mail or code), of every event or one, with their verification page and PDF addresses. Also answers "is this code valid?": search the code and read its status.', 'events-certificates' ),
+			'label'               => __( 'Get certificates', 'evcert' ),
+			'description'         => __( 'Lists or searches certificates (by name, e-mail or code), of every event or one, with their verification page and PDF addresses. Also answers "is this code valid?": search the code and read its status.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -758,21 +758,21 @@ function register() {
 				'properties'           => array(
 					'search'   => array(
 						'type'        => 'string',
-						'description' => __( 'Part of a name, e-mail or code.', 'events-certificates' ),
+						'description' => __( 'Part of a name, e-mail or code.', 'evcert' ),
 					),
 					'status'   => array(
 						'type'        => 'string',
 						'enum'        => array( '', 'issued', 'replaced', 'revoked' ),
-						'description' => __( 'issued (valid), replaced (corrected by a newer one) or revoked.', 'events-certificates' ),
+						'description' => __( 'issued (valid), replaced (corrected by a newer one) or revoked.', 'evcert' ),
 					),
 					'event_id' => array(
 						'type'        => 'integer',
 						'minimum'     => 0,
-						'description' => __( 'Only this event\'s certificates.', 'events-certificates' ),
+						'description' => __( 'Only this event\'s certificates.', 'evcert' ),
 					),
 					'role'     => array(
 						'type'        => 'string',
-						'description' => __( 'Only the certificates of this role (attendee, speaker, organizer, volunteer, sponsor).', 'events-certificates' ),
+						'description' => __( 'Only the certificates of this role (attendee, speaker, organizer, volunteer, sponsor).', 'evcert' ),
 					),
 					'orderby'  => array(
 						'type'    => 'string',
@@ -802,10 +802,10 @@ function register() {
 	);
 
 	register_for_mode(
-		'events-certificates/create-event',
+		'evcert/create-event',
 		array(
-			'label'               => __( 'Create event', 'events-certificates' ),
-			'description'         => __( 'Adds an event to issue certificates for. Then add its participants (events-certificates/add-participants). For a list of people who all came, events-certificates/quick-issue does everything at once.', 'events-certificates' ),
+			'label'               => __( 'Create event', 'evcert' ),
+			'description'         => __( 'Adds an event to issue certificates for. Then add its participants (evcert/add-participants). For a list of people who all came, evcert/quick-issue does everything at once.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -821,10 +821,10 @@ function register() {
 	);
 
 	register_for_mode(
-		'events-certificates/update-event',
+		'evcert/update-event',
 		array(
-			'label'               => __( 'Update event', 'events-certificates' ),
-			'description'         => __( 'Changes an event\'s name, dates, place, link, hours or signer; only the fields given change. Its certificates show the new name, place, dates and signer at once (the people\'s names and hours stay as issued).', 'events-certificates' ),
+			'label'               => __( 'Update event', 'evcert' ),
+			'description'         => __( 'Changes an event\'s name, dates, place, link, hours or signer; only the fields given change. Its certificates show the new name, place, dates and signer at once (the people\'s names and hours stay as issued).', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -840,10 +840,10 @@ function register() {
 	);
 
 	register_for_mode(
-		'events-certificates/add-participants',
+		'evcert/add-participants',
 		array(
-			'label'               => __( 'Add participants', 'events-certificates' ),
-			'description'         => __( 'Adds people to an event, as a list and/or CSV text (such as a Meetup attendee export). Someone already on the list is updated, not added again. Says how many were added, updated, left out for RSVP "No" and came in as no-shows.', 'events-certificates' ),
+			'label'               => __( 'Add participants', 'evcert' ),
+			'description'         => __( 'Adds people to an event, as a list and/or CSV text (such as a Meetup attendee export). Someone already on the list is updated, not added again. Says how many were added, updated, left out for RSVP "No" and came in as no-shows.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -854,7 +854,7 @@ function register() {
 					'all_attended' => array(
 						'type'        => 'boolean',
 						'default'     => false,
-						'description' => __( 'Mark everyone given as attended (unless the CSV says absent or a person has a status).', 'events-certificates' ),
+						'description' => __( 'Mark everyone given as attended (unless the CSV says absent or a person has a status).', 'evcert' ),
 					),
 				) + people_input(),
 			),
@@ -876,10 +876,10 @@ function register() {
 	);
 
 	register_for_mode(
-		'events-certificates/set-participant-status',
+		'evcert/set-participant-status',
 		array(
-			'label'               => __( 'Set participant status', 'events-certificates' ),
-			'description'         => __( 'Marks participants of an event as attended (check-in), no_show or registered. Certificates already issued stay valid; revoke one with events-certificates/revoke-certificate.', 'events-certificates' ),
+			'label'               => __( 'Set participant status', 'evcert' ),
+			'description'         => __( 'Marks participants of an event as attended (check-in), no_show or registered. Certificates already issued stay valid; revoke one with evcert/revoke-certificate.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -908,10 +908,10 @@ function register() {
 	);
 
 	register_for_mode(
-		'events-certificates/remove-participants',
+		'evcert/remove-participants',
 		array(
-			'label'               => __( 'Remove participants', 'events-certificates' ),
-			'description'         => __( 'Moves people to the event\'s Trash, out of its list (they can be restored in the admin). Their certificates, if issued, stay valid (revoke them separately).', 'events-certificates' ),
+			'label'               => __( 'Remove participants', 'evcert' ),
+			'description'         => __( 'Moves people to the event\'s Trash, out of its list (they can be restored in the admin). Their certificates, if issued, stay valid (revoke them separately).', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -935,10 +935,10 @@ function register() {
 	);
 
 	register_for_mode(
-		'events-certificates/issue-certificates',
+		'evcert/issue-certificates',
 		array(
-			'label'               => __( 'Issue certificates', 'events-certificates' ),
-			'description'         => __( 'Issues the certificates of an event\'s participants who attended: the ones given, or everyone who attended; one certificate for each role of each person (or of the roles given). Someone who already has one keeps it (same code); a revoked one is not issued again. Returns each certificate with its code, verification page and PDF address.', 'events-certificates' ),
+			'label'               => __( 'Issue certificates', 'evcert' ),
+			'description'         => __( 'Issues the certificates of an event\'s participants who attended: the ones given, or everyone who attended; one certificate for each role of each person (or of the roles given). Someone who already has one keeps it (same code); a revoked one is not issued again. Returns each certificate with its code, verification page and PDF address.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -953,13 +953,13 @@ function register() {
 							'minimum' => 1,
 						),
 						'default'     => array(),
-						'description' => __( 'Only these participants; omit for everyone who attended.', 'events-certificates' ),
+						'description' => __( 'Only these participants; omit for everyone who attended.', 'evcert' ),
 					),
 					'roles'           => array(
 						'type'        => 'array',
 						'items'       => array( 'type' => 'string' ),
 						'default'     => array(),
-						'description' => __( 'Only the certificates of these roles; omit for every role of each participant (one certificate per role).', 'events-certificates' ),
+						'description' => __( 'Only the certificates of these roles; omit for every role of each participant (one certificate per role).', 'evcert' ),
 					),
 				),
 			),
@@ -988,10 +988,10 @@ function register() {
 	);
 
 	register_for_mode(
-		'events-certificates/revoke-certificate',
+		'evcert/revoke-certificate',
 		array(
-			'label'               => __( 'Revoke certificate', 'events-certificates' ),
-			'description'         => __( 'Revokes a certificate: its page then says it was revoked, with the reason. It can\'t be undone; issue a new one if needed.', 'events-certificates' ),
+			'label'               => __( 'Revoke certificate', 'evcert' ),
+			'description'         => __( 'Revokes a certificate: its page then says it was revoked, with the reason. It can\'t be undone; issue a new one if needed.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -1001,12 +1001,12 @@ function register() {
 					'code'   => array(
 						'type'        => 'string',
 						'pattern'     => CODE_PATTERN,
-						'description' => __( 'The certificate code, XXXX-XXXX-XXXX-XXXX.', 'events-certificates' ),
+						'description' => __( 'The certificate code, XXXX-XXXX-XXXX-XXXX.', 'evcert' ),
 					),
 					'reason' => array(
 						'type'        => 'string',
 						'default'     => '',
-						'description' => __( 'Shown on the certificate\'s page.', 'events-certificates' ),
+						'description' => __( 'Shown on the certificate\'s page.', 'evcert' ),
 					),
 				),
 			),
@@ -1018,10 +1018,10 @@ function register() {
 	);
 
 	register_for_mode(
-		'events-certificates/quick-issue',
+		'evcert/quick-issue',
 		array(
-			'label'               => __( 'Quick issue', 'events-certificates' ),
-			'description'         => __( 'Creates an event, adds who attended (a list and/or CSV text such as a Meetup export) and issues their certificates, in one step. Everyone given counts as attended unless they have a status or the CSV marks them absent. Returns the event and the certificates with their addresses. Running it again creates another event.', 'events-certificates' ),
+			'label'               => __( 'Quick issue', 'evcert' ),
+			'description'         => __( 'Creates an event, adds who attended (a list and/or CSV text such as a Meetup export) and issues their certificates, in one step. Everyone given counts as attended unless they have a status or the CSV marks them absent. Returns the event and the certificates with their addresses. Running it again creates another event.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -1046,10 +1046,10 @@ function register() {
 	);
 
 	register_for_mode(
-		'events-certificates/get-settings',
+		'evcert/get-settings',
 		array(
-			'label'               => __( 'Get certificate settings', 'events-certificates' ),
-			'description'         => __( 'The settings: who signs (name, role, whether a signature is set), the place shown when an event has none, the date certificates show as issued, and whether the site is treated as public.', 'events-certificates' ),
+			'label'               => __( 'Get certificate settings', 'evcert' ),
+			'description'         => __( 'The settings: who signs (name, role, whether a signature is set), the place shown when an event has none, the date certificates show as issued, and whether the site is treated as public.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => no_input(),
 			'output_schema'       => settings_schema(),
@@ -1060,10 +1060,10 @@ function register() {
 	);
 
 	register_for_mode(
-		'events-certificates/update-settings',
+		'evcert/update-settings',
 		array(
-			'label'               => __( 'Update certificate settings', 'events-certificates' ),
-			'description'         => __( 'Changes the settings given: who signs (name, role, a signature as SVG code with filled paths), the default place, the date of issue, and whether the site is treated as public. Every certificate shows the change.', 'events-certificates' ),
+			'label'               => __( 'Update certificate settings', 'evcert' ),
+			'description'         => __( 'Changes the settings given: who signs (name, role, a signature as SVG code with filled paths), the default place, the date of issue, and whether the site is treated as public. Every certificate shows the change.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -1073,62 +1073,62 @@ function register() {
 					'signer_role'        => array( 'type' => 'string' ),
 					'signature_svg'      => array(
 						'type'        => 'string',
-						'description' => __( 'SVG code of the signature; only filled <path d="…"> elements are kept (strokes, shapes and text are not).', 'events-certificates' ),
+						'description' => __( 'SVG code of the signature; only filled <path d="…"> elements are kept (strokes, shapes and text are not).', 'evcert' ),
 					),
 					'remove_signature'   => array( 'type' => 'boolean' ),
 					'location'           => array( 'type' => 'string' ),
 					'issued_date'        => array(
 						'type'        => 'string',
 						'enum'        => array( 'issued', 'event_end' ),
-						'description' => __( 'issued: the day each certificate was issued; event_end: the event\'s last day.', 'events-certificates' ),
+						'description' => __( 'issued: the day each certificate was issued; event_end: the event\'s last day.', 'evcert' ),
 					),
 					'force_public'       => array(
 						'type'        => 'boolean',
-						'description' => __( 'Treat the site as public (prints QR codes and codes). Only for a staging site anyone can open.', 'events-certificates' ),
+						'description' => __( 'Treat the site as public (prints QR codes and codes). Only for a staging site anyone can open.', 'evcert' ),
 					),
 					'verification'       => array(
 						'type'        => 'boolean',
-						'description' => __( 'Print a code and a QR code on the certificates so anyone can check them (needs a public site). Off by default.', 'events-certificates' ),
+						'description' => __( 'Print a code and a QR code on the certificates so anyone can check them (needs a public site). Off by default.', 'evcert' ),
 					),
 					'declaration'        => array(
 						'type'        => 'boolean',
-						'description' => __( 'Offer attendees the declaration page (a second page with the days and talks declared and, if you ask for it, an identification document). Off by default.', 'events-certificates' ),
+						'description' => __( 'Offer attendees the declaration page (a second page with the days and talks declared and, if you ask for it, an identification document). Off by default.', 'evcert' ),
 					),
 					'document_country'   => array(
 						'type'        => 'string',
-						'description' => __( 'The country (ISO code, like BR) whose identification document the declaration page asks for: the CPF for Brazil. One, or empty for none (the default).', 'events-certificates' ),
+						'description' => __( 'The country (ISO code, like BR) whose identification document the declaration page asks for: the CPF for Brazil. One, or empty for none (the default).', 'evcert' ),
 					),
 					'document_foreigner' => array(
 						'type'        => 'boolean',
-						'description' => __( 'Let attendees say they are not from that country (“Sou estrangeiro”): they give a passport instead, or nothing.', 'events-certificates' ),
+						'description' => __( 'Let attendees say they are not from that country (“Sou estrangeiro”): they give a passport instead, or nothing.', 'evcert' ),
 					),
 					'slug'               => array(
 						'type'        => 'string',
-						'description' => __( 'The address where certificates are checked: /<slug>/ (letters, numbers and dashes).', 'events-certificates' ),
+						'description' => __( 'The address where certificates are checked: /<slug>/ (letters, numbers and dashes).', 'evcert' ),
 					),
 					'self_issue'         => array(
 						'type'        => 'string',
 						'enum'        => array( 'attended', 'confirmed', 'off' ),
-						'description' => __( 'Who may get their own certificate from the link in their ticket e-mail: attended (marked as present), confirmed (any confirmed ticket) or off (only organizers issue).', 'events-certificates' ),
+						'description' => __( 'Who may get their own certificate from the link in their ticket e-mail: attended (marked as present), confirmed (any confirmed ticket) or off (only organizers issue).', 'evcert' ),
 					),
 					'certificate_modes'  => array(
 						'type'        => 'string',
 						'enum'        => array( 'light', 'both' ),
-						'description' => __( 'The colors a certificate comes in: light only, or light and dark (the PDF is always light).', 'events-certificates' ),
+						'description' => __( 'The colors a certificate comes in: light only, or light and dark (the PDF is always light).', 'evcert' ),
 					),
 					'email_auth'         => array(
 						'type'        => 'string',
-						'enum'        => \EventsCertificate\MineAuth\modes(),
-						'description' => __( 'How "Get my certificate" proves the e-mail: none, simple, digits4, digits6 or link.', 'events-certificates' ),
+						'enum'        => \Evcert\MineAuth\modes(),
+						'description' => __( 'How "Get my certificate" proves the e-mail: none, simple, digits4, digits6 or link.', 'evcert' ),
 					),
 					'email_auth_link'    => array(
 						'type'        => 'boolean',
-						'description' => __( 'Send the link too with the 4 and 6-digit codes.', 'events-certificates' ),
+						'description' => __( 'Send the link too with the 4 and 6-digit codes.', 'evcert' ),
 					),
 					'languages'          => array(
 						'type'        => 'array',
 						'items'       => array( 'type' => 'string' ),
-						'description' => __( 'The languages added to the site\'s own, from the installed ones (events-certificates/get-design-schema lists them as locales); none: only the site\'s language.', 'events-certificates' ),
+						'description' => __( 'The languages added to the site\'s own, from the installed ones (evcert/get-design-schema lists them as locales); none: only the site\'s language.', 'evcert' ),
 					),
 				),
 			),
@@ -1139,12 +1139,12 @@ function register() {
 		)
 	);
 
-	if ( \EventsCertificate\Compat\WCPT\available() ) {
+	if ( \Evcert\Compat\WCPT\available() ) {
 		register_for_mode(
-			'events-certificates/import-wordcamp-people',
+			'evcert/import-wordcamp-people',
 			array(
-				'label'               => __( 'Import WordCamp people', 'events-certificates' ),
-				'description'         => __( 'Imports into an event the speakers, organizers and volunteers this WordCamp site keeps (wc-post-types): they come in as attended, each with their role; someone with two roles is one person with both, and importing again adds roles, never removes. Then issue certificates with events-certificates/issue-certificates (one per role).', 'events-certificates' ),
+				'label'               => __( 'Import WordCamp people', 'evcert' ),
+				'description'         => __( 'Imports into an event the speakers, organizers and volunteers this WordCamp site keeps (wc-post-types): they come in as attended, each with their role; someone with two roles is one person with both, and importing again adds roles, never removes. Then issue certificates with evcert/issue-certificates (one per role).', 'evcert' ),
 				'category'            => CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -1169,12 +1169,12 @@ function register() {
 		);
 	}
 
-	if ( \EventsCertificate\Environment\has_gatherpress() ) {
+	if ( \Evcert\Environment\has_gatherpress() ) {
 		register_for_mode(
-			'events-certificates/import-gatherpress-event',
+			'evcert/import-gatherpress-event',
 			array(
-				'label'               => __( 'Import GatherPress event', 'events-certificates' ),
-				'description'         => __( 'Imports a GatherPress event and its RSVPs (or syncs it again): "attending" ones come in as registered, checked-in ones as attended; waiting list and "not attending" stay out; nobody is demoted. Then issue certificates with events-certificates/issue-certificates. GatherPress event IDs are its gatherpress_event posts.', 'events-certificates' ),
+				'label'               => __( 'Import GatherPress event', 'evcert' ),
+				'description'         => __( 'Imports a GatherPress event and its RSVPs (or syncs it again): "attending" ones come in as registered, checked-in ones as attended; waiting list and "not attending" stay out; nobody is demoted. Then issue certificates with evcert/issue-certificates. GatherPress event IDs are its gatherpress_event posts.', 'evcert' ),
 				'category'            => CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -1252,7 +1252,7 @@ function settings_schema() {
  */
 function get_overview() {
 	$counts = Admin\counts();
-	$signer = \EventsCertificate\Signer\current();
+	$signer = \Evcert\Signer\current();
 
 	return array(
 		'verifiable'      => Render\verifiable(),
@@ -1261,7 +1261,7 @@ function get_overview() {
 		'time_zone'       => wp_timezone_string(),
 		'signer'          => array(
 			'name'          => $signer ? $signer['name'] : '',
-			'role'          => $signer ? \EventsCertificate\Signer\role_in( $signer['roles'], get_locale() ) : '',
+			'role'          => $signer ? \Evcert\Signer\role_in( $signer['roles'], get_locale() ) : '',
 			'has_signature' => $signer && ( ! empty( $signer['signature'] ) || ! empty( $signer['image'] ) ),
 		),
 		'certificates'    => array(
@@ -1270,13 +1270,13 @@ function get_overview() {
 			'revoked'  => (int) $counts['revoked'],
 		),
 		'events'          => count( Events\all( array( 'fields' => 'ids' ) ) ),
-		'templates'       => count( \EventsCertificate\Designs\templates() ),
+		'templates'       => count( \Evcert\Designs\templates() ),
 		'integrations'    => array(
-			'gatherpress' => \EventsCertificate\Environment\has_gatherpress(),
-			'camptix'     => \EventsCertificate\Environment\has_camptix(),
+			'gatherpress' => \Evcert\Environment\has_gatherpress(),
+			'camptix'     => \Evcert\Environment\has_camptix(),
 		),
 		'admin_url'       => Admin\page_url(),
-		'how_to'          => __( 'To certify an event: events-certificates/create-event, then add-participants (a list or a Meetup CSV), set-participant-status to "attended" for who came, and issue-certificates; or quick-issue for all at once. get-certificates lists codes with their verification and PDF addresses. When "verifiable" is false the site is not public, so certificates carry no QR code or code.', 'events-certificates' ),
+		'how_to'          => __( 'To certify an event: evcert/create-event, then add-participants (a list or a Meetup CSV), set-participant-status to "attended" for who came, and issue-certificates; or quick-issue for all at once. get-certificates lists codes with their verification and PDF addresses. When "verifiable" is false the site is not public, so certificates carry no QR code or code.', 'evcert' ),
 	);
 }
 
@@ -1307,7 +1307,7 @@ function get_events( $input = null ) {
 	);
 
 	return array(
-		'events' => array_values( array_map( __NAMESPACE__ . '\event_out', array_filter( array_map( 'EventsCertificate\Events\get', wp_list_pluck( $posts, 'ID' ) ) ) ) ),
+		'events' => array_values( array_map( __NAMESPACE__ . '\event_out', array_filter( array_map( 'Evcert\Events\get', wp_list_pluck( $posts, 'ID' ) ) ) ) ),
 	) + paging( $total, $page, $per_page );
 }
 
@@ -1456,7 +1456,7 @@ function add_participants( $input = null ) {
 		return rest_error( $read );
 	}
 	if ( ! $read['people'] ) {
-		return rest_error( new WP_Error( 'evcert_missing_participants', __( 'Give "participants" (a list of names) or "csv".', 'events-certificates' ) ) );
+		return rest_error( new WP_Error( 'evcert_missing_participants', __( 'Give "participants" (a list of names) or "csv".', 'evcert' ) ) );
 	}
 	$people = $read['people'];
 	if ( ! empty( $input['all_attended'] ) ) {
@@ -1492,10 +1492,10 @@ function set_participant_status( $input = null ) {
 		return rest_error( $event );
 	}
 	if ( ! in_array( $input['status'], People\STATUSES, true ) ) {
-		return rest_error( new WP_Error( 'evcert_invalid_status', __( 'The "status" must be registered, attended or no_show.', 'events-certificates' ) ) );
+		return rest_error( new WP_Error( 'evcert_invalid_status', __( 'The "status" must be registered, attended or no_show.', 'evcert' ) ) );
 	}
 	if ( ! $input['participant_ids'] ) {
-		return rest_error( new WP_Error( 'evcert_missing_participant_ids', __( 'Give the "participant_ids": see events-certificates/get-participants.', 'events-certificates' ) ) );
+		return rest_error( new WP_Error( 'evcert_missing_participant_ids', __( 'Give the "participant_ids": see evcert/get-participants.', 'evcert' ) ) );
 	}
 
 	return array(
@@ -1517,7 +1517,7 @@ function remove_participants( $input = null ) {
 		return rest_error( $event );
 	}
 	if ( ! $input['participant_ids'] ) {
-		return rest_error( new WP_Error( 'evcert_missing_participant_ids', __( 'Give the "participant_ids": see events-certificates/get-participants.', 'events-certificates' ) ) );
+		return rest_error( new WP_Error( 'evcert_missing_participant_ids', __( 'Give the "participant_ids": see evcert/get-participants.', 'evcert' ) ) );
 	}
 
 	return array( 'removed' => People\trash( array_map( 'absint', (array) $input['participant_ids'] ), (int) $event['id'] ) );
@@ -1567,14 +1567,14 @@ function revoke_certificate( $input = null ) {
 		)
 	);
 	if ( '' === trim( (string) $input['code'] ) ) {
-		return rest_error( new WP_Error( 'evcert_missing_code', __( 'Give the certificate "code".', 'events-certificates' ) ) );
+		return rest_error( new WP_Error( 'evcert_missing_code', __( 'Give the certificate "code".', 'evcert' ) ) );
 	}
 	$cert = Certificates\get_by_code( (string) $input['code'] );
 	if ( ! $cert ) {
-		return rest_error( new WP_Error( 'evcert_invalid_code', __( 'There is no certificate with that code: see events-certificates/get-certificates.', 'events-certificates' ) ) );
+		return rest_error( new WP_Error( 'evcert_invalid_code', __( 'There is no certificate with that code: see evcert/get-certificates.', 'evcert' ) ) );
 	}
 	if ( ! Certificates\revoke( (int) $cert['id'], sanitize_text_field( (string) $input['reason'] ) ) ) {
-		return rest_error( new WP_Error( 'evcert_not_revocable', __( 'Only a valid certificate can be revoked: this one was already replaced or revoked.', 'events-certificates' ) ) );
+		return rest_error( new WP_Error( 'evcert_not_revocable', __( 'Only a valid certificate can be revoked: this one was already replaced or revoked.', 'evcert' ) ) );
 	}
 
 	return certificate_out( Certificates\get( (int) $cert['id'] ) );
@@ -1598,7 +1598,7 @@ function quick_issue( $input = null ) {
 	if ( is_wp_error( $read ) ) {
 		return rest_error( $read );
 	}
-	$id = \EventsCertificate\Generator\run( event_fields( $input ), $read['people'] );
+	$id = \Evcert\Generator\run( event_fields( $input ), $read['people'] );
 	if ( is_wp_error( $id ) ) {
 		return rest_error( $id );
 	}
@@ -1615,12 +1615,12 @@ function quick_issue( $input = null ) {
  * @return array<string, mixed>
  */
 function read_settings() {
-	$signature = get_option( \EventsCertificate\Signer\SIGNATURE_OPTION );
+	$signature = get_option( \Evcert\Signer\SIGNATURE_OPTION );
 
 	return array(
 		'signer_name'        => (string) Settings\value( 'signer_name' ),
 		'signer_role'        => (string) Settings\value( 'signer_role' ),
-		'has_signature'      => ( is_array( $signature ) && ! empty( $signature['paths'] ) ) || '' !== \EventsCertificate\Pictures\clean( get_option( \EventsCertificate\Signer\SIGNATURE_ATTACHMENT_OPTION, 0 ) ),
+		'has_signature'      => ( is_array( $signature ) && ! empty( $signature['paths'] ) ) || '' !== \Evcert\Pictures\clean( get_option( \Evcert\Signer\SIGNATURE_ATTACHMENT_OPTION, 0 ) ),
 		'location'           => (string) Settings\value( 'location' ),
 		'issued_date'        => (string) Settings\value( 'issued_date' ),
 		'force_public'       => (bool) Settings\value( 'force_public' ),
@@ -1650,23 +1650,23 @@ function update_settings( $input = null ) {
 	if ( isset( $changes['slug'] ) ) {
 		$changes['slug'] = sanitize_title( (string) $changes['slug'] );
 		if ( '' === $changes['slug'] ) {
-			return rest_error( new WP_Error( 'evcert_invalid_slug', __( 'The slug needs letters or numbers.', 'events-certificates' ) ) );
+			return rest_error( new WP_Error( 'evcert_invalid_slug', __( 'The slug needs letters or numbers.', 'evcert' ) ) );
 		}
 	}
 	if ( isset( $changes['languages'] ) ) {
-		$unknown = array_diff( array_map( 'strval', (array) $changes['languages'] ), \EventsCertificate\Verify\installed_locales() );
+		$unknown = array_diff( array_map( 'strval', (array) $changes['languages'] ), \Evcert\Verify\installed_locales() );
 		if ( $unknown ) {
-			return rest_error( new WP_Error( 'evcert_invalid_languages', sprintf( /* translators: %s: languages that are not installed. */ __( 'These languages are not installed: %s. Install them in Settings > General first.', 'events-certificates' ), implode( ', ', $unknown ) ) ) );
+			return rest_error( new WP_Error( 'evcert_invalid_languages', sprintf( /* translators: %s: languages that are not installed. */ __( 'These languages are not installed: %s. Install them in Settings > General first.', 'evcert' ), implode( ', ', $unknown ) ) ) );
 		}
 	}
 	if ( ! empty( $input['remove_signature'] ) ) {
-		delete_option( \EventsCertificate\Signer\SIGNATURE_OPTION );
+		delete_option( \Evcert\Signer\SIGNATURE_OPTION );
 	} elseif ( '' !== trim( (string) ( $input['signature_svg'] ?? '' ) ) ) {
-		$signature = \EventsCertificate\Signer\sanitize_signature( \EventsCertificate\Signer\parse_svg( (string) $input['signature_svg'] ) );
+		$signature = \Evcert\Signer\sanitize_signature( \Evcert\Signer\parse_svg( (string) $input['signature_svg'] ) );
 		if ( ! $signature || ! $signature['paths'] ) {
-			return rest_error( new WP_Error( 'evcert_invalid_signature_svg', __( 'The signature was not saved: paste the code of an SVG with filled <path d="…"> elements (strokes, shapes and text are not read).', 'events-certificates' ) ) );
+			return rest_error( new WP_Error( 'evcert_invalid_signature_svg', __( 'The signature was not saved: paste the code of an SVG with filled <path d="…"> elements (strokes, shapes and text are not read).', 'evcert' ) ) );
 		}
-		update_option( \EventsCertificate\Signer\SIGNATURE_OPTION, $signature, false );
+		update_option( \Evcert\Signer\SIGNATURE_OPTION, $signature, false );
 	}
 	if ( $changes ) {
 		Settings\update( $changes );
@@ -1687,7 +1687,7 @@ function import_wordcamp_people( $input = null ) {
 	if ( is_wp_error( $event ) ) {
 		return rest_error( $event );
 	}
-	$result = \EventsCertificate\Compat\WCPT\import( (int) $event['id'] );
+	$result = \Evcert\Compat\WCPT\import( (int) $event['id'] );
 	if ( is_wp_error( $result ) ) {
 		return rest_error( $result );
 	}
@@ -1708,9 +1708,9 @@ function import_wordcamp_people( $input = null ) {
 function import_gatherpress_event( $input = null ) {
 	$input = input( $input, array( 'gatherpress_event_id' => 0 ) );
 	if ( ! absint( $input['gatherpress_event_id'] ) ) {
-		return rest_error( new WP_Error( 'evcert_missing_gatherpress_event_id', __( 'Give the "gatherpress_event_id".', 'events-certificates' ) ) );
+		return rest_error( new WP_Error( 'evcert_missing_gatherpress_event_id', __( 'Give the "gatherpress_event_id".', 'evcert' ) ) );
 	}
-	$result = \EventsCertificate\Compat\GatherPress\import( absint( $input['gatherpress_event_id'] ) );
+	$result = \Evcert\Compat\GatherPress\import( absint( $input['gatherpress_event_id'] ) );
 	if ( is_wp_error( $result ) ) {
 		return rest_error( $result );
 	}

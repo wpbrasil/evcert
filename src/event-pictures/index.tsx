@@ -14,8 +14,8 @@ function Fields( { start, only }: { start: Pictures; only: '' | 'logo' | 'signat
 	const keys = only === 'logo' ? [ 'logo', 'logo_svg' ] : only === 'signature' ? [ 'signature_image', 'signature_svg' ] : Object.keys( values );
 	return (
 		<div className="evcert-event-pictures">
-			{ only !== 'signature' && <ImageRow image={ values.logo } vector={ values.logo_svg } label={ __( 'Set community logo', 'events-certificates' ) } title={ __( 'Community logo', 'events-certificates' ) } onChange={ ( image, svg ) => setValues( ( old ) => ( { ...old, logo: image, logo_svg: svg } ) ) } /> }
-			{ only !== 'logo' && <ImageRow global kind="signature" image={ values.signature_image } vector={ values.signature_svg } label={ __( 'Set signature image', 'events-certificates' ) } title={ __( 'Signature image', 'events-certificates' ) } onChange={ ( image, svg ) => setValues( ( old ) => ( { ...old, signature_image: image, signature_svg: svg } ) ) } /> }
+			{ only !== 'signature' && <ImageRow image={ values.logo } vector={ values.logo_svg } label={ __( 'Set community logo', 'evcert' ) } title={ __( 'Community logo', 'evcert' ) } onChange={ ( image, svg ) => setValues( ( old ) => ( { ...old, logo: image, logo_svg: svg } ) ) } /> }
+			{ only !== 'logo' && <ImageRow global kind="signature" image={ values.signature_image } vector={ values.signature_svg } label={ __( 'Set signature image', 'evcert' ) } title={ __( 'Signature image', 'evcert' ) } onChange={ ( image, svg ) => setValues( ( old ) => ( { ...old, signature_image: image, signature_svg: svg } ) ) } /> }
 			{ Object.entries( values ).filter( ( [ key ] ) => keys.includes( key ) ).map( ( [ key, value ] ) => (
 				<input key={ key } type="hidden" name={ 'evcert_' + key } value={ value } />
 			) ) }

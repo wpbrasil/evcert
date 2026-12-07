@@ -9,7 +9,7 @@
  * A language that cannot be downloaded is left out: the site builds in the languages it has.
  *
  *   npm run translations                                 download and lay out
- *   npm run translations -- --local br=../../events-certificates-ptb   use a local checkout
+ *   npm run translations -- --local br=../../evcert-ptb   use a local checkout
  *   npm run translations -- --ref site                   a branch or tag instead of each translations.json ref
  */
 import { execFileSync } from 'node:child_process';

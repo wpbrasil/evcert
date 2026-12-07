@@ -7,7 +7,7 @@ set -euo pipefail
 
 plugin="$(cd "$(dirname "$0")/../.." && pwd)"
 site="${1:?the path of the Studio site}"
-slug="events-certificates"
+slug="evcert"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 

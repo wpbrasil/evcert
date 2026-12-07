@@ -13,13 +13,13 @@
  * works once for an hour. A proven e-mail becomes a signed cookie (HMAC, no
  * WordPress user). Asking for mail is limited per e-mail and address.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\MineAuth;
+namespace Evcert\MineAuth;
 
-use EventsCertificate\Mine;
-use EventsCertificate\Settings;
+use Evcert\Mine;
+use Evcert\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -209,24 +209,24 @@ function start( $email ) {
  */
 function send( $email, $code, $link ) {
 	$site  = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
-	$lines = array( __( 'Hi,', 'events-certificates' ), '' );
+	$lines = array( __( 'Hi,', 'evcert' ), '' );
 	if ( '' !== $code ) {
 		/* translators: %d: minutes. */
-		$lines[] = sprintf( __( 'Your code to get your certificate is below. It is good for %d minutes.', 'events-certificates' ), CODE_MINUTES );
+		$lines[] = sprintf( __( 'Your code to get your certificate is below. It is good for %d minutes.', 'evcert' ), CODE_MINUTES );
 		$lines[] = '';
 		$lines[] = $code;
 		$lines[] = '';
 	}
 	if ( '' !== $link ) {
-		$lines[] = '' !== $code ? __( 'Or open this link (it works once, for an hour):', 'events-certificates' ) : __( 'Open this link to get your certificate (it works once, for an hour):', 'events-certificates' );
+		$lines[] = '' !== $code ? __( 'Or open this link (it works once, for an hour):', 'evcert' ) : __( 'Open this link to get your certificate (it works once, for an hour):', 'evcert' );
 		$lines[] = $link;
 		$lines[] = '';
 	}
-	$lines[] = __( 'If you did not ask for this, you can ignore this e-mail.', 'events-certificates' );
+	$lines[] = __( 'If you did not ask for this, you can ignore this e-mail.', 'evcert' );
 	$lines[] = '';
 	$lines[] = $site;
 	/* translators: %s: site name. */
-	$subject = sprintf( __( '[%s] Your certificate', 'events-certificates' ), $site );
+	$subject = sprintf( __( '[%s] Your certificate', 'evcert' ), $site );
 
 	/**
 	 * Filters the e-mail that proves who is asking for a certificate.
@@ -247,7 +247,7 @@ function send( $email, $code, $link ) {
 		$code,
 		$link
 	);
-	$tix  = \EventsCertificate\Compat\CampTix\camptix();
+	$tix  = \Evcert\Compat\CampTix\camptix();
 	if ( $tix && method_exists( $tix, 'wp_mail' ) ) {
 		return (bool) $tix->wp_mail( $mail['to'], $mail['subject'], $mail['message'] );
 	}

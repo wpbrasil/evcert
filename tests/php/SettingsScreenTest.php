@@ -2,14 +2,14 @@
 /**
  * The settings screen: features first, then what each one needs (decision 0029).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Environment;
-use EventsCertificate\Settings;
+use Evcert\Admin;
+use Evcert\Environment;
+use Evcert\Settings;
 
 /**
  * Sections, rows that depend on a feature, and the better fields.
@@ -157,7 +157,7 @@ class SettingsScreenTest extends Test_Case {
 	 * The days are cards (a name per language, a kind, tables), not a wide table, and carry no inline style.
 	 */
 	public function test_days_are_cards_without_inline_style() {
-		\EventsCertificate\Days\save(
+		\Evcert\Days\save(
 			array(
 				array(
 					'date'   => '2026-11-14',
@@ -184,7 +184,7 @@ class SettingsScreenTest extends Test_Case {
 		wp_set_current_user( 1 );
 		// Export and import are off by default with CampTix or GatherPress: these tests are about the buttons.
 		update_option(
-			\EventsCertificate\Restrictions\OPTION,
+			\Evcert\Restrictions\OPTION,
 			array(
 				'export' => true,
 				'import' => true,
@@ -293,12 +293,12 @@ class SettingsScreenTest extends Test_Case {
 		$this->assertStringContainsString( $this->body(), (string) ob_get_clean(), 'A site with no integration.' );
 
 		ob_start();
-		\EventsCertificate\Compat\CampTix\render_settings_page();
+		\Evcert\Compat\CampTix\render_settings_page();
 		$this->assertStringContainsString( $this->body( true ), (string) ob_get_clean(), 'CampTix.' );
 
 		if ( class_exists( '\GatherPress\Core\Settings' ) ) {
 			ob_start();
-			\EventsCertificate\Compat\GatherPress\render_settings_tab( 'gatherpress_evcert_certificate_settings' );
+			\Evcert\Compat\GatherPress\render_settings_tab( 'gatherpress_evcert_certificate_settings' );
 			$this->assertStringContainsString( $this->body( true ), (string) ob_get_clean(), 'GatherPress.' );
 		}
 	}
@@ -307,15 +307,15 @@ class SettingsScreenTest extends Test_Case {
 	 * With GatherPress the settings are one of its own tabs: its key makes the address (page=gatherpress_evcert_certificate_settings), and GatherPress registers and highlights it.
 	 */
 	public function test_the_gatherpress_settings_address_is_its_own_tab() {
-		$this->assertSame( 'gatherpress_evcert_certificate_settings', \EventsCertificate\Compat\GatherPress\settings_slug() );
+		$this->assertSame( 'gatherpress_evcert_certificate_settings', \Evcert\Compat\GatherPress\settings_slug() );
 	}
 
 	/**
 	 * With CampTix the settings are Setup's own address with the plugin's section (tix_section=evcert-certificates): the same slug as Setup's, one more query argument.
 	 */
 	public function test_the_camptix_settings_address_is_setups_own() {
-		$this->assertSame( 'camptix_options', \EventsCertificate\Compat\CampTix\settings_slug() );
-		$this->assertSame( admin_url( 'edit.php?post_type=tix_ticket&page=camptix_options&tix_section=evcert-certificates' ), \EventsCertificate\Compat\CampTix\settings_address( admin_url( 'edit.php?post_type=tix_ticket&page=camptix_options' ) ) );
+		$this->assertSame( 'camptix_options', \Evcert\Compat\CampTix\settings_slug() );
+		$this->assertSame( admin_url( 'edit.php?post_type=tix_ticket&page=camptix_options&tix_section=evcert-certificates' ), \Evcert\Compat\CampTix\settings_address( admin_url( 'edit.php?post_type=tix_ticket&page=camptix_options' ) ) );
 	}
 
 	/**
@@ -333,13 +333,13 @@ class SettingsScreenTest extends Test_Case {
 			'page'        => 'camptix_options',
 			'tix_section' => 'general',
 		);
-		\EventsCertificate\Compat\CampTix\draw_setup_page();
+		\Evcert\Compat\CampTix\draw_setup_page();
 		$this->assertNotFalse( has_action( $hook, array( $setup, 'menu_setup' ) ), 'Another section stays CampTix\'s.' );
 
 		$_GET['tix_section'] = 'evcert-certificates';
-		\EventsCertificate\Compat\CampTix\draw_setup_page();
+		\Evcert\Compat\CampTix\draw_setup_page();
 		$this->assertFalse( has_action( $hook, array( $setup, 'menu_setup' ) ), 'CampTix\'s own page is not drawn as well.' );
-		$this->assertNotFalse( has_action( $hook, 'EventsCertificate\\Compat\\CampTix\\render_settings_page' ) );
+		$this->assertNotFalse( has_action( $hook, 'Evcert\\Compat\\CampTix\\render_settings_page' ) );
 
 		remove_all_actions( $hook );
 		$_GET = $saved; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -359,7 +359,7 @@ class SettingsScreenTest extends Test_Case {
 		$this->assertStringContainsString( '>Tools</a>', $body );
 
 		ob_start();
-		\EventsCertificate\Compat\CampTix\render_settings_page();
+		\Evcert\Compat\CampTix\render_settings_page();
 		$this->assertStringNotContainsString( '>Data</a>', (string) ob_get_clean() );
 		remove_filter( 'evcert_settings_tabs', $drop );
 	}

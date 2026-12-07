@@ -48,24 +48,24 @@ export function PaddingControl( { value, onChange }: { value: Padding | undefine
 	const sides = paddingSidesOf( value );
 	const [ unlinked, setUnlinked ] = useState( sides.top !== sides.bottom || sides.left !== sides.right );
 	const fields: Array< [ 'top' | 'right' | 'bottom' | 'left', string, JSX.Element ] > = [
-		[ 'top', __( 'Top (block start)', 'events-certificates' ), sidesTop ],
-		[ 'right', __( 'Right (inline end)', 'events-certificates' ), sidesRight ],
-		[ 'bottom', __( 'Bottom (block end)', 'events-certificates' ), sidesBottom ],
-		[ 'left', __( 'Left (inline start)', 'events-certificates' ), sidesLeft ],
+		[ 'top', __( 'Top (block start)', 'evcert' ), sidesTop ],
+		[ 'right', __( 'Right (inline end)', 'evcert' ), sidesRight ],
+		[ 'bottom', __( 'Bottom (block end)', 'evcert' ), sidesBottom ],
+		[ 'left', __( 'Left (inline start)', 'evcert' ), sidesLeft ],
 	];
 	return (
 		<div className="evcert-spacing evcert-spacing--padding">
 			<HStack className="evcert-radius__header">
-				<span className="evcert-radius__legend">{ __( 'Padding', 'events-certificates' ) }</span>
-				<Button size="small" icon={ unlinked ? linkOff : link } label={ unlinked ? __( 'Link sides', 'events-certificates' ) : __( 'Unlink sides', 'events-certificates' ) } onClick={ () => setUnlinked( ! unlinked ) } />
+				<span className="evcert-radius__legend">{ __( 'Padding', 'evcert' ) }</span>
+				<Button size="small" icon={ unlinked ? linkOff : link } label={ unlinked ? __( 'Link sides', 'evcert' ) : __( 'Unlink sides', 'evcert' ) } onClick={ () => setUnlinked( ! unlinked ) } />
 			</HStack>
 			<div className="evcert-spacing__axes">
 				{ unlinked ? (
 					fields.map( ( [ side, label, glyph ] ) => <PxField key={ side } label={ label } icon={ glyph } value={ sides[ side ] } onChange={ ( n ) => onChange( paddingPatch( value, side, n ) ) } /> )
 				) : (
 					<>
-						<PxField label={ __( 'Block', 'events-certificates' ) } icon={ sidesVertical } value={ sides.top } onChange={ ( n ) => onChange( paddingPatch( value, 'block', n ) ) } />
-						<PxField label={ __( 'Inline', 'events-certificates' ) } icon={ sidesHorizontal } value={ sides.left } onChange={ ( n ) => onChange( paddingPatch( value, 'inline', n ) ) } />
+						<PxField label={ __( 'Block', 'evcert' ) } icon={ sidesVertical } value={ sides.top } onChange={ ( n ) => onChange( paddingPatch( value, 'block', n ) ) } />
+						<PxField label={ __( 'Inline', 'evcert' ) } icon={ sidesHorizontal } value={ sides.left } onChange={ ( n ) => onChange( paddingPatch( value, 'inline', n ) ) } />
 					</>
 				) }
 			</div>
@@ -77,8 +77,8 @@ export function PaddingControl( { value, onChange }: { value: Padding | undefine
 export function GapControl( { value, onChange }: { value: number | undefined; onChange: ( gap: number | undefined ) => void } ) {
 	return (
 		<div className="evcert-spacing evcert-spacing--gap">
-			<span className="evcert-radius__legend">{ __( 'Block spacing', 'events-certificates' ) }</span>
-			<PxField label={ __( 'Block spacing', 'events-certificates' ) } value={ value ?? 0 } onChange={ ( n ) => onChange( n > 0 ? n : undefined ) } />
+			<span className="evcert-radius__legend">{ __( 'Block spacing', 'evcert' ) }</span>
+			<PxField label={ __( 'Block spacing', 'evcert' ) } value={ value ?? 0 } onChange={ ( n ) => onChange( n > 0 ? n : undefined ) } />
 		</div>
 	);
 }

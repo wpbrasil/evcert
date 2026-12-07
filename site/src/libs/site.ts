@@ -23,5 +23,5 @@ export const site = {
 /** Where the "Try it" button opens: the Brazilian site opens WordPress and the plugin in pt_BR (blueprint-br.json), the others the English one. */
 export const playgroundOf = ( locale = 'en' ) => ( locale === 'br' ? playgroundFor( 'site/playground/blueprint-br.json', 'pt_BR' ) : site.playground );
 
-/** An address under the site's base ('/events-certificates/docs/' for 'docs/'). */
+/** An address under the site's base ('/evcert/docs/' for 'docs/'). */
 export const href = ( path = '' ) => `${ import.meta.env.BASE_URL.replace( /\/$/, '' ) }/${ path.replace( /^\//, '' ) }`;

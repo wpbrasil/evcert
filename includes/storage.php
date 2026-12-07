@@ -1,6 +1,6 @@
 <?php
 /**
- * Where the plugin keeps files on the site: one folder named for it in the uploads folder, uploads/events-certificates/
+ * Where the plugin keeps files on the site: one folder named for it in the uploads folder, uploads/evcert/
  * (docs/decisions/0106). Never the plugin's own folder, wp-content or the core's folders.
  *
  * - tmp/          what an import is working on (private: denied to the web, files named by a keyed hash, read and written by PHP only);
@@ -8,10 +8,10 @@
  * - share/        the share images of certificates (a cache);
  * - cache/fonts/  the PDF engine's font metrics (a cache).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Storage;
+namespace Evcert\Storage;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * @return string Path, without the trailing slash.
  */
 function base() {
-	return untrailingslashit( wp_get_upload_dir()['basedir'] ) . '/events-certificates';
+	return untrailingslashit( wp_get_upload_dir()['basedir'] ) . '/evcert';
 }
 
 /**
@@ -51,7 +51,7 @@ function dir( $sub, $create = true ) {
  * @return string Address, without the trailing slash.
  */
 function url( $sub ) {
-	return untrailingslashit( wp_get_upload_dir()['baseurl'] ) . '/events-certificates/' . trim( $sub, '/' );
+	return untrailingslashit( wp_get_upload_dir()['baseurl'] ) . '/evcert/' . trim( $sub, '/' );
 }
 
 /**

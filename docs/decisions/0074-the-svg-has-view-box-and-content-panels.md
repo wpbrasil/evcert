@@ -9,7 +9,7 @@ Status: accepted (0.71). The file format only gains the origin of the viewBox (c
 - The viewBox and the size cannot both be left empty: with no viewBox size the SVG takes its own size as the viewBox, with no size it is as big as the viewBox. Size of the viewBox can be reset (back to the SVG's own size) only when Dimensions says that size and the origin is 0 0, since then nothing of the viewBox is left to say.
 - **Content** holds the paths (the label Paths, with the + that adds one on its line). Its menu: **Paste another SVG** (an SVG in a text area, read back with `sanitizeSvg` when the field is left; invalid code changes nothing and says so), **Download** (the SVG file, with the colors of the theme resolved) and **Remove all**.
 - The Edit SVG dialog (also the media tab and the signer panel) has the same groups, so there is one component for the sidebar and the dialogs.
-- The paths are blocks named `events-certificates/certificate-path` (the `blocks['svg-path']` option of draw 0.37).
+- The paths are blocks named `evcert/certificate-path` (the `blocks['svg-path']` option of draw 0.37).
 
 ## Consequences
 

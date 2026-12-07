@@ -7,14 +7,14 @@
  * The QR code and the code are the placeholders the editor shows, on any site.
  * Only people who may edit designs see it.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Preview;
+namespace Evcert\Preview;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Designs;
-use EventsCertificate\Render;
+use Evcert\Admin;
+use Evcert\Designs;
+use Evcert\Render;
 use WP_Error;
 use WP_REST_Request;
 
@@ -75,7 +75,7 @@ function maybe_render() {
 	$lang = isset( $_GET['evcert_lang'] ) ? sanitize_text_field( wp_unslash( $_GET['evcert_lang'] ) ) : '';
 	$pdf  = isset( $_GET['format'] ) && 'pdf' === sanitize_key( wp_unslash( $_GET['format'] ) );
 	// phpcs:enable
-	$locale   = in_array( $lang, \EventsCertificate\Verify\locales(), true ) ? $lang : get_locale();
+	$locale   = in_array( $lang, \Evcert\Verify\locales(), true ) ? $lang : get_locale();
 	$switched = switch_to_locale( $locale );
 	nocache_headers();
 	header( 'X-Robots-Tag: noindex, nofollow' );
@@ -145,20 +145,20 @@ function register_route() {
 function store( WP_REST_Request $request ) {
 	$design = $request['design'];
 	if ( ! is_array( $design ) || ! isset( $design['page'], $design['elements'] ) || ! is_array( $design['elements'] ) ) {
-		return new WP_Error( 'evcert_design', __( 'Not a certificate design.', 'events-certificates' ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_design', __( 'Not a certificate design.', 'evcert' ), array( 'status' => 400 ) );
 	}
-	$design = \EventsCertificate\Render\page_in_points( $design );
+	$design = \Evcert\Render\page_in_points( $design );
 	// The template's first role is the preview's role (a volunteers' template shows a volunteer).
 	$role = (string) $request['role'];
-	if ( isset( \EventsCertificate\Designs\role_labels()[ $role ] ) ) {
+	if ( isset( \Evcert\Designs\role_labels()[ $role ] ) ) {
 		$design['sample']         = (array) ( $design['sample'] ?? array() );
-		$design['sample']['role'] = $design['sample']['role'] ?? \EventsCertificate\Designs\role_labels()[ $role ];
+		$design['sample']['role'] = $design['sample']['role'] ?? \Evcert\Designs\role_labels()[ $role ];
 	}
 	set_transient( key( get_current_user_id() ), $design, HOUR_IN_SECONDS );
 
 	$locale = (string) $request['locale'];
 
-	return array( 'url' => url( in_array( $locale, \EventsCertificate\Verify\locales(), true ) ? $locale : '' ) );
+	return array( 'url' => url( in_array( $locale, \Evcert\Verify\locales(), true ) ? $locale : '' ) );
 }
 
 /**
@@ -200,8 +200,8 @@ function values( array $design ) {
 	}
 	// The declaration sheet's sample: a document, a day and a talk.
 	$values['document']              = '•••.•••.789-••';
-	$values['day']                   = '' !== $values['day'] ? $values['day'] : __( 'Conference', 'events-certificates' );
-	$values['activities']            = '' !== $values['activities'] ? $values['activities'] : wp_date( 'd/m' ) . ' — ' . __( 'Conference', 'events-certificates' ) . "\n" . wp_date( (string) get_option( 'time_format' ), strtotime( '09:30' ) ) . ' · ' . __( 'Building accessible blocks', 'events-certificates' ) . ' — ' . $values['signer_name'];
+	$values['day']                   = '' !== $values['day'] ? $values['day'] : __( 'Conference', 'evcert' );
+	$values['activities']            = '' !== $values['activities'] ? $values['activities'] : wp_date( 'd/m' ) . ' — ' . __( 'Conference', 'evcert' ) . "\n" . wp_date( (string) get_option( 'time_format' ), strtotime( '09:30' ) ) . ' · ' . __( 'Building accessible blocks', 'evcert' ) . ' — ' . $values['signer_name'];
 	$values['declaration_statement'] = Render\statement_text( array( 'doc_label' => 'CPF' ), $values, array() );
 
 	return $values;
@@ -242,17 +242,17 @@ function pdf( array $design, $locale = '' ) {
 function render( $locale ) {
 	if ( ! current_user_can( Admin\CAPABILITY ) ) {
 		status_header( 404 );
-		\EventsCertificate\Verify\render_page( null, '', $locale, false );
+		\Evcert\Verify\render_page( null, '', $locale, false );
 		return;
 	}
 	$design = design();
 	$values = values( $design );
-	$style  = \EventsCertificate\Assets\src( 'verify', 'css' );
-	$script = \EventsCertificate\Assets\src( 'verify', 'js' );
+	$style  = \Evcert\Assets\src( 'verify', 'css' );
+	$script = \Evcert\Assets\src( 'verify', 'js' );
 	wp_register_style( 'evcert-verify', $style['url'], array(), $style['version'] );
 	wp_add_inline_style( 'evcert-verify', Render\fonts_css( false ) );
 	wp_register_script( 'evcert-verify', $script['url'], array(), $script['version'], true );
-	$title = __( 'Certificate preview', 'events-certificates' );
+	$title = __( 'Certificate preview', 'evcert' );
 	$opts  = array( 'preview' => true );
 	?>
 <!DOCTYPE html>
@@ -264,12 +264,12 @@ function render( $locale ) {
 	<title><?php echo esc_html( $title . ' – ' . get_bloginfo( 'name' ) ); ?></title>
 	<?php wp_print_styles( array( 'evcert-verify' ) ); ?>
 </head>
-<body class="evcert-verify has-certificate is-preview<?php echo \EventsCertificate\Settings\dark_enabled() ? '' : ' evcert-verify--light-only'; ?><?php echo ! empty( $design['back']['elements'] ) ? ' has-declaration' : ''; ?>">
+<body class="evcert-verify has-certificate is-preview<?php echo \Evcert\Settings\dark_enabled() ? '' : ' evcert-verify--light-only'; ?><?php echo ! empty( $design['back']['elements'] ) ? ' has-declaration' : ''; ?>">
 	<h1 class="screen-reader-text"><?php echo esc_html( $title ); ?></h1>
 	<main class="evcert-verify__stage">
 		<div class="evcert-verify__art" style="<?php echo esc_attr( sprintf( '--evcert-w:%.2F;--evcert-h:%.2F', $design['page']['w'], $design['page']['h'] ) ); ?>">
 			<div class="evcert-verify__mode is-light"><?php echo wp_kses( Render\artwork( $design, $values, $opts + array( 'mode' => 'light' ) ), Render\allowed_html(), Render\allowed_protocols() ); ?></div>
-			<?php if ( \EventsCertificate\Settings\dark_enabled() ) : ?>
+			<?php if ( \Evcert\Settings\dark_enabled() ) : ?>
 			<div class="evcert-verify__mode is-dark"><?php echo wp_kses( Render\artwork( $design, $values, $opts + array( 'mode' => 'dark' ) ), Render\allowed_html(), Render\allowed_protocols() ); ?></div>
 			<?php endif; ?>
 		</div>
@@ -277,36 +277,36 @@ function render( $locale ) {
 			<?php $sheet = array( 'elements' => $design['back']['elements'] ) + $design; ?>
 			<div class="evcert-verify__art" style="<?php echo esc_attr( sprintf( '--evcert-w:%.2F;--evcert-h:%.2F', $design['page']['w'], $design['page']['h'] ) ); ?>">
 				<div class="evcert-verify__mode is-light"><?php echo wp_kses( Render\artwork( $sheet, $values, $opts + array( 'mode' => 'light' ) ), Render\allowed_html(), Render\allowed_protocols() ); ?></div>
-				<?php if ( \EventsCertificate\Settings\dark_enabled() ) : ?>
+				<?php if ( \Evcert\Settings\dark_enabled() ) : ?>
 				<div class="evcert-verify__mode is-dark"><?php echo wp_kses( Render\artwork( $sheet, $values, $opts + array( 'mode' => 'dark' ) ), Render\allowed_html(), Render\allowed_protocols() ); ?></div>
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>
 	</main>
-	<nav class="evcert-dock" data-evcert-dock aria-label="<?php esc_attr_e( 'Certificate tools', 'events-certificates' ); ?>">
+	<nav class="evcert-dock" data-evcert-dock aria-label="<?php esc_attr_e( 'Certificate tools', 'evcert' ); ?>">
 		<div class="evcert-dock__bar">
 			<div class="evcert-dock__tools">
-				<span class="evcert-dock__status evcert-dock__preview"><?php esc_html_e( 'Preview', 'events-certificates' ); ?></span>
+				<span class="evcert-dock__status evcert-dock__preview"><?php esc_html_e( 'Preview', 'evcert' ); ?></span>
 				<?php
 				// Language: a globe with the current language's name; two languages switch on click, more open a menu.
-				$others = array_values( array_diff( \EventsCertificate\Verify\locales(), array( $locale ) ) );
+				$others = array_values( array_diff( \Evcert\Verify\locales(), array( $locale ) ) );
 				?>
 				<?php if ( 1 === count( $others ) ) : ?>
-					<a class="evcert-dock__tool" href="<?php echo esc_url( url( $others[0] ) ); ?>" hreflang="<?php echo esc_attr( str_replace( '_', '-', $others[0] ) ); ?>" title="<?php echo esc_attr( \EventsCertificate\Verify\locale_name( $others[0] ) ); ?>"><?php \EventsCertificate\Verify\the_icon( 'globe' ); ?><span><?php echo esc_html( \EventsCertificate\Verify\locale_name( $locale ) ); ?></span></a>
+					<a class="evcert-dock__tool" href="<?php echo esc_url( url( $others[0] ) ); ?>" hreflang="<?php echo esc_attr( str_replace( '_', '-', $others[0] ) ); ?>" title="<?php echo esc_attr( \Evcert\Verify\locale_name( $others[0] ) ); ?>"><?php \Evcert\Verify\the_icon( 'globe' ); ?><span><?php echo esc_html( \Evcert\Verify\locale_name( $locale ) ); ?></span></a>
 				<?php elseif ( count( $others ) > 1 ) : ?>
-					<button type="button" class="evcert-dock__tool" data-evcert-pop="langs" aria-expanded="false"><?php \EventsCertificate\Verify\the_icon( 'globe' ); ?><span><?php echo esc_html( \EventsCertificate\Verify\locale_name( $locale ) ); ?></span></button>
+					<button type="button" class="evcert-dock__tool" data-evcert-pop="langs" aria-expanded="false"><?php \Evcert\Verify\the_icon( 'globe' ); ?><span><?php echo esc_html( \Evcert\Verify\locale_name( $locale ) ); ?></span></button>
 				<?php endif; ?>
-				<?php if ( \EventsCertificate\Settings\dark_enabled() ) : ?>
-				<button type="button" class="evcert-dock__tool" data-evcert-mode data-to-light="<?php esc_attr_e( 'Light', 'events-certificates' ); ?>" data-to-dark="<?php esc_attr_e( 'Dark', 'events-certificates' ); ?>"><span class="evcert-dock__glyph" aria-hidden="true">☀︎</span><span class="evcert-dock__mode-label"><?php esc_html_e( 'Light', 'events-certificates' ); ?></span></button>
+				<?php if ( \Evcert\Settings\dark_enabled() ) : ?>
+				<button type="button" class="evcert-dock__tool" data-evcert-mode data-to-light="<?php esc_attr_e( 'Light', 'evcert' ); ?>" data-to-dark="<?php esc_attr_e( 'Dark', 'evcert' ); ?>"><span class="evcert-dock__glyph" aria-hidden="true">☀︎</span><span class="evcert-dock__mode-label"><?php esc_html_e( 'Light', 'evcert' ); ?></span></button>
 				<?php endif; ?>
 				<?php // The preview as a PDF, in the language it is shown in, in the same tab (the browser's viewer has the download). ?>
-				<a class="evcert-dock__tool" href="<?php echo esc_url( url( $locale, 'pdf' ) ); ?>"><?php \EventsCertificate\Verify\the_icon( 'download' ); ?><span><?php esc_html_e( 'PDF', 'events-certificates' ); ?></span></a>
+				<a class="evcert-dock__tool" href="<?php echo esc_url( url( $locale, 'pdf' ) ); ?>"><?php \Evcert\Verify\the_icon( 'download' ); ?><span><?php esc_html_e( 'PDF', 'evcert' ); ?></span></a>
 			</div>
 		</div>
-		<?php if ( count( \EventsCertificate\Verify\locales() ) > 2 ) : ?>
+		<?php if ( count( \Evcert\Verify\locales() ) > 2 ) : ?>
 			<div class="evcert-dock__pop is-menu" data-evcert-popover="langs" hidden>
-				<?php foreach ( \EventsCertificate\Verify\locales() as $l ) : ?>
-					<a href="<?php echo esc_url( url( $l ) ); ?>" lang="<?php echo esc_attr( str_replace( '_', '-', $l ) ); ?>" <?php echo $l === $locale ? 'aria-current="true"' : ''; ?>><?php echo esc_html( \EventsCertificate\Verify\locale_name( $l ) ); ?></a>
+				<?php foreach ( \Evcert\Verify\locales() as $l ) : ?>
+					<a href="<?php echo esc_url( url( $l ) ); ?>" lang="<?php echo esc_attr( str_replace( '_', '-', $l ) ); ?>" <?php echo $l === $locale ? 'aria-current="true"' : ''; ?>><?php echo esc_html( \Evcert\Verify\locale_name( $l ) ); ?></a>
 				<?php endforeach; ?>
 			</div>
 		<?php endif; ?>

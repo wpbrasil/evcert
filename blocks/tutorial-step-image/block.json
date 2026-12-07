@@ -1,10 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "events-certificates/tutorial-step-image",
+	"name": "evcert/tutorial-step-image",
 	"version": "1.0.0",
 	"title": "Meetup step (picture)",
-	"category": "events-certificates",
+	"category": "evcert",
 	"icon": "format-image",
 	"description": "One step of the Meetup tutorial, drawn in the visitor's language.",
 	"keywords": [
@@ -12,7 +12,7 @@
 		"tutorial",
 		"step"
 	],
-	"textdomain": "events-certificates",
+	"textdomain": "evcert",
 	"attributes": {
 		"step": {
 			"type": "integer",

@@ -2,12 +2,12 @@
 /**
  * The sample values the editor lets you change (Preview data): which fields, and the filter that changes them.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\AdminApp;
+use Evcert\AdminApp;
 
 /**
  * Preview fields tests.
@@ -32,7 +32,7 @@ class PreviewFieldsTest extends Test_Case {
 	 * The Quick generator's template shows what the Quick generator fills: the participant, the event, who signs and their role.
 	 */
 	public function test_the_quick_generators_template_shows_what_the_quick_generator_fills() {
-		$fields = AdminApp\preview_fields( \EventsCertificate\Designs\quick_design_id() );
+		$fields = AdminApp\preview_fields( \Evcert\Designs\quick_design_id() );
 
 		$this->assertSame( array( 'name', 'event', 'signer_name', 'signer_role' ), array_keys( $fields ) );
 		$this->assertSame( 'Signer', $fields['signer_name']['label'] );

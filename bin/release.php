@@ -1,6 +1,6 @@
 <?php
 /**
- * Release command for Events Certificates: bumps the version, refuses a release
+ * Release command for Evcert: bumps the version, refuses a release
  * without changelog and upgrade notice, runs the checks, then commits and tags.
  * The version tag runs .github/workflows/release.yml, which builds the zip and
  * publishes the GitHub release. Pushing is a flag: a pushed tag is a
@@ -20,7 +20,7 @@
  * Not shipped (bin/ is export-ignored).
  *
  * Usage, from the WordPress Studio site root:
- *   studio wp --require=wp-content/plugins/events-certificates/bin/release.php evcert release 0.71-dev --no-checks
+ *   studio wp --require=wp-content/plugins/evcert/bin/release.php evcert release 0.71-dev --no-checks
  *   … evcert release 1.0.0-dev         (trunk, after cutting release/0.71)
  *   … evcert release 0.71-rc.1         (release/0.71, GitHub only)
  *   … evcert release patch              (from 0.71-dev or 0.71-rc.1: 0.71)
@@ -28,7 +28,7 @@
  *   … evcert release patch --push       (the branch and the tag: only with the owner's OK)
  *   … evcert release patch --no-checks  (skip composer check, build, types, JS tests and Plugin Check)
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
@@ -101,7 +101,7 @@ function evcert_release_has_cmd( string $cmd ): bool {
 }
 
 /**
- * Releases Events Certificates.
+ * Releases Evcert.
  */
 class Evcert_Release_Command {
 
@@ -127,8 +127,8 @@ class Evcert_Release_Command {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *   studio wp --require=wp-content/plugins/events-certificates/bin/release.php evcert release 0.71-dev --no-checks
-	 *   studio wp --require=wp-content/plugins/events-certificates/bin/release.php evcert release patch --no-checks
+	 *   studio wp --require=wp-content/plugins/evcert/bin/release.php evcert release 0.71-dev --no-checks
+	 *   studio wp --require=wp-content/plugins/evcert/bin/release.php evcert release patch --no-checks
 	 *
 	 * @when before_wp_load
 	 *
@@ -143,7 +143,7 @@ class Evcert_Release_Command {
 		$checks = false !== ( $assoc_args['checks'] ?? true );
 
 		$dir    = dirname( __DIR__ );
-		$main   = $dir . '/events-certificates.php';
+		$main   = $dir . '/evcert.php';
 		$readme = $dir . '/readme.txt';
 
 		if ( ! evcert_release_has_cmd( 'git' ) ) {
@@ -162,7 +162,7 @@ class Evcert_Release_Command {
 
 		$source = (string) file_get_contents( $main );
 		if ( ! preg_match( '/^ \* Version:\s*(\S+)$/m', $source, $m ) ) {
-			WP_CLI::error( 'No " * Version:" line in events-certificates.php.' );
+			WP_CLI::error( 'No " * Version:" line in evcert.php.' );
 		}
 		$current = $m[1];
 		try {
@@ -176,7 +176,7 @@ class Evcert_Release_Command {
 		$final = (string) preg_replace( '/-.*$/', '', $version );
 		$dev   = (bool) preg_match( '/-dev$/', $version );
 		$pre   = ! $dev && $final !== $version;
-		WP_CLI::log( "Events Certificates $current → $version" . ( $dev ? ' (dev: no tag)' : ( $pre ? ' (pre-release: GitHub only)' : '' ) ) );
+		WP_CLI::log( "Evcert $current → $version" . ( $dev ? ' (dev: no tag)' : ( $pre ? ' (pre-release: GitHub only)' : '' ) ) );
 
 		list( $has_remote ) = evcert_release_try_run( 'git remote get-url origin', $dir );
 		if ( 0 === $has_remote && ! $dev ) {
@@ -191,7 +191,7 @@ class Evcert_Release_Command {
 		$source = preg_replace( '/^( \* Version:\s*)\S+$/m', '${1}' . $version, $source, 1 );
 		$source = preg_replace( "/^const VERSION = '[^']*';$/m", "const VERSION = '$version';", (string) $source, 1, $count );
 		if ( 1 !== $count ) {
-			WP_CLI::error( "No \"const VERSION = '…';\" line in events-certificates.php." );
+			WP_CLI::error( "No \"const VERSION = '…';\" line in evcert.php." );
 		}
 		$text = (string) file_get_contents( $readme );
 		if ( ! $dev && ! $pre ) {
@@ -249,7 +249,7 @@ class Evcert_Release_Command {
 			return;
 		}
 		// Only what the release changed: the version, the readme and the used entries.
-		evcert_release_run( 'git add events-certificates.php readme.txt', $dir, true );
+		evcert_release_run( 'git add evcert.php readme.txt', $dir, true );
 		// The used entries leave with the release; nothing to add when the folder holds nothing tracked.
 		evcert_release_try_run( 'git add -A -- changelog', $dir );
 		evcert_release_run( 'git commit --quiet -m ' . escapeshellarg( $dev ? "Start $version" : "chore: release $version" ), $dir, true );

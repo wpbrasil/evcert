@@ -2,7 +2,7 @@
  * Runs Lighthouse (mobile and desktop) on the site's page templates, in
  * every language built, and
  * prints the four scores and every audit below 1. Against `npm run preview`
- * by default, or a base URL: `npm run lighthouse -- https://wpbrasil.github.io/events-certificates/`.
+ * by default, or a base URL: `npm run lighthouse -- https://wpbrasil.github.io/evcert/`.
  * SCHEME=light or SCHEME=dark forces the color scheme; PAGES=",docs/" runs only
  * those paths. Reports go to
  * .lighthouse/ (ignored).
@@ -13,7 +13,7 @@ import * as chromeLauncher from 'chrome-launcher';
 import lighthouse from 'lighthouse';
 import desktopConfig from 'lighthouse/core/config/desktop-config.js';
 
-const base = process.argv[ 2 ] ?? 'http://127.0.0.1:4321/events-certificates/';
+const base = process.argv[ 2 ] ?? 'http://127.0.0.1:4321/evcert/';
 const templates = [ '', 'docs/', 'docs/guides/templates/', 'docs/reference/hooks/' ];
 // The same templates in each language the build has (translations.json).
 const languages = JSON.parse( readFileSync( 'translations.json', 'utf8' ) ).locales.filter( ( locale ) => existsSync( `dist/${ locale.code }/` ) );

@@ -21,13 +21,13 @@ export default function Inserter( { onInsert, onClose }: { onInsert: ( type: Ins
 	return (
 		<div className="evcert-inserter">
 			<div className="evcert-inserter__header">
-				<strong>{ __( 'Blocks', 'events-certificates' ) }</strong>
-				<Button size="compact" icon={ closeSmall } label={ __( 'Close', 'events-certificates' ) } onClick={ onClose } />
+				<strong>{ __( 'Blocks', 'evcert' ) }</strong>
+				<Button size="compact" icon={ closeSmall } label={ __( 'Close', 'evcert' ) } onClick={ onClose } />
 			</div>
 			<div className="evcert-inserter__search">
-				<SearchControl __nextHasNoMarginBottom label={ __( 'Search', 'events-certificates' ) } placeholder={ __( 'Search', 'events-certificates' ) } value={ search } onChange={ setSearch } />
+				<SearchControl __nextHasNoMarginBottom label={ __( 'Search', 'evcert' ) } placeholder={ __( 'Search', 'evcert' ) } value={ search } onChange={ setSearch } />
 			</div>
-			<div className="evcert-inserter__list" role="listbox" aria-label={ __( 'Blocks', 'events-certificates' ) }>
+			<div className="evcert-inserter__list" role="listbox" aria-label={ __( 'Blocks', 'evcert' ) }>
 				{ shown.map( ( item ) => (
 					<Button key={ item.type } className="evcert-inserter__item" onClick={ () => onInsert( item.type ) }>
 						<span className="evcert-inserter__item-icon">
@@ -36,7 +36,7 @@ export default function Inserter( { onInsert, onClose }: { onInsert: ( type: Ins
 						<span className="evcert-inserter__item-title">{ item.title }</span>
 					</Button>
 				) ) }
-				{ ! shown.length && <p className="evcert-inserter__empty">{ __( 'No results found.', 'events-certificates' ) }</p> }
+				{ ! shown.length && <p className="evcert-inserter__empty">{ __( 'No results found.', 'evcert' ) }</p> }
 			</div>
 		</div>
 	);

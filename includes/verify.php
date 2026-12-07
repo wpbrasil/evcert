@@ -8,15 +8,15 @@
  * lists certificates (docs/decisions/0006) and asks search engines not to
  * index it.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Verify;
+namespace Evcert\Verify;
 
-use EventsCertificate\Certificates;
-use EventsCertificate\Render;
-use EventsCertificate\Settings;
-use EventsCertificate\ShareImage;
+use Evcert\Certificates;
+use Evcert\Render;
+use Evcert\Settings;
+use Evcert\ShareImage;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -86,7 +86,7 @@ function doc_check_result( $set = null ) {
  */
 function add_rules() {
 	// With the form in a page (includes/verify-page.php), the bare slug is that page.
-	$page_slug = \EventsCertificate\VerifyPage\page_id() ? (string) get_post_field( 'post_name', \EventsCertificate\VerifyPage\page_id() ) : '';
+	$page_slug = \Evcert\VerifyPage\page_id() ? (string) get_post_field( 'post_name', \Evcert\VerifyPage\page_id() ) : '';
 	$lang      = '([a-z0-9]+(?:-[a-z0-9]+)*)';
 	foreach ( slugs() as $slug ) {
 		$base  = '^' . preg_quote( $slug, '#' ) . '/([0-9A-Za-z-]+)';
@@ -106,7 +106,7 @@ function add_rules() {
  * Rebuilds the rewrite rules once when the slug changed.
  */
 function maybe_flush() {
-	$key = implode( ',', slugs() ) . '|' . \EventsCertificate\VerifyPage\page_id() . '|v' . RULES_VERSION;
+	$key = implode( ',', slugs() ) . '|' . \Evcert\VerifyPage\page_id() . '|v' . RULES_VERSION;
 	if ( get_option( RULES_OPTION ) !== $key ) {
 		flush_rewrite_rules( false );
 		update_option( RULES_OPTION, $key, false );
@@ -261,7 +261,7 @@ function template_redirect() {
 	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- public, read-only page.
 	$old_lang = isset( $_GET['evcert_lang'] ) ? sanitize_text_field( wp_unslash( $_GET['evcert_lang'] ) ) : '';
 	$old_pdf  = isset( $_GET['format'] ) && 'pdf' === sanitize_key( wp_unslash( $_GET['format'] ) );
-	$typed    = isset( $_GET[ \EventsCertificate\VerifyPage\CODE_ARG ] ) ? sanitize_text_field( wp_unslash( $_GET[ \EventsCertificate\VerifyPage\CODE_ARG ] ) ) : '';
+	$typed    = isset( $_GET[ \Evcert\VerifyPage\CODE_ARG ] ) ? sanitize_text_field( wp_unslash( $_GET[ \Evcert\VerifyPage\CODE_ARG ] ) ) : '';
 	// phpcs:enable
 	$code = (string) get_query_var( CODE_VAR );
 	$cert = '' !== $code ? Certificates\get_by_code( $code ) : null;
@@ -292,13 +292,13 @@ function template_redirect() {
 
 	// "Check the document" (decision 0006): compares a typed number with the stored hash.
 	if ( $cert && isset( $_POST['evcert_doc_check'], $_POST['evcert_doc_nonce'] ) && wp_verify_nonce( sanitize_key( wp_unslash( $_POST['evcert_doc_nonce'] ) ), 'evcert_doc_check_' . $cert['code'] ) ) {
-		$checked = \EventsCertificate\Documents\check( $cert, sanitize_text_field( wp_unslash( $_POST['evcert_doc_check'] ) ) );
+		$checked = \Evcert\Documents\check( $cert, sanitize_text_field( wp_unslash( $_POST['evcert_doc_check'] ) ) );
 		doc_check_result( null === $checked ? 'locked' : $checked );
 	}
 
 	// With the form in a page: an address without a certificate goes to it (an unknown code shown back).
-	if ( ! $cert && \EventsCertificate\VerifyPage\page_id() ) {
-		wp_safe_redirect( \EventsCertificate\VerifyPage\url( '' !== $code ? $code : $typed ) );
+	if ( ! $cert && \Evcert\VerifyPage\page_id() ) {
+		wp_safe_redirect( \Evcert\VerifyPage\url( '' !== $code ? $code : $typed ) );
 		exit;
 	}
 
@@ -354,23 +354,23 @@ function status( array $cert ) {
 		$new = $new && 'trash' === $new['status'] ? null : $new;
 		return array(
 			'is-replaced',
-			__( 'Replaced by a corrected certificate', 'events-certificates' ),
+			__( 'Replaced by a corrected certificate', 'evcert' ),
 			$new ? sprintf(
 				/* translators: %s: link to the new certificate. */
-				esc_html__( 'This code was valid, but the certificate was corrected. See the current one: %s', 'events-certificates' ),
+				esc_html__( 'This code was valid, but the certificate was corrected. See the current one: %s', 'evcert' ),
 				'<a href="' . esc_url( Certificates\url( $new['code'] ) ) . '">' . esc_html( $new['code'] ) . '</a>'
 			) : '',
 		);
 	}
 	if ( 'revoked' === $cert['status'] ) {
-		return array( 'is-revoked', __( 'Revoked', 'events-certificates' ), esc_html( (string) $cert['revoked_reason'] ) );
+		return array( 'is-revoked', __( 'Revoked', 'evcert' ), esc_html( (string) $cert['revoked_reason'] ) );
 	}
 
 	// "On record", not "authentic": a valid code proves the record exists, not that a printed copy wasn't
 	// altered (a real QR code on a copy with another name). Whoever checks compares the copy with this page.
 	return array(
 		'is-valid',
-		__( 'Certificate on record', 'events-certificates' ),
+		__( 'Certificate on record', 'evcert' ),
 		'',
 	);
 }
@@ -409,18 +409,18 @@ function share_links( array $cert, $url ) {
 	$issued = strtotime( $cert['issued_at'] . ' UTC' );
 	$title  = sprintf(
 		/* translators: %s: event name. */
-		__( 'Certificate of participation: %s', 'events-certificates' ),
+		__( 'Certificate of participation: %s', 'evcert' ),
 		Render\event_title( $cert )
 	);
 	$text = sprintf(
 		/* translators: %s: event name. */
-		__( 'My certificate from %s', 'events-certificates' ),
+		__( 'My certificate from %s', 'evcert' ),
 		Render\event_title( $cert )
 	);
 
 	return array(
 		'linkedin-profile' => array(
-			__( 'Add to LinkedIn profile', 'events-certificates' ),
+			__( 'Add to LinkedIn profile', 'evcert' ),
 			add_query_arg(
 				rawurlencode_deep(
 					array(
@@ -440,7 +440,7 @@ function share_links( array $cert, $url ) {
 		'x'                => array( 'X', 'https://x.com/intent/post?text=' . rawurlencode( $text ) . '&url=' . rawurlencode( $url ) ),
 		'facebook'         => array( 'Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( $url ) ),
 		'whatsapp'         => array( 'WhatsApp', 'https://wa.me/?text=' . rawurlencode( $text . ' ' . $url ) ),
-		'email'            => array( __( 'E-mail', 'events-certificates' ), 'mailto:?subject=' . rawurlencode( $text ) . '&body=' . rawurlencode( $url ) ),
+		'email'            => array( __( 'E-mail', 'evcert' ), 'mailto:?subject=' . rawurlencode( $text ) . '&body=' . rawurlencode( $url ) ),
 	);
 }
 
@@ -495,19 +495,19 @@ function the_icon( $name ) {
  * @param bool                      $simple  The simplified view of someone who has not proven their e-mail yet: no code, hours, PDF, share or details; the Dock offers to authenticate.
  */
 function render_page( $cert, $code, $locale, $invalid, $simple = false ) {
-	$style  = \EventsCertificate\Assets\src( 'verify', 'css' );
-	$script = \EventsCertificate\Assets\src( 'verify', 'js' );
+	$style  = \Evcert\Assets\src( 'verify', 'css' );
+	$script = \Evcert\Assets\src( 'verify', 'js' );
 	wp_register_style( 'evcert-verify', $style['url'], array(), $style['version'] );
 	wp_add_inline_style( 'evcert-verify', Render\fonts_css( false ) );
 	wp_register_script( 'evcert-verify', $script['url'], array(), $script['version'], true );
 
-	$title = $cert ? sprintf( /* translators: %s: person's name. */ __( 'Certificate: %s', 'events-certificates' ), $cert['name'] ) : __( 'Check a certificate', 'events-certificates' );
+	$title = $cert ? sprintf( /* translators: %s: person's name. */ __( 'Certificate: %s', 'evcert' ), $cert['name'] ) : __( 'Check a certificate', 'evcert' );
 	if ( $cert ) {
-		list( $class, $heading, $detail ) = $simple ? array( 'is-valid', __( 'Not authenticated yet', 'events-certificates' ), '' ) : status( $cert );
+		list( $class, $heading, $detail ) = $simple ? array( 'is-valid', __( 'Not authenticated yet', 'evcert' ), '' ) : status( $cert );
 		$short                            = array(
-			'is-valid'    => __( 'On record', 'events-certificates' ),
-			'is-replaced' => __( 'Replaced', 'events-certificates' ),
-			'is-revoked'  => __( 'Revoked', 'events-certificates' ),
+			'is-valid'    => __( 'On record', 'evcert' ),
+			'is-replaced' => __( 'Replaced', 'evcert' ),
+			'is-revoked'  => __( 'Revoked', 'evcert' ),
 		)[ $class ];
 		$design                           = Certificates\design( $cert );
 		$values                           = Render\values( $cert );
@@ -530,7 +530,7 @@ function render_page( $cert, $code, $locale, $invalid, $simple = false ) {
 	<title>
 		<?php
 		/* translators: 1: page title, 2: site name. */
-		echo esc_html( sprintf( __( '%1$s – %2$s', 'events-certificates' ), $title, get_bloginfo( 'name' ) ) );
+		echo esc_html( sprintf( __( '%1$s – %2$s', 'evcert' ), $title, get_bloginfo( 'name' ) ) );
 		?>
 	</title>
 	<?php if ( $cert && ! $simple ) : ?>
@@ -597,7 +597,7 @@ function render_page( $cert, $code, $locale, $invalid, $simple = false ) {
 						'locale'          => $locale,
 						'width'           => ShareImage\WIDTH,
 						'height'          => ShareImage\HEIGHT,
-						'fonts'           => \EventsCertificate\Fonts\used_by( $design ),
+						'fonts'           => \Evcert\Fonts\used_by( $design ),
 						'tix_attendee_id' => $attendee_id,
 						'tix_edit_token'  => $edit_token,
 					)
@@ -606,8 +606,8 @@ function render_page( $cert, $code, $locale, $invalid, $simple = false ) {
 			?>
 			"></div>
 		<?php endif; ?>
-		<nav class="evcert-dock" data-evcert-dock aria-label="<?php esc_attr_e( 'Certificate tools', 'events-certificates' ); ?>">
-			<button type="button" class="evcert-dock__fab <?php echo esc_attr( $class ); ?>" data-evcert-dock-to="center" aria-label="<?php echo esc_attr( sprintf( /* translators: 1: a name, a label or a date, 2: its value or name (e.g. "Language: English", "Contributor Day", "Brazil: CPF"). */ __( '%1$s — %2$s', 'events-certificates' ), $heading, __( 'Show tools', 'events-certificates' ) ) ); ?>" title="<?php echo esc_attr( $heading ); ?>"><?php the_icon( 'shield' ); ?></button>
+		<nav class="evcert-dock" data-evcert-dock aria-label="<?php esc_attr_e( 'Certificate tools', 'evcert' ); ?>">
+			<button type="button" class="evcert-dock__fab <?php echo esc_attr( $class ); ?>" data-evcert-dock-to="center" aria-label="<?php echo esc_attr( sprintf( /* translators: 1: a name, a label or a date, 2: its value or name (e.g. "Language: English", "Contributor Day", "Brazil: CPF"). */ __( '%1$s — %2$s', 'evcert' ), $heading, __( 'Show tools', 'evcert' ) ) ); ?>" title="<?php echo esc_attr( $heading ); ?>"><?php the_icon( 'shield' ); ?></button>
 			<div class="evcert-dock__bar">
 				<div class="evcert-dock__sheen" aria-hidden="true"></div>
 				<div class="evcert-dock__row">
@@ -619,36 +619,36 @@ function render_page( $cert, $code, $locale, $invalid, $simple = false ) {
 					<?php endif; ?>
 					<?php // Sites that aren't public show no code (docs/decisions/0010): the button keeps only its icon. ?>
 					<?php if ( $simple ) : ?>
-						<button type="button" class="evcert-dock__code is-valid" data-evcert-pop="auth" aria-expanded="false" aria-label="<?php esc_attr_e( 'Authenticate', 'events-certificates' ); ?>"><?php the_icon( 'shield' ); ?><span><?php esc_html_e( 'Authenticate', 'events-certificates' ); ?></span></button>
+						<button type="button" class="evcert-dock__code is-valid" data-evcert-pop="auth" aria-expanded="false" aria-label="<?php esc_attr_e( 'Authenticate', 'evcert' ); ?>"><?php the_icon( 'shield' ); ?><span><?php esc_html_e( 'Authenticate', 'evcert' ); ?></span></button>
 					<?php else : ?>
-					<button type="button" class="evcert-dock__code <?php echo esc_attr( $class ); ?>" data-evcert-pop="details" aria-expanded="false" aria-label="<?php echo esc_attr( Render\verifiable() ? sprintf( /* translators: 1: a name, a label or a date, 2: its value or name (e.g. "Language: English", "Contributor Day", "Brazil: CPF"). */ __( '%1$s — %2$s', 'events-certificates' ), __( 'Details', 'events-certificates' ), $cert['code'] ) : __( 'Details', 'events-certificates' ) ); ?>"><?php the_icon( 'shield' ); ?><?php echo Render\verifiable() ? '<span>' . esc_html( $cert['code'] ) . '</span>' : ''; ?></button>
+					<button type="button" class="evcert-dock__code <?php echo esc_attr( $class ); ?>" data-evcert-pop="details" aria-expanded="false" aria-label="<?php echo esc_attr( Render\verifiable() ? sprintf( /* translators: 1: a name, a label or a date, 2: its value or name (e.g. "Language: English", "Contributor Day", "Brazil: CPF"). */ __( '%1$s — %2$s', 'evcert' ), __( 'Details', 'evcert' ), $cert['code'] ) : __( 'Details', 'evcert' ) ); ?>"><?php the_icon( 'shield' ); ?><?php echo Render\verifiable() ? '<span>' . esc_html( $cert['code'] ) . '</span>' : ''; ?></button>
 					<?php endif; ?>
-					<button type="button" class="evcert-dock__icon" data-evcert-dock-to="left" aria-label="<?php esc_attr_e( 'Dock to the left corner', 'events-certificates' ); ?>" title="<?php esc_attr_e( 'Dock to the left corner', 'events-certificates' ); ?>"><?php the_icon( 'left' ); ?></button>
-					<button type="button" class="evcert-dock__icon" data-evcert-dock-to="right" aria-label="<?php esc_attr_e( 'Dock to the right corner', 'events-certificates' ); ?>" title="<?php esc_attr_e( 'Dock to the right corner', 'events-certificates' ); ?>"><?php the_icon( 'right' ); ?></button>
+					<button type="button" class="evcert-dock__icon" data-evcert-dock-to="left" aria-label="<?php esc_attr_e( 'Dock to the left corner', 'evcert' ); ?>" title="<?php esc_attr_e( 'Dock to the left corner', 'evcert' ); ?>"><?php the_icon( 'left' ); ?></button>
+					<button type="button" class="evcert-dock__icon" data-evcert-dock-to="right" aria-label="<?php esc_attr_e( 'Dock to the right corner', 'evcert' ); ?>" title="<?php esc_attr_e( 'Dock to the right corner', 'evcert' ); ?>"><?php the_icon( 'right' ); ?></button>
 				</div>
 				<div class="evcert-dock__tools">
 					<?php if ( $simple ) : ?>
-						<button type="button" class="evcert-dock__tool is-primary" data-evcert-pop="auth" aria-expanded="false"><?php the_icon( 'shield' ); ?><span><?php esc_html_e( 'Authenticate', 'events-certificates' ); ?></span></button>
+						<button type="button" class="evcert-dock__tool is-primary" data-evcert-pop="auth" aria-expanded="false"><?php the_icon( 'shield' ); ?><span><?php esc_html_e( 'Authenticate', 'evcert' ); ?></span></button>
 					<?php elseif ( serves_pdf( $cert ) ) : ?>
-						<a class="evcert-dock__tool is-primary" href="<?php echo esc_url( pdf_url( $cert, $locale ) ); ?>"><?php the_icon( 'download' ); ?><span><?php esc_html_e( 'PDF', 'events-certificates' ); ?></span></a>
+						<a class="evcert-dock__tool is-primary" href="<?php echo esc_url( pdf_url( $cert, $locale ) ); ?>"><?php the_icon( 'download' ); ?><span><?php esc_html_e( 'PDF', 'evcert' ); ?></span></a>
 					<?php endif; ?>
 					<?php if ( ! $simple ) : ?>
-					<button type="button" class="evcert-dock__tool" data-evcert-pop="share" aria-expanded="false"><?php the_icon( 'share' ); ?><span><?php esc_html_e( 'Share', 'events-certificates' ); ?></span></button>
+					<button type="button" class="evcert-dock__tool" data-evcert-pop="share" aria-expanded="false"><?php the_icon( 'share' ); ?><span><?php esc_html_e( 'Share', 'evcert' ); ?></span></button>
 					<?php endif; ?>
 					<?php
 					// Language: a globe with the current language's name. With two languages a click switches to the other; with more it opens a menu.
 					$others = $simple ? array() : array_values( array_diff( locales(), array( $locale ) ) );
 					?>
 					<?php if ( 1 === count( $others ) ) : ?>
-						<a class="evcert-dock__tool" href="<?php echo esc_url( page_url( $cert, $others[0] ) ); ?>" hreflang="<?php echo esc_attr( str_replace( '_', '-', $others[0] ) ); ?>" title="<?php echo esc_attr( locale_name( $others[0] ) ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: 1: a name, a label or a date, 2: its value or name (e.g. "Language: English", "Contributor Day", "Brazil: CPF"). */ __( '%1$s: %2$s', 'events-certificates' ), __( 'Language', 'events-certificates' ), sprintf( __( '%1$s — %2$s', 'events-certificates' ), locale_name( $locale ), locale_name( $others[0] ) ) ) ); ?>"><?php the_icon( 'globe' ); ?><span><?php echo esc_html( locale_name( $locale ) ); ?></span></a>
+						<a class="evcert-dock__tool" href="<?php echo esc_url( page_url( $cert, $others[0] ) ); ?>" hreflang="<?php echo esc_attr( str_replace( '_', '-', $others[0] ) ); ?>" title="<?php echo esc_attr( locale_name( $others[0] ) ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: 1: a name, a label or a date, 2: its value or name (e.g. "Language: English", "Contributor Day", "Brazil: CPF"). */ __( '%1$s: %2$s', 'evcert' ), __( 'Language', 'evcert' ), sprintf( __( '%1$s — %2$s', 'evcert' ), locale_name( $locale ), locale_name( $others[0] ) ) ) ); ?>"><?php the_icon( 'globe' ); ?><span><?php echo esc_html( locale_name( $locale ) ); ?></span></a>
 					<?php elseif ( count( $others ) > 1 ) : ?>
-						<button type="button" class="evcert-dock__tool" data-evcert-pop="langs" aria-expanded="false" aria-label="<?php echo esc_attr( sprintf( /* translators: 1: a name, a label or a date, 2: its value or name (e.g. "Language: English", "Contributor Day", "Brazil: CPF"). */ __( '%1$s: %2$s', 'events-certificates' ), __( 'Language', 'events-certificates' ), locale_name( $locale ) ) ); ?>"><?php the_icon( 'globe' ); ?><span><?php echo esc_html( locale_name( $locale ) ); ?></span></button>
+						<button type="button" class="evcert-dock__tool" data-evcert-pop="langs" aria-expanded="false" aria-label="<?php echo esc_attr( sprintf( /* translators: 1: a name, a label or a date, 2: its value or name (e.g. "Language: English", "Contributor Day", "Brazil: CPF"). */ __( '%1$s: %2$s', 'evcert' ), __( 'Language', 'evcert' ), locale_name( $locale ) ) ); ?>"><?php the_icon( 'globe' ); ?><span><?php echo esc_html( locale_name( $locale ) ); ?></span></button>
 					<?php endif; ?>
 					<?php if ( Settings\dark_enabled() ) : ?>
-					<button type="button" class="evcert-dock__tool" data-evcert-mode data-to-light="<?php esc_attr_e( 'Light', 'events-certificates' ); ?>" data-to-dark="<?php esc_attr_e( 'Dark', 'events-certificates' ); ?>"><span class="evcert-dock__glyph" aria-hidden="true">☀︎</span><span class="evcert-dock__mode-label"><?php esc_html_e( 'Light', 'events-certificates' ); ?></span></button>
+					<button type="button" class="evcert-dock__tool" data-evcert-mode data-to-light="<?php esc_attr_e( 'Light', 'evcert' ); ?>" data-to-dark="<?php esc_attr_e( 'Dark', 'evcert' ); ?>"><span class="evcert-dock__glyph" aria-hidden="true">☀︎</span><span class="evcert-dock__mode-label"><?php esc_html_e( 'Light', 'evcert' ); ?></span></button>
 					<?php endif; ?>
 					<?php if ( ! $simple ) : ?>
-					<button type="button" class="evcert-dock__tool" data-evcert-pop="details" aria-expanded="false"><?php the_icon( 'info' ); ?><span><?php esc_html_e( 'Details', 'events-certificates' ); ?></span></button>
+					<button type="button" class="evcert-dock__tool" data-evcert-pop="details" aria-expanded="false"><?php the_icon( 'info' ); ?><span><?php esc_html_e( 'Details', 'evcert' ); ?></span></button>
 					<?php endif; ?>
 				</div>
 			</div>
@@ -656,12 +656,12 @@ function render_page( $cert, $code, $locale, $invalid, $simple = false ) {
 			<?php if ( $simple ) : ?>
 				<div class="evcert-dock__pop" data-evcert-popover="auth" hidden>
 					<p class="evcert-dock__heading"><?php echo esc_html( $heading ); ?></p>
-					<p class="evcert-dock__note"><?php esc_html_e( 'This is a simplified view. Confirm that the e-mail is yours to get the full certificate, with its PDF.', 'events-certificates' ); ?></p>
-					<form class="evcert-dock__doc" method="post" action="<?php echo esc_url( \EventsCertificate\Mine\url() ); ?>">
+					<p class="evcert-dock__note"><?php esc_html_e( 'This is a simplified view. Confirm that the e-mail is yours to get the full certificate, with its PDF.', 'evcert' ); ?></p>
+					<form class="evcert-dock__doc" method="post" action="<?php echo esc_url( \Evcert\Mine\url() ); ?>">
 						<?php wp_nonce_field( 'evcert_mine' ); ?>
-						<input type="hidden" name="<?php echo esc_attr( \EventsCertificate\Mine\ACTION ); ?>" value="send">
-						<input type="hidden" name="<?php echo esc_attr( \EventsCertificate\Mine\EMAIL_FIELD ); ?>" value="<?php echo esc_attr( $cert['email'] ); ?>">
-						<span><button type="submit"><?php esc_html_e( 'Send me a code', 'events-certificates' ); ?></button></span>
+						<input type="hidden" name="<?php echo esc_attr( \Evcert\Mine\ACTION ); ?>" value="send">
+						<input type="hidden" name="<?php echo esc_attr( \Evcert\Mine\EMAIL_FIELD ); ?>" value="<?php echo esc_attr( $cert['email'] ); ?>">
+						<span><button type="submit"><?php esc_html_e( 'Send me a code', 'evcert' ); ?></button></span>
 					</form>
 				</div>
 			<?php endif; ?>
@@ -675,17 +675,17 @@ function render_page( $cert, $code, $locale, $invalid, $simple = false ) {
 					<?php endif; ?>
 				<?php endif; ?>
 				<dl>
-					<div><dt><?php esc_html_e( 'Name', 'events-certificates' ); ?></dt><dd><?php echo esc_html( $cert['name'] ); ?></dd></div>
-					<div><dt><?php esc_html_e( 'Event', 'events-certificates' ); ?></dt><dd><?php echo esc_html( Render\event_title( $cert ) ); ?></dd></div>
+					<div><dt><?php esc_html_e( 'Name', 'evcert' ); ?></dt><dd><?php echo esc_html( $cert['name'] ); ?></dd></div>
+					<div><dt><?php esc_html_e( 'Event', 'evcert' ); ?></dt><dd><?php echo esc_html( Render\event_title( $cert ) ); ?></dd></div>
 					<?php if ( '' !== (string) $values['role'] ) : ?>
-						<div><dt><?php esc_html_e( 'Role', 'events-certificates' ); ?></dt><dd><?php echo esc_html( $values['role'] ); ?></dd></div>
+						<div><dt><?php esc_html_e( 'Role', 'evcert' ); ?></dt><dd><?php echo esc_html( $values['role'] ); ?></dd></div>
 					<?php endif; ?>
 					<?php if ( '' !== $values['hours'] ) : ?>
-						<div><dt><?php esc_html_e( 'Workload', 'events-certificates' ); ?></dt><dd><?php echo esc_html( Render\field_value( 'hours', '', $values ) ); ?></dd></div>
+						<div><dt><?php esc_html_e( 'Workload', 'evcert' ); ?></dt><dd><?php echo esc_html( Render\field_value( 'hours', '', $values ) ); ?></dd></div>
 					<?php endif; ?>
-					<div><dt><?php esc_html_e( 'Issued on', 'events-certificates' ); ?></dt><dd><?php echo esc_html( Render\format_date( (int) $values['issued_ts'], 'site' ) ); ?></dd></div>
+					<div><dt><?php esc_html_e( 'Issued on', 'evcert' ); ?></dt><dd><?php echo esc_html( Render\format_date( (int) $values['issued_ts'], 'site' ) ); ?></dd></div>
 					<?php if ( Render\verifiable() ) : ?>
-						<div><dt><?php esc_html_e( 'Code', 'events-certificates' ); ?></dt><dd><code><?php echo esc_html( $cert['code'] ); ?></code></dd></div>
+						<div><dt><?php esc_html_e( 'Code', 'evcert' ); ?></dt><dd><code><?php echo esc_html( $cert['code'] ); ?></code></dd></div>
 					<?php endif; ?>
 				</dl>
 					<?php if ( ! empty( $cert['doc_hash'] ) ) : ?>
@@ -695,27 +695,27 @@ function render_page( $cert, $code, $locale, $invalid, $simple = false ) {
 							<label for="evcert-doc-check">
 								<?php
 								/* translators: %s: document type, e.g. CPF. */
-								echo esc_html( sprintf( __( 'Check the %s', 'events-certificates' ), Render\document_label( $cert ) ) );
+								echo esc_html( sprintf( __( 'Check the %s', 'evcert' ), Render\document_label( $cert ) ) );
 								?>
 							</label>
-							<span><input id="evcert-doc-check" name="evcert_doc_check" type="text" autocomplete="off" required<?php echo '' !== \EventsCertificate\Documents\mask_pattern( (string) $cert['doc_type'] ) ? ' inputmode="numeric" maxlength="' . esc_attr( (string) strlen( \EventsCertificate\Documents\mask_pattern( (string) $cert['doc_type'] ) ) ) . '" data-evcert-mask="' . esc_attr( \EventsCertificate\Documents\mask_pattern( (string) $cert['doc_type'] ) ) . '"' : ''; ?> placeholder="<?php echo esc_attr( (string) $cert['doc_masked'] ); ?>"><button type="submit"><?php esc_html_e( 'Check', 'events-certificates' ); ?></button></span>
+							<span><input id="evcert-doc-check" name="evcert_doc_check" type="text" autocomplete="off" required<?php echo '' !== \Evcert\Documents\mask_pattern( (string) $cert['doc_type'] ) ? ' inputmode="numeric" maxlength="' . esc_attr( (string) strlen( \Evcert\Documents\mask_pattern( (string) $cert['doc_type'] ) ) ) . '" data-evcert-mask="' . esc_attr( \Evcert\Documents\mask_pattern( (string) $cert['doc_type'] ) ) . '"' : ''; ?> placeholder="<?php echo esc_attr( (string) $cert['doc_masked'] ); ?>"><button type="submit"><?php esc_html_e( 'Check', 'evcert' ); ?></button></span>
 							<?php if ( true === $doc_result ) : ?>
-								<p class="evcert-dock__note is-valid" data-evcert-open="details"><?php esc_html_e( 'It matches the document on this certificate.', 'events-certificates' ); ?></p>
+								<p class="evcert-dock__note is-valid" data-evcert-open="details"><?php esc_html_e( 'It matches the document on this certificate.', 'evcert' ); ?></p>
 							<?php elseif ( false === $doc_result ) : ?>
-								<p class="evcert-dock__note is-revoked" data-evcert-open="details"><?php esc_html_e( 'It doesn’t match the document on this certificate.', 'events-certificates' ); ?></p>
+								<p class="evcert-dock__note is-revoked" data-evcert-open="details"><?php esc_html_e( 'It doesn’t match the document on this certificate.', 'evcert' ); ?></p>
 							<?php elseif ( 'locked' === $doc_result ) : ?>
-								<p class="evcert-dock__note" data-evcert-open="details"><?php esc_html_e( 'Too many tries. Please try again later.', 'events-certificates' ); ?></p>
+								<p class="evcert-dock__note" data-evcert-open="details"><?php esc_html_e( 'Too many tries. Please try again later.', 'evcert' ); ?></p>
 							<?php endif; ?>
 						</form>
 					<?php endif; ?>
 			</div>
 				<?php $share_url = page_url( $cert, $locale ); ?>
 			<div class="evcert-dock__pop is-menu" data-evcert-popover="share" hidden>
-				<button type="button" class="evcert-dock__item" data-evcert-native-share="<?php echo esc_attr( $share_url ); ?>" data-title="<?php echo esc_attr( $title ); ?>" hidden><?php the_icon( 'share' ); ?><span><?php esc_html_e( 'Share…', 'events-certificates' ); ?></span></button>
+				<button type="button" class="evcert-dock__item" data-evcert-native-share="<?php echo esc_attr( $share_url ); ?>" data-title="<?php echo esc_attr( $title ); ?>" hidden><?php the_icon( 'share' ); ?><span><?php esc_html_e( 'Share…', 'evcert' ); ?></span></button>
 				<?php foreach ( share_links( $cert, $share_url ) as $key => $link ) : ?>
 					<a class="evcert-dock__item is-<?php echo esc_attr( $key ); ?>" href="<?php echo esc_url( $link[1] ); ?>" target="_blank" rel="noopener noreferrer"><?php the_icon( 'linkedin-profile' === $key ? 'linkedin' : $key ); ?><span><?php echo esc_html( $link[0] ); ?></span></a>
 				<?php endforeach; ?>
-				<button type="button" class="evcert-dock__item" data-evcert-copy="<?php echo esc_attr( $share_url ); ?>" data-evcert-copied="<?php esc_attr_e( 'Link copied', 'events-certificates' ); ?>"><?php the_icon( 'copy' ); ?><span><?php esc_html_e( 'Copy link', 'events-certificates' ); ?></span></button>
+				<button type="button" class="evcert-dock__item" data-evcert-copy="<?php echo esc_attr( $share_url ); ?>" data-evcert-copied="<?php esc_attr_e( 'Link copied', 'evcert' ); ?>"><?php the_icon( 'copy' ); ?><span><?php esc_html_e( 'Copy link', 'evcert' ); ?></span></button>
 			</div>
 			<?php endif; // $simple ?>
 			<?php if ( ! $simple && count( locales() ) > 2 ) : ?>
@@ -729,12 +729,12 @@ function render_page( $cert, $code, $locale, $invalid, $simple = false ) {
 	<?php else : ?>
 		<main class="evcert-verify__card">
 			<p class="evcert-verify__site"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></p>
-			<h1><?php echo esc_html( '' !== $code || $invalid ? __( 'Certificate not found', 'events-certificates' ) : __( 'Check a certificate', 'events-certificates' ) ); ?></h1>
-			<p><?php echo esc_html( '' !== $code || $invalid ? __( 'No certificate has this code. Check it and try again: it has 16 letters and numbers, like 2611-04K7-M29Q-XAP3.', 'events-certificates' ) : __( 'Type the code printed on the certificate, below its QR code.', 'events-certificates' ) ); ?></p>
+			<h1><?php echo esc_html( '' !== $code || $invalid ? __( 'Certificate not found', 'evcert' ) : __( 'Check a certificate', 'evcert' ) ); ?></h1>
+			<p><?php echo esc_html( '' !== $code || $invalid ? __( 'No certificate has this code. Check it and try again: it has 16 letters and numbers, like 2611-04K7-M29Q-XAP3.', 'evcert' ) : __( 'Type the code printed on the certificate, below its QR code.', 'evcert' ) ); ?></p>
 			<form class="evcert-verify__form" method="get" action="<?php echo esc_url( home_url( user_trailingslashit( Settings\value( 'slug' ) ) ) ); ?>">
-				<label class="screen-reader-text" for="evcert-code"><?php esc_html_e( 'Certificate code', 'events-certificates' ); ?></label>
-				<input id="evcert-code" name="<?php echo esc_attr( \EventsCertificate\VerifyPage\CODE_ARG ); ?>" type="text" required autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="2611-04K7-M29Q-XAP3" value="<?php echo esc_attr( $code ); ?>">
-				<button type="submit" class="evcert-verify__button"><?php esc_html_e( 'Check', 'events-certificates' ); ?></button>
+				<label class="screen-reader-text" for="evcert-code"><?php esc_html_e( 'Certificate code', 'evcert' ); ?></label>
+				<input id="evcert-code" name="<?php echo esc_attr( \Evcert\VerifyPage\CODE_ARG ); ?>" type="text" required autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="2611-04K7-M29Q-XAP3" value="<?php echo esc_attr( $code ); ?>">
+				<button type="submit" class="evcert-verify__button"><?php esc_html_e( 'Check', 'evcert' ); ?></button>
 			</form>
 		</main>
 	<?php endif; ?>

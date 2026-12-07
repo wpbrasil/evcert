@@ -3,13 +3,13 @@
  * The Templates screen's list, like the Certificates list (WP_List_Table):
  * the templates in the order they are tried (dragged to reorder, as WooCommerce's products are), what each applies to.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Templates;
+namespace Evcert\Templates;
 
-use EventsCertificate\AdminApp;
-use EventsCertificate\Designs;
+use Evcert\AdminApp;
+use Evcert\Designs;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -43,8 +43,8 @@ class Templates_List_Table extends \WP_List_Table {
 	public function get_columns() {
 		return array(
 			'cb'      => '<input type="checkbox">',
-			'name'    => __( 'Name', 'events-certificates' ),
-			'applies' => __( 'Applies to', 'events-certificates' ),
+			'name'    => __( 'Name', 'evcert' ),
+			'applies' => __( 'Applies to', 'evcert' ),
 		);
 	}
 
@@ -55,10 +55,10 @@ class Templates_List_Table extends \WP_List_Table {
 	 */
 	protected function get_bulk_actions() {
 		return $this->in_trash() ? array(
-			'untrash' => __( 'Restore', 'events-certificates' ),
-			'delete'  => __( 'Delete permanently', 'events-certificates' ),
+			'untrash' => __( 'Restore', 'evcert' ),
+			'delete'  => __( 'Delete permanently', 'evcert' ),
 		) : array(
-			'trash' => __( 'Move to Trash', 'events-certificates' ),
+			'trash' => __( 'Move to Trash', 'evcert' ),
 		);
 	}
 
@@ -70,7 +70,7 @@ class Templates_List_Table extends \WP_List_Table {
 	protected function extra_tablenav( $which ) {
 		if ( $this->in_trash() && $this->has_items() ) {
 			echo '<div class="alignleft actions">';
-			submit_button( __( 'Empty Trash', 'events-certificates' ), 'apply', 'top' === $which ? 'delete_all' : 'delete_all2', false, array( 'id' => 'top' === $which ? 'delete_all' : 'delete_all2' ) );
+			submit_button( __( 'Empty Trash', 'evcert' ), 'apply', 'top' === $which ? 'delete_all' : 'delete_all2', false, array( 'id' => 'top' === $which ? 'delete_all' : 'delete_all2' ) );
 			echo '</div>';
 		}
 	}
@@ -86,7 +86,7 @@ class Templates_List_Table extends \WP_List_Table {
 			return '';
 		}
 
-		return sprintf( '<input type="checkbox" name="evcert_templates[]" value="%d"><label class="screen-reader-text">%s</label>', (int) $item->ID, esc_html( '' !== $item->post_title ? $item->post_title : __( '(no title)', 'events-certificates' ) ) );
+		return sprintf( '<input type="checkbox" name="evcert_templates[]" value="%d"><label class="screen-reader-text">%s</label>', (int) $item->ID, esc_html( '' !== $item->post_title ? $item->post_title : __( '(no title)', 'evcert' ) ) );
 	}
 
 	/**
@@ -121,7 +121,7 @@ class Templates_List_Table extends \WP_List_Table {
 				'<a href="%s"%s>%s <span class="count">(%d)</span></a>',
 				esc_url( url() ),
 				$this->in_trash() ? '' : ' class="current" aria-current="page"',
-				esc_html__( 'All', 'events-certificates' ),
+				esc_html__( 'All', 'evcert' ),
 				$all
 			),
 		);
@@ -130,7 +130,7 @@ class Templates_List_Table extends \WP_List_Table {
 				'<a href="%s"%s>%s <span class="count">(%d)</span></a>',
 				esc_url( url( array( 'post_status' => 'trash' ) ) ),
 				$this->in_trash() ? ' class="current" aria-current="page"' : '',
-				esc_html__( 'Trash', 'events-certificates' ),
+				esc_html__( 'Trash', 'evcert' ),
 				$trash
 			);
 		}
@@ -181,27 +181,27 @@ class Templates_List_Table extends \WP_List_Table {
 	protected function column_name( $item ) {
 		if ( $this->in_trash() ) {
 			$actions = array(
-				'untrash' => sprintf( '<a href="%s">%s</a>', esc_url( action_url( 'untrash', $item->ID ) ), esc_html__( 'Restore', 'events-certificates' ) ),
-				'delete'  => sprintf( '<a href="%s" class="submitdelete">%s</a>', esc_url( action_url( 'delete', $item->ID ) ), esc_html__( 'Delete permanently', 'events-certificates' ) ),
+				'untrash' => sprintf( '<a href="%s">%s</a>', esc_url( action_url( 'untrash', $item->ID ) ), esc_html__( 'Restore', 'evcert' ) ),
+				'delete'  => sprintf( '<a href="%s" class="submitdelete">%s</a>', esc_url( action_url( 'delete', $item->ID ) ), esc_html__( 'Delete permanently', 'evcert' ) ),
 			);
 
-			return sprintf( '<strong>%s</strong>%s', esc_html( '' !== $item->post_title ? $item->post_title : __( '(no title)', 'events-certificates' ) ), $this->row_actions( $actions ) );
+			return sprintf( '<strong>%s</strong>%s', esc_html( '' !== $item->post_title ? $item->post_title : __( '(no title)', 'evcert' ) ), $this->row_actions( $actions ) );
 		}
 		$edit    = AdminApp\available() ? AdminApp\url( $item->ID ) : '';
 		$actions = array();
 		if ( $edit ) {
-			$actions['edit'] = sprintf( '<a href="%s">%s</a>', esc_url( $edit ), esc_html__( 'Edit', 'events-certificates' ) );
+			$actions['edit'] = sprintf( '<a href="%s">%s</a>', esc_url( $edit ), esc_html__( 'Edit', 'evcert' ) );
 		}
-		$actions['inline hide-if-no-js'] = sprintf( '<button type="button" class="button-link editinline" aria-label="%s" aria-expanded="false">%s</button>', esc_attr( sprintf( /* translators: %s: template name. */ __( 'Quick edit &#8220;%s&#8221; inline', 'events-certificates' ), $item->post_title ) ), esc_html__( 'Quick Edit', 'events-certificates' ) );
-		$actions['duplicate']            = sprintf( '<a href="%s">%s</a>', esc_url( action_url( 'duplicate', $item->ID ) ), esc_html__( 'Duplicate', 'events-certificates' ) );
+		$actions['inline hide-if-no-js'] = sprintf( '<button type="button" class="button-link editinline" aria-label="%s" aria-expanded="false">%s</button>', esc_attr( sprintf( /* translators: %s: template name. */ __( 'Quick edit &#8220;%s&#8221; inline', 'evcert' ), $item->post_title ) ), esc_html__( 'Quick Edit', 'evcert' ) );
+		$actions['duplicate']            = sprintf( '<a href="%s">%s</a>', esc_url( action_url( 'duplicate', $item->ID ) ), esc_html__( 'Duplicate', 'evcert' ) );
 		if ( ! $this->is_quick( $item ) ) {
-			$actions['quick'] = sprintf( '<a href="%s">%s</a>', esc_url( action_url( 'quick', $item->ID ) ), esc_html__( 'Make quick', 'events-certificates' ) );
+			$actions['quick'] = sprintf( '<a href="%s">%s</a>', esc_url( action_url( 'quick', $item->ID ) ), esc_html__( 'Make quick', 'evcert' ) );
 		}
 		if ( ! $this->is_default( $item ) ) {
-			$actions['default'] = sprintf( '<a href="%s">%s</a>', esc_url( action_url( 'default', $item->ID ) ), esc_html__( 'Make default', 'events-certificates' ) );
-			$actions['trash']   = sprintf( '<a href="%s" class="submitdelete">%s</a>', esc_url( action_url( 'trash', $item->ID ) ), esc_html__( 'Trash', 'events-certificates' ) );
+			$actions['default'] = sprintf( '<a href="%s">%s</a>', esc_url( action_url( 'default', $item->ID ) ), esc_html__( 'Make default', 'evcert' ) );
+			$actions['trash']   = sprintf( '<a href="%s" class="submitdelete">%s</a>', esc_url( action_url( 'trash', $item->ID ) ), esc_html__( 'Trash', 'evcert' ) );
 		}
-		$title = '' !== $item->post_title ? $item->post_title : __( '(no title)', 'events-certificates' );
+		$title = '' !== $item->post_title ? $item->post_title : __( '(no title)', 'evcert' );
 
 		return sprintf(
 			'<strong>%s%s</strong>%s%s',
@@ -221,10 +221,10 @@ class Templates_List_Table extends \WP_List_Table {
 	private function states( $item ) {
 		$states = array();
 		if ( $this->is_default( $item ) ) {
-			$states[] = esc_html__( 'Default', 'events-certificates' );
+			$states[] = esc_html__( 'Default', 'evcert' );
 		}
 		if ( $this->is_quick( $item ) ) {
-			$states[] = esc_html__( 'Quick', 'events-certificates' );
+			$states[] = esc_html__( 'Quick', 'evcert' );
 		}
 
 		return $states ? ' — <span class="post-state">' . implode( ', ', $states ) . '</span>' : '';
@@ -238,7 +238,7 @@ class Templates_List_Table extends \WP_List_Table {
 	 */
 	protected function column_applies( $item ) {
 		if ( $this->is_default( $item ) ) {
-			return esc_html__( 'Everyone else', 'events-certificates' );
+			return esc_html__( 'Everyone else', 'evcert' );
 		}
 		$labels = Designs\role_labels();
 		$roles  = array_map(
@@ -249,10 +249,10 @@ class Templates_List_Table extends \WP_List_Table {
 		);
 
 		if ( ! $roles && $this->is_quick( $item ) ) {
-			return esc_html__( 'The Quick generator', 'events-certificates' );
+			return esc_html__( 'The Quick generator', 'evcert' );
 		}
 
-		return $roles ? esc_html( implode( ', ', $roles ) ) : '<span class="description">' . esc_html__( 'Nobody yet', 'events-certificates' ) . '</span>';
+		return $roles ? esc_html( implode( ', ', $roles ) ) : '<span class="description">' . esc_html__( 'Nobody yet', 'evcert' ) . '</span>';
 	}
 
 	/**
@@ -271,9 +271,9 @@ class Templates_List_Table extends \WP_List_Table {
 	 */
 	public function no_items() {
 		if ( $this->in_trash() ) {
-			esc_html_e( 'No templates in the Trash.', 'events-certificates' );
+			esc_html_e( 'No templates in the Trash.', 'evcert' );
 			return;
 		}
-		esc_html_e( 'No templates yet.', 'events-certificates' );
+		esc_html_e( 'No templates yet.', 'evcert' );
 	}
 }

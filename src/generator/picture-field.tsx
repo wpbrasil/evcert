@@ -60,7 +60,7 @@ export function ImageRow( { image, vector, label, title, global, kind = 'logo', 
 			addresses[ String( made.id ) ] = addressOf( made );
 			done( String( made.id ), '' );
 		} catch ( e ) {
-			setError( __( 'That picture could not be uploaded. Use a PNG, JPEG, GIF or WebP; for a drawing, insert SVG paths.', 'events-certificates' ) );
+			setError( __( 'That picture could not be uploaded. Use a PNG, JPEG, GIF or WebP; for a drawing, insert SVG paths.', 'evcert' ) );
 		}
 	};
 	// The design editor's own Edit SVG dialog (a title, the viewBox and the path rows), on a copy of what is set.
@@ -77,8 +77,8 @@ export function ImageRow( { image, vector, label, title, global, kind = 'logo', 
 					}
 					// WordPress's media modal, as the Site Icon's, with the Edit SVG tab (src/media-chooser).
 					openMediaChooser( {
-						title: 'logo' === kind ? __( 'Choose a community logo', 'events-certificates' ) : __( 'Choose a signature image', 'events-certificates' ),
-						button: 'logo' === kind ? __( 'Set as community logo', 'events-certificates' ) : __( 'Set as signature image', 'events-certificates' ),
+						title: 'logo' === kind ? __( 'Choose a community logo', 'evcert' ) : __( 'Choose a signature image', 'evcert' ),
+						button: 'logo' === kind ? __( 'Set as community logo', 'evcert' ) : __( 'Set as signature image', 'evcert' ),
 						suggested: 'logo' === kind ? [ 600, 200 ] : [ 600, 220 ],
 						start: drawn.paths.length ? { title: '', vw: drawn.vw, vh: drawn.vh, w: drawn.w, h: drawn.h, paths: drawn.paths } : { title: '', vw: 120, vh: 44, paths: [] },
 						onChoose: ( choice ) => {
@@ -96,18 +96,18 @@ export function ImageRow( { image, vector, label, title, global, kind = 'logo', 
 						{ drawn.paths.map( ( p, i ) => <path key={ i } d={ p.d } fill={ p.fill && ! p.fill.startsWith( '$' ) ? p.fill : 'currentColor' } fillRule={ p.rule } /> ) }
 					</svg>
 				) }
-				{ has ? __( 'Replace', 'events-certificates' ) : label }
+				{ has ? __( 'Replace', 'evcert' ) : label }
 			</Button>
 			{ has && (
 				<Button variant="link" isDestructive onClick={ () => onChange( '', '' ) }>
-					{ __( 'Remove', 'events-certificates' ) }
+					{ __( 'Remove', 'evcert' ) }
 				</Button>
 			) }
 			{ open && (
 				<Modal title={ title } size="small" onRequestClose={ () => setOpen( false ) }>
 					<VStack spacing={ 3 }>
 						<Button variant="secondary" onClick={ () => input.current?.click() }>
-							{ __( 'Upload an image', 'events-certificates' ) }
+							{ __( 'Upload an image', 'evcert' ) }
 						</Button>
 						<input type="file" ref={ input } accept="image/png,image/jpeg,image/gif,image/webp" hidden onChange={ ( e ) => { const first = e.target.files?.[ 0 ]; if ( first ) { fromFile( first ); } e.target.value = ''; } } />
 						<Button
@@ -117,11 +117,11 @@ export function ImageRow( { image, vector, label, title, global, kind = 'logo', 
 								setDrawing( true );
 							} }
 						>
-							{ __( 'Insert SVG paths', 'events-certificates' ) }
+							{ __( 'Insert SVG paths', 'evcert' ) }
 						</Button>
 						{ global && (
 							<Button variant="tertiary" onClick={ () => done( '', '' ) }>
-								{ __( 'Use the one of Settings', 'events-certificates' ) }
+								{ __( 'Use the one of Settings', 'evcert' ) }
 							</Button>
 						) }
 						{ error && <p className="evcert-image__error" role="alert">{ error }</p> }

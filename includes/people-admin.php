@@ -3,15 +3,15 @@
  * The Participants screen of the plugin's own menu: everyone who was added to any event, in one list with their event. The
  * list of one event (with its actions) stays on the event; this one is where to find a person without knowing the event.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\PeopleAdmin;
+namespace Evcert\PeopleAdmin;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Environment;
-use EventsCertificate\EventsAdmin;
-use EventsCertificate\People;
+use Evcert\Admin;
+use Evcert\Environment;
+use Evcert\EventsAdmin;
+use Evcert\People;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -41,7 +41,7 @@ function add_page() {
 	if ( ! Environment\own_events() || '' !== Admin\menu_parent() ) {
 		return;
 	}
-	$title = __( 'Participants', 'events-certificates' );
+	$title = __( 'Participants', 'evcert' );
 	$hook  = add_submenu_page( Admin\SLUG, $title, $title, Admin\CAPABILITY, SLUG, __NAMESPACE__ . '\render' );
 	if ( $hook ) {
 		add_action( 'load-' . $hook, __NAMESPACE__ . '\load' );
@@ -69,7 +69,7 @@ function load() {
 	add_screen_option(
 		'per_page',
 		array(
-			'label'   => __( 'Participants per page', 'events-certificates' ),
+			'label'   => __( 'Participants per page', 'evcert' ),
 			'default' => 50,
 			'option'  => 'evcert_people_per_page',
 		)
@@ -78,7 +78,7 @@ function load() {
 		'admin_enqueue_scripts',
 		static function () {
 			Admin\avatar_style();
-			$style = \EventsCertificate\Assets\src( 'events-admin', 'css' );
+			$style = \Evcert\Assets\src( 'events-admin', 'css' );
 			wp_enqueue_style( 'evcert-events', $style['url'], array(), $style['version'] );
 		}
 	);
@@ -162,7 +162,7 @@ function render() {
 	$table->prepare_items();
 	?>
 	<div class="wrap evcert-event">
-		<h1 class="wp-heading-inline"><?php esc_html_e( 'Participants', 'events-certificates' ); ?></h1>
+		<h1 class="wp-heading-inline"><?php esc_html_e( 'Participants', 'evcert' ); ?></h1>
 		<hr class="wp-header-end">
 		<?php
 		EventsAdmin\notice();
@@ -171,7 +171,7 @@ function render() {
 		<form method="get">
 			<input type="hidden" name="page" value="<?php echo esc_attr( SLUG ); ?>">
 			<?php
-			$table->search_box( __( 'Search participants', 'events-certificates' ), 'evcert-people-search' );
+			$table->search_box( __( 'Search participants', 'evcert' ), 'evcert-people-search' );
 			$table->display();
 			?>
 		</form>

@@ -3,15 +3,15 @@
  * Abilities for the templates (certificate designs): what an agent needs to read, write and see a design (docs/decisions/0064).
  * They sit in the namespace of the others and use the same helpers (meta(), can_manage(), register_for_mode()).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Abilities;
+namespace Evcert\Abilities;
 
-use EventsCertificate\Bundle;
-use EventsCertificate\Designs;
-use EventsCertificate\Verify;
-use EventsCertificate\Vendor\Camaleaun\Draw\Clean;
+use Evcert\Bundle;
+use Evcert\Designs;
+use Evcert\Verify;
+use Evcert\Vendor\Camaleaun\Draw\Clean;
 use WP_Error;
 
 defined( 'ABSPATH' ) || exit;
@@ -74,11 +74,11 @@ function design_markup_guide() {
 	);
 
 	return array(
-		'format'  => 'Block markup, the way WordPress keeps a page: HTML comments (<!-- wp:events-certificates/certificate {…attributes} --> … <!-- /wp:… -->) whose attributes are written in curly braces. It is what a template is saved as and what Export writes (certificate.<name>.html).',
-		'root'    => 'events-certificates/certificate',
+		'format'  => 'Block markup, the way WordPress keeps a page: HTML comments (<!-- wp:evcert/certificate {…attributes} --> … <!-- /wp:… -->) whose attributes are written in curly braces. It is what a template is saved as and what Export writes (certificate.<name>.html).',
+		'root'    => 'evcert/certificate',
 		'blocks'  => Designs\block_options()['blocks'],
 		'rules'   => array(
-			'One root block, events-certificates/certificate, holds the page (width, height, safe, backgroundColor) and the colors (color.palette, and color.elements as light-dark(light,dark)); inside it, one block for each element, in order from back to front. A group holds its elements as inner blocks.',
+			'One root block, evcert/certificate, holds the page (width, height, safe, backgroundColor) and the colors (color.palette, and color.elements as light-dark(light,dark)); inside it, one block for each element, in order from back to front. A group holds its elements as inner blocks.',
 			'A length carries its unit ("297mm", "12px", "4.4mm", "50%"); the position and the size of a block are in `inline` (start, width) and `block` (start, height), lengths from the top left of the page (of the group for what is in a group); `start` is always the start edge from the start of the box (the page, its safe margin or the group); `inline.mode` / `block.mode` (start, center, end, inset) is only a label of how a tool shows the offset (an inset is the same distance from both edges: start is that distance and the size is calc(100% - twice it)); a block that fills is 100% wide or high; and `reference` (page, safe or parent; page is the default). The two ends of a line are inline1, block1, inline2 and block2. What is the default is not written: a text of 16px, line height 1.5, weight 400 and the serif font says none of them. The names are written in full: viewBox (minX minY width height, in px), lineHeight, letterSpacing, and in style.typography.align, `{ text, vertical }` (the content position of a text with a height: verticalAlign is center or bottom, none is top).',
 			'A color of the design is written "var:preset|color|<slug>"; any other CSS color is written as it is.',
 			'A text says its look as a core block does: style.typography (fontSize, fontWeight, lineHeight, letterSpacing, align { text: left|center|right, vertical: center|bottom }, textTransform; a text that says no align.text is centered), style.color.text and fontFamily (the slug of a font of the site: see fonts). Its words are the attribute `text`, with [[field]] for a field (see fields) and **bold** for a mark; the words in another language are `textVariants`, a list with one object of locale: words.',
@@ -88,7 +88,7 @@ function design_markup_guide() {
 		),
 		'example' => $example,
 		'docs'    => 'https://github.com/camaleaun/draw/blob/main/docs/block-markup.md',
-		'write'   => array( 'events-certificates/import-template', 'events-certificates/update-template', 'events-certificates/patch-template', 'events-certificates/create-template' ),
+		'write'   => array( 'evcert/import-template', 'evcert/update-template', 'evcert/patch-template', 'evcert/create-template' ),
 	);
 }
 
@@ -112,7 +112,7 @@ function read_design_schema() {
 					'fallback' => (string) $font['fallback'],
 				);
 			},
-			\EventsCertificate\Fonts\choices()
+			\Evcert\Fonts\choices()
 		),
 		'roles'      => Designs\role_labels(),
 		'locales'    => array_map(
@@ -155,7 +155,7 @@ function template_row( \WP_Post $post, array $usage ) {
 		'modified'     => gmdate( 'c', (int) strtotime( $post->post_modified_gmt . ' UTC' ) ),
 		'edit_url'     => add_query_arg(
 			array(
-				'page'     => \EventsCertificate\Templates\SLUG,
+				'page'     => \Evcert\Templates\SLUG,
 				'template' => $post->ID,
 				'action'   => 'edit',
 			),
@@ -174,7 +174,7 @@ function template_row( \WP_Post $post, array $usage ) {
 function read_templates( $input = null ) {
 	// With no input the Abilities API gives an empty object.
 	$input = (array) $input;
-	$usage = \EventsCertificate\Templates\usage();
+	$usage = \Evcert\Templates\usage();
 	$posts = Designs\templates();
 	if ( ! empty( $input['include_trashed'] ) ) {
 		$posts = array_merge( $posts, Designs\trashed_templates() );
@@ -199,9 +199,9 @@ function read_templates( $input = null ) {
 function read_template( $input ) {
 	$post = (int) ( $input['id'] ?? 0 ) > 0 ? get_post( (int) $input['id'] ) : null;
 	if ( ! $post || Designs\POST_TYPE !== $post->post_type ) {
-		return rest_error( new WP_Error( 'evcert_invalid_template_id', __( 'That is not a template. List them with events-certificates/get-templates.', 'events-certificates' ) ) );
+		return rest_error( new WP_Error( 'evcert_invalid_template_id', __( 'That is not a template. List them with evcert/get-templates.', 'evcert' ) ) );
 	}
-	$out           = template_row( $post, \EventsCertificate\Templates\usage() );
+	$out           = template_row( $post, \Evcert\Templates\usage() );
 	$out['markup'] = (string) $post->post_content;
 
 	return $out;
@@ -288,7 +288,7 @@ function design_differences( $given, $kept, $path = '', array $out = array() ) {
  */
 function clean_given( array $input ) {
 	if ( ! isset( $input['markup'] ) || ! is_string( $input['markup'] ) || '' === trim( $input['markup'] ) ) {
-		return rest_error( new WP_Error( 'evcert_missing_markup', __( 'Give the "markup" of the design: block markup, the file the editor\'s Export writes (see events-certificates/get-design-schema).', 'events-certificates' ) ) );
+		return rest_error( new WP_Error( 'evcert_missing_markup', __( 'Give the "markup" of the design: block markup, the file the editor\'s Export writes (see evcert/get-design-schema).', 'evcert' ) ) );
 	}
 	$refused = static function ( $message ) {
 		return array(
@@ -300,14 +300,14 @@ function clean_given( array $input ) {
 			'differences' => array(),
 		);
 	};
-	$given   = \EventsCertificate\Vendor\Camaleaun\Draw\Design::is_markup( $input['markup'] ) ? Designs\decode( $input['markup'] ) : null;
+	$given   = \Evcert\Vendor\Camaleaun\Draw\Design::is_markup( $input['markup'] ) ? Designs\decode( $input['markup'] ) : null;
 	if ( ! is_array( $given ) ) {
-		return $refused( __( 'That is not the block markup of a design.', 'events-certificates' ) );
+		return $refused( __( 'That is not the block markup of a design.', 'evcert' ) );
 	}
 	$notes = array();
 	$clean = Designs\clean( $given, $notes );
 	if ( null === $clean ) {
-		return $refused( __( 'Not a design: it needs a root block with its elements inside, at most 300 elements and 2 MB.', 'events-certificates' ) );
+		return $refused( __( 'Not a design: it needs a root block with its elements inside, at most 300 elements and 2 MB.', 'evcert' ) );
 	}
 
 	return array(
@@ -346,17 +346,17 @@ function update_template( $input ) {
 	$input = (array) $input;
 	$post  = get_post( (int) ( $input['id'] ?? 0 ) );
 	if ( ! $post || Designs\POST_TYPE !== $post->post_type ) {
-		return rest_error( new WP_Error( 'evcert_invalid_template_id', __( 'That is not a template. List them with events-certificates/get-templates.', 'events-certificates' ) ) );
+		return rest_error( new WP_Error( 'evcert_invalid_template_id', __( 'That is not a template. List them with evcert/get-templates.', 'evcert' ) ) );
 	}
 	// Someone changed it since the agent read it (the editor may be open): nothing is written.
 	if ( ! empty( $input['if_modified'] ) && strtotime( (string) $input['if_modified'] ) !== strtotime( $post->post_modified_gmt . ' UTC' ) ) {
-		return new WP_Error( 'evcert_conflict', __( 'The template changed since you read it. Read it again with events-certificates/get-template and apply your change to that.', 'events-certificates' ), array( 'status' => 409 ) );
+		return new WP_Error( 'evcert_conflict', __( 'The template changed since you read it. Read it again with evcert/get-template and apply your change to that.', 'evcert' ), array( 'status' => 409 ) );
 	}
 	$roles = null;
 	if ( isset( $input['roles'] ) ) {
 		$unknown = array_diff( (array) $input['roles'], array_keys( Designs\role_labels() ) );
 		if ( $unknown ) {
-			return new WP_Error( 'evcert_invalid_roles', sprintf( /* translators: %s: roles that do not exist. */ __( 'These roles do not exist: %s. See events-certificates/get-design-schema.', 'events-certificates' ), implode( ', ', $unknown ) ), array( 'status' => 400 ) );
+			return new WP_Error( 'evcert_invalid_roles', sprintf( /* translators: %s: roles that do not exist. */ __( 'These roles do not exist: %s. See evcert/get-design-schema.', 'evcert' ), implode( ', ', $unknown ) ), array( 'status' => 400 ) );
 		}
 		$roles = Designs\sanitize_roles( $input['roles'] );
 	}
@@ -394,7 +394,7 @@ function update_template( $input ) {
 			update_post_meta( $post->ID, Designs\ROLES_META, $roles );
 		}
 	}
-	$row = template_row( get_post( $post->ID ), \EventsCertificate\Templates\usage() );
+	$row = template_row( get_post( $post->ID ), \Evcert\Templates\usage() );
 
 	return $row + array(
 		'saved'       => $save,
@@ -411,7 +411,7 @@ function update_template( $input ) {
  * @return string|WP_Error PNG bytes.
  */
 function pdf_to_png( $pdf ) {
-	$no = new WP_Error( 'evcert_png_unavailable', __( 'This host cannot make a PNG (it needs Imagick with Ghostscript). Ask for the "pdf" format instead.', 'events-certificates' ), array( 'status' => 400 ) );
+	$no = new WP_Error( 'evcert_png_unavailable', __( 'This host cannot make a PNG (it needs Imagick with Ghostscript). Ask for the "pdf" format instead.', 'evcert' ), array( 'status' => 400 ) );
 	if ( ! class_exists( '\Imagick' ) ) {
 		return $no;
 	}
@@ -441,7 +441,7 @@ function render_template( $input ) {
 	if ( ! empty( $input['id'] ) ) {
 		$post = get_post( (int) $input['id'] );
 		if ( ! $post || Designs\POST_TYPE !== $post->post_type ) {
-			return rest_error( new WP_Error( 'evcert_invalid_template_id', __( 'That is not a template. List them with events-certificates/get-templates.', 'events-certificates' ) ) );
+			return rest_error( new WP_Error( 'evcert_invalid_template_id', __( 'That is not a template. List them with evcert/get-templates.', 'evcert' ) ) );
 		}
 		$design = Designs\get( $post->ID );
 	} elseif ( isset( $input['markup'] ) ) {
@@ -452,26 +452,26 @@ function render_template( $input ) {
 		if ( ! $cleaned['valid'] ) {
 			return new WP_Error( 'evcert_invalid_design', implode( ' ', $cleaned['errors'] ), array( 'status' => 400 ) );
 		}
-		$design = \EventsCertificate\Render\with_palette( $cleaned['model'] );
+		$design = \Evcert\Render\with_palette( $cleaned['model'] );
 	} else {
-		return rest_error( new WP_Error( 'evcert_missing_template', __( 'Give a template "id" (events-certificates/get-templates) or the "markup" of a design.', 'events-certificates' ) ) );
+		return rest_error( new WP_Error( 'evcert_missing_template', __( 'Give a template "id" (evcert/get-templates) or the "markup" of a design.', 'evcert' ) ) );
 	}
 	$locale = (string) ( $input['locale'] ?? '' );
 	$locale = '' === $locale ? Verify\locales()[0] : $locale;
 	if ( ! in_array( $locale, Verify\locales(), true ) ) {
-		return new WP_Error( 'evcert_invalid_locale', sprintf( /* translators: %s: the languages the site offers. */ __( 'The site does not offer that language. Choose one of: %s.', 'events-certificates' ), implode( ', ', Verify\locales() ) ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_invalid_locale', sprintf( /* translators: %s: the languages the site offers. */ __( 'The site does not offer that language. Choose one of: %s.', 'evcert' ), implode( ', ', Verify\locales() ) ), array( 'status' => 400 ) );
 	}
 	$format = (string) ( $input['format'] ?? 'html' );
 	$side   = (string) ( $input['side'] ?? 'front' );
 	$mode   = (string) ( $input['mode'] ?? 'light' );
 	$notes  = array();
-	if ( 'dark' === $mode && ! \EventsCertificate\Settings\dark_enabled() ) {
+	if ( 'dark' === $mode && ! \Evcert\Settings\dark_enabled() ) {
 		$mode    = 'light';
-		$notes[] = __( 'The site offers certificates in light colors only: drawn in light.', 'events-certificates' );
+		$notes[] = __( 'The site offers certificates in light colors only: drawn in light.', 'evcert' );
 	}
 	if ( 'dark' === $mode && 'html' !== $format ) {
 		$mode    = 'light';
-		$notes[] = __( 'A PDF and a PNG are always light.', 'events-certificates' );
+		$notes[] = __( 'A PDF and a PNG are always light.', 'evcert' );
 	}
 
 	// The preview data: the design's own, the role, and what the agent gives.
@@ -485,7 +485,7 @@ function render_template( $input ) {
 			$design['sample'][ (string) $key ] = $value;
 		}
 	}
-	$values = \EventsCertificate\Preview\values( $design );
+	$values = \Evcert\Preview\values( $design );
 	if ( 'back' === $side ) {
 		$design = array( 'elements' => (array) ( $design['back']['elements'] ?? array() ) ) + $design;
 	}
@@ -501,11 +501,11 @@ function render_template( $input ) {
 		'notes'  => $notes,
 	);
 	if ( 'html' === $format ) {
-		$out['html'] = \EventsCertificate\Render\with_locale(
+		$out['html'] = \Evcert\Render\with_locale(
 			$locale,
 			static function () use ( $design, $values, $mode ) {
-				return \EventsCertificate\Render\kses_artwork(
-					\EventsCertificate\Render\artwork(
+				return \Evcert\Render\kses_artwork(
+					\Evcert\Render\artwork(
 						$design,
 						$values,
 						array(
@@ -519,7 +519,7 @@ function render_template( $input ) {
 
 		return $out;
 	}
-	$pdf = \EventsCertificate\Render\pdf(
+	$pdf = \Evcert\Render\pdf(
 		array( 'role' => $role ),
 		$design,
 		array(
@@ -553,7 +553,7 @@ function template_of( array $input ) {
 	// get_post( 0 ) is the post of the page that is being shown: not an ID.
 	$post = $id > 0 ? get_post( $id ) : null;
 	if ( ! $post || Designs\POST_TYPE !== $post->post_type ) {
-		return rest_error( new WP_Error( 'evcert_invalid_template_id', __( 'That is not a template. List them with events-certificates/get-templates.', 'events-certificates' ) ) );
+		return rest_error( new WP_Error( 'evcert_invalid_template_id', __( 'That is not a template. List them with evcert/get-templates.', 'evcert' ) ) );
 	}
 
 	return $post;
@@ -593,13 +593,13 @@ function create_template( $input ) {
 	if ( 'copy' === $start ) {
 		$source = template_of( array( 'id' => $input['copy_of'] ?? 0 ) );
 		if ( is_wp_error( $source ) ) {
-			return new WP_Error( 'evcert_missing_copy_of', __( 'To copy, give "copy_of": the ID of the template to copy (events-certificates/get-templates).', 'events-certificates' ), array( 'status' => 400 ) );
+			return new WP_Error( 'evcert_missing_copy_of', __( 'To copy, give "copy_of": the ID of the template to copy (evcert/get-templates).', 'evcert' ), array( 'status' => 400 ) );
 		}
 		$from = $source->ID;
 	}
 	$id = Designs\duplicate( $from, (string) ( $input['title'] ?? '' ), 'blank' === $start || $bring );
 	if ( ! $id ) {
-		return new WP_Error( 'evcert_not_created', __( 'The template could not be made.', 'events-certificates' ), array( 'status' => 500 ) );
+		return new WP_Error( 'evcert_not_created', __( 'The template could not be made.', 'evcert' ), array( 'status' => 500 ) );
 	}
 	$write = array( 'id' => $id );
 	foreach ( array( 'roles', 'markup' ) as $key ) {
@@ -626,7 +626,7 @@ function set_template_use( $input ) {
 	$use = (string) ( $input['use'] ?? '' );
 	$ok  = 'quick-generator' === $use ? Designs\set_quick( $post->ID ) : ( 'everyone' === $use ? Designs\set_default( $post->ID ) : false );
 	if ( ! $ok ) {
-		return new WP_Error( 'evcert_invalid_use', __( 'Only a template that is not in the Trash can be made "everyone" (the default) or "quick-generator".', 'events-certificates' ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_invalid_use', __( 'Only a template that is not in the Trash can be made "everyone" (the default) or "quick-generator".', 'evcert' ), array( 'status' => 400 ) );
 	}
 
 	return templates_after( 'quick-generator' === $use ? 'quick' : 'default' );
@@ -669,7 +669,7 @@ function trash_template( $input ) {
 		return $post;
 	}
 	if ( Designs\site_design_id() === $post->ID ) {
-		return new WP_Error( 'evcert_default_template', __( 'The default template cannot be deleted: make another one the default first.', 'events-certificates' ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_default_template', __( 'The default template cannot be deleted: make another one the default first.', 'evcert' ), array( 'status' => 400 ) );
 	}
 	wp_trash_post( $post->ID );
 
@@ -688,7 +688,7 @@ function restore_template( $input ) {
 		return $post;
 	}
 	if ( 'trash' !== $post->post_status ) {
-		return new WP_Error( 'evcert_not_in_trash', __( 'That template is not in the Trash.', 'events-certificates' ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_not_in_trash', __( 'That template is not in the Trash.', 'evcert' ), array( 'status' => 400 ) );
 	}
 	wp_untrash_post( $post->ID );
 	wp_update_post(
@@ -714,10 +714,10 @@ function delete_template( $input ) {
 		return $post;
 	}
 	if ( 'trash' !== $post->post_status ) {
-		return new WP_Error( 'evcert_not_in_trash', __( 'Only a template in the Trash is deleted: events-certificates/trash-template first.', 'events-certificates' ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_not_in_trash', __( 'Only a template in the Trash is deleted: evcert/trash-template first.', 'evcert' ), array( 'status' => 400 ) );
 	}
 	if ( empty( $input['confirm'] ) ) {
-		return new WP_Error( 'evcert_confirm_required', sprintf( /* translators: %s: the template's name. */ __( 'This deletes the template "%s" for good; it cannot be undone. Send "confirm": true to do it.', 'events-certificates' ), $post->post_title ), array( 'status' => 400 ) );
+		return new WP_Error( 'evcert_confirm_required', sprintf( /* translators: %s: the template's name. */ __( 'This deletes the template "%s" for good; it cannot be undone. Send "confirm": true to do it.', 'evcert' ), $post->post_title ), array( 'status' => 400 ) );
 	}
 	wp_delete_post( $post->ID, true );
 
@@ -777,7 +777,7 @@ function export_template( $input ) {
  * @return string[]
  */
 function missing_fonts( array $design ) {
-	$have = array_column( \EventsCertificate\Fonts\choices(), 'value' );
+	$have = array_column( \Evcert\Fonts\choices(), 'value' );
 	$used = array();
 	foreach ( array_merge( (array) ( $design['elements'] ?? array() ), (array) ( $design['back']['elements'] ?? array() ) ) as $element ) {
 		if ( is_array( $element ) && ! empty( $element['font'] ) && ! in_array( $element['font'], $have, true ) ) {
@@ -804,21 +804,21 @@ function patch_template( $input ) {
 	$input = (array) $input;
 	$post  = get_post( (int) ( $input['id'] ?? 0 ) );
 	if ( ! $post || Designs\POST_TYPE !== $post->post_type ) {
-		return rest_error( new WP_Error( 'evcert_invalid_template_id', __( 'That is not a template. List them with events-certificates/get-templates.', 'events-certificates' ), array( 'status' => 404 ) ) );
+		return rest_error( new WP_Error( 'evcert_invalid_template_id', __( 'That is not a template. List them with evcert/get-templates.', 'evcert' ), array( 'status' => 404 ) ) );
 	}
 	$ops = isset( $input['ops'] ) && is_array( $input['ops'] ) ? array_values( $input['ops'] ) : array();
 	if ( ! $ops ) {
-		return rest_error( new WP_Error( 'evcert_patch_empty', __( 'Give the "ops": a list of operations (set, insert, remove, move).', 'events-certificates' ), array( 'status' => 400 ) ) );
+		return rest_error( new WP_Error( 'evcert_patch_empty', __( 'Give the "ops": a list of operations (set, insert, remove, move).', 'evcert' ), array( 'status' => 400 ) ) );
 	}
 	$design = Designs\get( (int) $post->ID );
-	$result = \EventsCertificate\Vendor\Camaleaun\Draw\Patch::apply( is_array( $design ) ? $design : array(), $ops );
+	$result = \Evcert\Vendor\Camaleaun\Draw\Patch::apply( is_array( $design ) ? $design : array(), $ops );
 	if ( ! $result['ok'] ) {
 		return rest_error(
 			new WP_Error(
 				'evcert_patch_failed',
 				sprintf(
 					/* translators: 1: the place of the operation in the list (from 0), 2: why (unknown_id, duplicate_id, cycle, not_a_group, bad_op, too_many). */
-					__( 'The operation %1$d cannot be done (%2$s): nothing was changed.', 'events-certificates' ),
+					__( 'The operation %1$d cannot be done (%2$s): nothing was changed.', 'evcert' ),
 					$result['error']['op'],
 					$result['error']['code']
 				),
@@ -845,7 +845,7 @@ function patch_template( $input ) {
 
 /**
  * A file as a template: a new one, or the one named by `id` rewritten. The file is the .html of the editor's Export, or the ZIP of a template with
- * its files (their pictures come into the Media Library, their fonts are kept by the plugin in uploads/events-certificates/fonts); the families it names that the site lacks are told, never
+ * its files (their pictures come into the Media Library, their fonts are kept by the plugin in uploads/evcert/fonts); the families it names that the site lacks are told, never
  * fetched.
  *
  * @param array<string, mixed> $input Input.
@@ -857,7 +857,7 @@ function import_template( $input ) {
 		return import_template_zip( $input );
 	}
 	if ( ! isset( $input['markup'] ) || '' === trim( (string) $input['markup'] ) ) {
-		return rest_error( new WP_Error( 'evcert_missing_markup', __( 'Give the "markup" of the file the editor\'s Export wrote, or the "zip" of a template with its files.', 'events-certificates' ) ) );
+		return rest_error( new WP_Error( 'evcert_missing_markup', __( 'Give the "markup" of the file the editor\'s Export wrote, or the "zip" of a template with its files.', 'evcert' ) ) );
 	}
 	$write = array( 'markup' => (string) $input['markup'] );
 	if ( isset( $input['title'] ) ) {
@@ -880,10 +880,10 @@ function import_template( $input ) {
 function import_template_zip( array $input ) {
 	$bytes = base64_decode( (string) $input['zip'], true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- a file in a request.
 	if ( false === $bytes || "PK\x03\x04" !== substr( $bytes, 0, 4 ) ) {
-		return rest_error( new WP_Error( 'evcert_invalid_zip', __( 'The "zip" is not a ZIP file in base64.', 'events-certificates' ), array( 'status' => 400 ) ) );
+		return rest_error( new WP_Error( 'evcert_invalid_zip', __( 'The "zip" is not a ZIP file in base64.', 'evcert' ), array( 'status' => 400 ) ) );
 	}
-	if ( ! \EventsCertificate\Restrictions\allows( 'zip' ) ) {
-		return rest_error( new WP_Error( 'evcert_bundle_zip', \EventsCertificate\Restrictions\message( 'zip' ), array( 'status' => 403 ) ) );
+	if ( ! \Evcert\Restrictions\allows( 'zip' ) ) {
+		return rest_error( new WP_Error( 'evcert_bundle_zip', \Evcert\Restrictions\message( 'zip' ), array( 'status' => 403 ) ) );
 	}
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	$path = wp_tempnam( 'evcert-template.zip' );
@@ -902,7 +902,7 @@ function import_template_zip( array $input ) {
 	$after = array_map( 'intval', wp_list_pluck( Designs\templates(), 'ID' ) );
 	$new   = array_values( array_diff( $after, $before ) );
 	if ( ! $new ) {
-		return rest_error( new WP_Error( 'evcert_template_exists', __( 'A template like the one in the ZIP is already here: nothing was made.', 'events-certificates' ), array( 'status' => 409 ) ) );
+		return rest_error( new WP_Error( 'evcert_template_exists', __( 'A template like the one in the ZIP is already here: nothing was made.', 'evcert' ), array( 'status' => 409 ) ) );
 	}
 	$id = (int) $new[0];
 	if ( isset( $input['title'] ) && '' !== trim( (string) $input['title'] ) ) {
@@ -913,7 +913,7 @@ function import_template_zip( array $input ) {
 			)
 		);
 	}
-	$out                  = template_row( get_post( $id ), \EventsCertificate\Templates\usage() );
+	$out                  = template_row( get_post( $id ), \Evcert\Templates\usage() );
 	$out['saved']         = true;
 	$out['files']         = (array) ( $summary['assets'] ?? array() );
 	$out['missing_fonts'] = missing_fonts( (array) Designs\get( $id ) );
@@ -957,10 +957,10 @@ function template_row_schema() {
  */
 function register_templates() {
 	register_for_mode(
-		'events-certificates/get-design-schema',
+		'evcert/get-design-schema',
 		array(
-			'label'               => __( 'Get the design schema', 'events-certificates' ),
-			'description'         => __( 'Start here to work with a certificate template. A design is block markup (HTML comments with the attributes of a block, the file the editor\'s Export writes): this gives how it is written (the blocks, the rules and an example that is a design itself), the field keys a text may use, the fonts, the roles, the languages (the site\'s first) and the limits. A design that does not fit is cleaned: what is not allowed is dropped and reported. Then events-certificates/get-templates.', 'events-certificates' ),
+			'label'               => __( 'Get the design schema', 'evcert' ),
+			'description'         => __( 'Start here to work with a certificate template. A design is block markup (HTML comments with the attributes of a block, the file the editor\'s Export writes): this gives how it is written (the blocks, the rules and an example that is a design itself), the field keys a text may use, the fonts, the roles, the languages (the site\'s first) and the limits. A design that does not fit is cleaned: what is not allowed is dropped and reported. Then evcert/get-templates.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => no_input(),
 			'output_schema'       => array(
@@ -995,10 +995,10 @@ function register_templates() {
 	);
 
 	register_for_mode(
-		'events-certificates/get-templates',
+		'evcert/get-templates',
 		array(
-			'label'               => __( 'Get certificate templates', 'events-certificates' ),
-			'description'         => __( 'Lists the certificate templates (the designs), in the Templates screen\'s order, with the roles each applies to, which one is the default and which the Quick generator draws, how many certificates each draws now, when it changed and where to edit it. Then events-certificates/get-template to read one whole.', 'events-certificates' ),
+			'label'               => __( 'Get certificate templates', 'evcert' ),
+			'description'         => __( 'Lists the certificate templates (the designs), in the Templates screen\'s order, with the roles each applies to, which one is the default and which the Quick generator draws, how many certificates each draws now, when it changed and where to edit it. Then evcert/get-template to read one whole.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -1007,7 +1007,7 @@ function register_templates() {
 					'include_trashed' => array(
 						'type'        => 'boolean',
 						'default'     => false,
-						'description' => __( 'Also the templates in the Trash.', 'events-certificates' ),
+						'description' => __( 'Also the templates in the Trash.', 'evcert' ),
 					),
 				),
 				'additionalProperties' => false,
@@ -1028,10 +1028,10 @@ function register_templates() {
 	);
 
 	register_for_mode(
-		'events-certificates/get-template',
+		'evcert/get-template',
 		array(
-			'label'               => __( 'Get a certificate template', 'events-certificates' ),
-			'description'         => __( 'Reads one certificate template whole as block markup (the form it is kept in and the file Export writes), with its roles, whether it is the default or the Quick generator\'s, and where to edit it. Shape a design with events-certificates/get-design-schema.', 'events-certificates' ),
+			'label'               => __( 'Get a certificate template', 'evcert' ),
+			'description'         => __( 'Reads one certificate template whole as block markup (the form it is kept in and the file Export writes), with its roles, whether it is the default or the Quick generator\'s, and where to edit it. Shape a design with evcert/get-design-schema.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -1040,7 +1040,7 @@ function register_templates() {
 					'id' => array(
 						'type'        => 'integer',
 						'minimum'     => 1,
-						'description' => __( 'The template\'s ID (events-certificates/get-templates).', 'events-certificates' ),
+						'description' => __( 'The template\'s ID (evcert/get-templates).', 'evcert' ),
 					),
 				),
 				'additionalProperties' => false,
@@ -1062,7 +1062,7 @@ function register_templates() {
 	$given  = array(
 		'markup' => array(
 			'type'        => 'string',
-			'description' => __( 'The design as block markup: the form it is kept in and the file Export writes (see events-certificates/get-design-schema).', 'events-certificates' ),
+			'description' => __( 'The design as block markup: the form it is kept in and the file Export writes (see evcert/get-design-schema).', 'evcert' ),
 		),
 	);
 	$report = array(
@@ -1087,10 +1087,10 @@ function register_templates() {
 	);
 
 	register_for_mode(
-		'events-certificates/validate-design',
+		'evcert/validate-design',
 		array(
-			'label'               => __( 'Validate a certificate design', 'events-certificates' ),
-			'description'         => __( 'Checks the markup of a design the way saving does and changes nothing: says whether it is a design, gives the markup that would be kept (cleaned), what was dropped (an unknown block, a picture outside the uploads, a path that is not filled, an attribute that is not allowed) and where. Fix what it reports, then events-certificates/update-template.', 'events-certificates' ),
+			'label'               => __( 'Validate a certificate design', 'evcert' ),
+			'description'         => __( 'Checks the markup of a design the way saving does and changes nothing: says whether it is a design, gives the markup that would be kept (cleaned), what was dropped (an unknown block, a picture outside the uploads, a path that is not filled, an attribute that is not allowed) and where. Fix what it reports, then evcert/update-template.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -1108,10 +1108,10 @@ function register_templates() {
 	);
 
 	register_for_mode(
-		'events-certificates/update-template',
+		'evcert/update-template',
 		array(
-			'label'               => __( 'Update a certificate template', 'events-certificates' ),
-			'description'         => __( 'Changes a certificate template: its title, the roles it applies to and/or its whole design as block markup (replacing the one it has). The markup is cleaned as the editor\'s save does, and what was dropped is reported. Use dry_run to see the result without writing, and if_modified (the "modified" you read) so a change made meanwhile is not overwritten. Look at the result with events-certificates/render-template.', 'events-certificates' ),
+			'label'               => __( 'Update a certificate template', 'evcert' ),
+			'description'         => __( 'Changes a certificate template: its title, the roles it applies to and/or its whole design as block markup (replacing the one it has). The markup is cleaned as the editor\'s save does, and what was dropped is reported. Use dry_run to see the result without writing, and if_modified (the "modified" you read) so a change made meanwhile is not overwritten. Look at the result with evcert/render-template.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -1120,26 +1120,26 @@ function register_templates() {
 					'id'          => array(
 						'type'        => 'integer',
 						'minimum'     => 1,
-						'description' => __( 'The template\'s ID (events-certificates/get-templates).', 'events-certificates' ),
+						'description' => __( 'The template\'s ID (evcert/get-templates).', 'evcert' ),
 					),
 					'title'       => array( 'type' => 'string' ),
 					'slug'        => array(
 						'type'        => 'string',
-						'description' => __( 'The slug (made unique; the title\'s when empty), as Quick Edit has it.', 'events-certificates' ),
+						'description' => __( 'The slug (made unique; the title\'s when empty), as Quick Edit has it.', 'evcert' ),
 					),
 					'roles'       => array(
 						'type'        => 'array',
 						'items'       => array( 'type' => 'string' ),
-						'description' => __( 'The roles it applies to (none: everyone else); see events-certificates/get-design-schema.', 'events-certificates' ),
+						'description' => __( 'The roles it applies to (none: everyone else); see evcert/get-design-schema.', 'evcert' ),
 					),
 					'dry_run'     => array(
 						'type'        => 'boolean',
 						'default'     => false,
-						'description' => __( 'Only report what would be saved.', 'events-certificates' ),
+						'description' => __( 'Only report what would be saved.', 'evcert' ),
 					),
 					'if_modified' => array(
 						'type'        => 'string',
-						'description' => __( 'The "modified" of the template as you read it: with another, nothing is written (409).', 'events-certificates' ),
+						'description' => __( 'The "modified" of the template as you read it: with another, nothing is written (409).', 'evcert' ),
 					),
 				) + $given,
 				'additionalProperties' => false,
@@ -1157,10 +1157,10 @@ function register_templates() {
 	);
 
 	register_for_mode(
-		'events-certificates/patch-template',
+		'evcert/patch-template',
 		array(
-			'label'               => __( 'Change a part of a certificate template', 'events-certificates' ),
-			'description'         => __( 'Changes elements of a template by their id, without sending the design whole: "set" merges attributes (null takes one away), "insert" puts an element at an index of the page or of a group, "remove" and "move". All or nothing: if one operation cannot be done nothing is changed and the error says which (400, by its place in the list). Saved as events-certificates/update-template saves (cleaned; dry_run and if_modified work the same). Read the elements and their ids with events-certificates/get-template and look at the result with events-certificates/render-template.', 'events-certificates' ),
+			'label'               => __( 'Change a part of a certificate template', 'evcert' ),
+			'description'         => __( 'Changes elements of a template by their id, without sending the design whole: "set" merges attributes (null takes one away), "insert" puts an element at an index of the page or of a group, "remove" and "move". All or nothing: if one operation cannot be done nothing is changed and the error says which (400, by its place in the list). Saved as evcert/update-template saves (cleaned; dry_run and if_modified work the same). Read the elements and their ids with evcert/get-template and look at the result with evcert/render-template.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -1169,23 +1169,23 @@ function register_templates() {
 					'id'          => array(
 						'type'        => 'integer',
 						'minimum'     => 1,
-						'description' => __( 'The template\'s ID (events-certificates/get-templates).', 'events-certificates' ),
+						'description' => __( 'The template\'s ID (evcert/get-templates).', 'evcert' ),
 					),
 					'ops'         => array(
 						'type'        => 'array',
 						'minItems'    => 1,
 						'maxItems'    => 200,
-						'description' => __( 'The operations, in order: { op: "set", id, attrs }, { op: "insert", element, parent?, index? }, { op: "remove", id }, { op: "move", id, parent?, index? }. The attributes are those of the design model (x, y, w, h, fill, runs…), see events-certificates/get-design-schema.', 'events-certificates' ),
+						'description' => __( 'The operations, in order: { op: "set", id, attrs }, { op: "insert", element, parent?, index? }, { op: "remove", id }, { op: "move", id, parent?, index? }. The attributes are those of the design model (x, y, w, h, fill, runs…), see evcert/get-design-schema.', 'evcert' ),
 						'items'       => array( 'type' => 'object' ),
 					),
 					'dry_run'     => array(
 						'type'        => 'boolean',
 						'default'     => false,
-						'description' => __( 'Only report what would be saved.', 'events-certificates' ),
+						'description' => __( 'Only report what would be saved.', 'evcert' ),
 					),
 					'if_modified' => array(
 						'type'        => 'string',
-						'description' => __( 'The "modified" of the template as you read it: with another, nothing is written (409).', 'events-certificates' ),
+						'description' => __( 'The "modified" of the template as you read it: with another, nothing is written (409).', 'evcert' ),
 					),
 				),
 				'additionalProperties' => false,
@@ -1203,10 +1203,10 @@ function register_templates() {
 	);
 
 	register_for_mode(
-		'events-certificates/render-template',
+		'evcert/render-template',
 		array(
-			'label'               => __( 'See a certificate template', 'events-certificates' ),
-			'description'         => __( 'Draws a template (by id) or the markup of a design as a certificate with the preview data, in one of the site\'s languages, light or dark, front or declaration page: "html" (the certificate\'s markup), "pdf" (base64) or "png" (base64, only where the host has Imagick with Ghostscript). Use it after events-certificates/update-template to check the result, and give "sample" to try other words.', 'events-certificates' ),
+			'label'               => __( 'See a certificate template', 'evcert' ),
+			'description'         => __( 'Draws a template (by id) or the markup of a design as a certificate with the preview data, in one of the site\'s languages, light or dark, front or declaration page: "html" (the certificate\'s markup), "pdf" (base64) or "png" (base64, only where the host has Imagick with Ghostscript). Use it after evcert/update-template to check the result, and give "sample" to try other words.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -1214,7 +1214,7 @@ function register_templates() {
 					'id'     => array(
 						'type'        => 'integer',
 						'minimum'     => 1,
-						'description' => __( 'The template\'s ID (events-certificates/get-templates).', 'events-certificates' ),
+						'description' => __( 'The template\'s ID (evcert/get-templates).', 'evcert' ),
 					),
 					'format' => array(
 						'type'    => 'string',
@@ -1223,13 +1223,13 @@ function register_templates() {
 					),
 					'locale' => array(
 						'type'        => 'string',
-						'description' => __( 'One of the site\'s languages (events-certificates/get-design-schema); the site\'s own when omitted.', 'events-certificates' ),
+						'description' => __( 'One of the site\'s languages (evcert/get-design-schema); the site\'s own when omitted.', 'evcert' ),
 					),
 					'mode'   => array(
 						'type'        => 'string',
 						'enum'        => array( 'light', 'dark' ),
 						'default'     => 'light',
-						'description' => __( 'Dark only in html, and only when the site offers certificates in dark.', 'events-certificates' ),
+						'description' => __( 'Dark only in html, and only when the site offers certificates in dark.', 'evcert' ),
 					),
 					'side'   => array(
 						'type'    => 'string',
@@ -1238,11 +1238,11 @@ function register_templates() {
 					),
 					'role'   => array(
 						'type'        => 'string',
-						'description' => __( 'The role shown (attendee, speaker, organizer, volunteer, sponsor).', 'events-certificates' ),
+						'description' => __( 'The role shown (attendee, speaker, organizer, volunteer, sponsor).', 'evcert' ),
 					),
 					'sample' => array(
 						'type'        => 'object',
-						'description' => __( 'Preview data to use in place of the design\'s own: field key to text (name, event, hours, ...).', 'events-certificates' ),
+						'description' => __( 'Preview data to use in place of the design\'s own: field key to text (name, event, hours, ...).', 'evcert' ),
 					),
 				) + $given,
 				'additionalProperties' => false,
@@ -1280,7 +1280,7 @@ function register_templates() {
 			'id' => array(
 				'type'        => 'integer',
 				'minimum'     => 1,
-				'description' => __( 'The template\'s ID (events-certificates/get-templates).', 'events-certificates' ),
+				'description' => __( 'The template\'s ID (evcert/get-templates).', 'evcert' ),
 			),
 		),
 		'additionalProperties' => false,
@@ -1297,7 +1297,7 @@ function register_templates() {
 	);
 	$register = static function ( $name, $label, $description, $input, $callback, $annotations, $output = null ) use ( $after ) {
 		register_for_mode(
-			'events-certificates/' . $name,
+			'evcert/' . $name,
 			array(
 				'label'               => $label,
 				'description'         => $description,
@@ -1313,8 +1313,8 @@ function register_templates() {
 
 	$register(
 		'create-template',
-		__( 'Create a certificate template', 'events-certificates' ),
-		__( 'Makes a certificate template, last in the list: from the Basic design (default), a blank one, a copy of another, or the block markup of a design you bring, which is cleaned and whose dropped parts are reported. Name it, say the roles it applies to, then refine it with events-certificates/update-template and look at it with events-certificates/render-template.', 'events-certificates' ),
+		__( 'Create a certificate template', 'evcert' ),
+		__( 'Makes a certificate template, last in the list: from the Basic design (default), a blank one, a copy of another, or the block markup of a design you bring, which is cleaned and whose dropped parts are reported. Name it, say the roles it applies to, then refine it with evcert/update-template and look at it with evcert/render-template.', 'evcert' ),
 		array(
 			'type'                 => 'object',
 			'properties'           => array(
@@ -1323,12 +1323,12 @@ function register_templates() {
 					'type'        => 'string',
 					'enum'        => array( 'basic', 'blank', 'copy' ),
 					'default'     => 'basic',
-					'description' => __( 'Where it starts from; ignored when you bring a design.', 'events-certificates' ),
+					'description' => __( 'Where it starts from; ignored when you bring a design.', 'evcert' ),
 				),
 				'copy_of' => array(
 					'type'        => 'integer',
 					'minimum'     => 1,
-					'description' => __( 'The template to copy, with start "copy".', 'events-certificates' ),
+					'description' => __( 'The template to copy, with start "copy".', 'evcert' ),
 				),
 				'roles'   => array(
 					'type'  => 'array',
@@ -1346,8 +1346,8 @@ function register_templates() {
 	);
 	$register(
 		'set-template-use',
-		__( 'Choose a template\'s use', 'events-certificates' ),
-		__( 'Makes a template the default one, which applies to everyone left ("everyone"), or the one the Quick generator draws ("quick-generator"). A template in the Trash cannot.', 'events-certificates' ),
+		__( 'Choose a template\'s use', 'evcert' ),
+		__( 'Makes a template the default one, which applies to everyone left ("everyone"), or the one the Quick generator draws ("quick-generator"). A template in the Trash cannot.', 'evcert' ),
 		array_replace_recursive(
 			$id_only,
 			array(
@@ -1365,8 +1365,8 @@ function register_templates() {
 	);
 	$register(
 		'move-template',
-		__( 'Move a template in the list', 'events-certificates' ),
-		__( 'Moves a template in the Templates list: one place up or down, or after another template (the place a drag gives).', 'events-certificates' ),
+		__( 'Move a template in the list', 'evcert' ),
+		__( 'Moves a template in the Templates list: one place up or down, or after another template (the place a drag gives).', 'evcert' ),
 		array_replace_recursive(
 			$id_only,
 			array(
@@ -1379,7 +1379,7 @@ function register_templates() {
 					'after'     => array(
 						'type'        => 'integer',
 						'minimum'     => 0,
-						'description' => __( 'Instead of a direction: the ID of the template it goes after (0 for the first place), as a drag in the list says it.', 'events-certificates' ),
+						'description' => __( 'Instead of a direction: the ID of the template it goes after (0 for the first place), as a drag in the list says it.', 'evcert' ),
 					),
 				),
 			)
@@ -1389,31 +1389,31 @@ function register_templates() {
 	);
 	$register(
 		'trash-template',
-		__( 'Trash a template', 'events-certificates' ),
-		__( 'Moves a template to the Trash (events-certificates/restore-template brings it back). The default template stays: make another one the default first.', 'events-certificates' ),
+		__( 'Trash a template', 'evcert' ),
+		__( 'Moves a template to the Trash (evcert/restore-template brings it back). The default template stays: make another one the default first.', 'evcert' ),
 		$id_only,
 		'trash_template',
 		array( false, false, true )
 	);
 	$register(
 		'restore-template',
-		__( 'Restore a template', 'events-certificates' ),
-		__( 'Takes a template out of the Trash, as a template of its own.', 'events-certificates' ),
+		__( 'Restore a template', 'evcert' ),
+		__( 'Takes a template out of the Trash, as a template of its own.', 'evcert' ),
 		$id_only,
 		'restore_template',
 		array( false, false, true )
 	);
 	$register(
 		'delete-template',
-		__( 'Delete a template for good', 'events-certificates' ),
-		__( 'Deletes a template that is in the Trash, for good: it cannot be undone. Send "confirm": true. The certificates already issued keep their code and verification page.', 'events-certificates' ),
+		__( 'Delete a template for good', 'evcert' ),
+		__( 'Deletes a template that is in the Trash, for good: it cannot be undone. Send "confirm": true. The certificates already issued keep their code and verification page.', 'evcert' ),
 		array_replace_recursive(
 			$id_only,
 			array(
 				'properties' => array(
 					'confirm' => array(
 						'type'        => 'boolean',
-						'description' => __( 'true to confirm the deletion.', 'events-certificates' ),
+						'description' => __( 'true to confirm the deletion.', 'evcert' ),
 					),
 				),
 			)
@@ -1423,8 +1423,8 @@ function register_templates() {
 	);
 	$register(
 		'restore-starter-templates',
-		__( 'Restore the starter templates', 'events-certificates' ),
-		__( 'Makes the starter templates (Basic and Meetup) that are missing, and leaves the ones that are there as they are. Answers which were created and which were present.', 'events-certificates' ),
+		__( 'Restore the starter templates', 'evcert' ),
+		__( 'Makes the starter templates (Basic and Meetup) that are missing, and leaves the ones that are there as they are. Answers which were created and which were present.', 'evcert' ),
 		no_input(),
 		'restore_starter_templates',
 		array( false, false, true ),
@@ -1440,10 +1440,10 @@ function register_templates() {
 	);
 
 	register_for_mode(
-		'events-certificates/export-template',
+		'evcert/export-template',
 		array(
-			'label'               => __( 'Export a template as a file', 'events-certificates' ),
-			'description'         => __( 'Gives a template as the file the editor\'s Export writes (block markup, certificate.<name>.html), to keep, share or bring to another site with events-certificates/import-template. Not the data export: a single template is always allowed.', 'events-certificates' ),
+			'label'               => __( 'Export a template as a file', 'evcert' ),
+			'description'         => __( 'Gives a template as the file the editor\'s Export writes (block markup, certificate.<name>.html), to keep, share or bring to another site with evcert/import-template. Not the data export: a single template is always allowed.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
@@ -1452,13 +1452,13 @@ function register_templates() {
 					'id'     => array(
 						'type'        => 'integer',
 						'minimum'     => 1,
-						'description' => __( 'The template\'s ID (events-certificates/get-templates).', 'events-certificates' ),
+						'description' => __( 'The template\'s ID (evcert/get-templates).', 'evcert' ),
 					),
 					'format' => array(
 						'type'        => 'string',
 						'enum'        => array( 'html', 'zip' ),
 						'default'     => 'html',
-						'description' => __( '"html": the file the editor\'s Export writes. "zip": the template with the pictures of the Media Library and the installed fonts it uses (as base64), when it has any.', 'events-certificates' ),
+						'description' => __( '"html": the file the editor\'s Export writes. "zip": the template with the pictures of the Media Library and the installed fonts it uses (as base64), when it has any.', 'evcert' ),
 					),
 				),
 				'additionalProperties' => false,
@@ -1471,7 +1471,7 @@ function register_templates() {
 					'zip'      => array( 'type' => 'string' ),
 					'files'    => array(
 						'type'        => 'object',
-						'description' => __( 'How many fonts and pictures the template takes along in a ZIP.', 'events-certificates' ),
+						'description' => __( 'How many fonts and pictures the template takes along in a ZIP.', 'evcert' ),
 					),
 				),
 			),
@@ -1482,27 +1482,27 @@ function register_templates() {
 	);
 
 	register_for_mode(
-		'events-certificates/import-template',
+		'evcert/import-template',
 		array(
-			'label'               => __( 'Import a template from a file', 'events-certificates' ),
-			'description'         => __( 'Makes a template from the file the editor\'s Export wrote (its block markup), last in the list; with "id" it rewrites that template instead. The design is cleaned as the editor\'s save does and what was dropped is reported. Then events-certificates/render-template to look at it.', 'events-certificates' ),
+			'label'               => __( 'Import a template from a file', 'evcert' ),
+			'description'         => __( 'Makes a template from the file the editor\'s Export wrote (its block markup), last in the list; with "id" it rewrites that template instead. The design is cleaned as the editor\'s save does and what was dropped is reported. Then evcert/render-template to look at it.', 'evcert' ),
 			'category'            => CATEGORY,
 			'input_schema'        => array(
 				'type'                 => 'object',
 				'properties'           => array(
 					'markup' => array(
 						'type'        => 'string',
-						'description' => __( 'The block markup of the file.', 'events-certificates' ),
+						'description' => __( 'The block markup of the file.', 'evcert' ),
 					),
 					'zip'    => array(
 						'type'        => 'string',
-						'description' => __( 'Instead of "markup": the ZIP of a template with its files (events-certificates/export-template, format zip), as base64.', 'events-certificates' ),
+						'description' => __( 'Instead of "markup": the ZIP of a template with its files (evcert/export-template, format zip), as base64.', 'evcert' ),
 					),
 					'title'  => array( 'type' => 'string' ),
 					'id'     => array(
 						'type'        => 'integer',
 						'minimum'     => 1,
-						'description' => __( 'A template to rewrite with the file, instead of making a new one.', 'events-certificates' ),
+						'description' => __( 'A template to rewrite with the file, instead of making a new one.', 'evcert' ),
 					),
 				),
 				'additionalProperties' => false,
@@ -1515,7 +1515,7 @@ function register_templates() {
 						'missing_fonts' => array(
 							'type'        => 'array',
 							'items'       => array( 'type' => 'string' ),
-							'description' => __( 'The font families the template names that this site does not have (they are drawn by the shipped one of their kind; they are never fetched).', 'events-certificates' ),
+							'description' => __( 'The font families the template names that this site does not have (they are drawn by the shipped one of their kind; they are never fetched).', 'evcert' ),
 						),
 						'files'         => array( 'type' => 'object' ),
 					) + $report,

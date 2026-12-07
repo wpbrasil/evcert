@@ -1,9 +1,9 @@
 ---
 name: evcert-change-checklist
-description: Use for ANY change to Events Certificates (UI, editor, abilities, REST, templates, strings). The surfaces a change must reach, the checks, how to commit, push and mirror. Read before finishing a change.
+description: Use for ANY change to Evcert (UI, editor, abilities, REST, templates, strings). The surfaces a change must reach, the checks, how to commit, push and mirror. Read before finishing a change.
 ---
 
-# Events Certificates: what a change must reach
+# Evcert: what a change must reach
 
 A change in one place is rarely finished. Before saying "done", walk this list and say which items do not apply.
 

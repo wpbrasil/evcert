@@ -10,7 +10,7 @@ set -euo pipefail
 
 plugin="$(cd "$(dirname "$0")/.." && pwd)"
 out="${1:-/tmp/evcert-release}"
-slug="events-certificates"
+slug="evcert"
 version="$(sed -n 's/^ \* Version: *//p' "$plugin/$slug.php" | head -1)"
 
 cd "$plugin"
@@ -24,6 +24,11 @@ for dir in build build-signer build-blocks assets/css assets/js assets/third-par
 	cp -R "$dir" "$out/$slug/$dir"
 done
 find "$out" \( -name '*.map' -o -name '.DS_Store' \) -delete
+# Nothing in the zip says the name the plugin had before Evcert (docs/decisions/0108), generated and compiled files included.
+if grep -rilE 'events[-_ ]?certificates?|EventsCertificate' "$out/$slug"; then
+	echo "The old name is in the zip (above)." >&2
+	exit 1
+fi
 # No hidden file ships (Plugin Check: hidden_files), not even from a library.
 if find "$out/$slug" -name '.*' | grep -q .; then
 	echo "Hidden files in the zip:" >&2

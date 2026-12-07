@@ -6,17 +6,17 @@
  * screen is a tab of their own settings (includes/compat/camptix.php, gatherpress.php); otherwise the screen is a menu of its own with the settings beside it (page=evcert-options).
  * It is the same settings screen everywhere (docs/decisions/0057).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Admin;
+namespace Evcert\Admin;
 
-use EventsCertificate\Certificates;
-use EventsCertificate\Designs;
+use Evcert\Certificates;
+use Evcert\Designs;
 
-use EventsCertificate\Environment;
-use EventsCertificate\Install;
-use EventsCertificate\Settings;
+use Evcert\Environment;
+use Evcert\Install;
+use Evcert\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -91,7 +91,7 @@ function page_url() {
  */
 function register_settings_menu() {
 	if ( '' === menu_parent() ) {
-		add_submenu_page( SLUG, __( 'Settings', 'events-certificates' ), __( 'Settings', 'events-certificates' ), CAPABILITY, SLUG_SETTINGS, __NAMESPACE__ . '\render_settings_page' );
+		add_submenu_page( SLUG, __( 'Settings', 'evcert' ), __( 'Settings', 'evcert' ), CAPABILITY, SLUG_SETTINGS, __NAMESPACE__ . '\render_settings_page' );
 	}
 }
 
@@ -99,7 +99,7 @@ function register_settings_menu() {
  * Registers the Certificates screen.
  */
 function register_menu() {
-	$title  = __( 'Certificates', 'events-certificates' );
+	$title  = __( 'Certificates', 'evcert' );
 	$parent = menu_parent();
 
 	if ( '' === $parent ) {
@@ -164,10 +164,10 @@ function avatar_style() {
 function list_styles() {
 	avatar_style();
 	// The role tags are the Events screen's too.
-	$style = \EventsCertificate\Assets\src( 'events-admin', 'css' );
+	$style = \Evcert\Assets\src( 'events-admin', 'css' );
 	wp_enqueue_style( 'evcert-events', $style['url'], array(), $style['version'] );
 	// A link with data-evcert-confirm asks first (Revoke).
-	$script = \EventsCertificate\Assets\src( 'admin-confirm', 'js' );
+	$script = \Evcert\Assets\src( 'admin-confirm', 'js' );
 	wp_enqueue_script( 'evcert-admin-confirm', $script['url'], array(), $script['version'], true );
 }
 
@@ -179,7 +179,7 @@ function load_screen() {
 	add_screen_option(
 		'per_page',
 		array(
-			'label'   => __( 'Certificates per page', 'events-certificates' ),
+			'label'   => __( 'Certificates per page', 'evcert' ),
 			'default' => 20,
 			'option'  => 'evcert_certificates_per_page',
 		)
@@ -206,7 +206,7 @@ function act_on_certificates( $action ) {
 	}
 	check_admin_referer( 'bulk-certificates' );
 	if ( ! current_user_can( CAPABILITY ) ) {
-		wp_die( esc_html__( 'Sorry, you are not allowed to change certificates.', 'events-certificates' ) );
+		wp_die( esc_html__( 'Sorry, you are not allowed to change certificates.', 'evcert' ) );
 	}
 	$ids  = isset( $_REQUEST['certificate'] ) ? array_map( 'absint', (array) wp_unslash( $_REQUEST['certificate'] ) ) : array();
 	$done = 0;
@@ -301,7 +301,7 @@ function render_page() {
 	$reissued = isset( $_GET['reissued'] ) ? Certificates\get( absint( $_GET['reissued'] ) ) : null;
 	?>
 	<div class="wrap">
-		<h1 class="wp-heading-inline"><?php esc_html_e( 'Certificates', 'events-certificates' ); ?></h1>
+		<h1 class="wp-heading-inline"><?php esc_html_e( 'Certificates', 'evcert' ); ?></h1>
 		<?php
 		/**
 		 * Fires next to the Certificates screen title (links like Edit certificate design).
@@ -314,7 +314,7 @@ function render_page() {
 			<div class="notice notice-success is-dismissible"><p>
 				<?php
 				/* translators: %s: number of certificates. */
-				echo esc_html( sprintf( _n( '%s certificate revoked.', '%s certificates revoked.', $revoked, 'events-certificates' ), number_format_i18n( $revoked ) ) );
+				echo esc_html( sprintf( _n( '%s certificate revoked.', '%s certificates revoked.', $revoked, 'evcert' ), number_format_i18n( $revoked ) ) );
 				?>
 			</p></div>
 		<?php endif; ?>
@@ -326,11 +326,11 @@ function render_page() {
 		// phpcs:enable
 		$messages = array(
 			/* translators: %s: number of certificates. */
-			'trash'   => sprintf( _n( '%s certificate moved to the Trash.', '%s certificates moved to the Trash.', $n, 'events-certificates' ), number_format_i18n( $n ) ),
+			'trash'   => sprintf( _n( '%s certificate moved to the Trash.', '%s certificates moved to the Trash.', $n, 'evcert' ), number_format_i18n( $n ) ),
 			/* translators: %s: number of certificates. */
-			'untrash' => sprintf( _n( '%s certificate restored.', '%s certificates restored.', $n, 'events-certificates' ), number_format_i18n( $n ) ),
+			'untrash' => sprintf( _n( '%s certificate restored.', '%s certificates restored.', $n, 'evcert' ), number_format_i18n( $n ) ),
 			/* translators: %s: number of certificates. */
-			'delete'  => sprintf( _n( '%s certificate deleted permanently.', '%s certificates deleted permanently.', $n, 'events-certificates' ), number_format_i18n( $n ) ),
+			'delete'  => sprintf( _n( '%s certificate deleted permanently.', '%s certificates deleted permanently.', $n, 'evcert' ), number_format_i18n( $n ) ),
 		);
 		if ( isset( $messages[ $done ] ) ) :
 			?>
@@ -340,14 +340,14 @@ function render_page() {
 			<div class="notice notice-warning is-dismissible"><p>
 				<?php
 				/* translators: %s: number of certificates. */
-				echo esc_html( sprintf( _n( '%s certificate stays in the Trash: a newer one was issued to the same person in the same role.', '%s certificates stay in the Trash: a newer one was issued to the same person in the same role.', $kept, 'events-certificates' ), number_format_i18n( $kept ) ) );
+				echo esc_html( sprintf( _n( '%s certificate stays in the Trash: a newer one was issued to the same person in the same role.', '%s certificates stay in the Trash: a newer one was issued to the same person in the same role.', $kept, 'evcert' ), number_format_i18n( $kept ) ) );
 				?>
 			</p></div>
 		<?php endif; ?>
 		<?php if ( $reissued ) : ?>
 			<div class="notice notice-success is-dismissible"><p>
-				<?php echo esc_html( Environment\verification_enabled() ? __( 'Certificate reissued.', 'events-certificates' ) : __( 'Certificate saved.', 'events-certificates' ) ); ?>
-				<a href="<?php echo esc_url( Certificates\url( $reissued['code'] ) ); ?>" target="_blank"><?php echo esc_html( Environment\verification_enabled() ? __( 'View the new certificate', 'events-certificates' ) : __( 'View the certificate', 'events-certificates' ) ); ?></a>
+				<?php echo esc_html( Environment\verification_enabled() ? __( 'Certificate reissued.', 'evcert' ) : __( 'Certificate saved.', 'evcert' ) ); ?>
+				<a href="<?php echo esc_url( Certificates\url( $reissued['code'] ) ); ?>" target="_blank"><?php echo esc_html( Environment\verification_enabled() ? __( 'View the new certificate', 'evcert' ) : __( 'View the certificate', 'evcert' ) ); ?></a>
 			</p></div>
 		<?php endif; ?>
 		<?php $table->views(); ?>
@@ -363,7 +363,7 @@ function render_page() {
 				<input type="hidden" name="status" value="<?php echo esc_attr( sanitize_key( wp_unslash( $_GET['status'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>">
 			<?php endif; ?>
 			<?php
-			$table->search_box( __( 'Search certificates', 'events-certificates' ), 'evcert-search' );
+			$table->search_box( __( 'Search certificates', 'evcert' ), 'evcert-search' );
 			$table->display();
 			?>
 		</form>
@@ -394,34 +394,34 @@ function render_reissue_form( array $cert ) {
 	?>
 	<div class="wrap">
 		<?php $verification = Environment\verification_enabled(); ?>
-		<h1><?php echo esc_html( $verification ? __( 'Correct and reissue', 'events-certificates' ) : __( 'Edit certificate', 'events-certificates' ) ); ?></h1>
+		<h1><?php echo esc_html( $verification ? __( 'Correct and reissue', 'evcert' ) : __( 'Edit certificate', 'evcert' ) ); ?></h1>
 		<?php if ( '' !== $error ) : ?>
 			<div class="notice notice-error"><p><?php echo esc_html( $error ); ?></p></div>
 		<?php endif; ?>
-		<p><?php echo esc_html( $verification ? __( 'The corrected certificate gets a new code. This one is marked as replaced and points to the new one.', 'events-certificates' ) : __( 'The changes are made to this certificate.', 'events-certificates' ) ); ?></p>
+		<p><?php echo esc_html( $verification ? __( 'The corrected certificate gets a new code. This one is marked as replaced and points to the new one.', 'evcert' ) : __( 'The changes are made to this certificate.', 'evcert' ) ); ?></p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="evcert_reissue">
 			<input type="hidden" name="evcert_certificate" value="<?php echo esc_attr( (string) (int) $cert['id'] ); ?>">
 			<?php wp_nonce_field( 'evcert_reissue_' . (int) $cert['id'] ); ?>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><label for="evcert-reissue-name"><?php esc_html_e( 'Name', 'events-certificates' ); ?></label></th>
+					<th scope="row"><label for="evcert-reissue-name"><?php esc_html_e( 'Name', 'evcert' ); ?></label></th>
 					<td><input type="text" class="regular-text" id="evcert-reissue-name" name="name" value="<?php echo esc_attr( $cert['name'] ); ?>" required></td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Role', 'events-certificates' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Role', 'evcert' ); ?></th>
 					<td>
 						<strong><?php echo esc_html( Designs\role_labels()[ $cert['role'] ] ?? (string) $cert['role'] ); ?></strong>
-						<p class="description"><?php echo esc_html( $verification ? __( 'A correction keeps the role. To give someone another role, revoke this certificate and issue the other one.', 'events-certificates' ) : __( 'The role stays. To give someone another role, issue the other certificate from the participants.', 'events-certificates' ) ); ?></p>
+						<p class="description"><?php echo esc_html( $verification ? __( 'A correction keeps the role. To give someone another role, revoke this certificate and issue the other one.', 'evcert' ) : __( 'The role stays. To give someone another role, issue the other certificate from the participants.', 'evcert' ) ); ?></p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="evcert-reissue-hours"><?php esc_html_e( 'Workload (hours)', 'events-certificates' ); ?></label></th>
+					<th scope="row"><label for="evcert-reissue-hours"><?php esc_html_e( 'Workload (hours)', 'evcert' ); ?></label></th>
 					<td><input type="text" inputmode="decimal" class="small-text" id="evcert-reissue-hours" name="hours" value="<?php echo esc_attr( (string) $cert['hours'] ); ?>"></td>
 				</tr>
 			</table>
-			<?php submit_button( $verification ? __( 'Reissue', 'events-certificates' ) : __( 'Save', 'events-certificates' ) ); ?>
-			<a href="<?php echo esc_url( page_url() ); ?>"><?php esc_html_e( 'Back to the certificates', 'events-certificates' ); ?></a>
+			<?php submit_button( $verification ? __( 'Reissue', 'evcert' ) : __( 'Save', 'evcert' ) ); ?>
+			<a href="<?php echo esc_url( page_url() ); ?>"><?php esc_html_e( 'Back to the certificates', 'evcert' ); ?></a>
 		</form>
 	</div>
 	<?php
@@ -434,7 +434,7 @@ function handle_reissue() {
 	$id = isset( $_POST['evcert_certificate'] ) ? absint( $_POST['evcert_certificate'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- names the nonce, checked on the next line.
 	check_admin_referer( 'evcert_reissue_' . $id );
 	if ( ! current_user_can( CAPABILITY ) ) {
-		wp_die( esc_html__( 'Sorry, you are not allowed to manage certificates.', 'events-certificates' ), 403 );
+		wp_die( esc_html__( 'Sorry, you are not allowed to manage certificates.', 'evcert' ), 403 );
 	}
 	$old = Certificates\get( $id );
 	if ( ! $old || 'issued' !== $old['status'] ) {

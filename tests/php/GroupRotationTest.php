@@ -2,12 +2,12 @@
 /**
  * A group's rotation turns what is in it in the PDF too, with or without clip (docs/decisions/0103).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Render;
+use Evcert\Render;
 
 /**
  * Group rotation tests.

@@ -6,7 +6,7 @@
 	failOnWarning="true"
 >
 	<testsuites>
-		<testsuite name="events-certificates">
+		<testsuite name="evcert">
 			<directory suffix="Test.php">tests/php</directory>
 		</testsuite>
 	</testsuites>

@@ -2,12 +2,12 @@
 /**
  * The role of a CampTix ticket's certificate.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Compat\CampTix;
+use Evcert\Compat\CampTix;
 
 /**
  * A speaker ticket's certificate is a speaker's; the filter has the last word.
@@ -19,7 +19,7 @@ class CampTixRolesTest extends Test_Case {
 	 */
 	protected function set_up() {
 		parent::set_up();
-		if ( ! function_exists( 'EventsCertificate\Compat\CampTix\attendee_role' ) || ! post_type_exists( 'tix_ticket' ) ) {
+		if ( ! function_exists( 'Evcert\Compat\CampTix\attendee_role' ) || ! post_type_exists( 'tix_ticket' ) ) {
 			$this->markTestSkipped( 'CampTix is not active.' );
 		}
 	}

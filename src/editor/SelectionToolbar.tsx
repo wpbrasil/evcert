@@ -51,12 +51,12 @@ type Props = {
 
 /** The six alignments, in the order of a design tool's align bar: the three of the horizontal axis, then the three of the vertical. */
 export const ALIGNS = (): Array< [ AlignSide, JSX.Element, string ] > => [
-	[ 'left', alignEdge.left, __( 'Align left', 'events-certificates' ) ],
-	[ 'center', alignEdge.centerH, __( 'Align center', 'events-certificates' ) ],
-	[ 'right', alignEdge.right, __( 'Align right', 'events-certificates' ) ],
-	[ 'top', alignEdge.top, __( 'Align top', 'events-certificates' ) ],
-	[ 'middle', alignEdge.middleV, __( 'Align middle', 'events-certificates' ) ],
-	[ 'bottom', alignEdge.bottom, __( 'Align bottom', 'events-certificates' ) ],
+	[ 'left', alignEdge.left, __( 'Align left', 'evcert' ) ],
+	[ 'center', alignEdge.centerH, __( 'Align center', 'evcert' ) ],
+	[ 'right', alignEdge.right, __( 'Align right', 'evcert' ) ],
+	[ 'top', alignEdge.top, __( 'Align top', 'evcert' ) ],
+	[ 'middle', alignEdge.middleV, __( 'Align middle', 'evcert' ) ],
+	[ 'bottom', alignEdge.bottom, __( 'Align bottom', 'evcert' ) ],
 ];
 
 export default function SelectionToolbar( { anchor, els, type, canGroup, required, onGroup, onOrder, canUp = true, canDown = true, onToggle, onLock, onDuplicate, onRemove, onCopy, onCut, onAlign, textAlign, onTextAlign }: Props ) {
@@ -65,10 +65,10 @@ export default function SelectionToolbar( { anchor, els, type, canGroup, require
 	}
 	const isLocked = els.some( ( el ) => anyLock( el ) );
 	const allHidden = els.every( ( el ) => el.hidden );
-	const label = __( 'Multiple blocks selected', 'events-certificates' );
+	const label = __( 'Multiple blocks selected', 'evcert' );
 	return (
 		<Popover anchor={ toolbarAnchor( anchor ) } variant="unstyled" animate={ false } focusOnMount={ false } placement="bottom-start" resize={ false } flip={ false } shift offset={ 0 } className="evcert-element-toolbar-popover">
-			<Toolbar label={ __( 'Selection tools', 'events-certificates' ) } className="evcert-element-toolbar">
+			<Toolbar label={ __( 'Selection tools', 'evcert' ) } className="evcert-element-toolbar">
 				<ToolbarGroup className="block-editor-block-toolbar__block-controls">
 					<ToolbarDropdownMenu
 						icon={ type ? elementIcon( type.type as Element[ 'type' ], type.slot ) : copy }
@@ -94,7 +94,7 @@ export default function SelectionToolbar( { anchor, els, type, canGroup, require
 				<ToolbarGroup>
 					<ToolbarItem>
 						{ ( toggleProps ) => (
-							<DropdownMenu icon={ moreVertical } label={ __( 'Options', 'events-certificates' ) } popoverProps={ { placement: 'bottom-start' } } toggleProps={ toggleProps }>
+							<DropdownMenu icon={ moreVertical } label={ __( 'Options', 'evcert' ) } popoverProps={ { placement: 'bottom-start' } } toggleProps={ toggleProps }>
 								{ ( { onClose } ) => (
 									<BlockOptionsMenu
 										onClose={ onClose }

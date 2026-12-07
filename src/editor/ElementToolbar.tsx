@@ -29,10 +29,10 @@ import { transformPatch, transformsOf, type Target } from './transform';
 
 // What the Transform to list calls each kind.
 const TARGET_LABELS: Record< Target, () => string > = {
-	svg: () => __( 'SVG', 'events-certificates' ),
-	signature: () => __( 'Signature', 'events-certificates' ),
-	text: () => __( 'Text', 'events-certificates' ),
-	'date-of-emission': () => __( 'Date of emission', 'events-certificates' ),
+	svg: () => __( 'SVG', 'evcert' ),
+	signature: () => __( 'Signature', 'evcert' ),
+	text: () => __( 'Text', 'evcert' ),
+	'date-of-emission': () => __( 'Date of emission', 'evcert' ),
 };
 
 type Props = {
@@ -100,11 +100,11 @@ export default function ElementToolbar( { anchor, el, required, onSelectParent, 
 		>
 			<div className="evcert-toolbar-row">
 				{ parent && (
-					<Toolbar label={ __( 'Parent block tools', 'events-certificates' ) } className="evcert-parent-toolbar">
-						<ToolbarButton icon={ parent.icon } label={ sprintf( /* translators: %s: the name of the block the selected one is in. */ __( 'Select parent block: %s', 'events-certificates' ), parent.label ) } onClick={ parent.onSelect } />
+					<Toolbar label={ __( 'Parent block tools', 'evcert' ) } className="evcert-parent-toolbar">
+						<ToolbarButton icon={ parent.icon } label={ sprintf( /* translators: %s: the name of the block the selected one is in. */ __( 'Select parent block: %s', 'evcert' ), parent.label ) } onClick={ parent.onSelect } />
 					</Toolbar>
 				) }
-			<Toolbar label={ __( 'Block tools', 'events-certificates' ) } className="evcert-element-toolbar">
+			<Toolbar label={ __( 'Block tools', 'evcert' ) } className="evcert-element-toolbar">
 				{ /* As the core's: the block's icon, its Hidden and lock buttons and its movers are one group. */ }
 				<ToolbarGroup className="block-editor-block-toolbar__block-controls">
 					{ ( () => {
@@ -116,11 +116,11 @@ export default function ElementToolbar( { anchor, el, required, onSelectParent, 
 						return (
 							<ToolbarDropdownMenu
 								icon={ elementIcon( el.type, el.slot, ( el as { arrange?: string } ).arrange ) }
-								label={ __( 'Change block type or style', 'events-certificates' ) }
+								label={ __( 'Change block type or style', 'evcert' ) }
 								popoverProps={ { placement: 'bottom-start' } }
 							>
 								{ ( { onClose } ) => (
-									<MenuGroup label={ __( 'Transform to', 'events-certificates' ) }>
+									<MenuGroup label={ __( 'Transform to', 'evcert' ) }>
 										{ targets.map( ( to ) => (
 											<MenuItem
 												key={ to }
@@ -149,7 +149,7 @@ export default function ElementToolbar( { anchor, el, required, onSelectParent, 
 						<ToolbarButton
 							icon={ pencil }
 							isPressed={ !! editing }
-							label={ __( 'Edit text', 'events-certificates' ) }
+							label={ __( 'Edit text', 'evcert' ) }
 							shortcut="↵"
 							onMouseDown={ ( e: { preventDefault: () => void } ) => e.preventDefault() }
 							onClick={ onToggleEdit }
@@ -161,7 +161,7 @@ export default function ElementToolbar( { anchor, el, required, onSelectParent, 
 					<ToolbarGroup>
 						<ToolbarDropdownMenu
 							icon={ plus }
-							label={ __( 'Insert a field', 'events-certificates' ) }
+							label={ __( 'Insert a field', 'evcert' ) }
 							popoverProps={ { placement: 'bottom-start', flip: true, shift: true, resize: true, className: 'evcert-field-menu' } }
 							controls={ [ false, true ].map( ( isText ) => Object.entries( info ).filter( ( [ , f ] ) => ( f.group === 'text' ) === isText ).map( ( [ key, f ] ) => ( { title: f.label, onClick: () => onInsertField?.( key ) } ) ) ) }
 						/>
@@ -175,7 +175,7 @@ export default function ElementToolbar( { anchor, el, required, onSelectParent, 
 					}
 					return (
 						<ToolbarGroup>
-							{ ( [ [ 'justification', __( 'Change items justification', 'events-certificates' ) ], [ 'alignment', __( 'Change vertical alignment', 'events-certificates' ) ] ] as const ).map( ( [ role, label ] ) => {
+							{ ( [ [ 'justification', __( 'Change items justification', 'evcert' ) ], [ 'alignment', __( 'Change vertical alignment', 'evcert' ) ] ] as const ).map( ( [ role, label ] ) => {
 								const control = layoutOptions( target.arrange )[ role ];
 								if ( ! control ) {
 									return null;
@@ -203,7 +203,7 @@ export default function ElementToolbar( { anchor, el, required, onSelectParent, 
 				) }
 				{ el.type === 'svg' && onEditDrawing && (
 					<ToolbarGroup>
-						<ToolbarButton onClick={ onEditDrawing } label={ __( 'Edit SVG', 'events-certificates' ) } showTooltip>{ __( 'Edit', 'events-certificates' ) }</ToolbarButton>
+						<ToolbarButton onClick={ onEditDrawing } label={ __( 'Edit SVG', 'evcert' ) } showTooltip>{ __( 'Edit', 'evcert' ) }</ToolbarButton>
 					</ToolbarGroup>
 				) }
 				{ el.type === 'text' && onAlign && (
@@ -219,14 +219,14 @@ export default function ElementToolbar( { anchor, el, required, onSelectParent, 
 				{ /* The community's logo is a place for the logo that comes with the form, not a picture to pick. */ }
 				{ editing && (
 					<ToolbarGroup>
-						<ToolbarButton icon={ formatBold } isPressed={ !! marks?.b } label={ __( 'Bold', 'events-certificates' ) } shortcut="⌘B" onMouseDown={ ( e: { preventDefault: () => void } ) => e.preventDefault() } onClick={ onBold } />
-						<ToolbarButton icon={ formatItalic } isPressed={ !! marks?.i } label={ __( 'Italic', 'events-certificates' ) } shortcut="⌘I" onMouseDown={ ( e: { preventDefault: () => void } ) => e.preventDefault() } onClick={ onItalic } />
+						<ToolbarButton icon={ formatBold } isPressed={ !! marks?.b } label={ __( 'Bold', 'evcert' ) } shortcut="⌘B" onMouseDown={ ( e: { preventDefault: () => void } ) => e.preventDefault() } onClick={ onBold } />
+						<ToolbarButton icon={ formatItalic } isPressed={ !! marks?.i } label={ __( 'Italic', 'evcert' ) } shortcut="⌘I" onMouseDown={ ( e: { preventDefault: () => void } ) => e.preventDefault() } onClick={ onItalic } />
 					</ToolbarGroup>
 				) }
 				<ToolbarGroup>
 					<ToolbarItem>
 						{ ( toggleProps ) => (
-					<DropdownMenu icon={ moreVertical } label={ __( 'Options', 'events-certificates' ) } popoverProps={ { placement: 'bottom-start' } } toggleProps={ toggleProps }>
+					<DropdownMenu icon={ moreVertical } label={ __( 'Options', 'evcert' ) } popoverProps={ { placement: 'bottom-start' } } toggleProps={ toggleProps }>
 						{ ( { onClose } ) => (
 							<BlockOptionsMenu
 								onClose={ onClose }

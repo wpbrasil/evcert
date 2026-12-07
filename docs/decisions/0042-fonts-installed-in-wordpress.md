@@ -43,6 +43,6 @@ Export and Import can take the fonts a template uses along, in a ZIP (0043); the
 ## Update (2026-12-04)
 
 The fonts an Import brings are no longer installed in the Font Library: the plugin keeps them in its own folder in uploads,
-`uploads/events-certificates/fonts`, listed in the option `evcert_fonts` (`Fonts\keep_face()`, 0106), and the picker, the page and the PDF
+`uploads/evcert/fonts`, listed in the option `evcert_fonts` (`Fonts\keep_face()`, 0106), and the picker, the page and the PDF
 use them as they use the installed ones. The Font Library is only read. The WordPress.org plugin review asked for it (a plugin writes
 in a folder of its own in uploads); we think the Font Library is the right place for a site's fonts, and said so in the reply.

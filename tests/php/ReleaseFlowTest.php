@@ -2,10 +2,10 @@
 /**
  * The release helpers (bin/release-lib.php): versions, changelog entries and their compilation into readme.txt.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
 /**
  * Release flow tests. They run in a temporary folder and touch nothing of the plugin.
@@ -60,7 +60,7 @@ class ReleaseFlowTest extends Test_Case {
 	 * @return string
 	 */
 	private function readme( $changelog = "= 1.0.0 =\n\n* First public release.\n" ) {
-		return "=== Events Certificates ===\nStable tag: 1.0.0\n\n== Changelog ==\n\n" . $changelog . "\n== Upgrade Notice ==\n\n= 1.0.0 =\n\nFirst public release.\n";
+		return "=== Evcert ===\nStable tag: 1.0.0\n\n== Changelog ==\n\n" . $changelog . "\n== Upgrade Notice ==\n\n= 1.0.0 =\n\nFirst public release.\n";
 	}
 
 	/**

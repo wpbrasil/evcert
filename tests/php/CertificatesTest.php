@@ -2,13 +2,13 @@
 /**
  * Issuing and correcting certificates.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Certificates;
-use EventsCertificate\Settings;
+use Evcert\Certificates;
+use Evcert\Settings;
 
 /**
  * Certificates are frozen records; a correction issues a new one.
@@ -47,7 +47,7 @@ class CertificatesTest extends Test_Case {
 		$this->assertSame( $cert['id'], Certificates\find_by_source( 'camptix', 123, 'attendee' )['id'] );
 
 		// The look follows the current site design, whatever version it was issued with (docs/decisions/0001).
-		$current = \EventsCertificate\Designs\get( \EventsCertificate\Designs\site_design_id() );
+		$current = \Evcert\Designs\get( \Evcert\Designs\site_design_id() );
 		$this->assertSame( $current, Certificates\design( $cert ) );
 		$this->assertSame( $current, Certificates\design( array_merge( $cert, array( 'design_hash' => str_repeat( '0', 64 ) ) ) ) );
 	}
@@ -65,10 +65,10 @@ class CertificatesTest extends Test_Case {
 				'role'        => 'attendee',
 			)
 		);
-		$stored = (string) $wpdb->get_var( $wpdb->prepare( 'SELECT design FROM %i WHERE hash = %s', \EventsCertificate\Install\tables()['designs'], $cert['design_hash'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own table, read by the test.
-		$this->assertTrue( \EventsCertificate\Vendor\Camaleaun\Draw\Design::is_markup( $stored ), 'The snapshot is block markup.' );
+		$stored = (string) $wpdb->get_var( $wpdb->prepare( 'SELECT design FROM %i WHERE hash = %s', \Evcert\Install\tables()['designs'], $cert['design_hash'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own table, read by the test.
+		$this->assertTrue( \Evcert\Vendor\Camaleaun\Draw\Design::is_markup( $stored ), 'The snapshot is block markup.' );
 		$this->assertSame( hash( 'sha256', $stored ), $cert['design_hash'], 'Its hash is the markup\'s.' );
-		$this->assertIsArray( \EventsCertificate\Designs\decode( $stored ) );
+		$this->assertIsArray( \Evcert\Designs\decode( $stored ) );
 	}
 
 	/**
@@ -109,7 +109,7 @@ class CertificatesTest extends Test_Case {
 		// Loaded on admin screens, not in a test.
 		require_once ABSPATH . 'wp-admin/includes/template.php';
 		ob_start();
-		\EventsCertificate\Admin\render_reissue_form( $cert );
+		\Evcert\Admin\render_reissue_form( $cert );
 		$html = (string) ob_get_clean();
 
 		$this->assertStringContainsString( 'value="Maria Teste"', $html );
@@ -130,14 +130,14 @@ class CertificatesTest extends Test_Case {
 
 		$_GET['reissue_error'] = 'Your account was suspended, call 555-0100';
 		ob_start();
-		\EventsCertificate\Admin\render_reissue_form( $cert );
+		\Evcert\Admin\render_reissue_form( $cert );
 		$spoofed = (string) ob_get_clean();
 		$this->assertStringNotContainsString( 'suspended', $spoofed );
 
 		set_transient( 'evcert_reissue_error_1', 'The name on the certificate is required.', MINUTE_IN_SECONDS );
 		$_GET['reissue_error'] = '1';
 		ob_start();
-		\EventsCertificate\Admin\render_reissue_form( $cert );
+		\Evcert\Admin\render_reissue_form( $cert );
 		$real = (string) ob_get_clean();
 		unset( $_GET['reissue_error'] );
 		wp_set_current_user( 0 );

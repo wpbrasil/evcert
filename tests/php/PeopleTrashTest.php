@@ -2,15 +2,15 @@
 /**
  * The Trash of an event's participants: removing goes there first, and from there people come back or go for good.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Certificates;
-use EventsCertificate\EventsAdmin;
-use EventsCertificate\Install;
-use EventsCertificate\People;
+use Evcert\Certificates;
+use Evcert\EventsAdmin;
+use Evcert\Install;
+use Evcert\People;
 
 /**
  * Trashed people are out of the list, the counts, the certificates and the issuing, until restored.
@@ -203,7 +203,7 @@ class PeopleTrashTest extends Test_Case {
 	public function test_the_ability_trashes() {
 		$ana = $this->person();
 		wp_set_current_user( 1 );
-		$result = \EventsCertificate\Abilities\remove_participants(
+		$result = \Evcert\Abilities\remove_participants(
 			array(
 				'event_id'        => $this->event,
 				'participant_ids' => array( (int) $ana['id'] ),

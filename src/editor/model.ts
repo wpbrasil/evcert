@@ -48,10 +48,10 @@ export function swatchName( s: Swatch ): string {
 		return s.name;
 	}
 	if ( s.slug === 'base' ) {
-		return __( 'Base', 'events-certificates' );
+		return __( 'Base', 'evcert' );
 	}
 	if ( s.slug === 'contrast' ) {
-		return __( 'Contrast', 'events-certificates' );
+		return __( 'Contrast', 'evcert' );
 	}
 	return s.color;
 }
@@ -234,17 +234,17 @@ export function baseBack( design: Design ): Element[] {
 	const bottom = h - pad;
 	const signature = design.elements.find( ( el ) => el.type === 'signature' ) as SignatureEl | undefined;
 	return [
-		text( 'back-title', __( 'Declaration title', 'events-certificates' ), pad, 24, [ { field: 'declaration_title' } ], { font: 'Serif', weight: 400, size: 17, lh: 1.2 } ),
-		text( 'back-statement', __( 'Statement', 'events-certificates' ), pad + 34, 40, [ { field: 'declaration_statement' } ] ),
-		text( 'back-activities', __( 'Activities', 'events-certificates' ), pad + 84, bottom - 150 - ( pad + 84 ), [ { field: 'activities' } ], { size: 9, lh: 1.4 } ),
-		text( 'back-place', __( 'Place and date', 'events-certificates' ), bottom - 132, 14, [ { field: 'location' }, { text: ', ' }, { field: 'issued_date', format: 'long' } ] ),
+		text( 'back-title', __( 'Declaration title', 'evcert' ), pad, 24, [ { field: 'declaration_title' } ], { font: 'Serif', weight: 400, size: 17, lh: 1.2 } ),
+		text( 'back-statement', __( 'Statement', 'evcert' ), pad + 34, 40, [ { field: 'declaration_statement' } ] ),
+		text( 'back-activities', __( 'Activities', 'evcert' ), pad + 84, bottom - 150 - ( pad + 84 ), [ { field: 'activities' } ], { size: 9, lh: 1.4 } ),
+		text( 'back-place', __( 'Place and date', 'evcert' ), bottom - 132, 14, [ { field: 'location' }, { text: ', ' }, { field: 'issued_date', format: 'long' } ] ),
 		// Always a signature place: it draws the signer's signature.
-		{ ...( signature || { type: 'signature', color: '$text' } ), id: 'back-signature', name: __( 'Signature', 'events-certificates' ), x: pad, y: bottom - 124, w: 120, h: 40, rotation: 0, layout: undefined, views: undefined } as Element,
-		text( 'back-signer', __( 'Signer name', 'events-certificates' ), bottom - 68, 13, [ { field: 'signer_name', b: true } ] ),
-		text( 'back-signer-role', __( 'Signer role', 'events-certificates' ), bottom - 55, 13, [ { field: 'signer_role' } ], { color: muted } ),
+		{ ...( signature || { type: 'signature', color: '$text' } ), id: 'back-signature', name: __( 'Signature', 'evcert' ), x: pad, y: bottom - 124, w: 120, h: 40, rotation: 0, layout: undefined, views: undefined } as Element,
+		text( 'back-signer', __( 'Signer name', 'evcert' ), bottom - 68, 13, [ { field: 'signer_name', b: true } ] ),
+		text( 'back-signer-role', __( 'Signer role', 'evcert' ), bottom - 55, 13, [ { field: 'signer_role' } ], { color: muted } ),
 		// The QR code, the code and the hint as one element: a row aligned right, on the right of the sheet.
-		{ id: 'back-verification', name: __( 'Verification', 'events-certificates' ), type: 'verification', slot: 'verification', arrange: 'row', align: 'right', x: w - pad - 260, y: bottom - 30 - qr, w: 260, h: qr, qr, gap: 2, font: 'Sans-serif', code: { size: 8, weight: 600, color: '$text' }, hint: { size: 7, weight: 400, color: muted, lh: 1.35 } } as unknown as Element,
-		text( 'back-note', __( 'Self-declaration note', 'events-certificates' ), bottom - 18, 18, [ { field: 'declaration_note' } ], { size: 6.5, color: muted, lh: 1.35 } ),
+		{ id: 'back-verification', name: __( 'Verification', 'evcert' ), type: 'verification', slot: 'verification', arrange: 'row', align: 'right', x: w - pad - 260, y: bottom - 30 - qr, w: 260, h: qr, qr, gap: 2, font: 'Sans-serif', code: { size: 8, weight: 600, color: '$text' }, hint: { size: 7, weight: 400, color: muted, lh: 1.35 } } as unknown as Element,
+		text( 'back-note', __( 'Self-declaration note', 'evcert' ), bottom - 18, 18, [ { field: 'declaration_note' } ], { size: 6.5, color: muted, lh: 1.35 } ),
 	];
 }
 
@@ -654,7 +654,7 @@ export function cleanPalette( palette: unknown[] ): Swatch[] {
 
 /** The theme as the groups a ColorPalette takes: one "Theme" group of the swatches, with their labels and slugs. */
 export function themeOptions( palette: Swatch[] ): Array< { name: string; colors: Array< { name: string; color: string; slug: string } > } > {
-	return [ { name: __( 'Theme', 'events-certificates' ), colors: palette.map( ( s ) => ( { name: swatchName( s ), color: s.color, slug: s.slug } ) ) } ];
+	return [ { name: __( 'Theme', 'evcert' ), colors: palette.map( ( s ) => ( { name: swatchName( s ), color: s.color, slug: s.slug } ) ) } ];
 }
 
 /** A color's values after picking one for a mode, or clearing it (no color): Light goes to none; Dark goes back to "same as Light". */

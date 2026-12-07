@@ -2,10 +2,10 @@
 /**
  * What the release zip carries: no hidden file (Plugin Check reports one as an error, and no option skips it).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
 /**
  * The zip has no hidden file (docs/decisions/0107).

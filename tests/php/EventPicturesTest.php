@@ -3,14 +3,14 @@
  * The pictures an event can carry for its certificates: the community's logo and the signature, as an inline
  * image or as paths, set on the admin Generator screen.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Events;
-use EventsCertificate\Pictures;
-use EventsCertificate\Render;
+use Evcert\Events;
+use Evcert\Pictures;
+use Evcert\Render;
 
 /**
  * Only safe pictures are kept, and they reach what the PDF is drawn from.
@@ -99,7 +99,7 @@ class EventPicturesTest extends Test_Case {
 		// The size that was given is kept, also when it is the viewBox itself (camaleaun/draw 0.40.4).
 		$same = json_decode( Events\clean_vector( '{"vw":24,"vh":24,"w":24,"h":24,' . $path . '}' ), true );
 		$this->assertEquals( array( 24, 24 ), array( $same['w'], $same['h'] ) );
-		$sign = \EventsCertificate\Signer\sanitize_signature( json_decode( '{"vw":24,"vh":24,"w":512,"h":256,' . $path . '}', true ) );
+		$sign = \Evcert\Signer\sanitize_signature( json_decode( '{"vw":24,"vh":24,"w":512,"h":256,' . $path . '}', true ) );
 		$this->assertEquals( 256, $sign['h'] );
 	}
 

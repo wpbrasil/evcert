@@ -2,7 +2,7 @@
 export const hub = {
 	hero: {
 		title: 'Every attendee gets their certificate. You keep your evening.',
-		lead: 'Events Certificates turns the list of who came into a PDF for each person, inside WordPress: from your own list, from GatherPress, or from a WordCamp ticket.',
+		lead: 'Evcert turns the list of who came into a PDF for each person, inside WordPress: from your own list, from GatherPress, or from a WordCamp ticket.',
 		primary: 'Try it in your browser',
 		secondary: 'Read the docs',
 		tertiary: 'Get it on GitHub',

@@ -41,26 +41,26 @@ export type Option = { value: string; label: string; icon: JSX.Element };
 
 /** The variations of the core's Group, in its order. */
 export const VARIATIONS: Array< { arrange: Arrange; label: string; icon: JSX.Element } > = [
-	{ arrange: undefined, label: __( 'Group', 'events-certificates' ), icon: groupIcon },
-	{ arrange: 'row', label: __( 'Row', 'events-certificates' ), icon: row },
-	{ arrange: 'stack', label: __( 'Stack', 'events-certificates' ), icon: stack },
-	{ arrange: 'grid', label: __( 'Grid', 'events-certificates' ), icon: grid },
+	{ arrange: undefined, label: __( 'Group', 'evcert' ), icon: groupIcon },
+	{ arrange: 'row', label: __( 'Row', 'evcert' ), icon: row },
+	{ arrange: 'stack', label: __( 'Stack', 'evcert' ), icon: stack },
+	{ arrange: 'grid', label: __( 'Grid', 'evcert' ), icon: grid },
 ];
 
 /** The icons and the titles of the horizontal choices (Justification) and of the vertical ones (Alignment): the same value is a left or a top, a right or a bottom. */
 const HORIZONTAL: Record< string, { label: string; icon: JSX.Element } > = {
-	start: { label: __( 'Justify items left', 'events-certificates' ), icon: justifyLeft },
-	center: { label: __( 'Justify items center', 'events-certificates' ), icon: justifyCenter },
-	end: { label: __( 'Justify items right', 'events-certificates' ), icon: justifyRight },
-	between: { label: __( 'Space between items', 'events-certificates' ), icon: justifySpaceBetween },
-	stretch: { label: __( 'Stretch items', 'events-certificates' ), icon: justifyStretch },
+	start: { label: __( 'Justify items left', 'evcert' ), icon: justifyLeft },
+	center: { label: __( 'Justify items center', 'evcert' ), icon: justifyCenter },
+	end: { label: __( 'Justify items right', 'evcert' ), icon: justifyRight },
+	between: { label: __( 'Space between items', 'evcert' ), icon: justifySpaceBetween },
+	stretch: { label: __( 'Stretch items', 'evcert' ), icon: justifyStretch },
 };
 const VERTICAL: Record< string, { label: string; icon: JSX.Element } > = {
-	start: { label: __( 'Align items top', 'events-certificates' ), icon: justifyTop },
-	center: { label: __( 'Align items center', 'events-certificates' ), icon: justifyCenterVertical },
-	end: { label: __( 'Align items bottom', 'events-certificates' ), icon: justifyBottom },
-	between: { label: __( 'Space between items', 'events-certificates' ), icon: justifySpaceBetweenVertical },
-	stretch: { label: __( 'Stretch items', 'events-certificates' ), icon: justifyStretchVertical },
+	start: { label: __( 'Align items top', 'evcert' ), icon: justifyTop },
+	center: { label: __( 'Align items center', 'evcert' ), icon: justifyCenterVertical },
+	end: { label: __( 'Align items bottom', 'evcert' ), icon: justifyBottom },
+	between: { label: __( 'Space between items', 'evcert' ), icon: justifySpaceBetweenVertical },
+	stretch: { label: __( 'Stretch items', 'evcert' ), icon: justifyStretchVertical },
 };
 export type LayoutControl = { key: 'justify' | 'align'; options: Option[] };
 
@@ -91,29 +91,29 @@ export default function GroupPanel( { el, onChange, children }: { el: GroupEl; o
 		</ToolsPanelItem>
 	);
 	const orientation = arrange === 'row' || arrange === 'stack' ? (
-		<ToolsPanelItem label={ __( 'Orientation', 'events-certificates' ) } hasValue={ () => liveRef.current.el.arrange === 'stack' } onDeselect={ () => set( orientationPatch( liveRef.current.el, 'row' ) as Partial< GroupEl > ) } isShownByDefault>
-			<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom label={ __( 'Orientation', 'events-certificates' ) } value={ arrange } onChange={ ( v ) => set( orientationPatch( el, v as 'row' | 'stack' ) as Partial< GroupEl > ) }>
-				<ToggleGroupControlOptionIcon value="row" icon={ arrowRight } label={ __( 'Horizontal', 'events-certificates' ) } />
-				<ToggleGroupControlOptionIcon value="stack" icon={ arrowDown } label={ __( 'Vertical', 'events-certificates' ) } />
+		<ToolsPanelItem label={ __( 'Orientation', 'evcert' ) } hasValue={ () => liveRef.current.el.arrange === 'stack' } onDeselect={ () => set( orientationPatch( liveRef.current.el, 'row' ) as Partial< GroupEl > ) } isShownByDefault>
+			<ToggleGroupControl __next40pxDefaultSize __nextHasNoMarginBottom label={ __( 'Orientation', 'evcert' ) } value={ arrange } onChange={ ( v ) => set( orientationPatch( el, v as 'row' | 'stack' ) as Partial< GroupEl > ) }>
+				<ToggleGroupControlOptionIcon value="row" icon={ arrowRight } label={ __( 'Horizontal', 'evcert' ) } />
+				<ToggleGroupControlOptionIcon value="stack" icon={ arrowDown } label={ __( 'Vertical', 'evcert' ) } />
 			</ToggleGroupControl>
 		</ToolsPanelItem>
 	) : null;
 	return (
-		<ToolsPanel dropdownMenuProps={ PANEL_MENU } label={ __( 'Layout', 'events-certificates' ) } resetAll={ () => set( { arrange: undefined, justify: undefined, align: undefined, columns: undefined, clip: undefined } ) } className="evcert-group-panel">
+		<ToolsPanel dropdownMenuProps={ PANEL_MENU } label={ __( 'Layout', 'evcert' ) } resetAll={ () => set( { arrange: undefined, justify: undefined, align: undefined, columns: undefined, clip: undefined } ) } className="evcert-group-panel">
 			{ ( justification || orientation ) && (
 				<div className="evcert-layout-controls">
-					{ justification && toggle( __( 'Justification', 'events-certificates' ), justification ) }
+					{ justification && toggle( __( 'Justification', 'evcert' ), justification ) }
 					{ orientation }
 				</div>
 			) }
 			{ arrange === 'grid' && (
-				<ToolsPanelItem label={ __( 'Columns', 'events-certificates' ) } hasValue={ () => !! liveRef.current.el.columns && liveRef.current.el.columns !== 2 } onDeselect={ () => set( { columns: undefined } ) }>
-					<RangeControl __next40pxDefaultSize __nextHasNoMarginBottom label={ __( 'Columns', 'events-certificates' ) } min={ 1 } max={ 12 } value={ el.columns ?? 2 } onChange={ ( v ) => set( { columns: v && v !== 2 ? v : undefined } ) } />
+				<ToolsPanelItem label={ __( 'Columns', 'evcert' ) } hasValue={ () => !! liveRef.current.el.columns && liveRef.current.el.columns !== 2 } onDeselect={ () => set( { columns: undefined } ) }>
+					<RangeControl __next40pxDefaultSize __nextHasNoMarginBottom label={ __( 'Columns', 'evcert' ) } min={ 1 } max={ 12 } value={ el.columns ?? 2 } onChange={ ( v ) => set( { columns: v && v !== 2 ? v : undefined } ) } />
 				</ToolsPanelItem>
 			) }
-			{ alignment && toggle( __( 'Alignment', 'events-certificates' ), alignment ) }
-			<ToolsPanelItem label={ __( 'Clip content', 'events-certificates' ) } hasValue={ () => !! liveRef.current.el.clip } onDeselect={ () => set( { clip: undefined } ) }>
-				<CheckboxControl __nextHasNoMarginBottom label={ __( 'Clip content', 'events-certificates' ) } help={ __( 'Cut what goes out of the group’s box.', 'events-certificates' ) } checked={ !! el.clip } onChange={ ( v ) => set( { clip: v ? true : undefined } ) } />
+			{ alignment && toggle( __( 'Alignment', 'evcert' ), alignment ) }
+			<ToolsPanelItem label={ __( 'Clip content', 'evcert' ) } hasValue={ () => !! liveRef.current.el.clip } onDeselect={ () => set( { clip: undefined } ) }>
+				<CheckboxControl __nextHasNoMarginBottom label={ __( 'Clip content', 'evcert' ) } help={ __( 'Cut what goes out of the group’s box.', 'evcert' ) } checked={ !! el.clip } onChange={ ( v ) => set( { clip: v ? true : undefined } ) } />
 			</ToolsPanelItem>
 			{ children }
 		</ToolsPanel>

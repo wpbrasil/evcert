@@ -19,7 +19,7 @@ jobs:
 
       - name: The tag, the plugin header and the readme agree
         run: |
-          version="$(sed -n 's/^ \* Version: *//p' events-certificates.php | head -1)"
+          version="$(sed -n 's/^ \* Version: *//p' evcert.php | head -1)"
           stable="$(sed -n 's/^Stable tag: *//p' readme.txt | head -1)"
           echo "tag=${GITHUB_REF_NAME} header=${version} readme=${stable}"
           if [ "$GITHUB_REF_NAME" != "$version" ]; then
@@ -62,7 +62,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: events-certificates-zip
+          name: evcert-zip
           path: ${{ runner.temp }}/release/*.zip
           if-no-files-found: error
 
@@ -107,12 +107,12 @@ jobs:
           mkdir -p "$dir"
           git fetch origin playground
           git show origin/playground:README.md > "$dir/README.md"
-          cp "$zip_file" "$dir/events-certificates.zip"
+          cp "$zip_file" "$dir/evcert.zip"
           cd "$dir"
           git init -q
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md events-certificates.zip
+          git add README.md evcert.zip
           git commit -q -m "Playground build of $GITHUB_REF_NAME"
           git push --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/playground
 

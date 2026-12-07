@@ -10,7 +10,7 @@ and height in the Dimensions panel, apart from the Size row its dialog now has.
 
 ## Decision
 
-- The signature is **an element of its own**, as the community's logo is: the type `signature`, a block `events-certificates/certificate-signature`,
+- The signature is **an element of its own**, as the community's logo is: the type `signature`, a block `evcert/certificate-signature`,
   an entry "Signature" in the inserter (it may be put more than once: the first has the id `signature`). It is a **place**: a position, a size and
   the color of the ink, with **no drawing of its own** (the cleaning keeps only its `color`). The editor shows the signer's signature in it
   (a dashed place when there is none) and certificates draw the signer's signature, upright and as large as it fits, and nothing when there is none:

@@ -2,12 +2,12 @@
 /**
  * The signer's signature is read into restricted fields.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Signer;
+use Evcert\Signer;
 
 /**
  * Signature SVG and roles.

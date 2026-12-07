@@ -2,13 +2,13 @@
 /**
  * The speakers, organizers and volunteers of a WordCamp site as people with roles.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Compat\WCPT;
-use EventsCertificate\People;
+use Evcert\Compat\WCPT;
+use Evcert\People;
 
 /**
  * Someone who is a speaker and a volunteer is one person with two roles.

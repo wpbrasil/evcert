@@ -2,12 +2,12 @@
 /**
  * Who may send a certificate's share image.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\ShareImage;
+use Evcert\ShareImage;
 
 /**
  * Admins, or the attendee with the edit token of the certificate's source.
@@ -50,11 +50,11 @@ class ShareImageTest extends Test_Case {
 	}
 
 	/**
-	 * Images live in uploads/events-certificates/share/, one per code, locale and look (design + signer).
+	 * Images live in uploads/evcert/share/, one per code, locale and look (design + signer).
 	 */
 	public function test_location() {
 		$where = ShareImage\location( '2611-04K7-M29Q-XAP3', 'pt_BR' );
-		$this->assertStringEndsWith( '/events-certificates/share/2611-04k7-m29q-xap3-pt_BR-' . ShareImage\look() . '.png', $where['path'] );
+		$this->assertStringEndsWith( '/evcert/share/2611-04k7-m29q-xap3-pt_BR-' . ShareImage\look() . '.png', $where['path'] );
 		$this->assertMatchesRegularExpression( '/^[0-9a-f]{10}$/', ShareImage\look() );
 		$this->assertSame( '', ShareImage\url( '0000-0000-0000-0000', 'pt_BR' ) );
 	}

@@ -6,10 +6,10 @@
  * core, the .min files load unless SCRIPT_DEBUG is on; on a "local"
  * environment the readable ones load, with the file's time as the version.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Assets;
+namespace Evcert\Assets;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -46,14 +46,14 @@ function src( $name, $type ) {
 		if ( is_readable( $dir . $other ) ) {
 			$file = $other;
 		} elseif ( $debug || $local ) {
-			_doing_it_wrong( __FUNCTION__, esc_html( 'The assets are not built. Run "npm ci && npm run build" in the plugin folder.' ), esc_html( \EventsCertificate\VERSION ) );
+			_doing_it_wrong( __FUNCTION__, esc_html( 'The assets are not built. Run "npm ci && npm run build" in the plugin folder.' ), esc_html( \Evcert\VERSION ) );
 		}
 	}
 	$mtime = 'mtime' === $choice['version'] && is_readable( $dir . $file ) ? (int) filemtime( $dir . $file ) : 0;
 
 	return array(
-		'url'     => plugins_url( 'assets/' . $type . '/' . $file, dirname( __DIR__ ) . '/events-certificates.php' ),
-		'version' => $mtime ? (string) $mtime : \EventsCertificate\VERSION,
+		'url'     => plugins_url( 'assets/' . $type . '/' . $file, dirname( __DIR__ ) . '/evcert.php' ),
+		'version' => $mtime ? (string) $mtime : \Evcert\VERSION,
 	);
 }
 

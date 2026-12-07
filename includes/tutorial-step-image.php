@@ -11,17 +11,17 @@
  * through wp_kses(), the same on the page, in the editor and in the admin.
  * docs/decisions/0033.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\TutorialStepImage;
+namespace Evcert\TutorialStepImage;
 
 defined( 'ABSPATH' ) || exit;
 
-const BLOCK      = 'events-certificates/tutorial-step-image';
+const BLOCK      = 'evcert/tutorial-step-image';
 const STYLE      = 'evcert-tutorial-step-image';
 const VIEW       = 'evcert-tutorial-step-image-view';
-const COLLECTION = 'events-certificates';
+const COLLECTION = 'evcert';
 
 /**
  * Hooks.
@@ -34,9 +34,9 @@ function bootstrap() {
  * Registers the style, the icons and the block.
  */
 function register() {
-	$style = \EventsCertificate\Assets\src( 'tutorial-step-image', 'css' );
+	$style = \Evcert\Assets\src( 'tutorial-step-image', 'css' );
 	wp_register_style( STYLE, $style['url'], array(), $style['version'] );
-	$view = \EventsCertificate\Assets\src( 'tutorial-step-image', 'js' );
+	$view = \Evcert\Assets\src( 'tutorial-step-image', 'js' );
 	wp_register_script(
 		VIEW,
 		$view['url'],
@@ -61,26 +61,26 @@ function register() {
  */
 function icons() {
 	return array(
-		'arrow-left'             => __( 'Arrow left', 'events-certificates' ),
-		'calendar-off'           => __( 'Calendar off', 'events-certificates' ),
-		'calendar-plus'          => __( 'Calendar plus', 'events-certificates' ),
-		'circle-check'           => __( 'Circle check', 'events-certificates' ),
-		'cloud-download'         => __( 'Cloud download', 'events-certificates' ),
-		'check'                  => __( 'Check', 'events-certificates' ),
-		'chevron-down'           => __( 'Chevron down', 'events-certificates' ),
-		'comment'                => __( 'Comment', 'events-certificates' ),
-		'copy'                   => __( 'Copy', 'events-certificates' ),
-		'envelope'               => __( 'Envelope', 'events-certificates' ),
-		'external'               => __( 'External link', 'events-certificates' ),
-		'gear'                   => __( 'Gear', 'events-certificates' ),
-		'heart'                  => __( 'Heart', 'events-certificates' ),
-		'mail'                   => __( 'Mail', 'events-certificates' ),
-		'people'                 => __( 'People', 'events-certificates' ),
-		'search'                 => __( 'Search', 'events-certificates' ),
-		'simple-horizontal-line' => __( 'Horizontal line', 'events-certificates' ),
-		'sort'                   => __( 'Sort', 'events-certificates' ),
-		'star'                   => __( 'Star', 'events-certificates' ),
-		'x'                      => __( 'Cross', 'events-certificates' ),
+		'arrow-left'             => __( 'Arrow left', 'evcert' ),
+		'calendar-off'           => __( 'Calendar off', 'evcert' ),
+		'calendar-plus'          => __( 'Calendar plus', 'evcert' ),
+		'circle-check'           => __( 'Circle check', 'evcert' ),
+		'cloud-download'         => __( 'Cloud download', 'evcert' ),
+		'check'                  => __( 'Check', 'evcert' ),
+		'chevron-down'           => __( 'Chevron down', 'evcert' ),
+		'comment'                => __( 'Comment', 'evcert' ),
+		'copy'                   => __( 'Copy', 'evcert' ),
+		'envelope'               => __( 'Envelope', 'evcert' ),
+		'external'               => __( 'External link', 'evcert' ),
+		'gear'                   => __( 'Gear', 'evcert' ),
+		'heart'                  => __( 'Heart', 'evcert' ),
+		'mail'                   => __( 'Mail', 'evcert' ),
+		'people'                 => __( 'People', 'evcert' ),
+		'search'                 => __( 'Search', 'evcert' ),
+		'simple-horizontal-line' => __( 'Horizontal line', 'evcert' ),
+		'sort'                   => __( 'Sort', 'evcert' ),
+		'star'                   => __( 'Star', 'evcert' ),
+		'x'                      => __( 'Cross', 'evcert' ),
 	);
 }
 
@@ -92,7 +92,7 @@ function register_icons() {
 		return;
 	}
 	if ( ! \WP_Icon_Collections_Registry::get_instance()->is_registered( COLLECTION ) ) {
-		wp_register_icon_collection( COLLECTION, array( 'label' => __( 'Events Certificates', 'events-certificates' ) ) );
+		wp_register_icon_collection( COLLECTION, array( 'label' => __( 'Evcert', 'evcert' ) ) );
 	}
 	foreach ( icons() as $name => $label ) {
 		if ( \WP_Icons_Registry::get_instance()->is_registered( COLLECTION . '/' . $name ) ) {
@@ -128,8 +128,8 @@ function steps() {
 				'width'  => 784,
 				'height' => 633.7,
 			),
-			'title'  => __( 'Step 1: the group\'s past events on Meetup', 'events-certificates' ),
-			'desc'   => __( 'The first meetup of the list is framed in red: open it.', 'events-certificates' ),
+			'title'  => __( 'Step 1: the group\'s past events on Meetup', 'evcert' ),
+			'desc'   => __( 'The first meetup of the list is framed in red: open it.', 'evcert' ),
 		),
 		2 => array(
 			'width'  => 1286.2,
@@ -141,8 +141,8 @@ function steps() {
 				'width'  => 1219.3,
 				'height' => 587.5,
 			),
-			'title'  => __( 'Step 2: the event page on Meetup', 'events-certificates' ),
-			'desc'   => __( 'The Attendees button is framed in red.', 'events-certificates' ),
+			'title'  => __( 'Step 2: the event page on Meetup', 'evcert' ),
+			'desc'   => __( 'The Attendees button is framed in red.', 'evcert' ),
 		),
 		3 => array(
 			'width'  => 911.6,
@@ -154,8 +154,8 @@ function steps() {
 				'width'  => 740,
 				'height' => 460.4,
 			),
-			'title'  => __( 'Step 3: the attendees screen on Meetup', 'events-certificates' ),
-			'desc'   => __( 'The Manage button is framed in red.', 'events-certificates' ),
+			'title'  => __( 'Step 3: the attendees screen on Meetup', 'evcert' ),
+			'desc'   => __( 'The Manage button is framed in red.', 'evcert' ),
 		),
 		4 => array(
 			'width'  => 952.6,
@@ -167,8 +167,8 @@ function steps() {
 				'width'  => 800,
 				'height' => 330.3,
 			),
-			'title'  => __( 'Step 4: the Manage menu on Meetup', 'events-certificates' ),
-			'desc'   => __( 'The Attendee details item is framed in red.', 'events-certificates' ),
+			'title'  => __( 'Step 4: the Manage menu on Meetup', 'evcert' ),
+			'desc'   => __( 'The Attendee details item is framed in red.', 'evcert' ),
 		),
 	);
 }
@@ -184,47 +184,47 @@ function steps() {
 function labels() {
 	return array(
 		/* translators: Meetup's own label: the group's finished meetups. Write it as Meetup shows it in your language. */
-		'past_events'   => _x( 'Past events', 'Meetup', 'events-certificates' ),
+		'past_events'   => _x( 'Past events', 'Meetup', 'evcert' ),
 		/* translators: Meetup's own label: the link to the whole list. Write it as Meetup shows it in your language. */
-		'see_all'       => _x( 'See all', 'Meetup', 'events-certificates' ),
+		'see_all'       => _x( 'See all', 'Meetup', 'evcert' ),
 		/* translators: Meetup's own label: the organizer's button on a meetup. Write it as Meetup shows it in your language. */
-		'manage'        => _x( 'Manage', 'Meetup', 'events-certificates' ),
+		'manage'        => _x( 'Manage', 'Meetup', 'evcert' ),
 		/* translators: Meetup's own label: the organizer's button on a meetup. The original picture of this step was taken with Meetup in English, so Brazilian Portuguese leaves it in English (do not translate it there); any other language writes it as Meetup shows it. */
-		'manage_en'     => _x( 'Manage', 'Meetup (EN)', 'events-certificates' ),
+		'manage_en'     => _x( 'Manage', 'Meetup (EN)', 'evcert' ),
 		/* translators: Meetup's own label: the badge of a meetup the member attended. Write it as Meetup shows it in your language. */
-		'went'          => _x( 'Went', 'Meetup', 'events-certificates' ),
+		'went'          => _x( 'Went', 'Meetup', 'evcert' ),
 		/* translators: Meetup's own label: the heading of a meetup's description. Write it as Meetup shows it in your language. */
-		'details'       => _x( 'Details', 'Meetup', 'events-certificates' ),
+		'details'       => _x( 'Details', 'Meetup', 'evcert' ),
 		/* translators: Meetup's own label: the organizer's button to the list of people. Write it as Meetup shows it in your language. */
-		'attendees'     => _x( 'Attendees', 'Meetup', 'events-certificates' ),
+		'attendees'     => _x( 'Attendees', 'Meetup', 'evcert' ),
 		/* translators: Meetup's own label: the organizer's button to the list of people. The original picture of this step was taken with Meetup in English, so Brazilian Portuguese leaves it in English (do not translate it there); any other language writes it as Meetup shows it. */
-		'attendees_en'  => _x( 'Attendees', 'Meetup (EN)', 'events-certificates' ),
+		'attendees_en'  => _x( 'Attendees', 'Meetup (EN)', 'evcert' ),
 		/* translators: Meetup's own label: the organizer's button to copy a meetup. Write it as Meetup shows it in your language. */
-		'duplicate'     => _x( 'Duplicate', 'Meetup', 'events-certificates' ),
+		'duplicate'     => _x( 'Duplicate', 'Meetup', 'evcert' ),
 		/* translators: Meetup's own label: the organizer's button to write to the people. Write it as Meetup shows it in your language. */
-		'contact'       => _x( 'Contact', 'Meetup', 'events-certificates' ),
+		'contact'       => _x( 'Contact', 'Meetup', 'evcert' ),
 		/* translators: Meetup's own label: the organizer's button to the feedback. Write it as Meetup shows it in your language. */
-		'feedback'      => _x( 'Feedback', 'Meetup', 'events-certificates' ),
+		'feedback'      => _x( 'Feedback', 'Meetup', 'evcert' ),
 		/* translators: Meetup's own label: the link back to the page before. The original picture of this step was taken with Meetup in English, so Brazilian Portuguese leaves it in English (do not translate it there); any other language writes it as Meetup shows it. */
-		'back'          => _x( 'Back', 'Meetup (EN)', 'events-certificates' ),
+		'back'          => _x( 'Back', 'Meetup (EN)', 'evcert' ),
 		/* translators: Meetup's own label: the placeholder of the search field on the list of people. The original picture of this step was taken with Meetup in English, so Brazilian Portuguese leaves it in English (do not translate it there); any other language writes it as Meetup shows it. */
-		'search_people' => _x( 'Search attendees', 'Meetup (EN)', 'events-certificates' ),
+		'search_people' => _x( 'Search attendees', 'Meetup (EN)', 'evcert' ),
 		/* translators: Meetup's own sentence on the banner of the list of people. The original picture of this step was taken with Meetup in English, so Brazilian Portuguese leaves it in English (do not translate it there); any other language writes it as Meetup shows it. */
-		'promo_text'    => _x( 'See what you have in common with other event-goers!', 'Meetup (EN)', 'events-certificates' ),
+		'promo_text'    => _x( 'See what you have in common with other event-goers!', 'Meetup (EN)', 'evcert' ),
 		/* translators: Meetup's own label: the button on the banner of the list of people. The original picture of this step was taken with Meetup in English, so Brazilian Portuguese leaves it in English (do not translate it there); any other language writes it as Meetup shows it. */
-		'promo_button'  => _x( 'Start your 7 day free trial', 'Meetup (EN)', 'events-certificates' ),
+		'promo_button'  => _x( 'Start your 7 day free trial', 'Meetup (EN)', 'evcert' ),
 		/* translators: Meetup's own menu item of the Manage menu, to stop taking RSVPs. The original picture of this step was taken with Meetup in English, so Brazilian Portuguese leaves it in English (do not translate it there); any other language writes it as Meetup shows it. */
-		'close_rsvps'   => _x( 'Close for RSVPs', 'Meetup (EN)', 'events-certificates' ),
+		'close_rsvps'   => _x( 'Close for RSVPs', 'Meetup (EN)', 'evcert' ),
 		/* translators: Meetup's own menu item of the Manage menu, to write to the attendees. The original picture of this step was taken with Meetup in English, so Brazilian Portuguese leaves it in English (do not translate it there); any other language writes it as Meetup shows it. */
-		'contact_all'   => _x( 'Contact attendees', 'Meetup (EN)', 'events-certificates' ),
+		'contact_all'   => _x( 'Contact attendees', 'Meetup (EN)', 'evcert' ),
 		/* translators: Meetup's own menu item of the Manage menu, to select attendees. The original picture of this step was taken with Meetup in English, so Brazilian Portuguese leaves it in English (do not translate it there); any other language writes it as Meetup shows it. */
-		'select'        => _x( 'Select', 'Meetup (EN)', 'events-certificates' ),
+		'select'        => _x( 'Select', 'Meetup (EN)', 'evcert' ),
 		/* translators: Meetup's own menu item of the Manage menu, to download the list of attendees. The original picture of this step was taken with Meetup in English, so Brazilian Portuguese leaves it in English (do not translate it there); any other language writes it as Meetup shows it. */
-		'attendee_info' => _x( 'Attendee details', 'Meetup (EN)', 'events-certificates' ),
+		'attendee_info' => _x( 'Attendee details', 'Meetup (EN)', 'evcert' ),
 		/* translators: Meetup's own label: the ticket of a meetup. Write it as Meetup shows it in your language. */
-		'ticket'        => _x( 'Ticket', 'Meetup', 'events-certificates' ),
+		'ticket'        => _x( 'Ticket', 'Meetup', 'evcert' ),
 		/* translators: Meetup's own label: the link to the ticket. Write it as Meetup shows it in your language. */
-		'view_ticket'   => _x( 'View ticket', 'Meetup', 'events-certificates' ),
+		'view_ticket'   => _x( 'View ticket', 'Meetup', 'evcert' ),
 	);
 }
 
@@ -236,7 +236,7 @@ function labels() {
  */
 function attendees_label( $count ) {
 	/* translators: Meetup's own label, with the number of people at a meetup: write it as Meetup shows it in your language. %d: people. */
-	return sprintf( _nx( '%d attendee', '%d attendees', $count, 'Meetup', 'events-certificates' ), $count );
+	return sprintf( _nx( '%d attendee', '%d attendees', $count, 'Meetup', 'evcert' ), $count );
 }
 
 /**
@@ -293,7 +293,7 @@ function time_zone( $name ) {
 function meetup_date( $format, $timestamp, $zone ) {
 	$text = wp_date( $format, $timestamp, $zone );
 	/* translators: Whether Meetup writes the months and days of a date in lower case in your language: "yes" or "no". Spanish: yes. */
-	return 'yes' === _x( 'no', 'Meetup lower case dates', 'events-certificates' ) ? mb_strtolower( $text ) : $text;
+	return 'yes' === _x( 'no', 'Meetup lower case dates', 'evcert' ) ? mb_strtolower( $text ) : $text;
 }
 
 /**
@@ -306,10 +306,10 @@ function meetup_date( $format, $timestamp, $zone ) {
 function format_time( \DateTimeImmutable $date, array $scenario ) {
 	$zone = time_zone( $scenario['timezone'] );
 	/* translators: Meetup's date and time in a list of meetups, as PHP date format. English example: Tue, Oct 27 · 6:00 PM. Write it as Meetup shows it in your language. */
-	$format = _x( 'D, M j · g:i A', 'Meetup', 'events-certificates' );
+	$format = _x( 'D, M j · g:i A', 'Meetup', 'evcert' );
 
 	/* translators: Meetup's date and time followed by the time zone. %1$s: the date and time. %2$s: the zone (BRT, EDT). Write it as Meetup shows it in your language: in Portuguese there is no space before the zone. */
-	$join = _x( '%1$s %2$s', 'Meetup', 'events-certificates' );
+	$join = _x( '%1$s %2$s', 'Meetup', 'evcert' );
 
 	return trim( sprintf( $join, meetup_date( $format, $date->getTimestamp(), $zone ), '' !== $scenario['zone'] ? $scenario['zone'] : wp_date( 'T', $date->getTimestamp(), $zone ) ) );
 }
@@ -334,11 +334,11 @@ function when_label( $at, array $scenario ) {
 function host_line( array $host ) {
 	$name = (int) $host['others'] > 0
 		/* translators: Meetup's own wording. %1$s: the main host. %2$d: how many other hosts. Write it as Meetup shows it in your language. */
-		? sprintf( _nx( '%1$s and %2$d other', '%1$s and %2$d others', (int) $host['others'], 'Meetup', 'events-certificates' ), $host['name'], (int) $host['others'] )
+		? sprintf( _nx( '%1$s and %2$d other', '%1$s and %2$d others', (int) $host['others'], 'Meetup', 'evcert' ), $host['name'], (int) $host['others'] )
 		: $host['name'];
 
 	/* translators: Meetup's own wording. %s: the host or hosts, in bold. Write it as Meetup shows it in your language. */
-	return sprintf( _x( 'Hosted by %s', 'Meetup', 'events-certificates' ), '<strong>' . esc_html( $name ) . '</strong>' );
+	return sprintf( _x( 'Hosted by %s', 'Meetup', 'evcert' ), '<strong>' . esc_html( $name ) . '</strong>' );
 }
 
 /**
@@ -352,7 +352,7 @@ function organizer_line( array $host ) {
 		return '';
 	}
 	/* translators: Meetup's own wording. %1$s: the host. %2$s: the title, in bold. Write it as Meetup shows it in your language. */
-	return sprintf( _x( '%1$s is a %2$s', 'Meetup', 'events-certificates' ), esc_html( $host['name'] ), '<strong>' . esc_html_x( 'Super Organizer', 'Meetup', 'events-certificates' ) . '</strong>' );
+	return sprintf( _x( '%1$s is a %2$s', 'Meetup', 'evcert' ), esc_html( $host['name'] ), '<strong>' . esc_html_x( 'Super Organizer', 'Meetup', 'evcert' ) . '</strong>' );
 }
 
 /**
@@ -363,7 +363,7 @@ function organizer_line( array $host ) {
  */
 function rating_label( $rating ) {
 	/* translators: Meetup's decimal separator in a rating (4.8). Write it as Meetup shows it in your language. */
-	$decimal = _x( '.', 'Meetup decimal separator', 'events-certificates' );
+	$decimal = _x( '.', 'Meetup decimal separator', 'evcert' );
 
 	return (string) preg_replace( '/' . preg_quote( $decimal, '/' ) . '0$/', '', number_format( (float) $rating, 1, $decimal, '' ) );
 }
@@ -376,12 +376,12 @@ function rating_label( $rating ) {
  */
 function reviews_label( $count ) {
 	/* translators: Meetup's decimal separator. Write it as Meetup shows it in your language. */
-	$decimal = _x( '.', 'Meetup', 'events-certificates' );
+	$decimal = _x( '.', 'Meetup', 'evcert' );
 	/* translators: Meetup's thousands separator. Write it as Meetup shows it in your language. */
-	$thousands = _x( ',', 'Meetup', 'events-certificates' );
+	$thousands = _x( ',', 'Meetup', 'evcert' );
 
 	/* translators: Meetup's own wording, with the number of reviews. %s: the number. Write it as Meetup shows it in your language. */
-	return sprintf( _nx( '%s review', '%s reviews', (int) $count, 'Meetup', 'events-certificates' ), number_format( (float) $count, 0, $decimal, $thousands ) );
+	return sprintf( _nx( '%s review', '%s reviews', (int) $count, 'Meetup', 'evcert' ), number_format( (float) $count, 0, $decimal, $thousands ) );
 }
 
 /**
@@ -399,15 +399,15 @@ function people_tabs( array $people ) {
 
 	return array(
 		/* translators: Meetup's own tab with the number of people. The original picture of this step was taken with Meetup in English, so Brazilian Portuguese leaves it in English (do not translate it there); any other language writes it as Meetup shows it. */
-		'attendees'   => sprintf( _nx( '%d Attendee', '%d Attendees', $attendees, 'Meetup (EN)', 'events-certificates' ), $people['attendees'] ),
+		'attendees'   => sprintf( _nx( '%d Attendee', '%d Attendees', $attendees, 'Meetup (EN)', 'evcert' ), $people['attendees'] ),
 		/* translators: Meetup's own tab with the number of people checked in. The original picture of this step was taken with Meetup in English, so Brazilian Portuguese leaves it in English (do not translate it there); any other language writes it as Meetup shows it. */
-		'checked'     => sprintf( _x( '%d Checked in', 'Meetup (EN)', 'events-certificates' ), $people['checked'] ),
+		'checked'     => sprintf( _x( '%d Checked in', 'Meetup (EN)', 'evcert' ), $people['checked'] ),
 		/* translators: Meetup's own tab with the number of people not checked in. The original picture of this step was taken with Meetup in English, so Brazilian Portuguese leaves it in English (do not translate it there); any other language writes it as Meetup shows it. */
-		'not_checked' => sprintf( _x( '%d Not checked in', 'Meetup (EN)', 'events-certificates' ), $people['attendees'] - $people['checked'] ),
+		'not_checked' => sprintf( _x( '%d Not checked in', 'Meetup (EN)', 'evcert' ), $people['attendees'] - $people['checked'] ),
 		/* translators: Meetup's own tab with the number of people absent. The original picture of this step was taken with Meetup in English, so Brazilian Portuguese leaves it in English (do not translate it there); any other language writes it as Meetup shows it. */
-		'absent'      => sprintf( _nx( '%d Absent', '%d Absent', $absent, 'Meetup (EN)', 'events-certificates' ), $people['absent'] ),
+		'absent'      => sprintf( _nx( '%d Absent', '%d Absent', $absent, 'Meetup (EN)', 'evcert' ), $people['absent'] ),
 		/* translators: Meetup's own tab with the number of people who canceled. The original picture of this step was taken with Meetup in English, so Brazilian Portuguese leaves it in English (do not translate it there); any other language writes it as Meetup shows it. */
-		'canceled'    => sprintf( _nx( '%d Canceled', '%d Canceled', $canceled, 'Meetup (EN)', 'events-certificates' ), $people['canceled'] ),
+		'canceled'    => sprintf( _nx( '%d Canceled', '%d Canceled', $canceled, 'Meetup (EN)', 'evcert' ), $people['canceled'] ),
 	);
 }
 
@@ -423,11 +423,11 @@ function range_label( $at, array $scenario ) {
 	$start = starts_at( $at );
 	$end   = ends_at( $at );
 	/* translators: Meetup's day and time on a meetup's page, as PHP date format. English example: Tuesday, Oct 27 · 6:00 PM. Write it as Meetup shows it in your language. */
-	$day = _x( 'l, M j · g:i A', 'Meetup', 'events-certificates' );
+	$day = _x( 'l, M j · g:i A', 'Meetup', 'evcert' );
 	/* translators: Meetup's closing time on a meetup's page, as PHP date format. English example: 8:00 PM. Write it as Meetup shows it in your language. */
-	$hour = _x( 'g:i A', 'Meetup', 'events-certificates' );
+	$hour = _x( 'g:i A', 'Meetup', 'evcert' );
 	/* translators: Meetup's wording for a time span. %1$s: day and start. %2$s: the end. Write it as Meetup shows it in your language. */
-	$span = sprintf( _x( '%1$s to %2$s', 'Meetup', 'events-certificates' ), meetup_date( $day, $start->getTimestamp(), $zone ), meetup_date( $hour, $end->getTimestamp(), $zone ) );
+	$span = sprintf( _x( '%1$s to %2$s', 'Meetup', 'evcert' ), meetup_date( $day, $start->getTimestamp(), $zone ), meetup_date( $hour, $end->getTimestamp(), $zone ) );
 
 	return $span . ' ' . ( '' !== $scenario['zone'] ? $scenario['zone'] : wp_date( 'T', $start->getTimestamp(), $zone ) );
 }
@@ -469,7 +469,7 @@ function in_sample( $callback ) {
  * @return string
  */
 function picture_url( $folder, $id ) {
-	return plugins_url( 'assets/images/tutorial-step-image/' . $folder . '/' . (int) $id . '.webp', dirname( __DIR__ ) . '/events-certificates.php' );
+	return plugins_url( 'assets/images/tutorial-step-image/' . $folder . '/' . (int) $id . '.webp', dirname( __DIR__ ) . '/evcert.php' );
 }
 
 /**
@@ -497,7 +497,7 @@ function scene() {
 		$items[] = $item;
 	}
 
-	$base = plugins_url( 'assets/images/tutorial-step-image/ui/', dirname( __DIR__ ) . '/events-certificates.php' );
+	$base = plugins_url( 'assets/images/tutorial-step-image/ui/', dirname( __DIR__ ) . '/evcert.php' );
 	$ui   = array();
 	foreach ( array( 'calendar', 'pin', 'ticket', 'super-organizer', 'banner-bg', 'banner-people' ) as $name ) {
 		$ui[ $name ] = $base . $name . '.webp';
@@ -562,7 +562,7 @@ function markup( $step, array $scene, array $labels ) { // phpcs:ignore Generic.
  * @return array<string, array<string, bool>>
  */
 function allowed() {
-	$allowed = \EventsCertificate\QuickGenerator\svg_allowed();
+	$allowed = \Evcert\QuickGenerator\svg_allowed();
 
 	$allowed['svg']           = array(
 		'xmlns'               => true,
@@ -828,7 +828,7 @@ function render( $step, $locale = null ) {
 		'<foreignObject x="%10$s" y="%11$s" width="%12$s" height="%13$s"><div xmlns="http://www.w3.org/1999/xhtml" class="evcert-tsi__fo">%7$s</div></foreignObject>' .
 		'</svg></button></div>',
 		/* translators: %s: what the picture shows. */
-		esc_attr( sprintf( __( 'Enlarge the picture. %s', 'events-certificates' ), $title ) ),
+		esc_attr( sprintf( __( 'Enlarge the picture. %s', 'evcert' ), $title ) ),
 		$width,
 		$height,
 		esc_attr( $id ),

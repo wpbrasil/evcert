@@ -10,7 +10,7 @@ of it, from the lists and per kind.
 
 ## Decision
 
-- **One JSON file, `events-certificates/bundle/1`**, with the sections `templates`, `events`, `people`, `certificates` and
+- **One JSON file, `evcert/bundle/1`**, with the sections `templates`, `events`, `people`, `certificates` and
   `settings`. People need their events and certificates need their people, so asking for them brings those along.
 - **Ids do not travel.** The file has its own keys; the import maps them to the new ids (events, participants, templates) and a
   certificate's "replaced by" and a participant's role link are set from the certificates' codes.

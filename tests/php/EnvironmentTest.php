@@ -2,12 +2,12 @@
 /**
  * Public or not: whether certificates get authenticity.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Environment;
+use Evcert\Environment;
 
 /**
  * Environment tests.
@@ -46,13 +46,13 @@ class EnvironmentTest extends Test_Case {
 		$forced = static function () {
 			return array( 'force_public' => true );
 		};
-		add_filter( 'pre_option_' . \EventsCertificate\Settings\OPTION, $forced );
+		add_filter( 'pre_option_' . \Evcert\Settings\OPTION, $forced );
 		$this->assertTrue( Environment\is_public() );
 
 		add_filter( 'evcert_is_public_site', '__return_false' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- the plugin's own hook.
 		$this->assertFalse( Environment\is_public() );
 		remove_filter( 'evcert_is_public_site', '__return_false' );
-		remove_filter( 'pre_option_' . \EventsCertificate\Settings\OPTION, $forced );
+		remove_filter( 'pre_option_' . \Evcert\Settings\OPTION, $forced );
 	}
 
 	public function test_this_dev_site_is_not_public() {
@@ -106,7 +106,7 @@ class EnvironmentTest extends Test_Case {
 		add_filter( 'evcert_missing_requirements', $missing );
 		add_filter( 'wp_die_handler', $handler );
 		try {
-			\EventsCertificate\Render\pdf_many( array() );
+			\Evcert\Render\pdf_many( array() );
 			$this->fail( 'The PDF was made.' );
 		} catch ( \RuntimeException $e ) {
 			$this->assertStringContainsString( 'mbstring', $e->getMessage() );

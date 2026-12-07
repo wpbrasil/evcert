@@ -28,7 +28,7 @@ export default function LockModal( { name, initial, hasGroup, onApply, onClose }
 	const mixed = ( lock.move || lock.remove ) && ! all;
 	const dirty = lock.move !== initial.move || lock.remove !== initial.remove || ( hasGroup && deep );
 	return (
-		<Modal title={ sprintf( /* translators: %s: the name of the block. */ __( 'Lock %s', 'events-certificates' ), name ) } onRequestClose={ onClose } size="small" overlayClassName="block-editor-block-lock-modal">
+		<Modal title={ sprintf( /* translators: %s: the name of the block. */ __( 'Lock %s', 'evcert' ), name ) } onRequestClose={ onClose } size="small" overlayClassName="block-editor-block-lock-modal">
 			<form
 				onSubmit={ ( event ) => {
 					event.preventDefault();
@@ -39,33 +39,33 @@ export default function LockModal( { name, initial, hasGroup, onApply, onClose }
 				} }
 			>
 				<fieldset className="block-editor-block-lock-modal__options">
-					<legend>{ __( 'Select the features you want to lock', 'events-certificates' ) }</legend>
+					<legend>{ __( 'Select the features you want to lock', 'evcert' ) }</legend>
 					<ul role="list" className="block-editor-block-lock-modal__checklist">
 						<li>
-							<CheckboxControl __nextHasNoMarginBottom className="block-editor-block-lock-modal__options-all" label={ __( 'Lock all', 'events-certificates' ) } checked={ all } indeterminate={ mixed } onChange={ ( on ) => setLock( { move: on, remove: on } ) } />
+							<CheckboxControl __nextHasNoMarginBottom className="block-editor-block-lock-modal__options-all" label={ __( 'Lock all', 'evcert' ) } checked={ all } indeterminate={ mixed } onChange={ ( on ) => setLock( { move: on, remove: on } ) } />
 							<ul role="list" className="block-editor-block-lock-modal__checklist">
 								<li className="block-editor-block-lock-modal__checklist-item">
-									<CheckboxControl __nextHasNoMarginBottom label={ __( 'Lock movement', 'events-certificates' ) } checked={ lock.move } onChange={ ( move ) => setLock( { ...lock, move } ) } />
+									<CheckboxControl __nextHasNoMarginBottom label={ __( 'Lock movement', 'evcert' ) } checked={ lock.move } onChange={ ( move ) => setLock( { ...lock, move } ) } />
 									<Icon className="block-editor-block-lock-modal__lock-icon" icon={ lock.move ? lockIcon : unlockIcon } />
 								</li>
 								<li className="block-editor-block-lock-modal__checklist-item">
-									<CheckboxControl __nextHasNoMarginBottom label={ __( 'Lock removal', 'events-certificates' ) } checked={ lock.remove } onChange={ ( remove ) => setLock( { ...lock, remove } ) } />
+									<CheckboxControl __nextHasNoMarginBottom label={ __( 'Lock removal', 'evcert' ) } checked={ lock.remove } onChange={ ( remove ) => setLock( { ...lock, remove } ) } />
 									<Icon className="block-editor-block-lock-modal__lock-icon" icon={ lock.remove ? lockIcon : unlockIcon } />
 								</li>
 							</ul>
 						</li>
 					</ul>
-					{ hasGroup && <ToggleControl __nextHasNoMarginBottom className="block-editor-block-lock-modal__template-lock" label={ __( 'Apply to all blocks inside', 'events-certificates' ) } checked={ deep } onChange={ () => setDeep( ! deep ) } /> }
+					{ hasGroup && <ToggleControl __nextHasNoMarginBottom className="block-editor-block-lock-modal__template-lock" label={ __( 'Apply to all blocks inside', 'evcert' ) } checked={ deep } onChange={ () => setDeep( ! deep ) } /> }
 				</fieldset>
 				<Flex className="block-editor-block-lock-modal__actions" justify="flex-end" expanded={ false }>
 					<FlexItem>
 						<Button variant="tertiary" onClick={ onClose } __next40pxDefaultSize>
-							{ __( 'Cancel', 'events-certificates' ) }
+							{ __( 'Cancel', 'evcert' ) }
 						</Button>
 					</FlexItem>
 					<FlexItem>
 						<Button variant="primary" type="submit" accessibleWhenDisabled disabled={ ! dirty } __next40pxDefaultSize>
-							{ __( 'Apply', 'events-certificates' ) }
+							{ __( 'Apply', 'evcert' ) }
 						</Button>
 					</FlexItem>
 				</Flex>

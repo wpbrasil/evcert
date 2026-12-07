@@ -6,18 +6,18 @@
  * "Recreate" never deletes what a person made: a page that is there goes to the Trash first (or is left alone), a template that is
  * there is kept. Nothing here touches the documents' pepper: their hashes depend on it.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tools;
+namespace Evcert\Tools;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Designs;
-use EventsCertificate\Install;
-use EventsCertificate\Mine;
-use EventsCertificate\QuickGenerator;
-use EventsCertificate\Verify;
-use EventsCertificate\VerifyPage;
+use Evcert\Admin;
+use Evcert\Designs;
+use Evcert\Install;
+use Evcert\Mine;
+use Evcert\QuickGenerator;
+use Evcert\Verify;
+use Evcert\VerifyPage;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -36,55 +36,55 @@ function bootstrap() {
 function actions() {
 	return array(
 		'quick-page'  => array(
-			'label'       => __( 'Generator page', 'events-certificates' ),
-			'description' => __( 'Moves the page of the Quick generator to the Trash and makes it again, in the language of the site.', 'events-certificates' ),
-			'button'      => __( 'Recreate the page', 'events-certificates' ),
-			'confirm'     => __( 'The current page goes to the Trash and a new one is made. Go on?', 'events-certificates' ),
+			'label'       => __( 'Generator page', 'evcert' ),
+			'description' => __( 'Moves the page of the Quick generator to the Trash and makes it again, in the language of the site.', 'evcert' ),
+			'button'      => __( 'Recreate the page', 'evcert' ),
+			'confirm'     => __( 'The current page goes to the Trash and a new one is made. Go on?', 'evcert' ),
 			'options'     => array(),
 			'pages'       => true,
 			'status'      => static function () {
 				$id = QuickGenerator\page_id();
 
-				return $id ? page_status( $id ) : __( 'No page.', 'events-certificates' );
+				return $id ? page_status( $id ) : __( 'No page.', 'evcert' );
 			},
 		),
 		'verify-page' => array(
-			'label'       => __( 'Check page', 'events-certificates' ),
-			'description' => __( 'Makes the page where certificates are checked when it is missing; its address is the certificates\' address in Settings.', 'events-certificates' ),
-			'button'      => __( 'Make the page', 'events-certificates' ),
-			'confirm'     => __( 'The current page goes to the Trash and a new one is made. Go on?', 'events-certificates' ),
+			'label'       => __( 'Check page', 'evcert' ),
+			'description' => __( 'Makes the page where certificates are checked when it is missing; its address is the certificates\' address in Settings.', 'evcert' ),
+			'button'      => __( 'Make the page', 'evcert' ),
+			'confirm'     => __( 'The current page goes to the Trash and a new one is made. Go on?', 'evcert' ),
 			'options'     => array(
-				'trash_existing' => __( 'Also when there is one: move it to the Trash and make a new one', 'events-certificates' ),
+				'trash_existing' => __( 'Also when there is one: move it to the Trash and make a new one', 'evcert' ),
 			),
 			'pages'       => true,
 			'status'      => static function () {
 				$id = VerifyPage\page_id();
 
-				return $id ? page_status( $id ) : __( 'No page.', 'events-certificates' );
+				return $id ? page_status( $id ) : __( 'No page.', 'evcert' );
 			},
 		),
 		'mine-page'   => array(
-			'label'       => __( '"Get my certificate" page', 'events-certificates' ),
-			'description' => __( 'Makes the page where people ask for their certificate when it is missing.', 'events-certificates' ),
-			'button'      => __( 'Make the page', 'events-certificates' ),
-			'confirm'     => __( 'The current page goes to the Trash and a new one is made. Go on?', 'events-certificates' ),
+			'label'       => __( '"Get my certificate" page', 'evcert' ),
+			'description' => __( 'Makes the page where people ask for their certificate when it is missing.', 'evcert' ),
+			'button'      => __( 'Make the page', 'evcert' ),
+			'confirm'     => __( 'The current page goes to the Trash and a new one is made. Go on?', 'evcert' ),
 			'options'     => array(
-				'trash_existing' => __( 'Also when there is one: move it to the Trash and make a new one', 'events-certificates' ),
+				'trash_existing' => __( 'Also when there is one: move it to the Trash and make a new one', 'evcert' ),
 			),
 			'pages'       => true,
 			'status'      => static function () {
 				$id = Mine\page_id();
 
-				return $id ? page_status( $id ) : __( 'No page.', 'events-certificates' );
+				return $id ? page_status( $id ) : __( 'No page.', 'evcert' );
 			},
 		),
 		'templates'   => array(
-			'label'       => __( 'Starter templates', 'events-certificates' ),
-			'description' => __( 'Makes Basic and Meetup when they are missing. The templates you have stay as they are.', 'events-certificates' ),
-			'button'      => __( 'Make the missing ones', 'events-certificates' ),
+			'label'       => __( 'Starter templates', 'evcert' ),
+			'description' => __( 'Makes Basic and Meetup when they are missing. The templates you have stay as they are.', 'evcert' ),
+			'button'      => __( 'Make the missing ones', 'evcert' ),
 			'confirm'     => '',
 			'options'     => array(
-				'make_default' => __( 'Also make Basic the default template and Meetup the Quick generator\'s', 'events-certificates' ),
+				'make_default' => __( 'Also make Basic the default template and Meetup the Quick generator\'s', 'evcert' ),
 			),
 			'pages'       => false,
 			'status'      => static function () {
@@ -92,9 +92,9 @@ function actions() {
 				foreach ( array( 'Basic', 'Meetup' ) as $name ) {
 					$have[] = sprintf(
 						/* translators: 1: template name (Basic, Meetup WordPress), 2: yes or no. */
-						__( '%1$s: %2$s', 'events-certificates' ),
-						'Basic' === $name ? __( 'Basic', 'events-certificates' ) : __( 'Meetup WordPress', 'events-certificates' ),
-						Designs\starter_id( $name ) ? __( 'there', 'events-certificates' ) : __( 'missing', 'events-certificates' )
+						__( '%1$s: %2$s', 'evcert' ),
+						'Basic' === $name ? __( 'Basic', 'evcert' ) : __( 'Meetup WordPress', 'evcert' ),
+						Designs\starter_id( $name ) ? __( 'there', 'evcert' ) : __( 'missing', 'evcert' )
 					);
 				}
 
@@ -102,21 +102,21 @@ function actions() {
 			},
 		),
 		'tables'      => array(
-			'label'       => _x( 'Tables', 'database tables', 'events-certificates' ),
-			'description' => __( 'Creates or updates the plugin\'s tables. No data is lost.', 'events-certificates' ),
-			'button'      => __( 'Repair the tables', 'events-certificates' ),
+			'label'       => _x( 'Tables', 'database tables', 'evcert' ),
+			'description' => __( 'Creates or updates the plugin\'s tables. No data is lost.', 'evcert' ),
+			'button'      => __( 'Repair the tables', 'evcert' ),
 			'confirm'     => '',
 			'options'     => array(),
 			'pages'       => false,
 			'status'      => static function () {
 				/* translators: 1: schema version of the site, 2: schema version of the plugin. */
-				return sprintf( __( 'Schema %1$s (the plugin\'s is %2$s).', 'events-certificates' ), (string) get_option( Install\DB_VERSION_OPTION, '-' ), Install\DB_VERSION );
+				return sprintf( __( 'Schema %1$s (the plugin\'s is %2$s).', 'evcert' ), (string) get_option( Install\DB_VERSION_OPTION, '-' ), Install\DB_VERSION );
 			},
 		),
 		'addresses'   => array(
-			'label'       => __( 'Addresses', 'events-certificates' ),
-			'description' => __( 'Makes WordPress learn the addresses of the certificates again.', 'events-certificates' ),
-			'button'      => __( 'Update the addresses', 'events-certificates' ),
+			'label'       => __( 'Addresses', 'evcert' ),
+			'description' => __( 'Makes WordPress learn the addresses of the certificates again.', 'evcert' ),
+			'button'      => __( 'Update the addresses', 'evcert' ),
 			'confirm'     => '',
 			'options'     => array(),
 			'pages'       => false,
@@ -125,15 +125,15 @@ function actions() {
 			},
 		),
 		'cache'       => array(
-			'label'       => __( 'Caches', 'events-certificates' ),
-			'description' => __( 'Empties the share images and the fonts of the PDFs. They are made again when needed.', 'events-certificates' ),
-			'button'      => __( 'Clear the caches', 'events-certificates' ),
+			'label'       => __( 'Caches', 'evcert' ),
+			'description' => __( 'Empties the share images and the fonts of the PDFs. They are made again when needed.', 'evcert' ),
+			'button'      => __( 'Clear the caches', 'evcert' ),
 			'confirm'     => '',
 			'options'     => array(),
 			'pages'       => false,
 			'status'      => static function () {
 				/* translators: %s: number of files. */
-				return sprintf( _n( '%s file.', '%s files.', count( cache_files() ), 'events-certificates' ), number_format_i18n( count( cache_files() ) ) );
+				return sprintf( _n( '%s file.', '%s files.', count( cache_files() ), 'evcert' ), number_format_i18n( count( cache_files() ) ) );
 			},
 		),
 	);
@@ -147,7 +147,7 @@ function actions() {
  */
 function page_status( $id ) {
 	/* translators: 1: page ID, 2: page address. */
-	return sprintf( __( 'Page %1$d: %2$s', 'events-certificates' ), $id, (string) get_permalink( $id ) );
+	return sprintf( __( 'Page %1$d: %2$s', 'evcert' ), $id, (string) get_permalink( $id ) );
 }
 
 /**
@@ -158,7 +158,7 @@ function page_status( $id ) {
 function cache_files() {
 	$files = array();
 	foreach ( array( 'share', 'cache/fonts' ) as $dir ) {
-		$found = glob( \EventsCertificate\Storage\dir( $dir, false ) . '/*' );
+		$found = glob( \Evcert\Storage\dir( $dir, false ) . '/*' );
 		$files = array_merge( $files, is_array( $found ) ? $found : array() );
 	}
 
@@ -188,15 +188,15 @@ function result( $status, $message ) {
  */
 function run( $id, array $args = array() ) {
 	if ( ! current_user_can( Admin\CAPABILITY ) ) {
-		return result( 'forbidden', __( 'You are not allowed to do this.', 'events-certificates' ) );
+		return result( 'forbidden', __( 'You are not allowed to do this.', 'evcert' ) );
 	}
 	switch ( $id ) {
 		case 'quick-page':
 			$page = QuickGenerator\recreate_page();
 
 			return $page
-				? result( 'done', __( 'The generator page was made again, in the language of the site.', 'events-certificates' ) )
-				: result( 'failed', __( 'The generator page was not made: this site does not use it (an integration is active).', 'events-certificates' ) );
+				? result( 'done', __( 'The generator page was made again, in the language of the site.', 'evcert' ) )
+				: result( 'failed', __( 'The generator page was not made: this site does not use it (an integration is active).', 'evcert' ) );
 		case 'verify-page':
 			return page( 'evcert_verify_page', 'VerifyPage', ! empty( $args['trash_existing'] ) );
 		case 'mine-page':
@@ -204,35 +204,35 @@ function run( $id, array $args = array() ) {
 		case 'templates':
 			$made = Designs\restore_starters( ! empty( $args['make_default'] ) );
 			if ( ! $made['created'] && ! $made['assigned'] ) {
-				return result( 'exists', __( 'Both starter templates are there.', 'events-certificates' ) );
+				return result( 'exists', __( 'Both starter templates are there.', 'evcert' ) );
 			}
 			$text = $made['created']
 				/* translators: %s: names of the templates made, separated by commas. */
-				? sprintf( __( 'Made: %s.', 'events-certificates' ), implode( ', ', $made['created'] ) )
+				? sprintf( __( 'Made: %s.', 'evcert' ), implode( ', ', $made['created'] ) )
 				: '';
 			if ( $made['assigned'] ) {
-				$text = trim( $text . ' ' . __( 'Basic is the default template and Meetup the Quick generator\'s.', 'events-certificates' ) );
+				$text = trim( $text . ' ' . __( 'Basic is the default template and Meetup the Quick generator\'s.', 'evcert' ) );
 			}
 
 			return result( 'done', $text );
 		case 'tables':
 			Install\install( (string) get_option( Install\DB_VERSION_OPTION, '' ) );
 
-			return result( 'done', __( 'The tables are up to date.', 'events-certificates' ) );
+			return result( 'done', __( 'The tables are up to date.', 'evcert' ) );
 		case 'addresses':
 			delete_option( Verify\RULES_OPTION );
 			flush_rewrite_rules( false );
 
-			return result( 'done', __( 'The addresses were updated.', 'events-certificates' ) );
+			return result( 'done', __( 'The addresses were updated.', 'evcert' ) );
 		case 'cache':
 			$files = count( cache_files() );
 			clear_cache();
 
 			/* translators: %s: number of files removed. */
-			return result( 'done', sprintf( _n( 'The caches were emptied (%s file).', 'The caches were emptied (%s files).', $files, 'events-certificates' ), number_format_i18n( $files ) ) );
+			return result( 'done', sprintf( _n( 'The caches were emptied (%s file).', 'The caches were emptied (%s files).', $files, 'evcert' ), number_format_i18n( $files ) ) );
 	}
 
-	return result( 'unknown', __( 'That action does not exist.', 'events-certificates' ) );
+	return result( 'unknown', __( 'That action does not exist.', 'evcert' ) );
 }
 
 /**
@@ -244,11 +244,11 @@ function run( $id, array $args = array() ) {
  * @return array{status: string, message: string}
  */
 function page( $option, $namespace_, $trash_existing ) {
-	$page_id = '\\EventsCertificate\\' . $namespace_ . '\\page_id';
-	$ensure  = '\\EventsCertificate\\' . $namespace_ . '\\ensure_page';
+	$page_id = '\\Evcert\\' . $namespace_ . '\\page_id';
+	$ensure  = '\\Evcert\\' . $namespace_ . '\\ensure_page';
 	$old     = (int) $page_id();
 	if ( $old && ! $trash_existing ) {
-		return result( 'exists', __( 'The page is there; nothing was changed.', 'events-certificates' ) );
+		return result( 'exists', __( 'The page is there; nothing was changed.', 'evcert' ) );
 	}
 	if ( $old ) {
 		wp_trash_post( $old );
@@ -259,8 +259,8 @@ function page( $option, $namespace_, $trash_existing ) {
 	$new = (int) $page_id();
 
 	return $new
-		? result( 'done', __( 'The page was made.', 'events-certificates' ) )
-		: result( 'failed', __( 'The page was not made: another page already has its address.', 'events-certificates' ) );
+		? result( 'done', __( 'The page was made.', 'evcert' ) )
+		: result( 'failed', __( 'The page was not made: another page already has its address.', 'evcert' ) );
 }
 
 /**
@@ -271,13 +271,13 @@ function clear_cache() {
 	if ( WP_Filesystem() ) {
 		global $wp_filesystem;
 		foreach ( array( 'share', 'cache', 'tmp' ) as $dir ) {
-			$path = \EventsCertificate\Storage\dir( $dir, false );
+			$path = \Evcert\Storage\dir( $dir, false );
 			if ( $wp_filesystem->is_dir( $path ) ) {
 				$wp_filesystem->rmdir( $path, true );
 			}
 		}
 	}
-	\EventsCertificate\Fonts\flush(); // The installed fonts are read again.
+	\Evcert\Fonts\flush(); // The installed fonts are read again.
 }
 
 /**
@@ -287,7 +287,7 @@ function handle() {
 	$id = isset( $_POST['evcert_tool'] ) ? sanitize_key( wp_unslash( $_POST['evcert_tool'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked on the next line.
 	check_admin_referer( 'evcert_tool_' . $id );
 	if ( ! current_user_can( Admin\CAPABILITY ) ) {
-		wp_die( esc_html__( 'You are not allowed to do this.', 'events-certificates' ), '', array( 'response' => 403 ) );
+		wp_die( esc_html__( 'You are not allowed to do this.', 'evcert' ), '', array( 'response' => 403 ) );
 	}
 	$args = array(
 		'trash_existing' => ! empty( $_POST['trash_existing'] ), // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked above.
@@ -308,15 +308,15 @@ function handle() {
  * The tab: what happened, then one form for each action.
  */
 function render() {
-	$script = \EventsCertificate\Assets\src( 'admin-confirm', 'js' );
+	$script = \Evcert\Assets\src( 'admin-confirm', 'js' );
 	wp_enqueue_script( 'evcert-admin-confirm', $script['url'], array(), $script['version'], true );
 	$key  = 'evcert_tool_result_' . get_current_user_id();
 	$done = get_transient( $key );
 	delete_transient( $key );
 	?>
 	<div class="evcert-tools">
-		<h2><?php esc_html_e( 'Tools', 'events-certificates' ); ?></h2>
-		<p class="description"><?php esc_html_e( 'Make again what the plugin makes once. Nothing here deletes what you made: a page that is there goes to the Trash, a template that is there stays.', 'events-certificates' ); ?></p>
+		<h2><?php esc_html_e( 'Tools', 'evcert' ); ?></h2>
+		<p class="description"><?php esc_html_e( 'Make again what the plugin makes once. Nothing here deletes what you made: a page that is there goes to the Trash, a template that is there stays.', 'evcert' ); ?></p>
 		<?php if ( is_array( $done ) ) : ?>
 			<div class="notice notice-<?php echo 'done' === $done['status'] ? 'success' : ( 'exists' === $done['status'] ? 'info' : 'error' ); ?> is-dismissible inline"><p><?php echo esc_html( $done['message'] ); ?></p></div>
 		<?php endif; ?>

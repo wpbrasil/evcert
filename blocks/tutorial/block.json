@@ -1,13 +1,13 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "events-certificates/tutorial",
+	"name": "evcert/tutorial",
 	"version": "1.0.0",
 	"title": "Generator: Meetup step by step",
-	"category": "events-certificates",
+	"category": "evcert",
 	"icon": "editor-ol",
 	"description": "How to download the attendee list from Meetup, in four steps.",
-	"textdomain": "events-certificates",
+	"textdomain": "evcert",
 	"attributes": {},
 	"supports": {
 		"html": false,

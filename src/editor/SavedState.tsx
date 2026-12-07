@@ -24,7 +24,7 @@ export default function SavedState( { status }: { status: EditorStatus } ) {
 	if ( ! state ) {
 		return null;
 	}
-	const text = { saving: __( 'Saving…', 'events-certificates' ), saved: __( 'Saved', 'events-certificates' ), unsaved: __( 'Unsaved changes', 'events-certificates' ) }[ state ];
+	const text = { saving: __( 'Saving…', 'evcert' ), saved: __( 'Saved', 'evcert' ), unsaved: __( 'Unsaved changes', 'evcert' ) }[ state ];
 	return (
 		<Button
 			className={ `evcert-saved-state is-${ state }${ state === 'saving' ? ' components-animate__loading' : '' }` }

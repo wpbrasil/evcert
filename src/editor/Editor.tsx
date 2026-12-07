@@ -86,7 +86,7 @@ import './style.scss';
 import { commonAlign } from './panels';
 
 // The block types of a drawing, known to the block editor only to be listed (the canvas draws them): docs/decisions/0046.
-registerBlocks( { 'group:row': __( 'Row', 'events-certificates' ), 'group:stack': __( 'Stack', 'events-certificates' ), 'group:grid': __( 'Grid', 'events-certificates' ), text: __( 'Text', 'events-certificates' ), rect: __( 'Rectangle', 'events-certificates' ), ellipse: __( 'Ellipse', 'events-certificates' ), group: __( 'Group', 'events-certificates' ), path: __( 'Shape', 'events-certificates' ), line: __( 'Line', 'events-certificates' ), image: __( 'Image', 'events-certificates' ), svg: __( 'SVG', 'events-certificates' ), qr: __( 'QR code', 'events-certificates' ), signature: __( 'Signature', 'events-certificates' ), verification: __( 'Verification', 'events-certificates' ), 'text:date-of-emission': __( 'Date of emission', 'events-certificates' ) } );
+registerBlocks( { 'group:row': __( 'Row', 'evcert' ), 'group:stack': __( 'Stack', 'evcert' ), 'group:grid': __( 'Grid', 'evcert' ), text: __( 'Text', 'evcert' ), rect: __( 'Rectangle', 'evcert' ), ellipse: __( 'Ellipse', 'evcert' ), group: __( 'Group', 'evcert' ), path: __( 'Shape', 'evcert' ), line: __( 'Line', 'evcert' ), image: __( 'Image', 'evcert' ), svg: __( 'SVG', 'evcert' ), qr: __( 'QR code', 'evcert' ), signature: __( 'Signature', 'evcert' ), verification: __( 'Verification', 'evcert' ), 'text:date-of-emission': __( 'Date of emission', 'evcert' ) } );
 
 declare global {
 	interface Window {
@@ -136,19 +136,19 @@ const displayShortcut = display( MAC );
 
 /** The fits of the page, in the order of the menu (and of the palette). */
 const fitLabels = (): Array< [ FitMode, string ] > => [
-	[ 'horizontal', __( 'Fit horizontal', 'events-certificates' ) ],
-	[ 'vertical', __( 'Fit vertical', 'events-certificates' ) ],
-	[ 'view', __( 'Fit view', 'events-certificates' ) ],
+	[ 'horizontal', __( 'Fit horizontal', 'evcert' ) ],
+	[ 'vertical', __( 'Fit vertical', 'evcert' ) ],
+	[ 'view', __( 'Fit view', 'evcert' ) ],
 ];
 
 /** Zoom in the footer: out, the level (a menu: the three fits, 50–200%), in. The level shown is the real one, also in a fit. */
 function ZoomControl( { zoom, zoomMode, onZoom, onFit }: { zoom: number; zoomMode: ZoomMode; onZoom: ( z: number ) => void; onFit: ( mode: FitMode ) => void } ) {
 	return (
 		<div className="evcert-zoom">
-			<Button size="small" icon={ lineSolid } label={ __( 'Zoom out', 'events-certificates' ) } shortcut={ displayShortcut.primary( '-' ) } onClick={ () => onZoom( zoom / 1.25 ) } disabled={ zoom <= ZOOM_MIN } />
+			<Button size="small" icon={ lineSolid } label={ __( 'Zoom out', 'evcert' ) } shortcut={ displayShortcut.primary( '-' ) } onClick={ () => onZoom( zoom / 1.25 ) } disabled={ zoom <= ZOOM_MIN } />
 			<DropdownMenu
 				icon={ null }
-				label={ __( 'Zoom', 'events-certificates' ) }
+				label={ __( 'Zoom', 'evcert' ) }
 				text={ `${ Math.round( zoom * 100 ) }%` }
 				toggleProps={ { size: 'small', className: 'evcert-zoom__level' } as any }
 				popoverProps={ { placement: 'top-end' } }
@@ -186,7 +186,7 @@ function ZoomControl( { zoom, zoomMode, onZoom, onFit }: { zoom: number; zoomMod
 					</>
 				) }
 			</DropdownMenu>
-			<Button size="small" icon={ plus } label={ __( 'Zoom in', 'events-certificates' ) } shortcut={ displayShortcut.primary( '+' ) } onClick={ () => onZoom( zoom * 1.25 ) } disabled={ zoom >= ZOOM_MAX } />
+			<Button size="small" icon={ plus } label={ __( 'Zoom in', 'evcert' ) } shortcut={ displayShortcut.primary( '+' ) } onClick={ () => onZoom( zoom * 1.25 ) } disabled={ zoom >= ZOOM_MAX } />
 		</div>
 	);
 }
@@ -300,7 +300,7 @@ export default function Editor() {
 		stopEditing();
 		setLanguage( next );
 		const name = ( config.locales || [] ).find( ( l ) => l.locale.replace( '-', '_' ) === next )?.name || next;
-		setNotice( sprintf( /* translators: %s: the name of a language. */ __( 'Editing the texts in %s.', 'events-certificates' ), name ) );
+		setNotice( sprintf( /* translators: %s: the name of a language. */ __( 'Editing the texts in %s.', 'evcert' ), name ) );
 	};
 	const [ title, setTitle ] = useState( '' );
 	const [ status, setStatus ] = useState< 'loading' | 'saved' | 'dirty' | 'saving' | 'error' >( 'loading' );
@@ -542,7 +542,7 @@ export default function Editor() {
 	const removeMany = ( ids: string[] ) => {
 		const out = removeEls( design.elements, ids, ( el ) => isRequired( el, flatten( design.elements ) ) || isRemoveLocked( el ) );
 		if ( out.kept.length ) {
-			setNotice( _n( 'Kept: it has to be on every certificate.', 'Kept: they have to be on every certificate.', out.kept.length, 'events-certificates' ) );
+			setNotice( _n( 'Kept: it has to be on every certificate.', 'Kept: they have to be on every certificate.', out.kept.length, 'evcert' ) );
 		}
 		if ( out.list === design.elements ) {
 			return;
@@ -621,7 +621,7 @@ export default function Editor() {
 		pasted.current = { key: got.key, n };
 		const out = pasteEls( design.elements, design.page, got.els, { selected: selection.ids, offset: n * 10, max: MAX_ELEMENTS } );
 		if ( ! out ) {
-			setNotice( __( 'There is no room for more blocks.', 'events-certificates' ) );
+			setNotice( __( 'There is no room for more blocks.', 'evcert' ) );
 			return true;
 		}
 		if ( out.ids.length ) {
@@ -793,7 +793,7 @@ export default function Editor() {
 		if ( importedTitle ) {
 			setTitle( importedTitle );
 		}
-		setNotice( __( 'Design imported. Save to keep it.', 'events-certificates' ) );
+		setNotice( __( 'Design imported. Save to keep it.', 'evcert' ) );
 	};
 	/** An image picked for an element: keeps the element's width and, unless it covers, the image's ratio. */
 	const pickImage = ( id: string, picked: Picked ) => {
@@ -994,7 +994,7 @@ export default function Editor() {
 			} )
 			.catch( () => {
 				tab?.close();
-				setNotice( __( 'Couldn’t open the preview.', 'events-certificates' ) );
+				setNotice( __( 'Couldn’t open the preview.', 'evcert' ) );
 			} )
 			.finally( () => setOpening( false ) );
 	};
@@ -1096,7 +1096,7 @@ export default function Editor() {
 		<div className={ `evcert-editor is-${ mode }${ sidebarTab ? ' has-sidebar' : '' }${ panel ? ' has-panel' : '' }` }>
 			<header className="evcert-header">
 				<div className="evcert-header-left">
-					<Button className="evcert-back" size="compact" icon={ isRTL() ? chevronRight : chevronLeft } href={ config.exitUrl } label={ __( 'View Templates', 'events-certificates' ) } tooltipPosition="bottom" />
+					<Button className="evcert-back" size="compact" icon={ isRTL() ? chevronRight : chevronLeft } href={ config.exitUrl } label={ __( 'View Templates', 'evcert' ) } tooltipPosition="bottom" />
 					{ tab === 'art' && (
 						<Button
 							className="evcert-inserter-toggle"
@@ -1106,24 +1106,24 @@ export default function Editor() {
 							isPressed={ panel === 'insert' }
 							aria-expanded={ panel === 'insert' }
 							onClick={ () => setPanel( panel === 'insert' ? null : 'insert' ) }
-							label={ panel === 'insert' ? __( 'Close', 'events-certificates' ) : __( 'Add block', 'events-certificates' ) }
+							label={ panel === 'insert' ? __( 'Close', 'evcert' ) : __( 'Add block', 'evcert' ) }
 						/>
 					) }
-					<Button size="compact" icon={ undoIcon } onClick={ () => dispatch( { type: 'undo' } ) } disabled={ ! history.past.length } accessibleWhenDisabled label={ __( 'Undo', 'events-certificates' ) } shortcut={ displayShortcut.primary( 'z' ) } />
-					<Button size="compact" icon={ redoIcon } onClick={ () => dispatch( { type: 'redo' } ) } disabled={ ! history.future.length } accessibleWhenDisabled label={ __( 'Redo', 'events-certificates' ) } shortcut={ redoShortcut( MAC ) } />
-					<Button size="compact" icon={ listView } isPressed={ panel === 'layers' } aria-expanded={ panel === 'layers' } onClick={ () => setPanel( panel === 'layers' ? null : 'layers' ) } label={ __( 'List', 'events-certificates' ) } shortcut={ displayShortcut.access( 'o' ) } />
+					<Button size="compact" icon={ undoIcon } onClick={ () => dispatch( { type: 'undo' } ) } disabled={ ! history.past.length } accessibleWhenDisabled label={ __( 'Undo', 'evcert' ) } shortcut={ displayShortcut.primary( 'z' ) } />
+					<Button size="compact" icon={ redoIcon } onClick={ () => dispatch( { type: 'redo' } ) } disabled={ ! history.future.length } accessibleWhenDisabled label={ __( 'Redo', 'evcert' ) } shortcut={ redoShortcut( MAC ) } />
+					<Button size="compact" icon={ listView } isPressed={ panel === 'layers' } aria-expanded={ panel === 'layers' } onClick={ () => setPanel( panel === 'layers' ? null : 'layers' ) } label={ __( 'List', 'evcert' ) } shortcut={ displayShortcut.access( 'o' ) } />
 				</div>
 				<div className="evcert-header-center">
 					<button type="button" className="evcert-document-bar" aria-haspopup="dialog" onClick={ () => ( wpDispatch( commandsStore ) as unknown as { open: () => void } ).open() }>
 						<span className="evcert-document-title">{ templateTitle( title ) }</span>
-						<span className="evcert-document-type">· { __( 'Certificate template', 'events-certificates' ) }</span>
+						<span className="evcert-document-type">· { __( 'Certificate template', 'evcert' ) }</span>
 					</button>
 				</div>
 				<div className="evcert-header-right">
 					{ /* The state of saving comes first, as in the post editor; the Save button is the primary one. */ }
 					<SavedState status={ status } />
 					{ /* The declaration sheet: pressed while it is shown (the certificate is not shown then); a second press goes back. */ }
-					{ ( declarationEnabled() || side === 'back' ) && <Button size="compact" icon={ pages } isPressed={ side === 'back' } onClick={ () => showSide( side === 'back' ? 'front' : 'back' ) } label={ __( 'Declaration', 'events-certificates' ) } /> }
+					{ ( declarationEnabled() || side === 'back' ) && <Button size="compact" icon={ pages } isPressed={ side === 'back' } onClick={ () => showSide( side === 'back' ? 'front' : 'back' ) } label={ __( 'Declaration', 'evcert' ) } /> }
 					{ /* One View menu (docs/decisions/0063): the language the texts are edited in, Dark mode and Preview in a new tab; the screens too behind EVCERT_DEVELOPMENT_SCREEN_VIEWS. */ }
 					<ViewMenu
 						locales={ config.locales || [] }
@@ -1139,7 +1139,7 @@ export default function Editor() {
 						view={ view }
 						onView={ ( next ) => setView( next ) }
 					/>
-					<Button size="compact" icon={ drawerRight } isPressed={ !! sidebarTab } onClick={ () => setSidebar( sidebarTab ? null : current ? 'element' : 'design' ) } label={ __( 'Settings', 'events-certificates' ) } shortcut={ displayShortcut.primaryShift( ',' ) } aria-controls="evcert-settings" aria-expanded={ !! sidebarTab } />
+					<Button size="compact" icon={ drawerRight } isPressed={ !! sidebarTab } onClick={ () => setSidebar( sidebarTab ? null : current ? 'element' : 'design' ) } label={ __( 'Settings', 'evcert' ) } shortcut={ displayShortcut.primaryShift( ',' ) } aria-controls="evcert-settings" aria-expanded={ !! sidebarTab } />
 					<Button
 						variant="primary"
 						size="compact"
@@ -1148,20 +1148,20 @@ export default function Editor() {
 						isBusy={ status === 'saving' }
 						disabled={ status !== 'dirty' && status !== 'error' }
 						accessibleWhenDisabled
-						label={ status === 'error' ? __( 'Couldn’t save. Try again.', 'events-certificates' ) : undefined }
+						label={ status === 'error' ? __( 'Couldn’t save. Try again.', 'evcert' ) : undefined }
 						showTooltip={ status === 'error' }
 					>
-						{ __( 'Save', 'events-certificates' ) }
+						{ __( 'Save', 'evcert' ) }
 					</Button>
-					<DropdownMenu icon={ moreVertical } label={ __( 'Options', 'events-certificates' ) } popoverProps={ { placement: 'bottom-end' } } toggleProps={ { size: 'compact', tooltipPosition: 'bottom' } as never }>
+					<DropdownMenu icon={ moreVertical } label={ __( 'Options', 'evcert' ) } popoverProps={ { placement: 'bottom-end' } } toggleProps={ { size: 'compact', tooltipPosition: 'bottom' } as never }>
 						{ ( { onClose } ) => (
 							<>
-								<MenuGroup label={ __( 'Design', 'events-certificates' ) }>
-									<MenuItem onClick={ () => { exportBlocks(); onClose(); } }>{ __( 'Export', 'events-certificates' ) }</MenuItem>
-									{ config.exportZip && <MenuItem onClick={ () => { exportZip(); onClose(); } }>{ __( 'Export with its files (.zip)', 'events-certificates' ) }</MenuItem> }
-									<MenuItem onClick={ () => { setImporting( true ); onClose(); } }>{ __( 'Import…', 'events-certificates' ) }</MenuItem>
-									<MenuItem onClick={ () => { setRestoring( true ); onClose(); } }>{ __( 'Restore', 'events-certificates' ) }</MenuItem>
-									<MenuItem onClick={ () => { replaceWithSeed( blankDesign() ); onClose(); } }>{ __( 'Clear', 'events-certificates' ) }</MenuItem>
+								<MenuGroup label={ __( 'Design', 'evcert' ) }>
+									<MenuItem onClick={ () => { exportBlocks(); onClose(); } }>{ __( 'Export', 'evcert' ) }</MenuItem>
+									{ config.exportZip && <MenuItem onClick={ () => { exportZip(); onClose(); } }>{ __( 'Export with its files (.zip)', 'evcert' ) }</MenuItem> }
+									<MenuItem onClick={ () => { setImporting( true ); onClose(); } }>{ __( 'Import…', 'evcert' ) }</MenuItem>
+									<MenuItem onClick={ () => { setRestoring( true ); onClose(); } }>{ __( 'Restore', 'evcert' ) }</MenuItem>
+									<MenuItem onClick={ () => { replaceWithSeed( blankDesign() ); onClose(); } }>{ __( 'Clear', 'evcert' ) }</MenuItem>
 								</MenuGroup>
 							</>
 						) }
@@ -1209,9 +1209,9 @@ export default function Editor() {
 								{ /* As the core's List View sidebar: the tab (one: the list) and the close button, then the list with a little room around it. */ }
 								<div className="evcert-sidebar-tabs">
 									<button type="button" role="tab" aria-selected="true" className="is-active">
-										{ __( 'List', 'events-certificates' ) }
+										{ __( 'List', 'evcert' ) }
 									</button>
-									<Button size="compact" icon={ closeSmall } className="evcert-sidebar-close" onClick={ () => setPanel( null ) } label={ __( 'Close', 'events-certificates' ) } />
+									<Button size="compact" icon={ closeSmall } className="evcert-sidebar-close" onClick={ () => setPanel( null ) } label={ __( 'Close', 'evcert' ) } />
 								</div>
 								<div className="evcert-layers-panel">
 									<BlockLayers />
@@ -1304,7 +1304,7 @@ export default function Editor() {
 												<foreignObject key={ el.id } x={ ( el.x || 0 ) + ( el.ox || 0 ) } y={ ( el.y || 0 ) + ( el.oy || 0 ) } width={ el.w } height={ Math.max( heightOf( el ), sizePt( ( el as TextEl ).size ) * lineHeightFactor( ( el as TextEl ).lh, sizePt( ( el as TextEl ).size ) ) * 6 ) } style={ { overflow: 'visible' } } onPointerDown={ ( event ) => event.stopPropagation() }>
 													<FieldText
 														inline
-														label={ stockName( el.name || '' ) || __( 'Text', 'events-certificates' ) }
+														label={ stockName( el.name || '' ) || __( 'Text', 'evcert' ) }
 														runs={ editing.runs }
 														onChange={ ( runs ) => setEditing( { id: el.id, runs } ) }
 														sample={ sample }
@@ -1347,10 +1347,10 @@ export default function Editor() {
 				</div>
 
 				{ sidebarTab && (
-					<aside id="evcert-settings" className="evcert-sidebar" aria-label={ __( 'Settings', 'events-certificates' ) }>
+					<aside id="evcert-settings" className="evcert-sidebar" aria-label={ __( 'Settings', 'evcert' ) }>
 						<div className="evcert-sidebar-tabs" role="tablist">
 							<button type="button" role="tab" aria-selected={ sidebarTab === 'design' } className={ sidebarTab === 'design' ? 'is-active' : '' } onClick={ () => setSidebar( 'design' ) }>
-								{ __( 'Certificate', 'events-certificates' ) }
+								{ __( 'Certificate', 'evcert' ) }
 							</button>
 							<button
 								type="button"
@@ -1360,10 +1360,10 @@ export default function Editor() {
 								disabled={ ! current && ! selectedMany.length }
 								onClick={ () => setSidebar( 'element' ) }
 							>
-								{ __( 'Block', 'events-certificates' ) }
+								{ __( 'Block', 'evcert' ) }
 							</button>
 							{ /* As the core's: the small close icon in a compact button, with a tooltip that has the shortcut. */ }
-							<Button size="compact" icon={ closeSmall } className="evcert-sidebar-close" onClick={ () => setSidebar( null ) } label={ __( 'Close settings', 'events-certificates' ) } shortcut={ displayShortcut.primaryShift( ',' ) } aria-controls="evcert-settings" />
+							<Button size="compact" icon={ closeSmall } className="evcert-sidebar-close" onClick={ () => setSidebar( null ) } label={ __( 'Close settings', 'evcert' ) } shortcut={ displayShortcut.primaryShift( ',' ) } aria-controls="evcert-settings" />
 						</div>
 						{ sidebarTab === 'element' && current && (
 							<Inspector key={ current.id } el={ current } stored={ currentStored } design={ design } mode={ mode } tab={ tab } locale={ LOCALE } language={ language } siteLocale={ siteLocale } sample={ sample } onChange={ ( patch ) => update( current.id, patch ) } onBox={ ( b ) => setBox( current.id, b ) } onImage={ ( picked ) => pickImage( current.id, picked ) } holder={ currentHolder } />
@@ -1375,11 +1375,11 @@ export default function Editor() {
 										<Icon icon={ copy } />
 									</span>
 									<div>
-										<h2 className="evcert-card__title">{ sprintf( /* translators: %d: how many blocks are selected. */ _n( '%d block selected', '%d blocks selected', selectedMany.length, 'events-certificates' ), selectedMany.length ) }</h2>
+										<h2 className="evcert-card__title">{ sprintf( /* translators: %d: how many blocks are selected. */ _n( '%d block selected', '%d blocks selected', selectedMany.length, 'evcert' ), selectedMany.length ) }</h2>
 									</div>
 								</div>
-								<div className="evcert-anchors__align" role="group" aria-label={ __( 'Align', 'events-certificates' ) }>
-									<span className="components-base-control__label">{ __( 'Align', 'events-certificates' ) }</span>
+								<div className="evcert-anchors__align" role="group" aria-label={ __( 'Align', 'evcert' ) }>
+									<span className="components-base-control__label">{ __( 'Align', 'evcert' ) }</span>
 									<HStack spacing={ 1 } justify="flex-start">
 										{ ALIGNS().map( ( [ side, icon, text ] ) => (
 											<Button key={ side } icon={ icon } size="compact" label={ text } onClick={ () => alignMany( selectedMany, side ) } />
@@ -1410,7 +1410,7 @@ export default function Editor() {
 				const els = locking.map( ( id ) => findEl( design.elements, id ) ).filter( Boolean ) as Element[];
 				return els.length ? (
 					<LockModal
-						name={ els.length === 1 ? ( els[ 0 ].type === 'group' ? groupLabel( els[ 0 ], stockName ) : stockName( els[ 0 ].name || '' ) || els[ 0 ].type ) : sprintf( /* translators: %d: how many blocks. */ _n( '%d block', '%d blocks', els.length, 'events-certificates' ), els.length ) }
+						name={ els.length === 1 ? ( els[ 0 ].type === 'group' ? groupLabel( els[ 0 ], stockName ) : stockName( els[ 0 ].name || '' ) || els[ 0 ].type ) : sprintf( /* translators: %d: how many blocks. */ _n( '%d block', '%d blocks', els.length, 'evcert' ), els.length ) }
 						initial={ { move: els.every( ( el ) => lockOf( el ).move ), remove: els.every( ( el ) => lockOf( el ).remove ) } }
 						hasGroup={ els.some( isGroup ) }
 						onApply={ ( lock, deep ) => commit( { ...design, elements: setLock( design.elements, locking, lock, deep ) } ) }
@@ -1427,7 +1427,7 @@ export default function Editor() {
 						onApply={ ( change ) => {
 							commit( { ...design, elements: setHidden( design.elements, hiding, change ) } );
 							const hidden = ( change.edit ?? hiddenState( els, 'edit' ) === 'on' ) || ( change.view ?? hiddenState( els, 'view' ) === 'on' );
-							setNotice( hidden ? sprintf( els.length > 1 ? /* translators: %s: the shortcut of the List. */ __( 'Blocks hidden. You can access them via the List (%s).', 'events-certificates' ) : /* translators: %s: the shortcut of the List. */ __( 'Block hidden. You can access it via the List (%s).', 'events-certificates' ), display( MAC ).access( 'o' ) ) : null );
+							setNotice( hidden ? sprintf( els.length > 1 ? /* translators: %s: the shortcut of the List. */ __( 'Blocks hidden. You can access them via the List (%s).', 'evcert' ) : /* translators: %s: the shortcut of the List. */ __( 'Block hidden. You can access it via the List (%s).', 'evcert' ), display( MAC ).access( 'o' ) ) : null );
 						} }
 						onClose={ () => setHiding( null ) }
 					/>
@@ -1503,9 +1503,9 @@ export default function Editor() {
 				/>
 			) }
 			<footer className="evcert-footer">
-				<nav className="evcert-breadcrumb" aria-label={ __( 'Selection', 'events-certificates' ) }>
+				<nav className="evcert-breadcrumb" aria-label={ __( 'Selection', 'evcert' ) }>
 					<button type="button" onClick={ () => setSelected( null ) }>
-						{ __( 'Certificate', 'events-certificates' ) }
+						{ __( 'Certificate', 'evcert' ) }
 					</button>
 					{ current && (
 						<>
@@ -1516,7 +1516,7 @@ export default function Editor() {
 					{ selectedMany.length > 0 && (
 						<>
 							<span aria-hidden="true"> › </span>
-							<span>{ sprintf( /* translators: %d: how many blocks are selected. */ _n( '%d block', '%d blocks', selectedMany.length, 'events-certificates' ), selectedMany.length ) }</span>
+							<span>{ sprintf( /* translators: %d: how many blocks are selected. */ _n( '%d block', '%d blocks', selectedMany.length, 'evcert' ), selectedMany.length ) }</span>
 						</>
 					) }
 				</nav>
@@ -1524,9 +1524,9 @@ export default function Editor() {
 					<span className="evcert-view-badge">
 						{ sprintf(
 							/* translators: 1: screen (Desktop, Tablet, Mobile), 2: orientation, 3: width, 4: height. */
-							__( '%1$s · %2$s · %3$s × %4$s', 'events-certificates' ),
-							{ desktop: __( 'Desktop', 'events-certificates' ), tablet: __( 'Tablet', 'events-certificates' ), mobile: __( 'Mobile', 'events-certificates' ) }[ view.device ],
-							view.orientation === 'portrait' ? __( 'Portrait', 'events-certificates' ) : __( 'Landscape', 'events-certificates' ),
+							__( '%1$s · %2$s · %3$s × %4$s', 'evcert' ),
+							{ desktop: __( 'Desktop', 'evcert' ), tablet: __( 'Tablet', 'evcert' ), mobile: __( 'Mobile', 'evcert' ) }[ view.device ],
+							view.orientation === 'portrait' ? __( 'Portrait', 'evcert' ) : __( 'Landscape', 'evcert' ),
 							String( design.page.w ),
 							String( design.page.h )
 						) }
@@ -1542,13 +1542,13 @@ export default function Editor() {
 			{ restoring && (
 				<ConfirmDialog
 					className="evcert-confirm"
-					confirmButtonText={ __( 'Restore', 'events-certificates' ) }
-					cancelButtonText={ __( 'Cancel', 'events-certificates' ) }
+					confirmButtonText={ __( 'Restore', 'evcert' ) }
+					cancelButtonText={ __( 'Cancel', 'evcert' ) }
 					onConfirm={ () => { replaceDesign( baseDesign() ); setSelected( null ); setRestoring( false ); } }
 					onCancel={ () => setRestoring( false ) }
 				>
-					<p>{ __( 'This replaces everything in this template (the page, the blocks and the colors) with the Basic design, the one a new site starts from.', 'events-certificates' ) }</p>
-					<p>{ __( 'Nothing is saved until you click Save, and Undo brings your design back.', 'events-certificates' ) }</p>
+					<p>{ __( 'This replaces everything in this template (the page, the blocks and the colors) with the Basic design, the one a new site starts from.', 'evcert' ) }</p>
+					<p>{ __( 'Nothing is saved until you click Save, and Undo brings your design back.', 'evcert' ) }</p>
 				</ConfirmDialog>
 			) }
 			{ importing && <ImportModal onImport={ applyImport } onClose={ () => setImporting( false ) } /> }

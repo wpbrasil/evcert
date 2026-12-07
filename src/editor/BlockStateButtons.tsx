@@ -31,12 +31,12 @@ export default function BlockStateButtons( { selectionKey, hidden, locked, withL
 		<>
 			{ showHidden && (
 				<ToolbarGroup className="block-editor-block-visibility-toolbar">
-					<ToolbarButton icon={ hidden ? unseen : seen } label={ hidden ? __( 'Hidden', 'events-certificates' ) : __( 'Visible', 'events-certificates' ) } onClick={ onHide } />
+					<ToolbarButton icon={ hidden ? unseen : seen } label={ hidden ? __( 'Hidden', 'evcert' ) : __( 'Visible', 'evcert' ) } onClick={ onHide } />
 				</ToolbarGroup>
 			) }
 			{ showLock && (
 				<ToolbarGroup className="block-editor-block-lock-toolbar">
-					<ToolbarButton icon={ locked ? lock : unlock } label={ locked ? __( 'Unlock', 'events-certificates' ) : __( 'Lock', 'events-certificates' ) } onClick={ onLock } aria-haspopup="dialog" />
+					<ToolbarButton icon={ locked ? lock : unlock } label={ locked ? __( 'Unlock', 'evcert' ) : __( 'Lock', 'evcert' ) } onClick={ onLock } aria-haspopup="dialog" />
 				</ToolbarGroup>
 			) }
 		</>

@@ -3,7 +3,7 @@
  * Removes what the plugin leaves behind on every site of a network, or on
  * the site (includes/uninstall-site.php).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;

@@ -24,7 +24,7 @@ export default function Mover( { canUp = true, canDown = true, onOrder }: Props 
 							{ ...props }
 							className="block-editor-block-mover-button is-up-button"
 							icon={ chevronUp }
-							label={ __( 'Bring forward', 'events-certificates' ) }
+							label={ __( 'Bring forward', 'evcert' ) }
 							disabled={ ! canUp }
 							accessibleWhenDisabled
 							onClick={ canUp ? () => onOrder( 'up' ) : undefined }
@@ -38,7 +38,7 @@ export default function Mover( { canUp = true, canDown = true, onOrder }: Props 
 							{ ...props }
 							className="block-editor-block-mover-button is-down-button"
 							icon={ chevronDown }
-							label={ __( 'Send backward', 'events-certificates' ) }
+							label={ __( 'Send backward', 'evcert' ) }
 							disabled={ ! canDown }
 							accessibleWhenDisabled
 							onClick={ canDown ? () => onOrder( 'down' ) : undefined }

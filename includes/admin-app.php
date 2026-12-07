@@ -8,13 +8,13 @@
  * The page hides the admin menu and bar (like the block editor's full-screen
  * mode) and leaves the whole window to the canvas and its floating Dock.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\AdminApp;
+namespace Evcert\AdminApp;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Designs;
+use Evcert\Admin;
+use Evcert\Designs;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -116,7 +116,7 @@ function set_title() {
 	if ( ! is_editor_screen() ) {
 		return;
 	}
-	$GLOBALS['title'] = __( 'Edit certificate', 'events-certificates' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- core reads the screen title from $title.
+	$GLOBALS['title'] = __( 'Edit certificate', 'evcert' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- core reads the screen title from $title.
 }
 
 /**
@@ -148,21 +148,21 @@ function grid_enabled() {
  * @return array<string, array{label: string, title?: string}>
  */
 function preview_fields( $design_id = 0 ) {
-	if ( $design_id && \EventsCertificate\Designs\quick_design_id() === (int) $design_id ) {
+	if ( $design_id && \Evcert\Designs\quick_design_id() === (int) $design_id ) {
 		$fields = array(
-			'name'        => array( 'label' => __( 'Participant', 'events-certificates' ) ),
-			'event'       => array( 'label' => __( 'Event', 'events-certificates' ) ),
-			'signer_name' => array( 'label' => __( 'Signer', 'events-certificates' ) ),
-			'signer_role' => array( 'label' => __( 'Signer role', 'events-certificates' ) ),
+			'name'        => array( 'label' => __( 'Participant', 'evcert' ) ),
+			'event'       => array( 'label' => __( 'Event', 'evcert' ) ),
+			'signer_name' => array( 'label' => __( 'Signer', 'evcert' ) ),
+			'signer_role' => array( 'label' => __( 'Signer role', 'evcert' ) ),
 		);
 	} else {
 		$fields = array(
-			'name'     => array( 'label' => __( 'Participant', 'events-certificates' ) ),
-			'event'    => array( 'label' => __( 'Event', 'events-certificates' ) ),
-			'location' => array( 'label' => __( 'Location', 'events-certificates' ) ),
+			'name'     => array( 'label' => __( 'Participant', 'evcert' ) ),
+			'event'    => array( 'label' => __( 'Event', 'evcert' ) ),
+			'location' => array( 'label' => __( 'Location', 'evcert' ) ),
 			'hours'    => array(
-				'label' => __( 'Workload', 'events-certificates' ),
-				'title' => __( 'Workload (hours)', 'events-certificates' ),
+				'label' => __( 'Workload', 'evcert' ),
+				'title' => __( 'Workload (hours)', 'evcert' ),
 			),
 		);
 	}
@@ -221,14 +221,14 @@ function body_class( $classes ) {
  * build/routes/editor/content.js.
  */
 function editor_translations() {
-	$file = WP_LANG_DIR . '/plugins/events-certificates-' . determine_locale() . '-' . md5( 'build/routes/editor/content.js' ) . '.json';
-	$json = load_script_translations( $file, 'evcert/routes/editor/content', 'events-certificates' );
+	$file = WP_LANG_DIR . '/plugins/evcert-' . determine_locale() . '-' . md5( 'build/routes/editor/content.js' ) . '.json';
+	$json = load_script_translations( $file, 'evcert/routes/editor/content', 'evcert' );
 	if ( ! $json ) {
 		return;
 	}
 	wp_add_inline_script(
 		'evcert-editor-data',
-		'( function ( t ) { var d = t.locale_data[ "events-certificates" ] || t.locale_data.messages; d[ "" ].domain = "events-certificates"; wp.i18n.setLocaleData( d, "events-certificates" ); } )( ' . $json . ' );',
+		'( function ( t ) { var d = t.locale_data[ "evcert" ] || t.locale_data.messages; d[ "" ].domain = "evcert"; wp.i18n.setLocaleData( d, "evcert" ); } )( ' . $json . ' );',
 		'before'
 	);
 }
@@ -241,22 +241,22 @@ function enqueue() {
 	if ( ! is_editor_screen() ) {
 		return;
 	}
-	$url = plugins_url( '', __DIR__ . '/../events-certificates.php' );
+	$url = plugins_url( '', __DIR__ . '/../evcert.php' );
 	wp_enqueue_media();
-	$screen = \EventsCertificate\Assets\src( 'editor-screen', 'css' );
+	$screen = \Evcert\Assets\src( 'editor-screen', 'css' );
 	wp_enqueue_style( 'evcert-editor-screen', $screen['url'], array( 'wp-block-editor' ), $screen['version'] ); // The block editor's List View (the layers) is styled by it.
 	// The canvas's fonts: the plugin's and the ones installed in WordPress (the Font Library).
-	wp_add_inline_style( 'evcert-editor-screen', \EventsCertificate\Fonts\css( false, true ) );
+	wp_add_inline_style( 'evcert-editor-screen', \Evcert\Fonts\css( false, true ) );
 
 	$design = isset( $_GET['template'] ) ? absint( $_GET['template'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which template to open; editing goes through the REST API with its own nonce.
 	if ( ! $design || Designs\POST_TYPE !== get_post_type( $design ) ) {
 		$design = Designs\site_design_id();
 	}
-	$signer   = \EventsCertificate\Signer\current();
-	$issued   = \EventsCertificate\Render\issued_ts( array( 'issued_at' => gmdate( 'Y-m-d H:i:s' ) ) );
-	$event    = \EventsCertificate\Compat\CampTix\event_name();
-	$location = \EventsCertificate\Compat\CampTix\event_location();
-	wp_register_script( 'evcert-editor-data', false, array( 'wp-i18n' ), \EventsCertificate\VERSION, false );
+	$signer   = \Evcert\Signer\current();
+	$issued   = \Evcert\Render\issued_ts( array( 'issued_at' => gmdate( 'Y-m-d H:i:s' ) ) );
+	$event    = \Evcert\Compat\CampTix\event_name();
+	$location = \Evcert\Compat\CampTix\event_location();
+	wp_register_script( 'evcert-editor-data', false, array( 'wp-i18n' ), \Evcert\VERSION, false );
 	wp_enqueue_script( 'evcert-editor-data' );
 	editor_translations();
 	wp_add_inline_script(
@@ -269,11 +269,11 @@ function enqueue() {
 				// Whether Grid is offered as a layout (the option or the filter evcert_editor_grid; off by default).
 				'grid'          => grid_enabled(),
 				// Whether the dark colors are offered (Settings > Certificate colors: "Light and dark"): the preview and the Dark tab of the colors.
-				'darkMode'      => \EventsCertificate\Settings\dark_enabled(),
+				'darkMode'      => \Evcert\Settings\dark_enabled(),
 				// Whether the declaration page is on (Settings > Features): the template editor offers the Declaration tab only then.
-				'declaration'   => (bool) \EventsCertificate\Settings\value( 'declaration' ),
+				'declaration'   => (bool) \Evcert\Settings\value( 'declaration' ),
 				// The Basic design (filterable, Designs\basic()): where "Restore the Basic design" and an import start from.
-				'base'          => \EventsCertificate\Designs\basic(),
+				'base'          => \Evcert\Designs\basic(),
 				// Unfinished features, off unless turned on in wp-config.php.
 				'development'   => array(
 					'screenViews' => defined( 'EVCERT_DEVELOPMENT_SCREEN_VIEWS' ) && EVCERT_DEVELOPMENT_SCREEN_VIEWS,
@@ -283,34 +283,34 @@ function enqueue() {
 					static function ( $locale ) {
 						return array(
 							'locale' => $locale,
-							'name'   => \EventsCertificate\Verify\locale_name( $locale ),
+							'name'   => \Evcert\Verify\locale_name( $locale ),
 						);
 					},
-					\EventsCertificate\Verify\locales()
+					\Evcert\Verify\locales()
 				),
 				// The site's own language: the one the texts are written in (the others are their variants).
 				'siteLocale'    => get_locale(),
-				'exitUrl'       => \EventsCertificate\Templates\url(),
+				'exitUrl'       => \Evcert\Templates\url(),
 				// The ZIP of the saved template with its pictures and installed fonts, when it has any (and the site allows ZIP files).
-				'exportZip'     => \EventsCertificate\Bundle\template_zip_link( $design ),
+				'exportZip'     => \Evcert\Bundle\template_zip_link( $design ),
 				// Where the command palette can go.
 				'urls'          => array(
-					'certificates' => \EventsCertificate\Admin\page_url(),
-					'events'       => \EventsCertificate\EventsAdmin\url(),
-					'quick'        => admin_url( 'admin.php?page=' . \EventsCertificate\Generator\SLUG ),
+					'certificates' => \Evcert\Admin\page_url(),
+					'events'       => \Evcert\EventsAdmin\url(),
+					'quick'        => admin_url( 'admin.php?page=' . \Evcert\Generator\SLUG ),
 					'settings'     => Admin\settings_url(),
 				),
 				// The template's conditions: role names, and whether it is the default (applies to everyone else).
-				'roles'         => \EventsCertificate\Designs\role_labels(),
-				'isDefault'     => \EventsCertificate\Designs\site_design_id() === (int) $design,
+				'roles'         => \Evcert\Designs\role_labels(),
+				'isDefault'     => \Evcert\Designs\site_design_id() === (int) $design,
 				// The families the font picker offers (the plugin's and the installed ones), and whether the PDF can use each.
-				'families'      => \EventsCertificate\Fonts\choices(),
+				'families'      => \Evcert\Fonts\choices(),
 				'sample'        => array(
 					// The organizer who signs previews the participant too, when there is one.
 					'name'                  => $signer ? $signer['name'] : 'Alex Rivera',
 					// Real values where the site has them (an emptied preview value falls back to these).
 					'event'                 => '' !== $event ? $event : get_bloginfo( 'name' ),
-					'location'              => '' !== $location ? $location : __( 'City, Country', 'events-certificates' ),
+					'location'              => '' !== $location ? $location : __( 'City, Country', 'evcert' ),
 					// The date of issue as certificates show it (today, or the event's last day: Settings).
 					'date_iso'              => gmdate( 'Y-m-d\TH:i:s\Z', $issued ),
 					'date_site'             => wp_date( (string) get_option( 'date_format' ), $issued ),
@@ -318,47 +318,47 @@ function enqueue() {
 					'date_local'            => wp_date( 'Y-m-d\TH:i:s', $issued ),
 					'date_format'           => (string) get_option( 'date_format' ),
 					'hours'                 => '8',
-					'community'             => __( 'Community name', 'events-certificates' ),
+					'community'             => __( 'Community name', 'evcert' ),
 					'speakers'              => 'Alex Rivera',
-					'speakers_label'        => __( 'SPEAKER', 'events-certificates' ),
+					'speakers_label'        => __( 'SPEAKER', 'evcert' ),
 					/* translators: 1: start time, 2: end time. */
-					'event_time'            => sprintf( __( 'from %1$s to %2$s', 'events-certificates' ), '19:00', '22:00' ),
+					'event_time'            => sprintf( __( 'from %1$s to %2$s', 'evcert' ), '19:00', '22:00' ),
 					'event_link'            => 'example.org/event',
 					/* translators: %s: a date. */
-					'issued_on'             => sprintf( __( 'Issued on %s', 'events-certificates' ), \EventsCertificate\Render\format_date( $issued, 'long' ) ),
+					'issued_on'             => sprintf( __( 'Issued on %s', 'evcert' ), \Evcert\Render\format_date( $issued, 'long' ) ),
 					/* translators: %s: number of hours, e.g. "1 hour" or "8 hours". */
-					'hours_one'             => _n( '%s hour', '%s hours', 1, 'events-certificates' ),
+					'hours_one'             => _n( '%s hour', '%s hours', 1, 'evcert' ),
 					/* translators: %s: number of hours, e.g. "1 hour" or "8 hours". */
-					'hours_other'           => _n( '%s hour', '%s hours', 8, 'events-certificates' ),
+					'hours_other'           => _n( '%s hour', '%s hours', 8, 'evcert' ),
 					// What the preview of a certificate says of the person's role until it is changed (Certificate tab, Preview data): the most common one.
-					'role'                  => __( 'Attendee', 'events-certificates' ),
-					'details'               => __( 'Building accessible blocks', 'events-certificates' ),
+					'role'                  => __( 'Attendee', 'evcert' ),
+					'details'               => __( 'Building accessible blocks', 'evcert' ),
 					'document'              => 'CPF •••.•••.789-••',
-					'day'                   => __( 'Conference', 'events-certificates' ),
+					'day'                   => __( 'Conference', 'evcert' ),
 					'table'                 => 'Core',
-					'sessions'              => __( 'Building accessible blocks', 'events-certificates' ),
-					'activities'            => '31/10 — ' . __( 'Conference', 'events-certificates' ) . "\n09:30–10:30 · " . __( 'Building accessible blocks', 'events-certificates' ) . ' — Sam Taylor',
+					'sessions'              => __( 'Building accessible blocks', 'evcert' ),
+					'activities'            => '31/10 — ' . __( 'Conference', 'evcert' ) . "\n09:30–10:30 · " . __( 'Building accessible blocks', 'evcert' ) . ' — Sam Taylor',
 					// The statement as a certificate words it, with sample values.
 					'declaration_statement' => sprintf(
 						/* translators: 1: person (name and document), 2: event, 3: place, 4: days, 5: workload. */
-						__( 'We declare that %1$s took part in %2$s, held in %3$s, on %4$s, with a self-declared workload of %5$s, in the activities below.', 'events-certificates' ),
+						__( 'We declare that %1$s took part in %2$s, held in %3$s, on %4$s, with a self-declared workload of %5$s, in the activities below.', 'evcert' ),
 						( $signer ? $signer['name'] : 'Alex Rivera' ) . ', CPF •••.•••.789-••,',
 						'' !== $event ? $event : get_bloginfo( 'name' ),
-						'' !== $location ? $location : __( 'City, Country', 'events-certificates' ),
-						__( 'Conference', 'events-certificates' ),
+						'' !== $location ? $location : __( 'City, Country', 'evcert' ),
+						__( 'Conference', 'evcert' ),
 						/* translators: %s: number of hours, e.g. "1 hour" or "8 hours". */
-						sprintf( _n( '%s hour', '%s hours', 8, 'events-certificates' ), '8' )
+						sprintf( _n( '%s hour', '%s hours', 8, 'evcert' ), '8' )
 					),
 					// The organizer who signs, when there is one (Signer\current()); else sample values.
 					'signer_name'           => $signer ? $signer['name'] : 'Sam Taylor',
-					'signer_role'           => $signer && $signer['roles'] ? \EventsCertificate\Signer\role_in( $signer['roles'], determine_locale() ) : __( 'Event Coordinator', 'events-certificates' ),
+					'signer_role'           => $signer && $signer['roles'] ? \Evcert\Signer\role_in( $signer['roles'], determine_locale() ) : __( 'Event Coordinator', 'evcert' ),
 					'signature'             => $signer && $signer['signature'] ? (string) wp_json_encode( $signer['signature'] ) : '',
 					// A signature that is a picture (Settings): the signature element previews it as the certificates draw it.
 					'signature_image'       => $signer && empty( $signer['signature'] ) && ! empty( $signer['image'] ) ? (string) $signer['image'] : '',
 					// Clearly not a real code, like the QR placeholder; same length, so the layout is the real one.
 					'code'                  => 'XXXX-XXXX-XXXX-XXXX',
-					'verify_url'            => untrailingslashit( preg_replace( '#^https?://#', '', home_url( \EventsCertificate\Settings\value( 'slug' ) ) ) ),
-				) + \EventsCertificate\Render\phrases(),
+					'verify_url'            => untrailingslashit( preg_replace( '#^https?://#', '', home_url( \Evcert\Settings\value( 'slug' ) ) ) ),
+				) + \Evcert\Render\phrases(),
 			)
 		) . ';',
 		'before'

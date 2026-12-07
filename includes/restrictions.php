@@ -7,10 +7,10 @@
  * fonts, pictures of the Media Library and the vector drawings (SVG as paths). With one off, an export is a JSON without that kind of
  * data, and an import leaves it out and says so: a template arrives with empty places to fill by hand.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Restrictions;
+namespace Evcert\Restrictions;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -31,12 +31,12 @@ const OPTION = 'evcert_restrictions';
  */
 function labels() {
 	return array(
-		'export'   => __( 'Export', 'events-certificates' ),
-		'import'   => __( 'Import', 'events-certificates' ),
-		'zip'      => __( 'ZIP packages', 'events-certificates' ),
-		'fonts'    => __( 'Fonts in packages', 'events-certificates' ),
-		'pictures' => __( 'Pictures in packages', 'events-certificates' ),
-		'vectors'  => __( 'Vector drawings (SVG paths) in packages', 'events-certificates' ),
+		'export'   => __( 'Export', 'evcert' ),
+		'import'   => __( 'Import', 'evcert' ),
+		'zip'      => __( 'ZIP packages', 'evcert' ),
+		'fonts'    => __( 'Fonts in packages', 'evcert' ),
+		'pictures' => __( 'Pictures in packages', 'evcert' ),
+		'vectors'  => __( 'Vector drawings (SVG paths) in packages', 'evcert' ),
 	);
 }
 
@@ -57,7 +57,7 @@ function defaults( $multisite = null, $super = null, $integrated = null ) {
 			$allowed[ $feature ] = null === $super ? is_super_admin() : $super;
 		}
 	}
-	if ( null === $integrated ? \EventsCertificate\Environment\has_camptix() || \EventsCertificate\Environment\has_gatherpress() : $integrated ) {
+	if ( null === $integrated ? \Evcert\Environment\has_camptix() || \Evcert\Environment\has_gatherpress() : $integrated ) {
 		$allowed['export'] = false;
 		$allowed['import'] = false;
 	}
@@ -133,7 +133,7 @@ function allows( $feature ) {
  */
 function message( $feature ) {
 	/* translators: %s: a feature (Export, Import, ZIP packages…). */
-	return sprintf( __( '%s is turned off on this site.', 'events-certificates' ), labels()[ $feature ] ?? $feature );
+	return sprintf( __( '%s is turned off on this site.', 'evcert' ), labels()[ $feature ] ?? $feature );
 }
 
 /**

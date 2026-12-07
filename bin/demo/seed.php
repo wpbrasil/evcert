@@ -8,14 +8,14 @@
  * It is made for a throwaway site: it adds data and remembers the ids in the option `evcert_demo`, and a second run only prints them.
  * The last line is JSON: the ids the screenshot manifest's paths need ({event}, {design}, {course}).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-use EventsCertificate\Certificates;
-use EventsCertificate\Designs;
-use EventsCertificate\Events;
-use EventsCertificate\People;
-use EventsCertificate\Settings;
+use Evcert\Certificates;
+use Evcert\Designs;
+use Evcert\Events;
+use Evcert\People;
+use Evcert\Settings;
 
 $evcert_args     = isset( $args ) ? (array) $args : array();
 $evcert_scenario = isset( $evcert_demo_scenario ) ? $evcert_demo_scenario : ( $evcert_args[0] ?? 'standalone' );
@@ -58,9 +58,9 @@ update_option(
 
 // The starter templates, and the pages the plugin makes (they are made on an administrator's first screen otherwise).
 Designs\restore_starters( true );
-\EventsCertificate\QuickGenerator\ensure_page();
-\EventsCertificate\VerifyPage\ensure_page();
-\EventsCertificate\Mine\ensure_page();
+\Evcert\QuickGenerator\ensure_page();
+\Evcert\VerifyPage\ensure_page();
+\Evcert\Mine\ensure_page();
 
 // GatherPress: the event is GatherPress's. People said yes (RSVP "attending") and some of them were checked in at the door; the plugin reads
 // that, as its "Certificates" action of the event's row does, and the people who came get their certificates.
@@ -100,7 +100,7 @@ if ( 'gatherpress' === $evcert_scenario ) {
 			wp_set_object_terms( $comment, 'checked-in', '_gatherpress_rsvp_flag' );
 		}
 	}
-	$imported = \EventsCertificate\Compat\GatherPress\import( $gp );
+	$imported = \Evcert\Compat\GatherPress\import( $gp );
 	$event    = (int) $imported['event'];
 	foreach ( People\query( $event )['rows'] as $person ) {
 		if ( 'attended' === $person['status'] ) {

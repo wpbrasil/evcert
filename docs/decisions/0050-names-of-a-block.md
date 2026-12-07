@@ -11,7 +11,7 @@ And the `id` the editor makes for an element means nothing: it is there to selec
 ## Decision
 
 - In the file an element has **`width` and `height`** (points, as before) and an SVG a **`viewBox`** (`"0 0 24 24"`), not `w`, `h`, `vw` and `vh`:
-  `<!-- wp:events-certificates/certificate-svg {"name":"SVG","x":0,"y":0,"width":96,"height":96,"viewBox":"0 0 24 24","paths":[…]} /-->`.
+  `<!-- wp:evcert/certificate-svg {"name":"SVG","x":0,"y":0,"width":96,"height":96,"viewBox":"0 0 24 24","paths":[…]} /-->`.
 - An **id the editor made** (`<type>-<base36>-<n>`) is not written. It is made again when the file is read (`<type>-<position>`, not taken twice). The
   **ids that mean something stay**: `title`, `band-text`, and the `x-label`/`x-value` pairs (the label is not drawn when its value says nothing), which the
   PDF and the templates look for by id.

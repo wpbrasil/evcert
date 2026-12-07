@@ -1,13 +1,13 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "events-certificates/preview",
+	"name": "evcert/preview",
 	"version": "1.0.0",
 	"title": "Generator: preview",
-	"category": "events-certificates",
+	"category": "evcert",
 	"icon": "visibility",
 	"description": "The certificate preview and the download buttons.",
-	"textdomain": "events-certificates",
+	"textdomain": "evcert",
 	"attributes": {
 		"accent": {
 			"type": "string",

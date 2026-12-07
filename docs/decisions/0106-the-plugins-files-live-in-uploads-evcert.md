@@ -1,4 +1,4 @@
-# 0106 — The plugin's files live in uploads/events-certificates
+# 0106 — The plugin's files live in uploads/evcert
 
 Status: accepted (2026-12-04). Asked by the WordPress.org plugin review of 0.71.
 
@@ -11,7 +11,7 @@ for the plugin in uploads, no PHP file written, and private data protected from 
 
 ## Decision
 
-Everything the plugin writes is under `wp_get_upload_dir()['basedir'] . '/events-certificates'` (`includes/storage.php`):
+Everything the plugin writes is under `wp_get_upload_dir()['basedir'] . '/evcert'` (`includes/storage.php`):
 
 - `tmp/` — what an import is working on: its parts as plain JSON (0600) and the files of a ZIP, named by a keyed hash of the import's key
   (`Storage\private_name()`, HMAC with the site's auth salt), so a name gives nothing away; denied to the web by `.htaccess`

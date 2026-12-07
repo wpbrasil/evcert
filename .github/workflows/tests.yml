@@ -57,7 +57,7 @@ jobs:
 
       - name: PHPUnit, the scenarios of this PHP
         run: |
-          npx wp-env run tests-cli --env-cwd=wp-content/plugins/events-certificates bash -c '
+          npx wp-env run tests-cli --env-cwd=wp-content/plugins/evcert bash -c '
             for scenario in ${{ matrix.scenarios }}; do
               echo "::group::$scenario"
               EVCERT_INTEGRATIONS=$scenario WP_LOAD=/var/www/html/wp-load.php vendor/bin/phpunit || exit 1
@@ -73,7 +73,7 @@ jobs:
       # Nothing of the plugin's may be in the debug log (WP_DEBUG_LOG is on in .wp-env.json).
       - name: Debug log
         run: |
-          npx wp-env run cli bash -c 'f=wp-content/debug.log; if [ -f "$f" ] && grep -i "events-certificates" "$f"; then echo "::error::The plugin wrote to the debug log."; exit 1; fi; echo "The debug log has nothing of the plugin."'
+          npx wp-env run cli bash -c 'f=wp-content/debug.log; if [ -f "$f" ] && grep -i "evcert" "$f"; then echo "::error::The plugin wrote to the debug log."; exit 1; fi; echo "The debug log has nothing of the plugin."'
 
   plugin-check-zip:
     name: Plugin Check of the release zip (no options)
@@ -140,13 +140,13 @@ jobs:
       - name: Start WordPress as a network (wp-env)
         run: |
           npx wp-env start
-          npx wp-env run tests-cli wp core multisite-convert --title="Events Certificates network"
+          npx wp-env run tests-cli wp core multisite-convert --title="Evcert network"
           npx wp-env run tests-cli wp site create --slug=b --title="Site B"
-          npx wp-env run tests-cli wp plugin activate events-certificates camptix gatherpress --network
+          npx wp-env run tests-cli wp plugin activate evcert camptix gatherpress --network
 
       - name: PHPUnit on the main site and on a subsite
         run: |
-          npx wp-env run tests-cli --env-cwd=wp-content/plugins/events-certificates bash -c '
+          npx wp-env run tests-cli --env-cwd=wp-content/plugins/evcert bash -c '
             for scenario in none both; do
               for url in "" "http://localhost:8889/b/"; do
                 echo "::group::$scenario $url"

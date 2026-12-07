@@ -4,13 +4,13 @@
  * views by status, search by name, e-mail or code, sortable columns,
  * pagination with screen options, row actions and bulk revoke.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Admin;
+namespace Evcert\Admin;
 
-use EventsCertificate\Certificates;
-use EventsCertificate\Render;
+use Evcert\Certificates;
+use Evcert\Render;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -59,9 +59,9 @@ class List_Table extends \WP_List_Table {
 	 */
 	public static function status_labels() {
 		return array(
-			'issued'   => _x( 'Issued', 'certificate status', 'events-certificates' ),
-			'replaced' => _x( 'Replaced', 'certificate status', 'events-certificates' ),
-			'revoked'  => _x( 'Revoked', 'certificate status', 'events-certificates' ),
+			'issued'   => _x( 'Issued', 'certificate status', 'evcert' ),
+			'replaced' => _x( 'Replaced', 'certificate status', 'evcert' ),
+			'revoked'  => _x( 'Revoked', 'certificate status', 'evcert' ),
 		);
 	}
 
@@ -72,9 +72,9 @@ class List_Table extends \WP_List_Table {
 	 */
 	public static function view_labels() {
 		return array(
-			'issued'   => _x( 'Issued', 'certificates view', 'events-certificates' ),
-			'replaced' => _x( 'Replaced', 'certificates view', 'events-certificates' ),
-			'revoked'  => _x( 'Revoked', 'certificates view', 'events-certificates' ),
+			'issued'   => _x( 'Issued', 'certificates view', 'evcert' ),
+			'replaced' => _x( 'Replaced', 'certificates view', 'evcert' ),
+			'revoked'  => _x( 'Revoked', 'certificates view', 'evcert' ),
 		);
 	}
 
@@ -85,17 +85,17 @@ class List_Table extends \WP_List_Table {
 	 */
 	public function get_columns() {
 		// Without verification no certificate shows a code, so there is no code column.
-		$verification = \EventsCertificate\Environment\verification_enabled();
+		$verification = \Evcert\Environment\verification_enabled();
 
 		return array_filter(
 			array(
 				'cb'        => '<input type="checkbox" />',
-				'name'      => __( 'Name', 'events-certificates' ),
-				'code'      => $verification ? __( 'Code', 'events-certificates' ) : '',
-				'role'      => __( 'Role', 'events-certificates' ),
-				'event'     => __( 'Event', 'events-certificates' ),
-				'hours'     => __( 'Workload', 'events-certificates' ),
-				'issued_at' => __( 'Date', 'events-certificates' ),
+				'name'      => __( 'Name', 'evcert' ),
+				'code'      => $verification ? __( 'Code', 'evcert' ) : '',
+				'role'      => __( 'Role', 'evcert' ),
+				'event'     => __( 'Event', 'evcert' ),
+				'hours'     => __( 'Workload', 'evcert' ),
+				'issued_at' => __( 'Date', 'evcert' ),
 			),
 			'strlen'
 		);
@@ -111,7 +111,7 @@ class List_Table extends \WP_List_Table {
 			'name'      => array( 'name', false ),
 			'issued_at' => array( 'issued_at', true ),
 		);
-		if ( \EventsCertificate\Environment\verification_enabled() ) {
+		if ( \Evcert\Environment\verification_enabled() ) {
 			$sortable['code'] = array( 'code', false );
 		}
 
@@ -141,7 +141,7 @@ class List_Table extends \WP_List_Table {
 				'<a href="%s"%s>%s <span class="count">(%s)</span></a>',
 				esc_url( $base ),
 				'' === $current ? ' class="current" aria-current="page"' : '',
-				esc_html_x( 'All', 'certificates view', 'events-certificates' ),
+				esc_html_x( 'All', 'certificates view', 'evcert' ),
 				esc_html( number_format_i18n( array_sum( array_intersect_key( $counts, array_flip( self::STATUSES ) ) ) ) )
 			),
 		);
@@ -163,7 +163,7 @@ class List_Table extends \WP_List_Table {
 				'<a href="%s"%s>%s <span class="count">(%s)</span></a>',
 				esc_url( add_query_arg( 'status', 'trash', $base ) ),
 				$this->in_trash() ? ' class="current" aria-current="page"' : '',
-				esc_html__( 'Trash', 'events-certificates' ),
+				esc_html__( 'Trash', 'evcert' ),
 				esc_html( number_format_i18n( (int) ( $counts['trash'] ?? 0 ) ) )
 			);
 		}
@@ -179,13 +179,13 @@ class List_Table extends \WP_List_Table {
 	protected function get_bulk_actions() {
 		if ( $this->in_trash() ) {
 			return array(
-				'untrash' => __( 'Restore', 'events-certificates' ),
-				'delete'  => __( 'Delete permanently', 'events-certificates' ),
+				'untrash' => __( 'Restore', 'evcert' ),
+				'delete'  => __( 'Delete permanently', 'evcert' ),
 			);
 		}
-		$actions = \EventsCertificate\Environment\verification_enabled() ? array( 'revoke' => __( 'Revoke', 'events-certificates' ) ) : array();
+		$actions = \Evcert\Environment\verification_enabled() ? array( 'revoke' => __( 'Revoke', 'evcert' ) ) : array();
 
-		return $actions + array( 'trash' => __( 'Move to Trash', 'events-certificates' ) );
+		return $actions + array( 'trash' => __( 'Move to Trash', 'evcert' ) );
 	}
 
 	/**
@@ -207,7 +207,7 @@ class List_Table extends \WP_List_Table {
 	private function current_role() {
 		$role = isset( $_GET['role'] ) ? sanitize_key( wp_unslash( $_GET['role'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a list filter.
 
-		return isset( \EventsCertificate\Designs\role_labels()[ $role ] ) ? $role : '';
+		return isset( \Evcert\Designs\role_labels()[ $role ] ) ? $role : '';
 	}
 
 	/**
@@ -229,7 +229,7 @@ class List_Table extends \WP_List_Table {
 			// In the Trash, a button to empty it, next to the bulk actions.
 			if ( $this->has_items() ) {
 				echo '<div class="alignleft actions">';
-				submit_button( __( 'Empty Trash', 'events-certificates' ), 'apply', 'top' === $which ? 'delete_all' : 'delete_all2', false, array( 'id' => 'top' === $which ? 'delete_all' : 'delete_all2' ) );
+				submit_button( __( 'Empty Trash', 'evcert' ), 'apply', 'top' === $which ? 'delete_all' : 'delete_all2', false, array( 'id' => 'top' === $which ? 'delete_all' : 'delete_all2' ) );
 				echo '</div>';
 			}
 			return;
@@ -238,22 +238,22 @@ class List_Table extends \WP_List_Table {
 			return;
 		}
 		echo '<div class="alignleft actions">';
-		echo '<label class="screen-reader-text" for="filter-by-role">' . esc_html__( 'Filter by role', 'events-certificates' ) . '</label>';
-		echo '<select name="role" id="filter-by-role"><option value="">' . esc_html__( 'All roles', 'events-certificates' ) . '</option>';
-		foreach ( \EventsCertificate\Designs\role_labels() as $role => $label ) {
+		echo '<label class="screen-reader-text" for="filter-by-role">' . esc_html__( 'Filter by role', 'evcert' ) . '</label>';
+		echo '<select name="role" id="filter-by-role"><option value="">' . esc_html__( 'All roles', 'evcert' ) . '</option>';
+		foreach ( \Evcert\Designs\role_labels() as $role => $label ) {
 			printf( '<option value="%s"%s>%s</option>', esc_attr( $role ), selected( $this->current_role(), $role, false ), esc_html( $label ) );
 		}
 		echo '</select>';
-		$events = \EventsCertificate\Events\all();
+		$events = \Evcert\Events\all();
 		if ( $events ) {
-			echo '<label class="screen-reader-text" for="filter-by-event">' . esc_html__( 'Filter by event', 'events-certificates' ) . '</label>';
-			echo '<select name="event_id" id="filter-by-event"><option value="0">' . esc_html__( 'All events', 'events-certificates' ) . '</option>';
+			echo '<label class="screen-reader-text" for="filter-by-event">' . esc_html__( 'Filter by event', 'evcert' ) . '</label>';
+			echo '<select name="event_id" id="filter-by-event"><option value="0">' . esc_html__( 'All events', 'evcert' ) . '</option>';
 			foreach ( $events as $event ) {
 				printf( '<option value="%d"%s>%s</option>', (int) $event->ID, selected( $this->current_event(), (int) $event->ID, false ), esc_html( $event->post_title ) );
 			}
 			echo '</select>';
 		}
-		submit_button( __( 'Filter', 'events-certificates' ), '', 'filter_action', false, array( 'id' => 'evcert-post-query-submit' ) );
+		submit_button( __( 'Filter', 'evcert' ), '', 'filter_action', false, array( 'id' => 'evcert-post-query-submit' ) );
 		echo '</div>';
 	}
 
@@ -292,10 +292,10 @@ class List_Table extends \WP_List_Table {
 	 */
 	public function no_items() {
 		if ( $this->in_trash() ) {
-			esc_html_e( 'No certificates in the Trash.', 'events-certificates' );
+			esc_html_e( 'No certificates in the Trash.', 'evcert' );
 			return;
 		}
-		esc_html_e( 'No certificates found.', 'events-certificates' );
+		esc_html_e( 'No certificates found.', 'evcert' );
 	}
 
 	/**
@@ -334,25 +334,25 @@ class List_Table extends \WP_List_Table {
 				'%s<strong>%s</strong> &#8212; <span class="post-state">%s</span>%s%s',
 				avatar( $item ),
 				esc_html( $item['name'] ),
-				esc_html__( 'Trash', 'events-certificates' ),
+				esc_html__( 'Trash', 'evcert' ),
 				$item['email'] ? '<br><span class="description">' . esc_html( $item['email'] ) . '</span>' : '',
 				$this->row_actions(
 					array(
-						'untrash' => sprintf( '<a href="%s">%s</a>', esc_url( $act( 'untrash' ) ), esc_html__( 'Restore', 'events-certificates' ) ),
-						'delete'  => sprintf( '<a href="%s" class="submitdelete">%s</a>', esc_url( $act( 'delete' ) ), esc_html__( 'Delete permanently', 'events-certificates' ) ),
+						'untrash' => sprintf( '<a href="%s">%s</a>', esc_url( $act( 'untrash' ) ), esc_html__( 'Restore', 'evcert' ) ),
+						'delete'  => sprintf( '<a href="%s" class="submitdelete">%s</a>', esc_url( $act( 'delete' ) ), esc_html__( 'Delete permanently', 'evcert' ) ),
 					)
 				)
 			);
 		}
 		$actions = array(
-			'view' => sprintf( '<a href="%s" target="_blank">%s</a>', esc_url( $url ), esc_html__( 'View', 'events-certificates' ) ),
+			'view' => sprintf( '<a href="%s" target="_blank">%s</a>', esc_url( $url ), esc_html__( 'View', 'evcert' ) ),
 		);
 		if ( 'issued' === $item['status'] ) {
-			$actions['pdf']     = sprintf( '<a href="%s" target="_blank">%s</a>', esc_url( \EventsCertificate\Verify\pdf_url( $item ) ), esc_html__( 'PDF', 'events-certificates' ) );
-			$verification       = \EventsCertificate\Environment\verification_enabled();
-			$actions['reissue'] = sprintf( '<a href="%s">%s</a>', esc_url( add_query_arg( 'evcert_reissue', (int) $item['id'], page_url() ) ), $verification ? esc_html__( 'Correct and reissue', 'events-certificates' ) : esc_html__( 'Edit', 'events-certificates' ) );
+			$actions['pdf']     = sprintf( '<a href="%s" target="_blank">%s</a>', esc_url( \Evcert\Verify\pdf_url( $item ) ), esc_html__( 'PDF', 'evcert' ) );
+			$verification       = \Evcert\Environment\verification_enabled();
+			$actions['reissue'] = sprintf( '<a href="%s">%s</a>', esc_url( add_query_arg( 'evcert_reissue', (int) $item['id'], page_url() ) ), $verification ? esc_html__( 'Correct and reissue', 'evcert' ) : esc_html__( 'Edit', 'evcert' ) );
 		}
-		if ( 'issued' === $item['status'] && \EventsCertificate\Environment\verification_enabled() ) {
+		if ( 'issued' === $item['status'] && \Evcert\Environment\verification_enabled() ) {
 			$actions['revoke'] = sprintf(
 				'<a href="%s" class="submitdelete" data-evcert-confirm="%s">%s</a>',
 				esc_url(
@@ -366,8 +366,8 @@ class List_Table extends \WP_List_Table {
 						'bulk-certificates'
 					)
 				),
-				esc_attr__( 'Revoke this certificate? Its code will then say it was revoked.', 'events-certificates' ),
-				esc_html__( 'Revoke', 'events-certificates' )
+				esc_attr__( 'Revoke this certificate? Its code will then say it was revoked.', 'evcert' ),
+				esc_html__( 'Revoke', 'evcert' )
 			);
 		}
 		$actions['trash'] = sprintf(
@@ -383,7 +383,7 @@ class List_Table extends \WP_List_Table {
 					'bulk-certificates'
 				)
 			),
-			esc_html__( 'Trash', 'events-certificates' )
+			esc_html__( 'Trash', 'evcert' )
 		);
 		$source           = $this->source_link( $item );
 		if ( '' !== $source ) {
@@ -400,7 +400,7 @@ class List_Table extends \WP_List_Table {
 			$new = Certificates\get( (int) $item['replaced_by'] );
 			if ( $new ) {
 				/* translators: %s: code of the new certificate. */
-				$note = sprintf( esc_html__( 'Replaced by %s', 'events-certificates' ), '<code>' . esc_html( $new['code'] ) . '</code>' );
+				$note = sprintf( esc_html__( 'Replaced by %s', 'evcert' ), '<code>' . esc_html( $new['code'] ) . '</code>' );
 			}
 		} elseif ( 'revoked' === $item['status'] && $item['revoked_reason'] ) {
 			$note = esc_html( $item['revoked_reason'] );
@@ -429,12 +429,12 @@ class List_Table extends \WP_List_Table {
 			// No link when the attendee cannot be edited here (CampTix is not active, or the user may not).
 			$edit = get_edit_post_link( (int) $item['source_ref'] );
 			if ( $edit ) {
-				return sprintf( '<a href="%s">%s</a>', esc_url( $edit ), esc_html__( 'Attendee', 'events-certificates' ) );
+				return sprintf( '<a href="%s">%s</a>', esc_url( $edit ), esc_html__( 'Attendee', 'evcert' ) );
 			}
 		}
-		$event = \EventsCertificate\Events\of_certificate( $item );
+		$event = \Evcert\Events\of_certificate( $item );
 		if ( $event ) {
-			return sprintf( '<a href="%s">%s</a>', esc_url( \EventsCertificate\EventsAdmin\participants_url( (int) $event['id'] ) ), esc_html__( 'Participant', 'events-certificates' ) );
+			return sprintf( '<a href="%s">%s</a>', esc_url( \Evcert\EventsAdmin\participants_url( (int) $event['id'] ) ), esc_html__( 'Participant', 'evcert' ) );
 		}
 
 		return '';
@@ -459,10 +459,10 @@ class List_Table extends \WP_List_Table {
 	protected function column_role( $item ) {
 		$role = (string) $item['role'];
 		if ( '' === $role ) {
-			return '<span aria-hidden="true">&#8212;</span><span class="screen-reader-text">' . esc_html__( 'No role', 'events-certificates' ) . '</span>';
+			return '<span aria-hidden="true">&#8212;</span><span class="screen-reader-text">' . esc_html__( 'No role', 'evcert' ) . '</span>';
 		}
 
-		return sprintf( '<a href="%s">%s</a>', esc_url( add_query_arg( 'role', $role, remove_query_arg( array( 'paged', 'role' ) ) ) ), esc_html( \EventsCertificate\Designs\role_labels()[ $role ] ?? $role ) );
+		return sprintf( '<a href="%s">%s</a>', esc_url( add_query_arg( 'role', $role, remove_query_arg( array( 'paged', 'role' ) ) ) ), esc_html( \Evcert\Designs\role_labels()[ $role ] ?? $role ) );
 	}
 
 	/**
@@ -472,7 +472,7 @@ class List_Table extends \WP_List_Table {
 	 * @return string
 	 */
 	protected function column_event( $item ) {
-		return esc_html( \EventsCertificate\Render\event_title( $item ) );
+		return esc_html( \Evcert\Render\event_title( $item ) );
 	}
 
 	/**
@@ -499,7 +499,7 @@ class List_Table extends \WP_List_Table {
 		return esc_html( self::status_labels()[ $item['status'] ] ?? $item['status'] ) . '<br>' . esc_html(
 			sprintf(
 				/* translators: 1: date, 2: time. */
-				__( '%1$s at %2$s', 'events-certificates' ),
+				__( '%1$s at %2$s', 'evcert' ),
 				wp_date( get_option( 'date_format' ), $ts ),
 				wp_date( get_option( 'time_format' ), $ts )
 			)

@@ -2,12 +2,12 @@
 /**
  * The templates list: the Trash can be opened, and a template comes back from it.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Designs;
+use Evcert\Designs;
 
 /**
  * A trashed template is listed in the Trash, not among the templates, and goes back as a published one.
@@ -43,7 +43,7 @@ class TemplatesTrashTest extends Test_Case {
 	public function test_the_views_open_the_trash() {
 		wp_set_current_user( 1 );
 		require_once dirname( __DIR__, 2 ) . '/includes/class-templates-list-table.php';
-		$table = new \EventsCertificate\Templates\Templates_List_Table();
+		$table = new \Evcert\Templates\Templates_List_Table();
 		$views = ( new \ReflectionMethod( $table, 'get_views' ) );
 		$views->setAccessible( true );
 		$this->assertArrayHasKey( 'all', $views->invoke( $table ) );

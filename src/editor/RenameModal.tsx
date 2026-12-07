@@ -25,12 +25,12 @@ export default function RenameModal( { name, original, onSave, onClose }: Props 
 	const valid = changed || edited === original;
 	const submit = () => {
 		const next = reset ? undefined : ( edited as string ).trim();
-		speak( sprintf( next === undefined ? /* translators: %s: the block's name. */ __( 'Block name reset to: "%s".', 'events-certificates' ) : /* translators: %s: the block's name. */ __( 'Block name changed to: "%s".', 'events-certificates' ), next ?? original ), 'assertive' );
+		speak( sprintf( next === undefined ? /* translators: %s: the block's name. */ __( 'Block name reset to: "%s".', 'evcert' ) : /* translators: %s: the block's name. */ __( 'Block name changed to: "%s".', 'evcert' ), next ?? original ), 'assertive' );
 		onSave( next );
 		onClose();
 	};
 	return (
-		<Modal title={ __( 'Rename', 'events-certificates' ) } onRequestClose={ onClose } overlayClassName="block-editor-block-rename-modal" focusOnMount="firstContentElement" size="small">
+		<Modal title={ __( 'Rename', 'evcert' ) } onRequestClose={ onClose } overlayClassName="block-editor-block-rename-modal" focusOnMount="firstContentElement" size="small">
 			<form
 				onSubmit={ ( event ) => {
 					event.preventDefault();
@@ -40,13 +40,13 @@ export default function RenameModal( { name, original, onSave, onClose }: Props 
 				} }
 			>
 				<VStack spacing="3">
-					<TextControl __next40pxDefaultSize __nextHasNoMarginBottom value={ shown } label={ __( 'Name', 'events-certificates' ) } placeholder={ original } onChange={ setEdited } onFocus={ ( event ) => event.target.select() } />
+					<TextControl __next40pxDefaultSize __nextHasNoMarginBottom value={ shown } label={ __( 'Name', 'evcert' ) } placeholder={ original } onChange={ setEdited } onFocus={ ( event ) => event.target.select() } />
 					<HStack justify="right">
 						<Button __next40pxDefaultSize variant="tertiary" onClick={ onClose }>
-							{ __( 'Cancel', 'events-certificates' ) }
+							{ __( 'Cancel', 'evcert' ) }
 						</Button>
 						<Button __next40pxDefaultSize accessibleWhenDisabled disabled={ ! valid } variant="primary" type="submit">
-							{ __( 'Save', 'events-certificates' ) }
+							{ __( 'Save', 'evcert' ) }
 						</Button>
 					</HStack>
 				</VStack>

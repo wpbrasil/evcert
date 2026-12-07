@@ -49,7 +49,7 @@ jobs:
         working-directory: site
         env:
           SITE: ${{ vars.SITE || 'https://wpbrasil.github.io' }}
-          BASE: ${{ vars.BASE || '/events-certificates' }}
+          BASE: ${{ vars.BASE || '/evcert' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist

@@ -2,12 +2,12 @@
 /**
  * Texts by language: a text can carry a full list of runs for each language; without one it keeps its own.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Render;
+use Evcert\Render;
 
 /**
  * Text variants tests.

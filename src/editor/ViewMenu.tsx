@@ -30,30 +30,30 @@ type Props = {
 export default function ViewMenu( { locales, siteLocale, language, onLanguage, darkEnabled, dark, onDark, previewAvailable, onPreview, screenViews, view, onView, whenOnlyPreview }: Props ) {
 	const menu = viewMenu( { locales, siteLocale, darkEnabled, previewAvailable, screenViews, device: view.device, whenOnlyPreview } );
 	if ( menu.button ) {
-		return <Button size="compact" icon={ external } onClick={ onPreview } disabled={ menu.previewDisabled } accessibleWhenDisabled label={ __( 'Preview in new tab', 'events-certificates' ) } />;
+		return <Button size="compact" icon={ external } onClick={ onPreview } disabled={ menu.previewDisabled } accessibleWhenDisabled label={ __( 'Preview in new tab', 'evcert' ) } />;
 	}
 	if ( ! menu.show ) {
 		return null;
 	}
 	const devices: Array< { value: Device; label: string; icon: typeof page } > = [
-		{ value: 'page', label: __( 'Page (print)', 'events-certificates' ), icon: page },
-		{ value: 'desktop', label: __( 'Desktop', 'events-certificates' ), icon: desktop },
-		{ value: 'tablet', label: __( 'Tablet', 'events-certificates' ), icon: tablet },
-		{ value: 'mobile', label: __( 'Mobile', 'events-certificates' ), icon: mobile },
+		{ value: 'page', label: __( 'Page (print)', 'evcert' ), icon: page },
+		{ value: 'desktop', label: __( 'Desktop', 'evcert' ), icon: desktop },
+		{ value: 'tablet', label: __( 'Tablet', 'evcert' ), icon: tablet },
+		{ value: 'mobile', label: __( 'Mobile', 'evcert' ), icon: mobile },
 	];
 	const orientations: Array< [ Orientation, string ] > = [
-		[ 'landscape', __( 'Landscape', 'events-certificates' ) ],
-		[ 'portrait', __( 'Portrait', 'events-certificates' ) ],
+		[ 'landscape', __( 'Landscape', 'evcert' ) ],
+		[ 'portrait', __( 'Portrait', 'evcert' ) ],
 	];
 	const choices = languageChoices( locales, siteLocale );
 	return (
 		<DropdownMenu
 			className={ `evcert-view-dropdown evcert-view-dropdown--${ menu.icon }` }
 			icon={ ICONS[ menu.icon ] }
-			label={ __( 'View', 'events-certificates' ) }
+			label={ __( 'View', 'evcert' ) }
 			popoverProps={ { placement: 'bottom-end' } }
 			toggleProps={ { className: 'evcert-view-dropdown__toggle', size: 'compact' } as never }
-			menuProps={ { 'aria-label': __( 'View options', 'events-certificates' ) } }
+			menuProps={ { 'aria-label': __( 'View options', 'evcert' ) } }
 		>
 			{ ( { onClose } ) => (
 				<>
@@ -72,7 +72,7 @@ export default function ViewMenu( { locales, siteLocale, language, onLanguage, d
 								);
 							case 'orientation':
 								return (
-									<MenuGroup key={ group } label={ __( 'Orientation', 'events-certificates' ) }>
+									<MenuGroup key={ group } label={ __( 'Orientation', 'evcert' ) }>
 										<MenuItemsChoice
 											onHover={ () => {} }
 											choices={ orientations.map( ( [ value, label ] ) => ( { value, label, info: undefined } ) ) }
@@ -83,10 +83,10 @@ export default function ViewMenu( { locales, siteLocale, language, onLanguage, d
 								);
 							case 'languages':
 								return (
-									<MenuGroup key={ group } label={ __( 'Language', 'events-certificates' ) }>
+									<MenuGroup key={ group } label={ __( 'Language', 'evcert' ) }>
 										<MenuItemsChoice
 											onHover={ () => {} }
-											choices={ choices.map( ( c ) => ( { value: c.value, label: c.label, info: c.isDefault ? __( 'Switch to site language', 'events-certificates' ) : __( 'Switch to this language', 'events-certificates' ) } ) ) }
+											choices={ choices.map( ( c ) => ( { value: c.value, label: c.label, info: c.isDefault ? __( 'Switch to site language', 'evcert' ) : __( 'Switch to this language', 'evcert' ) } ) ) }
 											value={ language }
 											onSelect={ onLanguage }
 										/>
@@ -95,8 +95,8 @@ export default function ViewMenu( { locales, siteLocale, language, onLanguage, d
 							case 'dark':
 								return (
 									<MenuGroup key={ group }>
-										<MenuItem role="menuitemcheckbox" isSelected={ dark } icon={ dark ? check : undefined } info={ dark ? __( 'Switch to light colors', 'events-certificates' ) : __( 'Switch to dark colors', 'events-certificates' ) } onClick={ () => onDark( ! dark ) }>
-											{ __( 'Dark mode', 'events-certificates' ) }
+										<MenuItem role="menuitemcheckbox" isSelected={ dark } icon={ dark ? check : undefined } info={ dark ? __( 'Switch to light colors', 'evcert' ) : __( 'Switch to dark colors', 'evcert' ) } onClick={ () => onDark( ! dark ) }>
+											{ __( 'Dark mode', 'evcert' ) }
 										</MenuItem>
 									</MenuGroup>
 								);
@@ -111,8 +111,8 @@ export default function ViewMenu( { locales, siteLocale, language, onLanguage, d
 											{ ...( { accessibleWhenDisabled: true } as object ) }
 											onClick={ () => { onPreview(); onClose(); } }
 										>
-											{ __( 'Preview in new tab', 'events-certificates' ) }
-											<VisuallyHidden as="span">{ __( '(opens in a new tab)', 'events-certificates' ) }</VisuallyHidden>
+											{ __( 'Preview in new tab', 'evcert' ) }
+											<VisuallyHidden as="span">{ __( '(opens in a new tab)', 'evcert' ) }</VisuallyHidden>
 										</MenuItem>
 									</MenuGroup>
 								);

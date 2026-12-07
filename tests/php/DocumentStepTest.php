@@ -2,13 +2,13 @@
 /**
  * The ticket step's identity document: the countries the site accepts, one or several, and a foreigner's passport.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Compat\CampTix\Choices;
-use EventsCertificate\Days;
+use Evcert\Compat\CampTix\Choices;
+use Evcert\Days;
 
 /**
  * No country on: no document asked. One: its document alone. Several: a select of them. A foreigner: a passport.
@@ -64,7 +64,7 @@ class DocumentStepTest extends Test_Case {
 	 */
 	protected function tear_down() {
 		if ( $this->enabled ) {
-			remove_filter( 'pre_option_' . \EventsCertificate\Settings\OPTION, $this->enabled, 2 );
+			remove_filter( 'pre_option_' . \Evcert\Settings\OPTION, $this->enabled, 2 );
 		}
 		$_POST = array();
 		remove_filter( 'evcert_more_document_countries', '__return_true' );
@@ -88,7 +88,7 @@ class DocumentStepTest extends Test_Case {
 				)
 			);
 		};
-		add_filter( 'pre_option_' . \EventsCertificate\Settings\OPTION, $this->enabled, 2 );
+		add_filter( 'pre_option_' . \Evcert\Settings\OPTION, $this->enabled, 2 );
 	}
 
 	/**
@@ -109,8 +109,8 @@ class DocumentStepTest extends Test_Case {
 	 * ignores one that is posted. The option, or the filter, turns it on.
 	 */
 	public function test_the_declaration_page_is_off_by_default() {
-		$this->assertFalse( \EventsCertificate\Documents\declaration_enabled() );
-		$this->assertFalse( \EventsCertificate\Settings\defaults()['declaration'] );
+		$this->assertFalse( \Evcert\Documents\declaration_enabled() );
+		$this->assertFalse( \Evcert\Settings\defaults()['declaration'] );
 		$html = Choices\rows( $this->attendee, null );
 		$this->assertStringNotContainsString( 'evcert_page2', $html );
 		$this->assertStringNotContainsString( 'evcert_doc', $html );
@@ -126,7 +126,7 @@ class DocumentStepTest extends Test_Case {
 		$this->assertSame( array(), $read['columns'] );
 
 		add_filter( 'evcert_declaration_enabled', '__return_true' );
-		$this->assertTrue( \EventsCertificate\Documents\declaration_enabled(), 'The filter turns it on.' );
+		$this->assertTrue( \Evcert\Documents\declaration_enabled(), 'The filter turns it on.' );
 		remove_filter( 'evcert_declaration_enabled', '__return_true' );
 	}
 

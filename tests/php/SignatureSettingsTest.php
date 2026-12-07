@@ -2,16 +2,16 @@
 /**
  * The signature of Settings: a picture or paths, chosen in the field and saved cleaned, and what the certificates draw.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Pictures;
-use EventsCertificate\Render;
-use EventsCertificate\Settings;
-use EventsCertificate\Signer;
+use Evcert\Admin;
+use Evcert\Pictures;
+use Evcert\Render;
+use Evcert\Settings;
+use Evcert\Signer;
 
 /**
  * What the field posts is cleaned again; the picture reaches the certificate and the summary page.
@@ -188,8 +188,8 @@ class SignatureSettingsTest extends Test_Case {
 	 * The get-settings ability says there is a signature when it is a picture.
 	 */
 	public function test_the_ability_counts_a_picture() {
-		$this->assertFalse( \EventsCertificate\Abilities\read_settings()['has_signature'] );
+		$this->assertFalse( \Evcert\Abilities\read_settings()['has_signature'] );
 		update_option( Signer\SIGNATURE_ATTACHMENT_OPTION, (int) $this->make_picture(), false );
-		$this->assertTrue( \EventsCertificate\Abilities\read_settings()['has_signature'] );
+		$this->assertTrue( \Evcert\Abilities\read_settings()['has_signature'] );
 	}
 }

@@ -4,10 +4,10 @@
  * attachment (docs/decisions/0044). A data URI is never saved, exported or imported; it exists only while a page or a PDF is made (the
  * Generator screen sends the pictures it draws that way).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Pictures;
+namespace Evcert\Pictures;
 
 defined( 'ABSPATH' ) || exit;
 

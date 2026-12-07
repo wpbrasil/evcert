@@ -2,15 +2,15 @@
 /**
  * Restrictions: what a network may switch off in export and import, with no screen (docs/decisions/0044).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Bundle;
-use EventsCertificate\Designs;
-use EventsCertificate\Events;
-use EventsCertificate\Restrictions;
+use Evcert\Bundle;
+use Evcert\Designs;
+use Evcert\Events;
+use Evcert\Restrictions;
 
 /**
  * Restrictions tests.
@@ -215,7 +215,7 @@ class RestrictionsTest extends Test_Case {
 		$bundle['settings']['signature'] = json_decode( self::DRAWING, true );
 		wp_delete_post( $things['template'], true );
 		wp_delete_post( $things['event'], true );
-		update_option( \EventsCertificate\Signer\SIGNATURE_OPTION, json_decode( self::DRAWING, true ), false );
+		update_option( \Evcert\Signer\SIGNATURE_OPTION, json_decode( self::DRAWING, true ), false );
 
 		add_filter( 'evcert_allow_vectors', '__return_false' );
 		add_filter( 'evcert_allow_pictures', '__return_false' );
@@ -235,7 +235,7 @@ class RestrictionsTest extends Test_Case {
 		$this->assertSame( '', $elements['photo']['src'] );
 		$event = array_values( array_filter( array_map( static fn ( $e ) => Events\get( (int) $e->ID ), Events\all() ), static fn ( $e ) => 'Restricted event' === $e['title'] ) )[0];
 		$this->assertSame( '', $event['logo_svg'] );
-		$this->assertNotEmpty( get_option( \EventsCertificate\Signer\SIGNATURE_OPTION )['paths'], 'The site keeps its own signature.' );
+		$this->assertNotEmpty( get_option( \Evcert\Signer\SIGNATURE_OPTION )['paths'], 'The site keeps its own signature.' );
 	}
 
 	/**
@@ -293,7 +293,7 @@ class RestrictionsTest extends Test_Case {
 	 */
 	private function buttons() {
 		ob_start();
-		\EventsCertificate\BundleAdmin\render_buttons( 'templates' );
+		\Evcert\BundleAdmin\render_buttons( 'templates' );
 
 		return (string) ob_get_clean();
 	}

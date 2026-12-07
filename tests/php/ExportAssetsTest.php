@@ -3,14 +3,14 @@
  * Export and import of the templates with the fonts and pictures they use (docs/decisions/0043): a ZIP with the JSON and the folders
  * fonts and images.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Bundle;
-use EventsCertificate\Designs;
-use EventsCertificate\Fonts;
+use Evcert\Bundle;
+use Evcert\Designs;
+use Evcert\Fonts;
 
 /**
  * Fonts and pictures that travel with the templates.
@@ -86,7 +86,7 @@ class ExportAssetsTest extends Test_Case {
 		foreach ( (array) glob( wp_get_font_dir()['path'] . '/Demo*' ) as $file ) {
 			wp_delete_file( $file );
 		}
-		foreach ( (array) glob( \EventsCertificate\Storage\dir( 'fonts', false ) . '/Demo*' ) as $file ) {
+		foreach ( (array) glob( \Evcert\Storage\dir( 'fonts', false ) . '/Demo*' ) as $file ) {
 			wp_delete_file( $file );
 		}
 		foreach ( $this->files as $file ) {
@@ -237,14 +237,14 @@ class ExportAssetsTest extends Test_Case {
 		$this->assertIsString( $zip );
 		$archive = new \ZipArchive();
 		$this->assertTrue( $archive->open( $zip ) );
-		$this->assertNotFalse( $archive->locateName( 'events-certificates.json' ) );
+		$this->assertNotFalse( $archive->locateName( 'evcert.json' ) );
 		$this->assertNotFalse( $archive->locateName( 'fonts/Demo-Sans-400.ttf' ) );
-		$this->assertSame( Bundle\SCHEMA, json_decode( (string) $archive->getFromName( 'events-certificates.json' ), true )['$schema'] );
+		$this->assertSame( Bundle\SCHEMA, json_decode( (string) $archive->getFromName( 'evcert.json' ), true )['$schema'] );
 		$archive->close();
 	}
 
 	/**
-	 * On another site (no font, no picture, no template) the import keeps the font with the plugin (uploads/events-certificates/fonts,
+	 * On another site (no font, no picture, no template) the import keeps the font with the plugin (uploads/evcert/fonts,
 	 * not the Font Library), makes the picture in the Media Library and points the template to it; a second import changes nothing.
 	 */
 	public function test_importing_the_zip_installs_the_fonts_and_the_pictures() {
@@ -260,7 +260,7 @@ class ExportAssetsTest extends Test_Case {
 		wp_delete_post( $id, true );
 		$this->empty_font_library();
 		wp_delete_attachment( $picture['id'], true );
-		foreach ( (array) glob( \EventsCertificate\Storage\dir( 'fonts', false ) . '/Demo*' ) as $file ) {
+		foreach ( (array) glob( \Evcert\Storage\dir( 'fonts', false ) . '/Demo*' ) as $file ) {
 			wp_delete_file( $file );
 		}
 		Fonts\flush();
@@ -281,7 +281,7 @@ class ExportAssetsTest extends Test_Case {
 		$families = array_column( Fonts\choices(), null, 'value' );
 		$this->assertArrayHasKey( 'Demo Sans', $families );
 		$this->assertTrue( $families['Demo Sans']['pdf'], 'Kept as TrueType: the PDF can read it.' );
-		$kept = (array) glob( wp_get_upload_dir()['basedir'] . '/events-certificates/fonts/Demo*' );
+		$kept = (array) glob( wp_get_upload_dir()['basedir'] . '/evcert/fonts/Demo*' );
 		$this->assertCount( 1, $kept, 'The file is in the plugin\'s folder in uploads.' );
 		$this->assertSame(
 			array(),
@@ -294,7 +294,7 @@ class ExportAssetsTest extends Test_Case {
 			),
 			'Nothing is added to the Font Library.'
 		);
-		$this->assertStringContainsString( \EventsCertificate\Storage\url( 'fonts' ) . '/Demo', Fonts\css( false ), 'The browser loads it from there (uploads/sites/N/… on a subsite).' );
+		$this->assertStringContainsString( \Evcert\Storage\url( 'fonts' ) . '/Demo', Fonts\css( false ), 'The browser loads it from there (uploads/sites/N/… on a subsite).' );
 
 		$made = get_posts(
 			array(
@@ -332,11 +332,11 @@ class ExportAssetsTest extends Test_Case {
 	 * The pictures of an event, of a certificate and of the signature of Settings are files in the ZIP and `picture:<sha256>` in the JSON,
 	 * never a data URI; the import makes them attachments and the places point at them.
 	 */
-	public function test_the_pictures_of_events_certificates_and_settings_travel_as_files() {
+	public function test_the_pictures_of_events_and_certificates_and_of_settings_travel_as_files() {
 		wp_set_current_user( 1 );
 		$logo      = $this->make_picture( 'evcert-logo.png' );
 		$signature = $this->make_picture( 'evcert-sign.png', 3 );
-		update_option( \EventsCertificate\Signer\SIGNATURE_ATTACHMENT_OPTION, (int) $signature, false );
+		update_option( \Evcert\Signer\SIGNATURE_ATTACHMENT_OPTION, (int) $signature, false );
 		$event = Fixtures::event(
 			array(
 				'title'           => 'Pictures meetup',
@@ -345,7 +345,7 @@ class ExportAssetsTest extends Test_Case {
 			)
 		);
 		$ana   = Fixtures::attendee_of_event( $event, 'Ana Lima', 'ana@example.test' );
-		$cert  = \EventsCertificate\People\issue( $ana );
+		$cert  = \Evcert\People\issue( $ana );
 		$files = array();
 
 		$bundle = Bundle\export( array( 'certificates', 'settings' ), $event, $files );
@@ -365,31 +365,31 @@ class ExportAssetsTest extends Test_Case {
 
 		// Another site: no event, no certificate, no attachments, no signature.
 		global $wpdb;
-		$wpdb->delete( \EventsCertificate\Certificates\table(), array( 'code' => $cert['code'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
-		\EventsCertificate\People\remove( array( (int) $ana['id'] ), $event );
+		$wpdb->delete( \Evcert\Certificates\table(), array( 'code' => $cert['code'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the plugin's own table.
+		\Evcert\People\remove( array( (int) $ana['id'] ), $event );
 		wp_delete_post( $event, true );
 		wp_delete_attachment( (int) $logo, true );
 		wp_delete_attachment( (int) $signature, true );
-		delete_option( \EventsCertificate\Signer\SIGNATURE_ATTACHMENT_OPTION );
+		delete_option( \Evcert\Signer\SIGNATURE_ATTACHMENT_OPTION );
 
 		$read = Bundle\read( $zip, $dir );
 		$this->assertIsArray( $read );
 		$summary = Bundle\import( $read, array( 'certificates', 'settings' ) );
 		$this->assertSame( 2, $summary['assets']['images'] );
 
-		$made = \EventsCertificate\Events\all();
+		$made = \Evcert\Events\all();
 		$this->assertCount( 1, array_filter( $made, static fn ( $post ) => 'Pictures meetup' === $post->post_title ) );
 		$back = null;
 		foreach ( $made as $post ) {
 			if ( 'Pictures meetup' === $post->post_title ) {
-				$back = \EventsCertificate\Events\get( (int) $post->ID );
+				$back = \Evcert\Events\get( (int) $post->ID );
 			}
 		}
-		$this->assertNotSame( '', \EventsCertificate\Pictures\clean( $back['logo'] ), 'The logo is an attachment of this site again.' );
+		$this->assertNotSame( '', \Evcert\Pictures\clean( $back['logo'] ), 'The logo is an attachment of this site again.' );
 		$this->assertNotSame( $logo, $back['logo'] );
-		$this->assertNotSame( '', \EventsCertificate\Pictures\clean( $back['signature_image'] ) );
-		$this->assertSame( (int) $back['signature_image'], (int) get_option( \EventsCertificate\Signer\SIGNATURE_ATTACHMENT_OPTION ), 'The settings use the same file as the event.' );
-		$row = \EventsCertificate\Certificates\get_by_code( $cert['code'] );
+		$this->assertNotSame( '', \Evcert\Pictures\clean( $back['signature_image'] ) );
+		$this->assertSame( (int) $back['signature_image'], (int) get_option( \Evcert\Signer\SIGNATURE_ATTACHMENT_OPTION ), 'The settings use the same file as the event.' );
+		$row = \Evcert\Certificates\get_by_code( $cert['code'] );
 		$this->assertSame( $back['logo'], (string) json_decode( (string) $row['data_json'], true )['logo'], 'The certificate points at the new logo.' );
 		foreach ( array( $back['logo'], $back['signature_image'] ) as $new_id ) {
 			$this->attachments[] = (int) $new_id;
@@ -419,9 +419,9 @@ class ExportAssetsTest extends Test_Case {
 		$old['events'][0]['signature_image'] = $logo;
 		$bundle                              = json_decode( (string) wp_json_encode( $old ), true );
 		Bundle\import( $bundle, array( 'events' ) );
-		foreach ( \EventsCertificate\Events\all() as $post ) {
+		foreach ( \Evcert\Events\all() as $post ) {
 			if ( 'Old file meetup' === $post->post_title ) {
-				$got = \EventsCertificate\Events\get( (int) $post->ID );
+				$got = \Evcert\Events\get( (int) $post->ID );
 				$this->assertSame( '', $got['logo'], 'A data URI is never kept.' );
 				$this->assertSame( '', $got['signature_image'], 'An ID is of the site it came from: not kept.' );
 			}
@@ -571,7 +571,7 @@ class ExportAssetsTest extends Test_Case {
 	 * @return array<string, bool>
 	 */
 	public static function allow_everything() {
-		return array_fill_keys( \EventsCertificate\Restrictions\FEATURES, true );
+		return array_fill_keys( \Evcert\Restrictions\FEATURES, true );
 	}
 
 	/**
@@ -636,7 +636,7 @@ class ExportAssetsTest extends Test_Case {
 		$this->install_font();
 		$picture = $this->picture();
 		$id      = $this->template( $picture );
-		$out     = \EventsCertificate\Abilities\export_template(
+		$out     = \Evcert\Abilities\export_template(
 			array(
 				'id'     => $id,
 				'format' => 'zip',
@@ -654,7 +654,7 @@ class ExportAssetsTest extends Test_Case {
 		wp_delete_attachment( $picture['id'], true );
 		$this->empty_font_library();
 		$before = array_map( 'intval', wp_list_pluck( Designs\templates(), 'ID' ) );
-		$result = \EventsCertificate\Abilities\import_template( array( 'zip' => $out['zip'] ) );
+		$result = \Evcert\Abilities\import_template( array( 'zip' => $out['zip'] ) );
 		$this->assertIsArray( $result );
 		$after = array_map( 'intval', wp_list_pluck( Designs\templates(), 'ID' ) );
 		$this->assertCount( count( $before ) + 1, $after, 'A template was made.' );

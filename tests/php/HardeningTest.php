@@ -2,12 +2,12 @@
 /**
  * What the directory's review looks for: escaped output, no inline tags.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Render;
+use Evcert\Render;
 
 /**
  * Hardening tests.
@@ -20,7 +20,7 @@ class HardeningTest extends Test_Case {
 	 * @return array<string, mixed>
 	 */
 	private function design() {
-		$design                   = \EventsCertificate\Designs\base();
+		$design                   = \Evcert\Designs\base();
 		$design['colors']['text'] = array(
 			'light' => 'red;background:url(//example.com/x)',
 			'dark'  => '#fff',
@@ -104,20 +104,20 @@ class HardeningTest extends Test_Case {
 	 */
 	public function test_settings_signature() {
 		require_once ABSPATH . 'wp-admin/includes/template.php';
-		$before = get_option( \EventsCertificate\Signer\SIGNATURE_OPTION );
-		delete_option( \EventsCertificate\Signer\SIGNATURE_OPTION );
+		$before = get_option( \Evcert\Signer\SIGNATURE_OPTION );
+		delete_option( \Evcert\Signer\SIGNATURE_OPTION );
 		// A file that carries a script or an event handler is not taken for a signature at all.
-		\EventsCertificate\Admin\sanitize_posted( array( 'signature_svg' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40"><script>alert(1)</script><a href="javascript:x"><path d="M0 0L10 10Z" onclick="x()"/></a></svg>' ) );
-		$this->assertFalse( get_option( \EventsCertificate\Signer\SIGNATURE_OPTION ) );
+		\Evcert\Admin\sanitize_posted( array( 'signature_svg' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40"><script>alert(1)</script><a href="javascript:x"><path d="M0 0L10 10Z" onclick="x()"/></a></svg>' ) );
+		$this->assertFalse( get_option( \Evcert\Signer\SIGNATURE_OPTION ) );
 		// Anything else around the paths is dropped: only the path is kept.
-		\EventsCertificate\Admin\sanitize_posted( array( 'signature_svg' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40"><image href="http://example.com/a.png"/><a href="javascript:x"><path d="M0 0L10 10Z"/></a></svg>' ) );
-		$saved = get_option( \EventsCertificate\Signer\SIGNATURE_OPTION );
+		\Evcert\Admin\sanitize_posted( array( 'signature_svg' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40"><image href="http://example.com/a.png"/><a href="javascript:x"><path d="M0 0L10 10Z"/></a></svg>' ) );
+		$saved = get_option( \Evcert\Signer\SIGNATURE_OPTION );
 		$this->assertSame( array( array( 'd' => 'M0 0L10 10Z' ) ), $saved['paths'] );
-		$this->assertNull( \EventsCertificate\Signer\parse_svg( '<!DOCTYPE x [<!ENTITY e SYSTEM "file:///etc/passwd">]><svg>&e;</svg>' ) );
-		\EventsCertificate\Admin\sanitize_posted( array( 'signature_remove' => '1' ) );
-		$this->assertFalse( get_option( \EventsCertificate\Signer\SIGNATURE_OPTION ) );
+		$this->assertNull( \Evcert\Signer\parse_svg( '<!DOCTYPE x [<!ENTITY e SYSTEM "file:///etc/passwd">]><svg>&e;</svg>' ) );
+		\Evcert\Admin\sanitize_posted( array( 'signature_remove' => '1' ) );
+		$this->assertFalse( get_option( \Evcert\Signer\SIGNATURE_OPTION ) );
 		if ( $before ) {
-			update_option( \EventsCertificate\Signer\SIGNATURE_OPTION, $before, false );
+			update_option( \Evcert\Signer\SIGNATURE_OPTION, $before, false );
 		}
 	}
 
@@ -130,7 +130,7 @@ class HardeningTest extends Test_Case {
 		$gmt   = get_option( 'gmt_offset' );
 		update_option( 'timezone_string', '' );
 		update_option( 'gmt_offset', -3 );
-		$date = \EventsCertificate\Render\format_date( 1792533600, 'long' );
+		$date = \Evcert\Render\format_date( 1792533600, 'long' );
 		update_option( 'timezone_string', $saved );
 		update_option( 'gmt_offset', $gmt );
 		$this->assertNotSame( '', $date );
@@ -175,22 +175,22 @@ class HardeningTest extends Test_Case {
 	 * a site administrator on a network).
 	 */
 	public function test_design_json_survives_kses() {
-		$design                        = \EventsCertificate\Designs\base();
+		$design                        = \Evcert\Designs\base();
 		$design['elements'][2]['runs'] = array( array( 'text' => 'A & B <b>"q"</b> 5 < 6 > 4' ) );
 		$before                        = get_current_user_id();
 		wp_set_current_user( 1 );
 		kses_init_filters();
 		$id = wp_insert_post(
 			array(
-				'post_type'    => \EventsCertificate\Designs\POST_TYPE,
+				'post_type'    => \Evcert\Designs\POST_TYPE,
 				'post_status'  => 'publish',
 				'post_title'   => 'kses test',
-				'post_content' => wp_slash( \EventsCertificate\Designs\content( $design ) ),
+				'post_content' => wp_slash( \Evcert\Designs\content( $design ) ),
 			)
 		);
 		kses_remove_filters();
 		wp_set_current_user( $before );
-		$back = \EventsCertificate\Designs\decode( get_post_field( 'post_content', $id ) );
+		$back = \Evcert\Designs\decode( get_post_field( 'post_content', $id ) );
 		wp_delete_post( $id, true );
 		// The & < > of a text stay (kses would turn them into entities); markup does not (Designs\clean()).
 		$this->assertSame( 'A & B "q" 5 < 6 > 4', $back['elements'][2]['runs'][0]['text'] );
@@ -203,7 +203,7 @@ class HardeningTest extends Test_Case {
 	public function test_no_inline_tags() {
 		$root  = dirname( __DIR__, 2 );
 		$found = array();
-		foreach ( array( 'events-certificates.php', 'uninstall.php', 'includes', 'blocks', 'build', 'build-signer' ) as $path ) {
+		foreach ( array( 'evcert.php', 'uninstall.php', 'includes', 'blocks', 'build', 'build-signer' ) as $path ) {
 			$files = is_dir( "$root/$path" ) ? new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( "$root/$path", \FilesystemIterator::SKIP_DOTS ) ) : array( new \SplFileInfo( "$root/$path" ) );
 			foreach ( $files as $file ) {
 				// The third-party libraries have their own code and licenses (docs/decisions/0032).

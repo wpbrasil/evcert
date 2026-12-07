@@ -4,7 +4,7 @@
  * theme header or footer. WordPress prints the styles and scripts the blocks
  * enqueued in wp_head() and wp_footer().
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
 defined( 'ABSPATH' ) || exit;

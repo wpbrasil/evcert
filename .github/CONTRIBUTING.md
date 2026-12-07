@@ -1,11 +1,11 @@
-# Contributing to Events Certificates
+# Contributing to Evcert
 
 How the branches, versions and releases work. The decision behind it is
 [docs/decisions/0031-release-flow.md](../docs/decisions/0031-release-flow.md).
 
 ## Branches
 
-| Branch | What goes in | Version in `events-certificates.php` |
+| Branch | What goes in | Version in `evcert.php` |
 |---|---|---|
 | `trunk` | every change, squash-merged from a feature or fix branch | the next `X.Y-dev` (`0.71-dev` until the first release) |
 | `feature/<n>-<name>`, `fix/<n>-<name>` | one change, branched from `trunk` (e.g. `feature/7-menus`) | — |
@@ -46,14 +46,14 @@ gh pr create --base trunk           # squash-merged: one commit per change
   `.wp-env.json`), `pr-preview-*.yml` (a WordPress Playground link on each pull request) and `release.yml`.
 - **Debug log:** every site used for the plugin (the development site, the test sites) runs with `studio config set --debug-log`
   (then restart the site). After a run and before each commit read `wp-content/debug.log` of the sites you touched
-  (`grep -i "events-certificates\|PHP \(Warning\|Notice\|Deprecated\|Fatal\)"`): nothing of the plugin's may be there. No file
+  (`grep -i "evcert\|PHP \(Warning\|Notice\|Deprecated\|Fatal\)"`): nothing of the plugin's may be there. No file
   means nothing was logged. With `WP_DEBUG` on, the tests turn notices (such as core's "incorrect usage") into errors.
 - Plugin Check on what ships: `bin/plugin-check.sh studio wp` from the site root (or `wp`); and on the release zip installed on a clean site, with no option: `bin/plugin-check-zip.sh <zip> studio wp` (nothing may be listed, third-party code included; docs/decisions/0107).
 
 ## Changelog entries
 
 Every change to what ships (`includes/`, `src/`, `routes/`, `templates/`,
-`blocks/`, `events-certificates.php`, `uninstall.php`, `readme.txt`) adds one
+`blocks/`, `evcert.php`, `uninstall.php`, `readme.txt`) adds one
 file to `changelog/`, named after its branch without the prefix
 (`changelog/7-menus`); the CI checks it. Nobody edits `readme.txt`'s Changelog by
 hand, so branches never conflict there.

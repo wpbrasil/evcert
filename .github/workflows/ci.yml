@@ -34,7 +34,7 @@ jobs:
               [ -z "$(sed -n 3p "$f")" ] && [ -n "$(sed -n '4,$p' "$f" | tr -d '[:space:]')" ] ||
               { echo "::error file=$f::Expected Significance, Type, a blank line and the entry."; exit 1; }
           done
-          if grep -Eq '^(includes/|src/|routes/|templates/|blocks/|events-certificates\.php$|uninstall\.php$|readme\.txt$)' <<< "$changed" &&
+          if grep -Eq '^(includes/|src/|routes/|templates/|blocks/|evcert\.php$|uninstall\.php$|readme\.txt$)' <<< "$changed" &&
              ! git diff --name-only --diff-filter=A "$base"...HEAD | grep -q '^changelog/'; then
             echo "::error::This pull request changes the plugin: add a changelog/ entry (see .github/CONTRIBUTING.md)."
             exit 1
@@ -47,8 +47,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Header, constant and Stable tag
         run: |
-          header=$(sed -n 's/^ \* Version: *//p' events-certificates.php)
-          constant=$(sed -n "s/^const VERSION = '\(.*\)';$/\1/p" events-certificates.php)
+          header=$(sed -n 's/^ \* Version: *//p' evcert.php)
+          constant=$(sed -n "s/^const VERSION = '\(.*\)';$/\1/p" evcert.php)
           stable=$(sed -n 's/^Stable tag: *//p' readme.txt)
           echo "header=$header constant=$constant stable=$stable"
           [ -n "$header" ] && [ "$header" = "$constant" ]
@@ -95,7 +95,7 @@ jobs:
       - name: Build the editor and the assets
         run: npm run build
 
-      # languages/events-certificates.pot must list every string, the PHP and the built scripts'.
+      # languages/evcert.pot must list every string, the PHP and the built scripts'.
       - name: Translation template
         env:
           WP: php -d memory_limit=1G /usr/local/bin/wp

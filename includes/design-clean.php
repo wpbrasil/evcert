@@ -5,12 +5,12 @@
  * WordPress decides for it: which addresses are pictures of this site's Media Library, which font names are safe and which numbers are
  * attachments that are pictures.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Designs;
+namespace Evcert\Designs;
 
-use EventsCertificate\Vendor\Camaleaun\Draw\Clean;
+use Evcert\Vendor\Camaleaun\Draw\Clean;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -39,7 +39,7 @@ function clean( $design, array &$notes = array() ) {
 	$cleaner = new Clean(
 		array(
 			'upload_url'          => __NAMESPACE__ . '\is_upload_url',
-			'font_name'           => '\EventsCertificate\Fonts\clean_name',
+			'font_name'           => '\Evcert\Fonts\clean_name',
 			'attachment_is_image' => static function ( $id ) {
 				return (bool) wp_attachment_is_image( $id );
 			},
@@ -50,7 +50,7 @@ function clean( $design, array &$notes = array() ) {
 
 	// The page in points first, an A4 rounded to whole points as the A4 (snap_paper()): it is kept in millimeters, never as 842pt.
 	if ( is_array( $design ) && isset( $design['page'] ) && is_array( $design['page'] ) ) {
-		$design = \EventsCertificate\Render\page_in_points( $design );
+		$design = \Evcert\Render\page_in_points( $design );
 	}
 
 	return $cleaner->design( $design, $notes );

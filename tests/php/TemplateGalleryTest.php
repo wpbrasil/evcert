@@ -3,12 +3,12 @@
  * The templates the site offers to download (site/public/templates/*.html, made by bin/gallery.php): they are what the editor's Export writes today, they say nothing of a person who did not agree, and an
  * agent can make each one through the abilities and get the same template back (docs/decisions/0064).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Designs;
+use Evcert\Designs;
 
 /**
  * Template gallery tests.
@@ -139,7 +139,7 @@ class TemplateGalleryTest extends Test_Case {
 		foreach ( $this->files() as $name => $path ) {
 			$markup = (string) file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 			$mine   = $this->run_ability(
-				'events-certificates/import-template',
+				'evcert/import-template',
 				array(
 					'markup' => $markup,
 					'title'  => "Gallery: $name",
@@ -149,12 +149,12 @@ class TemplateGalleryTest extends Test_Case {
 			$one          = $mine->get_data();
 			$this->made[] = $one['id'];
 			$this->assertSame( array(), $one['removed'], "$name: nothing was dropped on the way in." );
-			$this->assertSame( $markup, $this->run_ability( 'events-certificates/export-template', array( 'id' => $one['id'] ) )->get_data()['markup'], "$name comes back as the same file." );
+			$this->assertSame( $markup, $this->run_ability( 'evcert/export-template', array( 'id' => $one['id'] ) )->get_data()['markup'], "$name comes back as the same file." );
 
 			// The markup read back and written as a new template, the way an agent that reads a template and writes another does.
-			$read = $this->run_ability( 'events-certificates/get-template', array( 'id' => $one['id'] ) )->get_data()['markup'];
+			$read = $this->run_ability( 'evcert/get-template', array( 'id' => $one['id'] ) )->get_data()['markup'];
 			$two  = $this->run_ability(
-				'events-certificates/create-template',
+				'evcert/create-template',
 				array(
 					'title'  => "Gallery copy: $name",
 					'markup' => $read,
@@ -163,10 +163,10 @@ class TemplateGalleryTest extends Test_Case {
 			$this->assertSame( 200, $two->get_status(), $name );
 			$this->made[] = $two->get_data()['id'];
 			$this->assertSame( array(), $two->get_data()['removed'], "$name: nothing was dropped in the second way either." );
-			$this->assertSame( $markup, $this->run_ability( 'events-certificates/export-template', array( 'id' => $two->get_data()['id'] ) )->get_data()['markup'], "$name read and written again is the same file." );
+			$this->assertSame( $markup, $this->run_ability( 'evcert/export-template', array( 'id' => $two->get_data()['id'] ) )->get_data()['markup'], "$name read and written again is the same file." );
 
-			$html_one = $this->run_ability( 'events-certificates/render-template', array( 'id' => $one['id'] ) )->get_data()['html'];
-			$html_two = $this->run_ability( 'events-certificates/render-template', array( 'id' => $two->get_data()['id'] ) )->get_data()['html'];
+			$html_one = $this->run_ability( 'evcert/render-template', array( 'id' => $one['id'] ) )->get_data()['html'];
+			$html_two = $this->run_ability( 'evcert/render-template', array( 'id' => $two->get_data()['id'] ) )->get_data()['html'];
 			$this->assertNotSame( '', $html_one );
 			$this->assertSame( $html_one, $html_two, "$name is drawn the same both ways." );
 		}

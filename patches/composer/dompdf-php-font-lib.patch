@@ -2,7 +2,7 @@
 +++ b/src/FontLib/AdobeFontMetrics.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package php-font-lib
   * @link    https://github.com/dompdf/php-font-lib
@@ -19,7 +19,7 @@
 +++ b/src/FontLib/Font.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package php-font-lib
   * @link    https://github.com/dompdf/php-font-lib
@@ -45,7 +45,7 @@
 +++ b/src/FontLib/EOT/Header.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package php-font-lib
   * @link    https://github.com/dompdf/php-font-lib
@@ -62,7 +62,7 @@
 +++ b/src/FontLib/Table/Type/head.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package php-font-lib
   * @link    https://github.com/dompdf/php-font-lib
@@ -79,7 +79,7 @@
 +++ b/src/FontLib/TrueType/File.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package php-font-lib
   * @link    https://github.com/dompdf/php-font-lib

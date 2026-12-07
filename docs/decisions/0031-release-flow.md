@@ -44,6 +44,6 @@ manual `bin/package.sh` and a tag. Nothing says what is in development and what 
 
 The README's demo (the blueprint in `.wordpress-org/blueprints/`) installs the plugin in the browser, and a release asset cannot be fetched from there (no CORS
 headers: github.com redirects to release-assets.githubusercontent.com). A file of a branch on `raw.githubusercontent.com` can. So `release.yml` copies the zip of every
-**final** release, as it is, to the orphan `playground` branch (a README and `events-certificates.zip`, a single commit each time), and the demo cannot run an older
+**final** release, as it is, to the orphan `playground` branch (a README and `evcert.zip`, a single commit each time), and the demo cannot run an older
 build than the release. Once the plugin is in the directory the blueprint can install it by slug and the branch can go.
 

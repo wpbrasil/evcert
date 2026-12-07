@@ -116,7 +116,7 @@ function SummaryRow( {
 						disabled={ !! disabled }
 						label={ disabled || undefined }
 						showTooltip={ !! disabled }
-						aria-label={ sprintf( /* translators: 1: a field's name, 2: its value. */ __( '%1$s: %2$s', 'events-certificates' ), label, value || placeholder || '' ) }
+						aria-label={ sprintf( /* translators: 1: a field's name, 2: its value. */ __( '%1$s: %2$s', 'evcert' ), label, value || placeholder || '' ) }
 					>
 						{ value ? value : <span className="evcert-summary__empty">{ placeholder || '—' }</span> }
 					</Button>
@@ -148,15 +148,15 @@ function CsvField( { file, busy, onFile }: { file: string; busy: boolean; onFile
 		<BaseControl
 			{ ...field }
 			id="evcert-csv"
-			label={ __( 'Participant list file', 'events-certificates' ) }
+			label={ __( 'Participant list file', 'evcert' ) }
 			help={ createInterpolateElement(
-				__( 'Not sure where to download the list? <a>See the step by step on Meetup</a>.', 'events-certificates' ),
+				__( 'Not sure where to download the list? <a>See the step by step on Meetup</a>.', 'evcert' ),
 				{ a: <Button variant="link" onClick={ openHelp } /> }
 			) }
 		>
 			<div className="evcert-generator__file">
 				<Button variant="secondary" className="evcert-generator__file-toggle" disabled={ busy } onClick={ () => input.current?.click() }>
-					{ file ? __( 'Replace the file', 'events-certificates' ) : __( 'Choose a CSV file', 'events-certificates' ) }
+					{ file ? __( 'Replace the file', 'evcert' ) : __( 'Choose a CSV file', 'evcert' ) }
 				</Button>
 				{ file && <p className="evcert-generator__file-name">{ file }</p> }
 				<DropZone onFilesDrop={ ( files ) => files[ 0 ] && onFile( files[ 0 ] ) } />
@@ -233,7 +233,7 @@ function TutorialPanel( { tutorial }: { tutorial: Tutorial } ) {
 function RenameModal( { title, onSave, onClose }: { title: string; onSave: ( title: string ) => void; onClose: () => void } ) {
 	const [ name, setName ] = useState( title );
 	return (
-		<Modal title={ title ? __( 'Rename event', 'events-certificates' ) : __( 'Name event', 'events-certificates' ) } size="small" onRequestClose={ onClose }>
+		<Modal title={ title ? __( 'Rename event', 'evcert' ) : __( 'Name event', 'evcert' ) } size="small" onRequestClose={ onClose }>
 			<form
 				onSubmit={ ( event ) => {
 					event.preventDefault();
@@ -241,7 +241,7 @@ function RenameModal( { title, onSave, onClose }: { title: string; onSave: ( tit
 				} }
 			>
 				<VStack spacing={ 5 }>
-					<TextControl { ...field } label={ __( 'Name' ) } value={ name } placeholder={ __( 'Event name…', 'events-certificates' ) } onChange={ setName } />
+					<TextControl { ...field } label={ __( 'Name' ) } value={ name } placeholder={ __( 'Event name…', 'evcert' ) } onChange={ setName } />
 					<HStack justify="flex-end">
 						<Button variant="tertiary" onClick={ onClose }>
 							{ __( 'Cancel' ) }
@@ -275,7 +275,7 @@ function Commands( { canMany, canOne, helpOpen }: { canMany: boolean; canOne: bo
 	};
 	useCommand( {
 		name: 'evcert/generator-help',
-		label: helpOpen ? __( 'Hide how to get participants', 'events-certificates' ) : __( 'Show how to get participants', 'events-certificates' ),
+		label: helpOpen ? __( 'Hide how to get participants', 'evcert' ) : __( 'Show how to get participants', 'evcert' ),
 		icon: helpIcon,
 		category: 'command',
 		context: CONTEXT,
@@ -284,13 +284,13 @@ function Commands( { canMany, canOne, helpOpen }: { canMany: boolean; canOne: bo
 			window.dispatchEvent( new Event( helpOpen ? 'evcert:close-help' : 'evcert:open-help' ) );
 		},
 	} );
-	useCommand( { name: 'evcert/generator-people', label: __( 'Show the participants', 'events-certificates' ), icon: page, category: 'command', context: CONTEXT, callback: ( { close } ) => { close(); window.dispatchEvent( new Event( 'evcert:toggle-people' ) ); } } );
-	useCommand( { name: 'evcert/generator-current', label: __( 'Download current', 'events-certificates' ), icon: download, category: 'command', context: CONTEXT, callback: send( 'pdf', true ), disabled: ! canOne } );
-	useCommand( { name: 'evcert/generator-pdf', label: __( 'Download PDF', 'events-certificates' ), icon: download, category: 'command', context: CONTEXT, callback: send( 'pdf' ), disabled: ! canMany } );
-	useCommand( { name: 'evcert/generator-zip', label: __( 'Download ZIP', 'events-certificates' ), icon: download, category: 'command', context: CONTEXT, callback: send( 'zip' ), disabled: ! canMany } );
-	useCommand( { name: 'evcert/generator-events', label: __( 'Go to Events', 'events-certificates' ), icon: calendar, category: 'command', context: CONTEXT, callback: go( 'events' ), disabled: ! urls.events } );
-	useCommand( { name: 'evcert/generator-certificates', label: __( 'Go to Certificates', 'events-certificates' ), icon: page, category: 'command', context: CONTEXT, callback: go( 'certificates' ), disabled: ! urls.certificates } );
-	useCommand( { name: 'evcert/generator-settings', label: __( 'Go to Settings', 'events-certificates' ), icon: cog, category: 'command', context: CONTEXT, callback: go( 'settings' ), disabled: ! urls.settings } );
+	useCommand( { name: 'evcert/generator-people', label: __( 'Show the participants', 'evcert' ), icon: page, category: 'command', context: CONTEXT, callback: ( { close } ) => { close(); window.dispatchEvent( new Event( 'evcert:toggle-people' ) ); } } );
+	useCommand( { name: 'evcert/generator-current', label: __( 'Download current', 'evcert' ), icon: download, category: 'command', context: CONTEXT, callback: send( 'pdf', true ), disabled: ! canOne } );
+	useCommand( { name: 'evcert/generator-pdf', label: __( 'Download PDF', 'evcert' ), icon: download, category: 'command', context: CONTEXT, callback: send( 'pdf' ), disabled: ! canMany } );
+	useCommand( { name: 'evcert/generator-zip', label: __( 'Download ZIP', 'evcert' ), icon: download, category: 'command', context: CONTEXT, callback: send( 'zip' ), disabled: ! canMany } );
+	useCommand( { name: 'evcert/generator-events', label: __( 'Go to Events', 'evcert' ), icon: calendar, category: 'command', context: CONTEXT, callback: go( 'events' ), disabled: ! urls.events } );
+	useCommand( { name: 'evcert/generator-certificates', label: __( 'Go to Certificates', 'evcert' ), icon: page, category: 'command', context: CONTEXT, callback: go( 'certificates' ), disabled: ! urls.certificates } );
+	useCommand( { name: 'evcert/generator-settings', label: __( 'Go to Settings', 'evcert' ), icon: cog, category: 'command', context: CONTEXT, callback: go( 'settings' ), disabled: ! urls.settings } );
 	return null;
 }
 
@@ -328,10 +328,10 @@ const addMinutes = ( time: string, minutes: number ) => {
 
 // The lengths the End row offers, in minutes.
 const LENGTHS: Array< [ number, string ] > = [
-	[ 60, __( '1 hour', 'events-certificates' ) ],
-	[ 90, __( '1.5 hours', 'events-certificates' ) ],
-	[ 120, __( '2 hours', 'events-certificates' ) ],
-	[ 180, __( '3 hours', 'events-certificates' ) ],
+	[ 60, __( '1 hour', 'evcert' ) ],
+	[ 90, __( '1.5 hours', 'evcert' ) ],
+	[ 120, __( '2 hours', 'evcert' ) ],
+	[ 180, __( '3 hours', 'evcert' ) ],
 ];
 
 function Form() {
@@ -388,13 +388,13 @@ function Form() {
 
 	// What is still missing, in the front page's words.
 	const needText = ( missing: string[] ) => {
-		const parts = [ ...( missing.includes( 'title' ) ? [ __( 'the title', 'events-certificates' ) ] : [] ), ...( missing.includes( 'date' ) ? [ __( 'the date', 'events-certificates' ) ] : [] ) ];
+		const parts = [ ...( missing.includes( 'title' ) ? [ __( 'the title', 'evcert' ) ] : [] ), ...( missing.includes( 'date' ) ? [ __( 'the date', 'evcert' ) ] : [] ) ];
 		const sentences = [];
 		if ( parts.length ) {
-			sentences.push( sprintf( __( 'Fill in %s of the meetup before generating.', 'events-certificates' ), parts.join( ' ' + __( 'and', 'events-certificates' ) + ' ' ) ) );
+			sentences.push( sprintf( __( 'Fill in %s of the meetup before generating.', 'evcert' ), parts.join( ' ' + __( 'and', 'evcert' ) + ' ' ) ) );
 		}
 		if ( missing.includes( 'people' ) || missing.includes( 'current' ) ) {
-			sentences.push( __( 'Select at least one person.', 'events-certificates' ) );
+			sentences.push( __( 'Select at least one person.', 'evcert' ) );
 		}
 		return sentences.join( ' ' );
 	};
@@ -422,20 +422,20 @@ function Form() {
 			} else {
 				set( 'lines' )( '' );
 			}
-			const said: string[] = [ csv ? sprintf( __( '%d people imported', 'events-certificates' ), merged.added ) : sprintf( __( '%d name(s) added.', 'events-certificates' ), merged.added ) ];
+			const said: string[] = [ csv ? sprintf( __( '%d people imported', 'evcert' ), merged.added ) : sprintf( __( '%d name(s) added.', 'evcert' ), merged.added ) ];
 			if ( answer.info.rsvp_no ) {
-				said.push( sprintf( __( '%d with RSVP "No" left out', 'events-certificates' ), answer.info.rsvp_no ) );
+				said.push( sprintf( __( '%d with RSVP "No" left out', 'evcert' ), answer.info.rsvp_no ) );
 			}
 			if ( answer.info.absent ) {
-				said.push( sprintf( __( '%d marked as absent were left unchecked', 'events-certificates' ), answer.info.absent ) );
+				said.push( sprintf( __( '%d marked as absent were left unchecked', 'evcert' ), answer.info.absent ) );
 			}
 			if ( ! merged.added && ! answer.people.length ) {
-				said.push( csv ? __( 'No names found in that file. Check that it is the Meetup attendee list.', 'events-certificates' ) : __( 'Add at least one name, or a CSV file with the participants.', 'events-certificates' ) );
+				said.push( csv ? __( 'No names found in that file. Check that it is the Meetup attendee list.', 'evcert' ) : __( 'Add at least one name, or a CSV file with the participants.', 'evcert' ) );
 			}
 			setNote( said.join( ' ' ) );
 			speak( said.join( ' ' ) );
 		} catch ( error ) {
-			const message = ( error as { message?: string } ).message || __( 'Could not read that file. Export it from Meetup again, or save it as .csv.', 'events-certificates' );
+			const message = ( error as { message?: string } ).message || __( 'Could not read that file. Export it from Meetup again, or save it as .csv.', 'evcert' );
 			setNote( message );
 			speak( message, 'assertive' );
 		} finally {
@@ -529,7 +529,7 @@ function Form() {
 		const canvas = document.createElement( 'canvas' );
 		canvas.className = 'evcert-generator__canvas-preview';
 		canvas.setAttribute( 'role', 'img' );
-		canvas.setAttribute( 'aria-label', __( 'Certificate preview', 'events-certificates' ) );
+		canvas.setAttribute( 'aria-label', __( 'Certificate preview', 'evcert' ) );
 		sheet.replaceChildren( canvas );
 		canvasRef.current = canvas;
 		const watch = new ResizeObserver( () => draw.current() );
@@ -561,8 +561,8 @@ function Form() {
 					initialTabName={ tab }
 					onSelect={ setTab }
 					tabs={ [
-						{ name: 'certificate', title: __( 'Certificate', 'events-certificates' ) },
-						{ name: 'people', title: __( 'Participants', 'events-certificates' ) },
+						{ name: 'certificate', title: __( 'Certificate', 'evcert' ) },
+						{ name: 'people', title: __( 'Participants', 'evcert' ) },
 					] }
 				>
 					{ ( tab ) => (
@@ -572,12 +572,12 @@ function Form() {
 					<CsvField file={ file } busy={ working } onFile={ ( csv ) => addPeople( '', csv ) } />
 					<div className="evcert-people">
 						<div className="evcert-people__bar">
-							<span className="evcert-people__count">{ sprintf( __( '%1$d of %2$d selected', 'events-certificates' ), selected, people.length ) }</span>
+							<span className="evcert-people__count">{ sprintf( __( '%1$d of %2$d selected', 'evcert' ), selected, people.length ) }</span>
 							<Button variant="link" disabled={ ! people.length } onClick={ () => setPeople( setAll( people, selected !== people.length ) ) }>
-								{ selected === people.length && people.length ? __( 'Deselect all', 'events-certificates' ) : __( 'Select all', 'events-certificates' ) }
+								{ selected === people.length && people.length ? __( 'Deselect all', 'evcert' ) : __( 'Select all', 'evcert' ) }
 							</Button>
 						</div>
-						{ ! people.length && <p className="evcert-people__empty">{ __( 'No participants yet. Import the Meetup CSV or add names by hand.', 'events-certificates' ) }</p> }
+						{ ! people.length && <p className="evcert-people__empty">{ __( 'No participants yet. Import the Meetup CSV or add names by hand.', 'evcert' ) }</p> }
 						<ul className="evcert-people__list" hidden={ ! people.length }>
 							{ people.map( ( person ) => (
 								<li key={ person.id } className={ 'evcert-people__row' + ( person.id === current ? ' is-current' : '' ) }>
@@ -586,14 +586,14 @@ function Form() {
 										id={ 'evcert-person-on-' + person.id }
 										name={ 'evcert_person_on_' + person.id }
 										checked={ person.on }
-										aria-label={ sprintf( __( 'Include %s', 'events-certificates' ), person.name ) }
+										aria-label={ sprintf( __( 'Include %s', 'evcert' ), person.name ) }
 										onChange={ ( e ) => update( person.id, { on: e.target.checked } ) }
 									/>
 									<TextControl
 										{ ...field }
 										className="evcert-people__name"
 										name={ 'evcert_person_name_' + person.id }
-										label={ __( 'Participant name', 'events-certificates' ) }
+										label={ __( 'Participant name', 'evcert' ) }
 										hideLabelFromVision
 										value={ person.name }
 										onFocus={ () => setCurrent( person.id ) }
@@ -602,12 +602,12 @@ function Form() {
 									{ person.roleLabels.map( ( label ) => (
 										<span key={ label } className="evcert-people__tag">{ label }</span>
 									) ) }
-									{ 'no_show' === person.status && <span className="evcert-people__tag">{ __( 'did not attend', 'events-certificates' ) }</span> }
+									{ 'no_show' === person.status && <span className="evcert-people__tag">{ __( 'did not attend', 'evcert' ) }</span> }
 									<Button
 										variant="tertiary"
 										size="small"
 										disabled={ working || missingOne.length > 0 }
-										aria-label={ sprintf( __( 'Download the certificate of %s', 'events-certificates' ), person.name ) }
+										aria-label={ sprintf( __( 'Download the certificate of %s', 'evcert' ), person.name ) }
 										onClick={ () => {
 											setCurrent( person.id );
 											submit( 'pdf', [ person ], true );
@@ -621,26 +621,26 @@ function Form() {
 					</div>
 					<div className="evcert-people__add">
 						<Button variant="link" aria-expanded={ adding } onClick={ () => setAdding( ! adding ) }>
-							{ __( 'Add names', 'events-certificates' ) }
+							{ __( 'Add names', 'evcert' ) }
 						</Button>
 						{ adding && (
 							<VStack spacing={ 3 }>
 								<TextareaControl
 									{ ...field }
-									label={ __( 'Or add names by hand, one per line', 'events-certificates' ) }
+									label={ __( 'Or add names by hand, one per line', 'evcert' ) }
 									value={ values.lines }
 									rows={ 4 }
-									help={ __( 'One per line: name, and optionally e-mail and role, separated by commas (or pasted from a spreadsheet).', 'events-certificates' ) }
+									help={ __( 'One per line: name, and optionally e-mail and role, separated by commas (or pasted from a spreadsheet).', 'evcert' ) }
 									onChange={ set( 'lines' ) }
 								/>
 								<Button variant="secondary" disabled={ working || '' === values.lines.trim() } onClick={ () => addPeople( values.lines ) }>
-									{ __( 'Add names', 'events-certificates' ) }
+									{ __( 'Add names', 'evcert' ) }
 								</Button>
 							</VStack>
 						) }
 					</div>
 					<p className="evcert-generator__need" id="evcert-generator-need" role="status">
-						{ working ? __( 'Generating PDF…', 'events-certificates' ) : need || needOne || note }
+						{ working ? __( 'Generating PDF…', 'evcert' ) : need || needOne || note }
 					</p>
 				</VStack>
 							) : (
@@ -655,17 +655,17 @@ function Form() {
 							</Button>
 						) : (
 							<Button variant="link" onClick={ () => setRenaming( true ) }>
-								{ __( 'Event name…', 'events-certificates' ) }
+								{ __( 'Event name…', 'evcert' ) }
 							</Button>
 						) }
 					</div>
-					<ImageRow image={ values.logo } vector={ values.logo_svg } label={ __( 'Set community logo', 'events-certificates' ) } title={ __( 'Community logo', 'events-certificates' ) } onChange={ ( image, svg ) => setValues( ( old ) => ( { ...old, logo: image, logo_svg: svg } ) ) } />
-					{ row( 'community', __( 'Community', 'events-certificates' ), { placeholder: examples.community ?? '' } ) }
+					<ImageRow image={ values.logo } vector={ values.logo_svg } label={ __( 'Set community logo', 'evcert' ) } title={ __( 'Community logo', 'evcert' ) } onChange={ ( image, svg ) => setValues( ( old ) => ( { ...old, logo: image, logo_svg: svg } ) ) } />
+					{ row( 'community', __( 'Community', 'evcert' ), { placeholder: examples.community ?? '' } ) }
 					<SummaryRow
-						label={ __( 'Start', 'events-certificates' ) }
+						label={ __( 'Start', 'evcert' ) }
 						value={ startText( values.date, values.start_time ) }
-						placeholder={ __( 'Pick the date and time', 'events-certificates' ) }
-						action={ { label: __( 'Now', 'events-certificates' ), onClick: () => { const now = new Date(); setValues( ( old ) => ( { ...old, date: now.getFullYear() + '-' + pad( now.getMonth() + 1 ) + '-' + pad( now.getDate() ), start_time: pad( now.getHours() ) + ':' + pad( now.getMinutes() ) } ) ); } } }
+						placeholder={ __( 'Pick the date and time', 'evcert' ) }
+						action={ { label: __( 'Now', 'evcert' ), onClick: () => { const now = new Date(); setValues( ( old ) => ( { ...old, date: now.getFullYear() + '-' + pad( now.getMonth() + 1 ) + '-' + pad( now.getDate() ), start_time: pad( now.getHours() ) + ':' + pad( now.getMinutes() ) } ) ); } } }
 					>
 						<DateTimePicker
 							is12Hour={ is12HourTime }
@@ -685,10 +685,10 @@ function Form() {
 						/>
 					</SummaryRow>
 					<SummaryRow
-						label={ __( 'End', 'events-certificates' ) }
+						label={ __( 'End', 'evcert' ) }
 						value={ 'custom' === endMode ? startText( values.date, endTime ) : ( LENGTHS.find( ( [ minutes ] ) => minutes === endMode )?.[ 1 ] ?? '' ) + ( endTime ? ' (' + endTime + ')' : '' ) }
-						placeholder={ __( 'Set an end time…', 'events-certificates' ) }
-						action={ 'custom' === endMode ? { label: __( 'Length', 'events-certificates' ), onClick: () => setEndMode( 120 ) } : undefined }
+						placeholder={ __( 'Set an end time…', 'evcert' ) }
+						action={ 'custom' === endMode ? { label: __( 'Length', 'evcert' ), onClick: () => setEndMode( 120 ) } : undefined }
 					>
 						{ ( close ) =>
 							'custom' === endMode ? (
@@ -706,7 +706,7 @@ function Form() {
 									} }
 								/>
 							) : (
-								<MenuGroup label={ __( 'Length', 'events-certificates' ) }>
+								<MenuGroup label={ __( 'Length', 'evcert' ) }>
 									{ LENGTHS.map( ( [ minutes, label ] ) => (
 										<MenuItem
 											key={ minutes }
@@ -729,26 +729,26 @@ function Form() {
 											setEndMode( 'custom' );
 										} }
 									>
-										{ __( 'Set an end time…', 'events-certificates' ) }
+										{ __( 'Set an end time…', 'evcert' ) }
 									</MenuItem>
 								</MenuGroup>
 							)
 						}
 					</SummaryRow>
-					{ row( 'venue', __( 'Venue', 'events-certificates' ), { placeholder: examples.venue ?? '' } ) }
-					{ row( 'city', __( 'City', 'events-certificates' ), { placeholder: examples.city ?? '' } ) }
-					{ row( 'speakers', __( 'Speaker(s)', 'events-certificates' ), { placeholder: examples.speakers ?? '', help: __( 'optional', 'events-certificates' ) } ) }
-					{ row( 'link', __( 'Event link', 'events-certificates' ), { type: 'url', placeholder: 'https://', help: __( 'optional, goes in the footer', 'events-certificates' ) } ) }
-					<ToggleControl { ...field } label={ __( 'Show the workload on the certificate', 'events-certificates' ) } checked={ showHours } onChange={ setShowHours } />
+					{ row( 'venue', __( 'Venue', 'evcert' ), { placeholder: examples.venue ?? '' } ) }
+					{ row( 'city', __( 'City', 'evcert' ), { placeholder: examples.city ?? '' } ) }
+					{ row( 'speakers', __( 'Speaker(s)', 'evcert' ), { placeholder: examples.speakers ?? '', help: __( 'optional', 'evcert' ) } ) }
+					{ row( 'link', __( 'Event link', 'evcert' ), { type: 'url', placeholder: 'https://', help: __( 'optional, goes in the footer', 'evcert' ) } ) }
+					<ToggleControl { ...field } label={ __( 'Show the workload on the certificate', 'evcert' ) } checked={ showHours } onChange={ setShowHours } />
 				</div>
 									</div>
-									<PanelBody title={ __( 'Signature', 'events-certificates' ) } initialOpen={ false }>
-										<ImageRow global kind="signature" image={ values.signature_image } vector={ values.signature_svg } label={ __( 'Set signature image', 'events-certificates' ) } title={ __( 'Signature image', 'events-certificates' ) } onChange={ ( image, svg ) => setValues( ( old ) => ( { ...old, signature_image: image, signature_svg: svg } ) ) } />
+									<PanelBody title={ __( 'Signature', 'evcert' ) } initialOpen={ false }>
+										<ImageRow global kind="signature" image={ values.signature_image } vector={ values.signature_svg } label={ __( 'Set signature image', 'evcert' ) } title={ __( 'Signature image', 'evcert' ) } onChange={ ( image, svg ) => setValues( ( old ) => ( { ...old, signature_image: image, signature_svg: svg } ) ) } />
 										<div className="evcert-summary">
-					{ row( 'signer_name', __( 'Name of who signs', 'events-certificates' ), { placeholder: config.signerName || __( 'Who signs the certificate', 'events-certificates' ) } ) }
-					{ row( 'signer_role', _x( 'Role', 'role of who signs, in the generator', 'events-certificates' ), {
-						placeholder: config.signerRole || _x( 'Organizer', 'default role of who signs, in the generator', 'events-certificates' ),
-						help: __( 'Leave empty to use who signs in Settings.', 'events-certificates' ),
+					{ row( 'signer_name', __( 'Name of who signs', 'evcert' ), { placeholder: config.signerName || __( 'Who signs the certificate', 'evcert' ) } ) }
+					{ row( 'signer_role', _x( 'Role', 'role of who signs, in the generator', 'evcert' ), {
+						placeholder: config.signerRole || _x( 'Organizer', 'default role of who signs, in the generator', 'evcert' ),
+						help: __( 'Leave empty to use who signs in Settings.', 'evcert' ),
 					} ) }
 				</div>
 									</PanelBody>
@@ -762,14 +762,14 @@ function Form() {
 			{ actionsRoot &&
 				createPortal(
 					<>
-						<Button variant="tertiary" disabled={ working || missingOne.length > 0 } title={ needOne || __( 'Download just this one', 'events-certificates' ) } aria-describedby="evcert-generator-need" onClick={ () => currentPerson && submit( 'pdf', [ currentPerson ], true ) }>
-							{ __( 'Download current', 'events-certificates' ) }
+						<Button variant="tertiary" disabled={ working || missingOne.length > 0 } title={ needOne || __( 'Download just this one', 'evcert' ) } aria-describedby="evcert-generator-need" onClick={ () => currentPerson && submit( 'pdf', [ currentPerson ], true ) }>
+							{ __( 'Download current', 'evcert' ) }
 						</Button>
-						<Button variant="secondary" disabled={ working || missingAll.length > 0 } title={ need || __( 'Download single PDF', 'events-certificates' ) } aria-describedby="evcert-generator-need" onClick={ () => submit( 'pdf', selectedPeople( people ), false ) }>
-							{ __( 'Download PDF', 'events-certificates' ) }
+						<Button variant="secondary" disabled={ working || missingAll.length > 0 } title={ need || __( 'Download single PDF', 'evcert' ) } aria-describedby="evcert-generator-need" onClick={ () => submit( 'pdf', selectedPeople( people ), false ) }>
+							{ __( 'Download PDF', 'evcert' ) }
 						</Button>
-						<Button variant="primary" disabled={ working || missingAll.length > 0 } title={ need || __( 'Download ZIP (one PDF each)', 'events-certificates' ) } aria-describedby="evcert-generator-need" onClick={ () => submit( 'zip', selectedPeople( people ), false ) }>
-							{ __( 'Download ZIP', 'events-certificates' ) }
+						<Button variant="primary" disabled={ working || missingAll.length > 0 } title={ need || __( 'Download ZIP (one PDF each)', 'evcert' ) } aria-describedby="evcert-generator-need" onClick={ () => submit( 'zip', selectedPeople( people ), false ) }>
+							{ __( 'Download ZIP', 'evcert' ) }
 						</Button>
 					</>,
 					actionsRoot

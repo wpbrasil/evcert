@@ -2,7 +2,7 @@
 +++ b/lib/Cpdf.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * A PHP class to provide the basic functionality to create a pdf document without
   * any requirement for additional modules.
@@ -109,7 +109,7 @@
 +++ b/src/Cellmap.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package dompdf
   * @link    https://github.com/dompdf/dompdf
@@ -143,7 +143,7 @@
 +++ b/src/Dompdf.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package dompdf
   * @link    https://github.com/dompdf/dompdf
@@ -205,7 +205,7 @@
 +++ b/src/Helpers.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package dompdf
   * @link    https://github.com/dompdf/dompdf
@@ -292,7 +292,7 @@
 +++ b/src/Renderer.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package dompdf
   * @link    https://github.com/dompdf/dompdf
@@ -309,7 +309,7 @@
 +++ b/src/Adapter/CPDF.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package dompdf
   * @link    https://github.com/dompdf/dompdf
@@ -344,7 +344,7 @@
 +++ b/src/Adapter/GD.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package dompdf
   * @link    https://github.com/dompdf/dompdf
@@ -361,7 +361,7 @@
 +++ b/src/Adapter/PDFLib.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package dompdf
   * @link    https://github.com/dompdf/dompdf
@@ -421,7 +421,7 @@
 +++ b/src/Css/Style.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package dompdf
   * @link    https://github.com/dompdf/dompdf
@@ -513,7 +513,7 @@
 +++ b/src/Css/Stylesheet.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package dompdf
   * @link    https://github.com/dompdf/dompdf
@@ -587,7 +587,7 @@
 +++ b/src/FrameDecorator/Image.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package dompdf
   * @link    https://github.com/dompdf/dompdf
@@ -604,7 +604,7 @@
 +++ b/src/FrameReflower/Image.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package dompdf
   * @link    https://github.com/dompdf/dompdf
@@ -638,7 +638,7 @@
 +++ b/src/Image/Cache.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package dompdf
   * @link    https://github.com/dompdf/dompdf
@@ -706,7 +706,7 @@
 +++ b/src/Renderer/AbstractRenderer.php
 @@ -1,4 +1,5 @@
  <?php
-+// Modified for Events Certificates (a WordPress plugin): see the README.md of this library.
++// Modified for Evcert (a WordPress plugin): see the README.md of this library.
  /**
   * @package dompdf
   * @link    https://github.com/dompdf/dompdf

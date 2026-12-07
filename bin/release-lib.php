@@ -7,7 +7,7 @@
  *
  * Not shipped (bin/ is export-ignored).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
 // phpcs:disable WordPress.WP.AlternativeFunctions, WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a dev tool run from the command line.

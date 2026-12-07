@@ -1,13 +1,13 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "events-certificates/people-list",
+	"name": "evcert/people-list",
 	"version": "1.0.0",
 	"title": "Generator: participants",
-	"category": "events-certificates",
+	"category": "evcert",
 	"icon": "groups",
 	"description": "The participants: drop the Meetup list, add names and choose who gets a certificate.",
-	"textdomain": "events-certificates",
+	"textdomain": "evcert",
 	"attributes": {},
 	"supports": {
 		"html": false,

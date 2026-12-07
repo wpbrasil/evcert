@@ -2,10 +2,10 @@
 /**
  * The GatherPress organizers as a role of the people of an event.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
 /**
  * Organizers are people with the organizer role; one who also RSVPed is one person with two roles.
@@ -17,7 +17,7 @@ class GatherPressRolesTest extends Test_Case {
 	 */
 	protected function set_up() {
 		parent::set_up();
-		if ( ! function_exists( 'EventsCertificate\Compat\GatherPress\add_organizers' ) ) {
+		if ( ! function_exists( 'Evcert\Compat\GatherPress\add_organizers' ) ) {
 			$this->markTestSkipped( 'GatherPress is not active.' );
 		}
 	}
@@ -73,7 +73,7 @@ class GatherPressRolesTest extends Test_Case {
 		);
 		$filter = $this->organizers( array( $rsvp, $only ) );
 
-		$people = \EventsCertificate\Compat\GatherPress\add_organizers(
+		$people = \Evcert\Compat\GatherPress\add_organizers(
 			array(
 				array(
 					'name'       => 'Org Rsvp',
@@ -104,7 +104,7 @@ class GatherPressRolesTest extends Test_Case {
 			);
 		};
 		add_filter( 'evcert_gatherpress_roles', $filter );
-		$people = \EventsCertificate\Compat\GatherPress\add_organizers( array() );
+		$people = \Evcert\Compat\GatherPress\add_organizers( array() );
 		remove_filter( 'evcert_gatherpress_roles', $filter );
 
 		$this->assertCount( 1, $people );

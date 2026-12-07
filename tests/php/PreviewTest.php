@@ -2,13 +2,13 @@
 /**
  * Preview in a new tab: placeholders, preview data.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Preview;
-use EventsCertificate\Render;
+use Evcert\Preview;
+use Evcert\Render;
 
 /**
  * Preview tests.
@@ -121,22 +121,22 @@ class PreviewTest extends Test_Case {
 		};
 		// The site added Portuguese and English.
 		$added = static function () {
-			return array( 'languages' => array( 'pt_BR', 'en_US' ) ) + \EventsCertificate\Settings\defaults();
+			return array( 'languages' => array( 'pt_BR', 'en_US' ) ) + \Evcert\Settings\defaults();
 		};
-		add_filter( 'pre_option_' . \EventsCertificate\Settings\OPTION, $added, 2 );
+		add_filter( 'pre_option_' . \Evcert\Settings\OPTION, $added, 2 );
 		add_filter(
 			'evcert_installed_languages',
 			static function () {
 				return array( 'pt_BR', 'en_US' );
 			}
 		);
-		$other = array_values( array_diff( \EventsCertificate\Verify\locales(), array( get_locale() ) ) );
+		$other = array_values( array_diff( \Evcert\Verify\locales(), array( get_locale() ) ) );
 		$this->assertNotEmpty( $other, 'The site offers another language.' );
 		$this->assertStringContainsString( 'evcert_lang=' . $other[0], $ask( $other[0] ) );
 		$this->assertStringNotContainsString( 'evcert_lang', $ask( get_locale() ) );
 		$this->assertStringNotContainsString( 'evcert_lang', $ask( 'xx_XX' ) );
 		$this->assertStringNotContainsString( 'evcert_lang', $ask( '' ) );
-		remove_filter( 'pre_option_' . \EventsCertificate\Settings\OPTION, $added, 2 );
+		remove_filter( 'pre_option_' . \Evcert\Settings\OPTION, $added, 2 );
 		remove_all_filters( 'evcert_installed_languages' );
 	}
 

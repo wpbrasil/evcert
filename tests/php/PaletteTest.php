@@ -2,13 +2,13 @@
 /**
  * The palette: Background and Text always there, Dark falling back to Light, and a white page left unpainted in a PDF.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Designs;
-use EventsCertificate\Render;
+use Evcert\Designs;
+use Evcert\Render;
 
 /**
  * The same cases as the editor's (tests/fixtures/palette-cases.json, tests/js/palette.test.mjs): both sides must agree, because

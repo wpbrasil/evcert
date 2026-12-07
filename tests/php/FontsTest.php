@@ -3,14 +3,14 @@
  * Fonts: the two the plugin ships, the ones installed in WordPress (the Font Library), and what a design gets when its font is neither
  * (docs/decisions/0042).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Designs;
-use EventsCertificate\Fonts;
-use EventsCertificate\Render;
+use Evcert\Designs;
+use Evcert\Fonts;
+use Evcert\Render;
 
 /**
  * Fonts tests.
@@ -344,12 +344,12 @@ class FontsTest extends Test_Case {
 				),
 			),
 		);
-		$content = \EventsCertificate\Designs\content( $design );
+		$content = \Evcert\Designs\content( $design );
 		$this->assertStringContainsString( '"fontFamily":"sans-serif"', $content );
 		// The serif is the default font: it is not written (docs/decisions/0077).
 		$this->assertStringNotContainsString( '"fontFamily":"serif"', $content );
 		$this->assertStringNotContainsString( 'CertSans', $content );
-		$back = \EventsCertificate\Designs\decode( $content );
+		$back = \Evcert\Designs\decode( $content );
 		$this->assertSame( array( 'Sans-serif' ), array_column( $back['elements'], 'font' ) );
 	}
 }

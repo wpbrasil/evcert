@@ -6,15 +6,15 @@
  * browser, but every certificate is verifiable by its code.
  * docs/decisions/0015.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Generator;
+namespace Evcert\Generator;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Events;
-use EventsCertificate\EventsAdmin;
-use EventsCertificate\People;
+use Evcert\Admin;
+use Evcert\Events;
+use Evcert\EventsAdmin;
+use Evcert\People;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -103,9 +103,9 @@ function listed_people( $lines, $rows = null ) {
 	}
 	if ( count( $people ) > MAX_PEOPLE ) {
 		/* translators: %d: the most names at a time. */
-		return new \WP_Error( 'evcert_too_many', sprintf( __( 'Up to %d names at a time.', 'events-certificates' ), MAX_PEOPLE ), array( 'status' => 413 ) );
+		return new \WP_Error( 'evcert_too_many', sprintf( __( 'Up to %d names at a time.', 'evcert' ), MAX_PEOPLE ), array( 'status' => 413 ) );
 	}
-	$labels = \EventsCertificate\Designs\role_labels();
+	$labels = \Evcert\Designs\role_labels();
 	$out    = array();
 	foreach ( $people as $person ) {
 		$clean = People\clean( $person );
@@ -146,7 +146,7 @@ function rest_people( \WP_REST_Request $request ) {
 		$tmp  = (string) ( $files['csv']['tmp_name'] ?? '' );
 		$type = wp_check_filetype( $name, array( 'csv' => 'text/csv' ) );
 		if ( UPLOAD_ERR_OK !== (int) ( $files['csv']['error'] ?? UPLOAD_ERR_NO_FILE ) || ! is_uploaded_file( $tmp ) || 'csv' !== $type['ext'] ) {
-			return new \WP_Error( 'evcert_csv', __( 'Send a .csv file (in Meetup: Attendees → Manage → Attendee details; in a spreadsheet: Save as CSV).', 'events-certificates' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'evcert_csv', __( 'Send a .csv file (in Meetup: Attendees → Manage → Attendee details; in a spreadsheet: Save as CSV).', 'evcert' ), array( 'status' => 400 ) );
 		}
 		$rows = People\read_csv( $tmp );
 		if ( is_wp_error( $rows ) ) {
@@ -173,10 +173,10 @@ function url( array $args = array() ) {
  * from the Generator, by the switch in the header of both; without it, from Certificates and Events.
  */
 function add_page() {
-	if ( ! \EventsCertificate\Environment\generator_enabled() ) {
+	if ( ! \Evcert\Environment\generator_enabled() ) {
 		return;
 	}
-	$title = __( 'Quick generator', 'events-certificates' );
+	$title = __( 'Quick generator', 'evcert' );
 	$hook  = add_submenu_page( '', $title, '', Admin\CAPABILITY, SLUG, __NAMESPACE__ . '\render' );
 	if ( $hook ) {
 		add_action( 'load-' . $hook, __NAMESPACE__ . '\load' );
@@ -190,16 +190,16 @@ function add_page() {
  * @param string $current event|quick.
  */
 function modes_nav( $current ) {
-	if ( ! \EventsCertificate\Environment\generator_enabled() ) {
+	if ( ! \Evcert\Environment\generator_enabled() ) {
 		return;
 	}
 	if ( 'quick' === $current ) {
-		$other = array( __( 'Records', 'events-certificates' ), \EventsCertificate\EventsGenerator\url() );
+		$other = array( __( 'Records', 'evcert' ), \Evcert\EventsGenerator\url() );
 	} else {
-		$other = array( __( 'Quick', 'events-certificates' ), url() );
+		$other = array( __( 'Quick', 'evcert' ), url() );
 	}
 	/* translators: %s: the other generator (Quick, Records). */
-	$label = sprintf( __( 'Switch to %s', 'events-certificates' ), $other[0] );
+	$label = sprintf( __( 'Switch to %s', 'evcert' ), $other[0] );
 	printf( '<a class="components-button is-tertiary evcert-generator__switch" href="%s">%s</a>', esc_url( $other[1] ), esc_html( $label ) );
 }
 
@@ -210,7 +210,7 @@ function modes_nav( $current ) {
  * EventsAdmin\enqueue() so other screens stay the same.
  */
 function enqueue() {
-	$screen = \EventsCertificate\Assets\src( 'editor-screen', 'css' );
+	$screen = \Evcert\Assets\src( 'editor-screen', 'css' );
 	wp_enqueue_style( 'evcert-editor-screen', $screen['url'], array(), $screen['version'] );
 	// The real Gutenberg components stylesheet, so the panels, toggles and
 	// buttons render exactly as in the block editor's Inspector.
@@ -218,27 +218,27 @@ function enqueue() {
 	// The certificate sample's colors (the same file the front-end generator uses).
 	wp_enqueue_style( 'evcert-quick-generator' );
 	// The screen's own layout (the editor's full-screen shell around the form).
-	$admin = \EventsCertificate\Assets\src( 'generator', 'css' );
+	$admin = \Evcert\Assets\src( 'generator', 'css' );
 	wp_enqueue_style( 'evcert-generator', $admin['url'], array( 'wp-components', 'evcert-quick-generator' ), $admin['version'] );
 
 	// The form is the editor's own components, built (src/generator); its texts are translated there.
-	$signer = \EventsCertificate\Signer\current();
+	$signer = \Evcert\Signer\current();
 	wp_add_inline_script(
 		'evcert-generator',
 		'window.evcertGenerator = ' . wp_json_encode(
 			array(
 				'signerName'     => $signer ? $signer['name'] : '',
-				'signerRole'     => $signer && $signer['roles'] ? \EventsCertificate\Signer\role_in( $signer['roles'], get_locale() ) : '',
+				'signerRole'     => $signer && $signer['roles'] ? \Evcert\Signer\role_in( $signer['roles'], get_locale() ) : '',
 				'tutorial'       => tutorial(),
 				// What the preview on the canvas is drawn from (as the public generator's: the Quick generator's template, its texts and the site's formats), and the signature of Settings.
 				'quick'          => array_replace_recursive(
-					\EventsCertificate\QuickGenerator\config(),
+					\Evcert\QuickGenerator\config(),
 					// Here the title's placeholder is the event's name (the public page says Meetup title).
-					array( 'i18n' => array( 'meetupTitle' => __( 'Event name', 'events-certificates' ) ) )
+					array( 'i18n' => array( 'meetupTitle' => __( 'Event name', 'evcert' ) ) )
 				),
 				'signature'      => $signer && ! empty( $signer['signature'] ) ? (string) wp_json_encode( $signer['signature'] ) : '',
 				'signatureImage' => $signer && ! empty( $signer['image'] ) ? (string) $signer['image'] : '',
-				'examples'       => \EventsCertificate\QuickGenerator\examples(),
+				'examples'       => \Evcert\QuickGenerator\examples(),
 				'urls'           => array(
 					'events'       => EventsAdmin\url(),
 					'certificates' => admin_url( 'admin.php?page=' . Admin\SLUG ),
@@ -269,7 +269,7 @@ function body_class( $classes ) {
  */
 function load() {
 	// No menu item of its own: the menu shows the Generator, which this screen is the other half of.
-	$GLOBALS['title'] = __( 'Quick generator', 'events-certificates' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- a page with no menu item has no title of its own.
+	$GLOBALS['title'] = __( 'Quick generator', 'evcert' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- a page with no menu item has no title of its own.
 	add_filter(
 		'parent_file',
 		static function () {
@@ -279,7 +279,7 @@ function load() {
 	add_filter(
 		'submenu_file',
 		static function () {
-			return \EventsCertificate\EventsGenerator\SLUG;
+			return \Evcert\EventsGenerator\SLUG;
 		}
 	);
 	add_action( 'admin_enqueue_scripts', __NAMESPACE__ . '\enqueue' );
@@ -334,7 +334,7 @@ function fail( $message ) {
  */
 function run( array $fields, array $people, $event_id = 0, array &$issued = array() ) {
 	if ( ! $people ) {
-		return new \WP_Error( 'evcert_missing_participants', __( 'Add at least one name, or a CSV file with the participants.', 'events-certificates' ) );
+		return new \WP_Error( 'evcert_missing_participants', __( 'Add at least one name, or a CSV file with the participants.', 'evcert' ) );
 	}
 	$check = Events\clean( $fields );
 	if ( is_wp_error( $check ) ) {
@@ -466,10 +466,10 @@ function render() {
 	<div class="wrap evcert-generator">
 		<header class="evcert-generator__header">
 			<div class="evcert-generator__header-left">
-				<a class="evcert-generator__back" href="<?php echo esc_url( $back ); ?>" aria-label="<?php esc_attr_e( 'Back to Events', 'events-certificates' ); ?>">
+				<a class="evcert-generator__back" href="<?php echo esc_url( $back ); ?>" aria-label="<?php esc_attr_e( 'Back to Events', 'evcert' ); ?>">
 					<svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
 				</a>
-				<button type="button" class="evcert-generator__header-icon evcert-generator__help" id="evcert-generator-help" aria-expanded="true" aria-controls="evcert-generator-left-panel" aria-label="<?php esc_attr_e( 'How to get participants', 'events-certificates' ); ?>">
+				<button type="button" class="evcert-generator__header-icon evcert-generator__help" id="evcert-generator-help" aria-expanded="true" aria-controls="evcert-generator-left-panel" aria-label="<?php esc_attr_e( 'How to get participants', 'evcert' ); ?>">
 					<svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.6 9.4a2.4 2.4 0 1 1 3.4 2.2c-.9.4-1.4 1-1.4 1.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1" fill="currentColor"/></svg>
 				</button>
 				<?php modes_nav( 'quick' ); ?>
@@ -478,14 +478,14 @@ function render() {
 				<?php // Like the editor's document bar: the title and the type of what is open, and a click opens the command palette. ?>
 				<button type="button" class="evcert-generator__doc-bar" id="evcert-generator-docbar" aria-haspopup="dialog">
 					<h1 class="evcert-generator__doc-heading">
-						<span class="evcert-generator__doc-title"><?php esc_html_e( 'Quick generator', 'events-certificates' ); ?></span>
-						<span class="evcert-generator__doc-type">· <?php esc_html_e( 'Certificates', 'events-certificates' ); ?></span>
+						<span class="evcert-generator__doc-title"><?php esc_html_e( 'Quick generator', 'evcert' ); ?></span>
+						<span class="evcert-generator__doc-type">· <?php esc_html_e( 'Certificates', 'evcert' ); ?></span>
 					</h1>
 				</button>
 			</div>
 			<div class="evcert-generator__header-right">
 				<?php // Like the editor's Settings toggle: opens and closes the sidebar (event, signature, participants). ?>
-				<button type="button" class="evcert-generator__header-icon" id="evcert-generator-settings" aria-pressed="true" aria-controls="evcert-generator-sidebar" aria-label="<?php esc_attr_e( 'Settings', 'events-certificates' ); ?>">
+				<button type="button" class="evcert-generator__header-icon" id="evcert-generator-settings" aria-pressed="true" aria-controls="evcert-generator-sidebar" aria-label="<?php esc_attr_e( 'Settings', 'evcert' ); ?>">
 					<svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M18 4H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-4 14.5H6c-.3 0-.5-.2-.5-.5V6c0-.3.2-.5.5-.5h8v13zm4.5-.5c0 .3-.2.5-.5.5h-2.5v-13H18c.3 0 .5.2.5.5v12z"/></svg>
 				</button>
 				<div class="evcert-generator__header-actions" id="evcert-generator-actions"></div>
@@ -506,12 +506,12 @@ function render() {
 					<div class="evcert-generator__sheet">
 						<?php
 						// A sample of the site's certificate design, drawn by the server (the browser app is on the front-end page).
-						echo wp_kses( \EventsCertificate\QuickGenerator\sheet(), \EventsCertificate\QuickGenerator\svg_allowed(), \EventsCertificate\Render\allowed_protocols() );
+						echo wp_kses( \Evcert\QuickGenerator\sheet(), \Evcert\QuickGenerator\svg_allowed(), \Evcert\Render\allowed_protocols() );
 						?>
 					</div>
 				</div>
 
-				<aside class="evcert-generator__sidebar" id="evcert-generator-sidebar" aria-label="<?php esc_attr_e( 'Generator settings', 'events-certificates' ); ?>">
+				<aside class="evcert-generator__sidebar" id="evcert-generator-sidebar" aria-label="<?php esc_attr_e( 'Generator settings', 'evcert' ); ?>">
 					<div id="evcert-generator-root"></div>
 				</aside>
 			</div>
@@ -527,9 +527,9 @@ function render() {
  * @return array<string, mixed>
  */
 function tutorial() {
-	$data          = \EventsCertificate\QuickGenerator\tutorial_data();
+	$data          = \Evcert\QuickGenerator\tutorial_data();
 	$data['intro'] = wp_kses(
-		__( 'Log in to Meetup with the group\'s organizer account (only organizers can export). It takes four clicks and Meetup downloads a .csv file. Then just drop that file into <a href="#" data-evcert-open="people">Settings, in the Participants tab</a>.', 'events-certificates' ),
+		__( 'Log in to Meetup with the group\'s organizer account (only organizers can export). It takes four clicks and Meetup downloads a .csv file. Then just drop that file into <a href="#" data-evcert-open="people">Settings, in the Participants tab</a>.', 'evcert' ),
 		array(
 			'a' => array(
 				'href'             => array(),
@@ -550,20 +550,20 @@ function tutorial() {
  */
 function items( array $fields, array $people ) {
 	if ( ! $people ) {
-		return new \WP_Error( 'evcert_missing_participants', __( 'Add at least one name, or a CSV file with the participants.', 'events-certificates' ) );
+		return new \WP_Error( 'evcert_missing_participants', __( 'Add at least one name, or a CSV file with the participants.', 'evcert' ) );
 	}
 	$event = Events\clean( $fields );
 	if ( is_wp_error( $event ) ) {
 		return $event;
 	}
 	// Every page is drawn from the Quick generator's template, as its preview is, whatever the person's role.
-	$design = \EventsCertificate\Designs\get( \EventsCertificate\Designs\quick_design_id() );
+	$design = \Evcert\Designs\get( \Evcert\Designs\quick_design_id() );
 	$values = array(
 		'community'      => $event['community'],
 		'speakers'       => $event['speakers'],
-		'speakers_label' => '' !== trim( $event['speakers'] ) ? \EventsCertificate\Render\speakers_label( $event['speakers'] ) : '',
-		'event_time'     => \EventsCertificate\Render\event_time( $event + array( 'show_hours' => '1' ) ),
-		'event_link'     => \EventsCertificate\Render\short_link( $event['link'] ),
+		'speakers_label' => '' !== trim( $event['speakers'] ) ? \Evcert\Render\speakers_label( $event['speakers'] ) : '',
+		'event_time'     => \Evcert\Render\event_time( $event + array( 'show_hours' => '1' ) ),
+		'event_link'     => \Evcert\Render\short_link( $event['link'] ),
 		'event_ts'       => (string) strtotime( Events\utc( $event['start'] ) . ' UTC' ),
 	);
 	if ( '' !== $event['signer_name'] ) {
@@ -585,7 +585,7 @@ function items( array $fields, array $people ) {
 			return new \WP_Error(
 				'evcert_too_many_certificates',
 				/* translators: %d: the most certificates one download makes. */
-				sprintf( __( 'One download makes up to %d certificates. Send the list in parts.', 'events-certificates' ), MAX_CERTIFICATES )
+				sprintf( __( 'One download makes up to %d certificates. Send the list in parts.', 'evcert' ), MAX_CERTIFICATES )
 			);
 		}
 		$roles = array_filter( (array) ( $person['roles'] ?? array() ) );
@@ -627,13 +627,13 @@ function download_items( array $items, $format, $base ) {
 	wp_raise_memory_limit( 'admin' );
 	$base = '' !== $base ? $base : 'certificates';
 	if ( 'pdf' === $format || ! class_exists( 'ZipArchive' ) ) {
-		EventsAdmin\send( \EventsCertificate\Render\pdf_many( $items ), 'application/pdf', $base . '-certificates.pdf' );
+		EventsAdmin\send( \Evcert\Render\pdf_many( $items ), 'application/pdf', $base . '-certificates.pdf' );
 	}
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	$file = wp_tempnam( $base . '.zip' );
 	$zip  = new \ZipArchive();
 	if ( true !== $zip->open( $file, \ZipArchive::OVERWRITE ) ) {
-		wp_die( esc_html__( 'The ZIP file could not be made.', 'events-certificates' ) );
+		wp_die( esc_html__( 'The ZIP file could not be made.', 'evcert' ) );
 	}
 	$names = array();
 	foreach ( $items as $item ) {
@@ -643,7 +643,7 @@ function download_items( array $items, $format, $base ) {
 			$name = $stem . '-' . $n . '.pdf';
 		}
 		$names[ $name ] = true;
-		$zip->addFromString( $name, \EventsCertificate\Render\pdf( $item[0], $item[1], $item[2] ) );
+		$zip->addFromString( $name, \Evcert\Render\pdf( $item[0], $item[1], $item[2] ) );
 	}
 	$zip->close();
 	EventsAdmin\send_file( $file, 'application/zip', $base . '-certificates.zip' );

@@ -11,7 +11,7 @@ has to be a choice of the site, not a fixed rule.
 
 ## Decision
 
-- **A block, a shortcode and a page.** `events-certificates/mine` (server rendered), `[evcert_mine]` (it renders the block),
+- **A block, a shortcode and a page.** `evcert/mine` (server rendered), `[evcert_mine]` (it renders the block),
   and a page at `/certificates/` (pt_BR `/certificados/`, translatable slug) made once like the check page
   (`evcert_mine_page`). With CampTix the form uses its markup (`#tix`, `tix_tickets_table`, `tix-submit`).
 - **Who can:** the e-mail is on record (a CampTix ticket, a participant of an event) **and** the person was marked present

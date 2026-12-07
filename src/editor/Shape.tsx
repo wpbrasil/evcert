@@ -121,13 +121,13 @@ export function Shape( { el, design, mode, sample }: { el: Element; design: Desi
 			// A place with no signature defined (Settings, the event): a dashed place, like the logo's. It has no drawing of its own: it takes the
 			// one that is defined.
 			// It says what it is, translated, whatever the layer is called (the name of a layer is for the layers, not for the place).
-			return emptyPlace( { ...el, name: '' }, design, mode, opacity, __( 'Signature', 'events-certificates' ) );
+			return emptyPlace( { ...el, name: '' }, design, mode, opacity, __( 'Signature', 'evcert' ) );
 		}
 		case 'svg': {
 			// A drawing with no paths is a place with its name (a template that came in from a site that does not let drawings travel): it
 			// is there for the person to draw again.
 			if ( svgPaths( el ).length === 0 ) {
-				return emptyPlace( el, design, mode, opacity, __( 'Drawing', 'events-certificates' ) );
+				return emptyPlace( el, design, mode, opacity, __( 'Drawing', 'evcert' ) );
 			}
 			return (
 				<>
@@ -163,7 +163,7 @@ export function Shape( { el, design, mode, sample }: { el: Element; design: Desi
 			// The community's logo: a place, not a picture to pick (the logo comes with the form); it is drawn dashed, with its name.
 			// Any other picture with no file is the same kind of place (the template came in from a site that does not let pictures travel).
 			if ( ! el.src ) {
-				return emptyPlace( el, design, mode, opacity, el.slot === 'logo' ? __( 'Logo', 'events-certificates' ) : __( 'Picture', 'events-certificates' ) );
+				return emptyPlace( el, design, mode, opacity, el.slot === 'logo' ? __( 'Logo', 'evcert' ) : __( 'Picture', 'evcert' ) );
 			}
 			return el.src ? (
 				<image href={ el.src } x={ el.x } y={ el.y } width={ el.w } height={ el.h } preserveAspectRatio={ el.fit === 'cover' ? 'xMidYMid slice' : 'xMidYMid meet' } opacity={ opacity } />

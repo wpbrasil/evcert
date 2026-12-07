@@ -10,13 +10,13 @@
  *
  * Certificates freeze the signer's name, role and signature when issued.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Signer;
+namespace Evcert\Signer;
 
-use EventsCertificate\Render;
-use EventsCertificate\Verify;
+use Evcert\Render;
+use Evcert\Verify;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -92,7 +92,7 @@ function register_meta() {
 			'type'              => 'object',
 			'single'            => true,
 			'default'           => array(),
-			'sanitize_callback' => 'EventsCertificate\Signer\sanitize_roles',
+			'sanitize_callback' => 'Evcert\Signer\sanitize_roles',
 			'auth_callback'     => $auth,
 			'show_in_rest'      => array(
 				'schema' => array(
@@ -108,7 +108,7 @@ function register_meta() {
 		array(
 			'type'              => 'object',
 			'single'            => true,
-			'sanitize_callback' => 'EventsCertificate\Signer\sanitize_signature',
+			'sanitize_callback' => 'Evcert\Signer\sanitize_signature',
 			'auth_callback'     => $auth,
 			'show_in_rest'      => array(
 				// One type only: WordPress leaves a meta out of the REST API when its schema type is a list
@@ -191,7 +191,7 @@ function sanitize_signature( $value ) {
 		'vw'    => $vw,
 		'vh'    => $vh,
 		'paths' => $paths,
-	) + \EventsCertificate\Events\preferred_size( $value, $vw, $vh ) : null;
+	) + \Evcert\Events\preferred_size( $value, $vw, $vh ) : null;
 }
 
 /**
@@ -252,7 +252,7 @@ function enqueue() {
 	if ( ! $asset ) {
 		return;
 	}
-	$url = plugins_url( 'build-signer/', dirname( __DIR__ ) . '/events-certificates.php' );
+	$url = plugins_url( 'build-signer/', dirname( __DIR__ ) . '/evcert.php' );
 	wp_enqueue_script( 'evcert-signer-panel', $url . 'index.min.js', $asset['dependencies'], $asset['version'], true );
 	if ( is_readable( $dir . 'index.min.css' ) ) {
 		wp_enqueue_style( 'evcert-signer-panel', $url . 'index.min.css', array( 'wp-components' ), $asset['version'] );
@@ -276,7 +276,7 @@ function enqueue() {
 		) . ';',
 		'before'
 	);
-	wp_set_script_translations( 'evcert-signer-panel', 'events-certificates' );
+	wp_set_script_translations( 'evcert-signer-panel', 'evcert' );
 }
 
 /**
@@ -396,18 +396,18 @@ function current() {
  * @return array{name: string, roles: array<string, string>, signature: array<string, mixed>|null, image: string}|null
  */
 function from_settings() {
-	$name = trim( (string) \EventsCertificate\Settings\value( 'signer_name' ) );
+	$name = trim( (string) \Evcert\Settings\value( 'signer_name' ) );
 	if ( '' === $name ) {
 		return null;
 	}
-	$role      = trim( (string) \EventsCertificate\Settings\value( 'signer_role' ) );
+	$role      = trim( (string) \Evcert\Settings\value( 'signer_role' ) );
 	$signature = get_option( SIGNATURE_OPTION );
 
 	return array(
 		'name'      => $name,
 		'roles'     => '' !== $role ? array( get_locale() => $role ) : array(),
 		'signature' => is_array( $signature ) && ! empty( $signature['paths'] ) ? $signature : null,
-		'image'     => \EventsCertificate\Pictures\src( get_option( SIGNATURE_ATTACHMENT_OPTION, 0 ) ),
+		'image'     => \Evcert\Pictures\src( get_option( SIGNATURE_ATTACHMENT_OPTION, 0 ) ),
 	);
 }
 
@@ -438,7 +438,7 @@ function for_event( array $event ) {
  * @return array{name: string, roles: array<string, string>, signature: array<string, mixed>|null, image: string}|null
  */
 function for_certificate( array $cert ) {
-	$event = \EventsCertificate\Events\of_certificate( $cert );
+	$event = \Evcert\Events\of_certificate( $cert );
 
 	return $event ? for_event( $event ) : current();
 }
@@ -454,8 +454,8 @@ function role_in( array $roles, $locale ) {
 	if ( ! empty( $roles[ $locale ] ) ) {
 		return $roles[ $locale ];
 	}
-	if ( ! empty( $roles[ \EventsCertificate\Dates\site_locale() ] ) ) {
-		return $roles[ \EventsCertificate\Dates\site_locale() ];
+	if ( ! empty( $roles[ \Evcert\Dates\site_locale() ] ) ) {
+		return $roles[ \Evcert\Dates\site_locale() ];
 	}
 
 	return $roles ? (string) reset( $roles ) : '';

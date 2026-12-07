@@ -2,15 +2,15 @@
 /**
  * The Trash of certificates: out of the list and off the record, back as they were, or gone for good.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Certificates;
-use EventsCertificate\Install;
-use EventsCertificate\People;
+use Evcert\Admin;
+use Evcert\Certificates;
+use Evcert\Install;
+use Evcert\People;
 
 /**
  * A certificate in the Trash answers nowhere; it comes back unless a newer valid one took its place.
@@ -137,8 +137,8 @@ class CertificatesTrashTest extends Test_Case {
 		$this->assertFalse( Certificates\delete_permanently( (int) $new['id'] ), 'Not in the Trash: stays.' );
 
 		$uploads = wp_get_upload_dir();
-		wp_mkdir_p( $uploads['basedir'] . '/events-certificates/share' );
-		$image = $uploads['basedir'] . '/events-certificates/share/' . strtolower( $new['code'] ) . '-en_US-abc.png';
+		wp_mkdir_p( $uploads['basedir'] . '/evcert/share' );
+		$image = $uploads['basedir'] . '/evcert/share/' . strtolower( $new['code'] ) . '-en_US-abc.png';
 		file_put_contents( $image, 'x' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- a temporary file.
 
 		Certificates\trash( (int) $new['id'] );
@@ -170,10 +170,10 @@ class CertificatesTrashTest extends Test_Case {
 	public function test_the_public_page_ignores_the_trash() {
 		$old = $this->certificate();
 		$new = Certificates\reissue( $old, array( 'name' => 'Ana Lima Souza' ) );
-		$this->assertStringContainsString( $new['code'], implode( ' ', \EventsCertificate\Verify\status( Certificates\get( (int) $old['id'] ) ) ) );
+		$this->assertStringContainsString( $new['code'], implode( ' ', \Evcert\Verify\status( Certificates\get( (int) $old['id'] ) ) ) );
 
 		Certificates\trash( (int) $new['id'] );
-		$this->assertStringNotContainsString( $new['code'], implode( ' ', \EventsCertificate\Verify\status( Certificates\get( (int) $old['id'] ) ) ) );
+		$this->assertStringNotContainsString( $new['code'], implode( ' ', \Evcert\Verify\status( Certificates\get( (int) $old['id'] ) ) ) );
 		$this->assertNull( Certificates\get_by_code( $new['code'] ) );
 	}
 

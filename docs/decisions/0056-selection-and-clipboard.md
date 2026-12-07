@@ -26,7 +26,7 @@ bar over the selection had nothing but the four ways to group.
 - **The toolbar** over several (`SelectionToolbar`): the icon of the type when all are the same, or the "multiple" icon, as the menu that turns them into a Group, Row, Stack or Grid; the movers;
   the four ways to group; and an Options menu with icons (Copy, Cut, Duplicate; Bring to front, Send to back; Group, Lock, Hide; Delete). The menu of a layer has Group, Ungroup, Lock and Hide
   with the editor's rules (the core's would make a group with no place, and write attributes the design does not have: the blocks turn those off).
-- **Copy, cut and paste** (`clipboard.ts`): a copy writes the elements as they are on the page (`application/x-events-certificates+json`, with the colors they use), the same blocks the layers
+- **Copy, cut and paste** (`clipboard.ts`): a copy writes the elements as they are on the page (`application/x-evcert+json`, with the colors they use), the same blocks the layers
   copy, as markup, in `text/html` and in `text/plain` (a text editor gets the blocks, as with the post editor; amended 2026-11-28: it was the words of the texts, and then the model's attributes: it is the markup of the file, ADR 0060). The words of a
   text are copied by selecting them in the text's editing mode (ADR 0054), and text the user selects anywhere else is copied as that text, not as the selected elements. A paste reads those, or plain text (a new Text); new ids; into the selected group when only that is selected, else right
   after the one at the front of the selection, in its own list, else at the end of the page; never in place of the selection. The same copy pasted again moves a little more each time; the code
@@ -36,5 +36,5 @@ bar over the selection had nothing but the four ways to group.
 
 - A selection that is not a run of siblings is not in the layers' store: their shortcuts (copy, delete, duplicate) then act on the focused row only.
 - The 40% fill tints the page when a large element is selected (select all with a full-page background).
-- The copy puts block markup of this plugin on the clipboard: pasted in the post editor it makes `events-certificates/certificate-*` blocks, as the layers' copy already did.
+- The copy puts block markup of this plugin on the clipboard: pasted in the post editor it makes `evcert/certificate-*` blocks, as the layers' copy already did.
 - Alt-drag to duplicate is not done (Alt still turns snapping off); a marquee begins on the page, not on the gray around it.

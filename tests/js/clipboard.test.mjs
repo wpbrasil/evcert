@@ -49,7 +49,7 @@ test( 'a copy has the elements as they are on the page, and none that is in anot
 } );
 
 test( 'the markup of blocks of a copy is found in the html, or in the plain text (what a text editor gave back)', () => {
-	const markup = '<!-- wp:events-certificates/certificate-text {"x":1} /-->';
+	const markup = '<!-- wp:evcert/certificate-text {"x":1} /-->';
 	assert.equal( c.blockMarkupOf( markup, '' ), markup, 'in the html' );
 	assert.equal( c.blockMarkupOf( '', markup ), markup, 'in the plain text: the copy was pasted in a text editor and copied back' );
 	assert.equal( c.blockMarkupOf( '<p>x</p>', markup ), markup, 'the html says none, the plain text does' );
@@ -71,11 +71,11 @@ const exported = ( el ) => draw.parse( draw.toMarkup( dialect.toFile( { page: { 
 
 test( 'a copy is the markup of the file for the elements, with no certificate around them', () => {
 	const markup = c.copyMarkup( [ owner() ] );
-	assert.ok( ! /wp:events-certificates\/certificate \{/.test( markup ), 'no root block' );
+	assert.ok( ! /wp:evcert\/certificate \{/.test( markup ), 'no root block' );
 	const blocks = plain( draw.parse( markup ) );
 	assert.equal( blocks.length, 1 );
 	assert.deepEqual( blocks[ 0 ], plain( exported( owner() ) ), 'the same block as the export has for that element' );
-	assert.equal( blocks[ 0 ].name, 'events-certificates/certificate-text' );
+	assert.equal( blocks[ 0 ].name, 'evcert/certificate-text' );
 	assert.ok( markup.includes( '[[event]]' ) && markup.includes( '**[[location]]**' ), 'the text is written as text' );
 } );
 
@@ -98,7 +98,7 @@ test( 'a paste reads a whole certificate, and not what is not ours', () => {
 	assert.deepEqual( plain( c.elementsOfMarkup( whole ) ), [ owner() ], 'a whole certificate gives its elements' );
 	assert.equal( c.elementsOfMarkup( '<!-- wp:paragraph --><p>x</p><!-- /wp:paragraph -->' ), null );
 	assert.equal( c.elementsOfMarkup( 'just words' ), null );
-	assert.deepEqual( plain( c.elementsOfMarkup( '<!-- wp:events-certificates/certificate-rect {"metadata":{"name":"Frame"},"x":1} /-->' ) )[ 0 ].name, 'Frame', 'the name of a block of the post editor' );
+	assert.deepEqual( plain( c.elementsOfMarkup( '<!-- wp:evcert/certificate-rect {"metadata":{"name":"Frame"},"x":1} /-->' ) )[ 0 ].name, 'Frame', 'the name of a block of the post editor' );
 } );
 
 test( 'a paste has new ids, goes in the selected group when it holds them, and keeps its place on the page', () => {

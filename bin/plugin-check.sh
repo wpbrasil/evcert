@@ -32,13 +32,13 @@ join() {
 # trunk's dev version (1.0.0-dev) differs from readme.txt's Stable tag (the
 # last final) on purpose: the only error that's expected then.
 ignore=()
-case "$(sed -n 's/^ \* Version: *//p' "$plugin/events-certificates.php")" in
+case "$(sed -n 's/^ \* Version: *//p' "$plugin/evcert.php")" in
 	*-*) ignore=(--ignore-codes=stable_tag_mismatch) ;;
 esac
 
 cmd=("$@")
 [ ${#cmd[@]} -eq 0 ] && cmd=(wp)
-out="$("${cmd[@]}" plugin check events-certificates \
+out="$("${cmd[@]}" plugin check evcert \
 	--exclude-directories="$(join ${dirs[@]+"${dirs[@]}"})" \
 	--exclude-files="$(join ${files[@]+"${files[@]}"})" \
 	${ignore[@]+"${ignore[@]}"} 2>&1)" || true

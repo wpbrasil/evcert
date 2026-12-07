@@ -11,7 +11,7 @@ load their own (possibly different) versions of the same libraries?
 
 [Strauss](https://github.com/BrianHenryIE/strauss) copies the runtime packages
 into **`vendor-prefixed/`**, renaming their namespaces to
-**`EventsCertificate\Vendor\…`** (classmaps `EventsCertificate_Vendor_`,
+**`Evcert\Vendor\…`** (classmaps `Evcert_Vendor_`,
 constants `EVCERT_VENDOR_`). The plugin loads only
 `vendor-prefixed/autoload.php`; `vendor/` stays a development folder (PHPCS,
 PHPUnit) and is not shipped.

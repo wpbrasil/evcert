@@ -8,14 +8,14 @@
  *
  * Mirrors src/editor/model.ts (anchors, lengths, corner shapes, fields).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Render;
+namespace Evcert\Render;
 
-use EventsCertificate\Certificates;
-use EventsCertificate\Environment;
-use EventsCertificate\Settings;
+use Evcert\Certificates;
+use Evcert\Environment;
+use Evcert\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -104,7 +104,7 @@ function resolve( array $el, array $page, array $group = array() ) {
 	if ( empty( $el['layout'] ) || 'line' === ( $el['type'] ?? '' ) ) {
 		// A text that says no height is as tall as its lines (camaleaun/draw's resolve() says the same).
 		if ( empty( $el['layout'] ) && 'text' === ( $el['type'] ?? '' ) && ! isset( $el['h'] ) ) {
-			$el['h'] = \EventsCertificate\Vendor\Camaleaun\Draw\Text::auto_height( $el );
+			$el['h'] = \Evcert\Vendor\Camaleaun\Draw\Text::auto_height( $el );
 		}
 		// A block that says no position (a file that writes x and y, which a block no longer reads) is at the corner: drawn, never a warning.
 		if ( empty( $el['layout'] ) && 'line' !== ( $el['type'] ?? '' ) ) {
@@ -133,7 +133,7 @@ function resolve( array $el, array $page, array $group = array() ) {
 	list( $el['x'], $el['w'] ) = resolve_axis( $h_axis, $ref[0], $ref[2], $own( $h_axis, $el['vw'] ?? 0 ) );
 	// A text that says no size on the vertical axis is as tall as its lines (Auto): its anchors say where it is, not how tall.
 	$own_v                     = 'text' === ( $el['type'] ?? '' ) && ! isset( $v_axis['size'] )
-		? \EventsCertificate\Vendor\Camaleaun\Draw\Text::auto_height( $el )
+		? \Evcert\Vendor\Camaleaun\Draw\Text::auto_height( $el )
 		: $own( $v_axis, $el['vh'] ?? 0 );
 	list( $el['y'], $el['h'] ) = resolve_axis( $v_axis, $ref[1], $ref[3], $own_v );
 
@@ -178,11 +178,11 @@ function locked_ratio( array $el ) {
  */
 function event_title( array $cert ) {
 	// Events of the plugin's own: that event's current name.
-	$event = \EventsCertificate\Events\of_certificate( $cert );
+	$event = \Evcert\Events\of_certificate( $cert );
 	if ( $event ) {
 		return $event['title'];
 	}
-	$name = \EventsCertificate\Compat\CampTix\event_name();
+	$name = \Evcert\Compat\CampTix\event_name();
 
 	return '' !== $name ? $name : (string) ( $cert['event_title'] ?? '' );
 }
@@ -195,11 +195,11 @@ function event_title( array $cert ) {
  * @return string
  */
 function event_location( array $cert ) {
-	$event = \EventsCertificate\Events\of_certificate( $cert );
+	$event = \Evcert\Events\of_certificate( $cert );
 	if ( $event && '' !== trim( $event['location'] ) ) {
 		return $event['location'];
 	}
-	$place = \EventsCertificate\Compat\CampTix\event_location();
+	$place = \Evcert\Compat\CampTix\event_location();
 	if ( '' !== trim( $place ) ) {
 		return $place;
 	}
@@ -452,7 +452,7 @@ function clean_palette( array $palette ) {
  * @return array<string, mixed>
  */
 function page_in_points( array $design ) {
-	$design = \EventsCertificate\Vendor\Camaleaun\Draw\Page::in_points( $design );
+	$design = \Evcert\Vendor\Camaleaun\Draw\Page::in_points( $design );
 	if ( isset( $design['page']['w'], $design['page']['h'] ) ) {
 		list( $design['page']['w'], $design['page']['h'] ) = snap_paper( (float) $design['page']['w'], (float) $design['page']['h'] );
 	}
@@ -615,7 +615,7 @@ const PATH_MAX_NUMBER   = 100000;
  * @return bool
  */
 function is_path_data( $d ) {
-	return \EventsCertificate\Vendor\Camaleaun\Draw\Paths::is_data( $d );
+	return \Evcert\Vendor\Camaleaun\Draw\Paths::is_data( $d );
 }
 
 /**
@@ -863,13 +863,13 @@ function values( array $cert ) {
 	$data   = json_decode( (string) ( $cert['data_json'] ?? '' ), true );
 	$data   = is_array( $data ) ? $data : array();
 	$issued = issued_ts( $cert );
-	$event  = \EventsCertificate\Events\of_certificate( $cert );
-	$begins = $event ? \EventsCertificate\Events\utc( $event['start'] ) : ( $cert['event_start'] ?? '' );
+	$event  = \Evcert\Events\of_certificate( $cert );
+	$begins = $event ? \Evcert\Events\utc( $event['start'] ) : ( $cert['event_start'] ?? '' );
 	$start  = ! empty( $begins ) ? strtotime( $begins . ' UTC' ) : $issued;
-	$roles  = \EventsCertificate\Designs\role_labels();
+	$roles  = \Evcert\Designs\role_labels();
 	$hours  = isset( $cert['hours'] ) && '' !== (string) $cert['hours'] ? (float) $cert['hours'] : null;
 	// The signer is part of the look, like the design: the current one; what was recorded at issue only when none is set.
-	$signer = \EventsCertificate\Signer\for_certificate( $cert );
+	$signer = \Evcert\Signer\for_certificate( $cert );
 
 	$values = array(
 		'name'            => (string) ( $cert['name'] ?? '' ),
@@ -883,14 +883,14 @@ function values( array $cert ) {
 		'role'            => $roles[ $cert['role'] ?? '' ] ?? (string) ( $cert['role'] ?? '' ),
 		'details'         => (string) ( $cert['details'] ?? '' ),
 		'signer_name'     => (string) ( $signer ? $signer['name'] : ( $data['signer_name'] ?? '' ) ),
-		'signer_role'     => \EventsCertificate\Signer\role_in( (array) ( $signer ? $signer['roles'] : ( $data['signer_roles'] ?? array() ) ), determine_locale() ),
+		'signer_role'     => \Evcert\Signer\role_in( (array) ( $signer ? $signer['roles'] : ( $data['signer_roles'] ?? array() ) ), determine_locale() ),
 		// A signature drawn for this event takes the place of the signer's.
-		'signature'       => '' !== \EventsCertificate\Events\clean_vector( $data['signature_svg'] ?? '' ) ? \EventsCertificate\Events\clean_vector( $data['signature_svg'] ) : (string) wp_json_encode( $signer ? $signer['signature'] : ( $data['signature'] ?? null ) ),
+		'signature'       => '' !== \Evcert\Events\clean_vector( $data['signature_svg'] ?? '' ) ? \Evcert\Events\clean_vector( $data['signature_svg'] ) : (string) wp_json_encode( $signer ? $signer['signature'] : ( $data['signature'] ?? null ) ),
 		'code'            => (string) ( $cert['code'] ?? '' ),
-		'logo_image'      => \EventsCertificate\Pictures\src( $data['logo'] ?? '' ),
-		'logo_svg'        => \EventsCertificate\Events\clean_vector( $data['logo_svg'] ?? '' ),
+		'logo_image'      => \Evcert\Pictures\src( $data['logo'] ?? '' ),
+		'logo_svg'        => \Evcert\Events\clean_vector( $data['logo_svg'] ?? '' ),
 		// The event's own picture first; the signer's (Settings) only when the event draws none and the signer has no paths.
-		'signature_image' => '' !== \EventsCertificate\Pictures\src( $data['signature_image'] ?? '' ) ? \EventsCertificate\Pictures\src( $data['signature_image'] ) : ( '' === \EventsCertificate\Events\clean_vector( $data['signature_svg'] ?? '' ) && $signer && empty( $signer['signature'] ) ? (string) ( $signer['image'] ?? '' ) : '' ),
+		'signature_image' => '' !== \Evcert\Pictures\src( $data['signature_image'] ?? '' ) ? \Evcert\Pictures\src( $data['signature_image'] ) : ( '' === \Evcert\Events\clean_vector( $data['signature_svg'] ?? '' ) && $signer && empty( $signer['signature'] ) ? (string) ( $signer['image'] ?? '' ) : '' ),
 		'verify_url'      => untrailingslashit( (string) preg_replace( '#^https?://#', '', home_url( Settings\value( 'slug' ) ) ) ),
 		'document'        => (string) ( $cert['doc_masked'] ?? '' ),
 		'event_time'      => $event ? event_time( $event ) : '',
@@ -898,7 +898,7 @@ function values( array $cert ) {
 		// No speakers: no label either (a label with nothing under it).
 		'speakers_label'  => $event && '' !== trim( (string) $event['speakers'] ) ? speakers_label( $event['speakers'] ) : '',
 		/* translators: %s: a date. */
-		'issued_on'       => sprintf( __( 'Issued on %s', 'events-certificates' ), format_date( $issued, 'long' ) ),
+		'issued_on'       => sprintf( __( 'Issued on %s', 'evcert' ), format_date( $issued, 'long' ) ),
 	) + declared( $data ) + phrases( (string) ( $cert['role'] ?? '' ) );
 	// The declaration page's fields (a template's declaration sheet uses them).
 	$values['activities']            = activities_text( $data );
@@ -921,12 +921,12 @@ function issued_ts( array $cert ) {
 		return (int) $issued;
 	}
 	// An event of the plugin's own: its current end.
-	$event = \EventsCertificate\Events\of_certificate( $cert );
+	$event = \Evcert\Events\of_certificate( $cert );
 	if ( $event ) {
-		$end = \EventsCertificate\Events\utc( $event['end'] );
+		$end = \Evcert\Events\utc( $event['end'] );
 		return $end ? (int) strtotime( $end . ' UTC' ) : (int) $issued;
 	}
-	$days = \EventsCertificate\Days\all();
+	$days = \Evcert\Days\all();
 	if ( $days ) {
 		$last = end( $days );
 		return (int) strtotime( $last['date'] . ' 12:00:00 ' . wp_timezone_string() );
@@ -948,7 +948,7 @@ function place_with_country( $place, $country ) {
 	}
 
 	/* translators: 1: a place, 2: a country or a date, as in "Curitiba, November 18, 2026". */
-	return sprintf( __( '%1$s, %2$s', 'events-certificates' ), $place, $country );
+	return sprintf( __( '%1$s, %2$s', 'evcert' ), $place, $country );
 }
 
 /**
@@ -964,7 +964,7 @@ function place_and_date( $place, $date ) {
 	}
 
 	/* translators: 1: a place, 2: a country or a date, as in "Curitiba, November 18, 2026". */
-	return sprintf( __( '%1$s, %2$s', 'events-certificates' ), $place, $date );
+	return sprintf( __( '%1$s, %2$s', 'evcert' ), $place, $date );
 }
 
 /**
@@ -980,7 +980,7 @@ function day_heading( $day, $id ) {
 	}
 
 	/* translators: 1: a name, a label or a date, 2: its value or name (e.g. "Language: English", "Contributor Day", "Brazil: CPF"). */
-	return sprintf( __( '%1$s — %2$s', 'events-certificates' ), \EventsCertificate\Days\short_date( $day ), \EventsCertificate\Days\name( $day ) );
+	return sprintf( __( '%1$s — %2$s', 'evcert' ), \Evcert\Days\short_date( $day ), \Evcert\Days\name( $day ) );
 }
 
 /**
@@ -992,7 +992,7 @@ function day_heading( $day, $id ) {
  */
 function document_label( array $cert ) {
 	$type = (string) ( $cert['doc_type'] ?? '' );
-	$name = '' !== $type ? \EventsCertificate\Documents\label( $type ) : '';
+	$name = '' !== $type ? \Evcert\Documents\label( $type ) : '';
 
 	return '' !== $name ? $name : (string) ( $cert['doc_label'] ?? '' );
 }
@@ -1010,14 +1010,14 @@ function statement_text( array $cert, array $values, array $data ) {
 	$who = $values['name'];
 	if ( '' !== (string) $values['document'] ) {
 		/* translators: 1: person's name, 2: document type (CPF), 3: document number. */
-		$who = sprintf( __( '%1$s, %2$s %3$s,', 'events-certificates' ), $who, document_label( $cert ), $values['document'] );
+		$who = sprintf( __( '%1$s, %2$s %3$s,', 'evcert' ), $who, document_label( $cert ), $values['document'] );
 	}
-	$country = ! empty( $data['country'] ) ? \EventsCertificate\Countries\name( (string) $data['country'] ) : '';
+	$country = ! empty( $data['country'] ) ? \Evcert\Countries\name( (string) $data['country'] ) : '';
 	$hours   = field_value( 'hours', '', $values );
 
 	return sprintf(
 		/* translators: 1: person (name and document), 2: event, 3: place, 4: days, 5: workload. */
-		__( 'We declare that %1$s took part in %2$s, held in %3$s, on %4$s, with a self-declared workload of %5$s, in the activities below.', 'events-certificates' ),
+		__( 'We declare that %1$s took part in %2$s, held in %3$s, on %4$s, with a self-declared workload of %5$s, in the activities below.', 'evcert' ),
 		$who,
 		$values['event'],
 		place_with_country( $values['location'], $country ),
@@ -1034,10 +1034,10 @@ function statement_text( array $cert, array $values, array $data ) {
  * @return string
  */
 function activities_text( array $data ) {
-	$time  = '\EventsCertificate\Dates\time_text';
+	$time  = '\Evcert\Dates\time_text';
 	$lines = array();
 	foreach ( (array) ( $data['days'] ?? array() ) as $id ) {
-		$day = \EventsCertificate\Days\get( (string) $id );
+		$day = \Evcert\Days\get( (string) $id );
 		if ( $lines ) {
 			$lines[] = '';
 		}
@@ -1045,7 +1045,7 @@ function activities_text( array $data ) {
 		if ( isset( $data['table'][ $id ] ) ) {
 			$span = (array) ( $data['table_time'][ $id ] ?? array() );
 			/* translators: %s: table name (Contributor Day). */
-			$lines[] = sprintf( __( 'Table: %s', 'events-certificates' ), (string) $data['table'][ $id ] ) . ( 2 === count( $span ) ? ' · ' . $time( $span[0] ) . '–' . $time( $span[1] ) : '' );
+			$lines[] = sprintf( __( 'Table: %s', 'evcert' ), (string) $data['table'][ $id ] ) . ( 2 === count( $span ) ? ' · ' . $time( $span[0] ) . '–' . $time( $span[1] ) : '' );
 		}
 		foreach ( (array) ( $data['sessions'] ?? array() ) as $session ) {
 			if ( ( $session['day'] ?? '' ) === $id ) {
@@ -1067,8 +1067,8 @@ function activities_text( array $data ) {
 function declared( array $data ) {
 	$days = array();
 	foreach ( (array) ( $data['days'] ?? array() ) as $id ) {
-		$day    = \EventsCertificate\Days\get( (string) $id );
-		$days[] = $day ? \EventsCertificate\Days\name( $day ) : (string) $id;
+		$day    = \Evcert\Days\get( (string) $id );
+		$days[] = $day ? \Evcert\Days\name( $day ) : (string) $id;
 	}
 
 	return array(
@@ -1183,12 +1183,12 @@ function declaration( array $cert, array $design, array $values, array $options 
 	$who = '<strong>' . esc_html( $values['name'] ) . '</strong>';
 	if ( '' !== $doc ) {
 		/* translators: 1: person's name, 2: document type (CPF), 3: document number. */
-		$who = sprintf( __( '%1$s, %2$s %3$s,', 'events-certificates' ), $who, esc_html( document_label( $cert ) ), '<strong>' . esc_html( $doc ) . '</strong>' );
+		$who = sprintf( __( '%1$s, %2$s %3$s,', 'evcert' ), $who, esc_html( document_label( $cert ) ), '<strong>' . esc_html( $doc ) . '</strong>' );
 	}
-	$country  = ! empty( $data['country'] ) ? \EventsCertificate\Countries\name( (string) $data['country'] ) : '';
+	$country  = ! empty( $data['country'] ) ? \Evcert\Countries\name( (string) $data['country'] ) : '';
 	$sentence = sprintf(
 		/* translators: 1: person (name and document), 2: event, 3: place, 4: days, 5: workload. */
-		__( 'We declare that %1$s took part in %2$s, held in %3$s, on %4$s, with a self-declared workload of %5$s, in the activities below.', 'events-certificates' ),
+		__( 'We declare that %1$s took part in %2$s, held in %3$s, on %4$s, with a self-declared workload of %5$s, in the activities below.', 'evcert' ),
 		$who,
 		'<strong>' . esc_html( $values['event'] ) . '</strong>',
 		esc_html( place_with_country( $values['location'], $country ) ),
@@ -1198,13 +1198,13 @@ function declaration( array $cert, array $design, array $values, array $options 
 
 	$list = '';
 	foreach ( (array) ( $data['days'] ?? array() ) as $id ) {
-		$day   = \EventsCertificate\Days\get( (string) $id );
+		$day   = \Evcert\Days\get( (string) $id );
 		$list .= sprintf( '<h2 style="font-family:\'CertSans\';font-weight:600;font-size:10.5pt;margin:10pt 0 3pt;color:%s">%s</h2>', esc_attr( $text ), esc_html( day_heading( $day, (string) $id ) ) );
 		if ( isset( $data['table'][ $id ] ) ) {
 			$span = (array) ( $data['table_time'][ $id ] ?? array() );
-			$time = 2 === count( $span ) ? ' · ' . \EventsCertificate\Dates\time_text( (int) $span[0] ) . '–' . \EventsCertificate\Dates\time_text( (int) $span[1] ) : '';
+			$time = 2 === count( $span ) ? ' · ' . \Evcert\Dates\time_text( (int) $span[0] ) . '–' . \Evcert\Dates\time_text( (int) $span[1] ) : '';
 			/* translators: %s: table name (Contributor Day). */
-			$list .= '<p style="margin:0 0 2pt">' . esc_html( sprintf( __( 'Table: %s', 'events-certificates' ), (string) $data['table'][ $id ] ) . $time ) . '</p>';
+			$list .= '<p style="margin:0 0 2pt">' . esc_html( sprintf( __( 'Table: %s', 'evcert' ), (string) $data['table'][ $id ] ) . $time ) . '</p>';
 		}
 		$items = '';
 		foreach ( (array) ( $data['sessions'] ?? array() ) as $session ) {
@@ -1213,7 +1213,7 @@ function declaration( array $cert, array $design, array $values, array $options 
 			}
 			$items .= sprintf(
 				'<li style="margin:0 0 1pt">%s · %s%s</li>',
-				esc_html( \EventsCertificate\Dates\time_text( (int) $session['start'] ) . '–' . \EventsCertificate\Dates\time_text( (int) $session['end'] ) ),
+				esc_html( \Evcert\Dates\time_text( (int) $session['start'] ) . '–' . \Evcert\Dates\time_text( (int) $session['end'] ) ),
 				esc_html( (string) $session['title'] ),
 				! empty( $session['speakers'] ) ? sprintf( ' <span style="color:%s">— %s</span>', esc_attr( $muted ), esc_html( implode( ', ', (array) $session['speakers'] ) ) ) : ''
 			);
@@ -1243,7 +1243,7 @@ function declaration( array $cert, array $design, array $values, array $options 
 			. '</tr></table>',
 			0,
 			esc_attr( $muted ),
-			esc_attr( qr_src( \EventsCertificate\Certificates\url( $values['code'] ), $text, $qr_back, ! empty( $options['preview'] ) ) ),
+			esc_attr( qr_src( \Evcert\Certificates\url( $values['code'] ), $text, $qr_back, ! empty( $options['preview'] ) ) ),
 			esc_attr( $text ),
 			esc_html( $values['code'] ),
 			esc_html( $values['verify_hint'] ),
@@ -1266,7 +1266,7 @@ function declaration( array $cert, array $design, array $values, array $options 
 		$pad,
 		esc_attr( ! empty( $options['for_pdf'] ) && ( 'none' === $bg || is_white( $bg ) ) ? 'transparent' : ( 'none' === $bg ? '#ffffff' : $bg ) ),
 		esc_attr( $text ),
-		esc_html__( 'Declaration of participation', 'events-certificates' ),
+		esc_html__( 'Declaration of participation', 'evcert' ),
 		$sentence,
 		$list,
 		$footer,
@@ -1275,7 +1275,7 @@ function declaration( array $cert, array $design, array $values, array $options 
 		$verification,
 		0,
 		esc_attr( $muted ),
-		esc_html__( 'Activities and workload declared by the participant. The event confirms only their presence on each day; sessions are chosen freely and are not checked one by one.', 'events-certificates' )
+		esc_html__( 'Activities and workload declared by the participant. The event confirms only their presence on each day; sessions are chosen freely and are not checked one by one.', 'evcert' )
 	);
 }
 
@@ -1289,42 +1289,42 @@ function declaration( array $cert, array $design, array $values, array $options 
  * @return array<string, string> Field key => text in the current locale.
  */
 function phrases( $role = 'attendee' ) {
-	$role    = isset( \EventsCertificate\Designs\role_labels()[ $role ] ) ? $role : 'attendee';
+	$role    = isset( \Evcert\Designs\role_labels()[ $role ] ) ? $role : 'attendee';
 	$phrases = array(
-		'title_text'        => __( 'Certificate of participation', 'events-certificates' ),
+		'title_text'        => __( 'Certificate of participation', 'evcert' ),
 		// The same word for every role (the Basic template's title): what the person did is in the sentence below it.
-		'title_plain'       => __( 'Certificate', 'events-certificates' ),
-		'intro_text'        => __( 'This is to certify that', 'events-certificates' ),
-		'issued_label'      => __( 'Date of emission', 'events-certificates' ),
+		'title_plain'       => __( 'Certificate', 'evcert' ),
+		'intro_text'        => __( 'This is to certify that', 'evcert' ),
+		'issued_label'      => __( 'Date of emission', 'evcert' ),
 		// The band's text is the site's to give (a Base design filter, or the template): nothing by default.
 		'band_text'         => '',
-		'took_part_text'    => __( 'took part in', 'events-certificates' ),
-		'hours_label'       => __( 'Workload', 'events-certificates' ),
-		'date_label'        => __( 'DATE', 'events-certificates' ),
-		'time_label'        => __( 'TIME', 'events-certificates' ),
-		'venue_label'       => __( 'VENUE', 'events-certificates' ),
-		'place_date_label'  => __( 'Place and date', 'events-certificates' ),
-		'verify_hint'       => __( 'Use the code above to verify at:', 'events-certificates' ),
-		'declaration_title' => __( 'Declaration of participation', 'events-certificates' ),
-		'declaration_note'  => __( 'Activities and workload declared by the participant. The event confirms only their presence on each day; sessions are chosen freely and are not checked one by one.', 'events-certificates' ),
+		'took_part_text'    => __( 'took part in', 'evcert' ),
+		'hours_label'       => __( 'Workload', 'evcert' ),
+		'date_label'        => __( 'DATE', 'evcert' ),
+		'time_label'        => __( 'TIME', 'evcert' ),
+		'venue_label'       => __( 'VENUE', 'evcert' ),
+		'place_date_label'  => __( 'Place and date', 'evcert' ),
+		'verify_hint'       => __( 'Use the code above to verify at:', 'evcert' ),
+		'declaration_title' => __( 'Declaration of participation', 'evcert' ),
+		'declaration_note'  => __( 'Activities and workload declared by the participant. The event confirms only their presence on each day; sessions are chosen freely and are not checked one by one.', 'evcert' ),
 	);
 	// What a certificate of another role says in place of "Certificate of participation" and "took part in".
 	$by_role = array(
 		'speaker'   => array(
-			'title_text'     => __( 'Speaker certificate', 'events-certificates' ),
-			'took_part_text' => __( 'gave a talk at', 'events-certificates' ),
+			'title_text'     => __( 'Speaker certificate', 'evcert' ),
+			'took_part_text' => __( 'gave a talk at', 'evcert' ),
 		),
 		'organizer' => array(
-			'title_text'     => __( 'Organizer certificate', 'events-certificates' ),
-			'took_part_text' => __( 'organized', 'events-certificates' ),
+			'title_text'     => __( 'Organizer certificate', 'evcert' ),
+			'took_part_text' => __( 'organized', 'evcert' ),
 		),
 		'volunteer' => array(
-			'title_text'     => __( 'Volunteer certificate', 'events-certificates' ),
-			'took_part_text' => __( 'volunteered at', 'events-certificates' ),
+			'title_text'     => __( 'Volunteer certificate', 'evcert' ),
+			'took_part_text' => __( 'volunteered at', 'evcert' ),
 		),
 		'sponsor'   => array(
-			'title_text'     => __( 'Sponsor certificate', 'events-certificates' ),
-			'took_part_text' => __( 'sponsored', 'events-certificates' ),
+			'title_text'     => __( 'Sponsor certificate', 'evcert' ),
+			'took_part_text' => __( 'sponsored', 'evcert' ),
 		),
 	);
 	if ( isset( $by_role[ $role ] ) ) {
@@ -1354,30 +1354,30 @@ function event_time( array $event ) {
 		return '';
 	}
 	$clock = static function ( $time ) {
-		return \EventsCertificate\Dates\time_text( $time->getTimestamp() );
+		return \Evcert\Dates\time_text( $time->getTimestamp() );
 	};
 	if ( ! $end || $end <= $start ) {
 		/* translators: %s: start time. */
-		return sprintf( __( 'starting at %s', 'events-certificates' ), $clock( $start ) );
+		return sprintf( __( 'starting at %s', 'evcert' ), $clock( $start ) );
 	}
 	/* translators: 1: start time, 2: end time. */
-	$text = sprintf( __( 'from %1$s to %2$s', 'events-certificates' ), $clock( $start ), $clock( $end ) );
+	$text = sprintf( __( 'from %1$s to %2$s', 'evcert' ), $clock( $start ), $clock( $end ) );
 	if ( '0' !== ( $event['show_hours'] ?? '1' ) ) {
 		$minutes = (int) round( ( $end->getTimestamp() - $start->getTimestamp() ) / 60 );
 		$h       = intdiv( $minutes, 60 );
 		$m       = $minutes % 60;
 		if ( ! $m ) {
 			/* translators: %d: number of hours. */
-			$span = sprintf( _n( '%d hour', '%d hours', $h, 'events-certificates' ), $h );
+			$span = sprintf( _n( '%d hour', '%d hours', $h, 'evcert' ), $h );
 		} elseif ( $h ) {
 			/* translators: 1: hours, 2: minutes (two digits), as in 1h30. */
-			$span = sprintf( __( '%1$dh%2$02d', 'events-certificates' ), $h, $m );
+			$span = sprintf( __( '%1$dh%2$02d', 'evcert' ), $h, $m );
 		} else {
 			/* translators: %d: number of minutes. */
-			$span = sprintf( _n( '%d minute', '%d minutes', $m, 'events-certificates' ), $m );
+			$span = sprintf( _n( '%d minute', '%d minutes', $m, 'evcert' ), $m );
 		}
 		/* translators: 1: the event's hours (from 7pm to 10pm), 2: how long it lasts (3 hours). */
-		$text = sprintf( __( '%1$s (%2$s)', 'events-certificates' ), $text, $span );
+		$text = sprintf( __( '%1$s (%2$s)', 'evcert' ), $text, $span );
 	}
 
 	return $text;
@@ -1401,9 +1401,9 @@ function short_link( $url ) {
  */
 function speakers_label( $speakers ) {
 	// The field is typed in any language: a list with a comma, a semicolon, "&" or a common "and" word.
-	$many = preg_match( '/[,;&]/', $speakers ) || preg_match( '/\s(and|e|y|et|und|en|och)\s/iu', $speakers ) || preg_match( '/\s' . preg_quote( __( 'and', 'events-certificates' ), '/' ) . '\s/iu', $speakers );
+	$many = preg_match( '/[,;&]/', $speakers ) || preg_match( '/\s(and|e|y|et|und|en|och)\s/iu', $speakers ) || preg_match( '/\s' . preg_quote( __( 'and', 'evcert' ), '/' ) . '\s/iu', $speakers );
 
-	return $many ? __( 'SPEAKERS', 'events-certificates' ) : __( 'SPEAKER', 'events-certificates' );
+	return $many ? __( 'SPEAKERS', 'evcert' ) : __( 'SPEAKER', 'evcert' );
 }
 
 /**
@@ -1422,7 +1422,7 @@ function format_date( $ts, $format ) {
 		return wp_date( $format, $ts );
 	}
 	if ( ! $format || 'site' === $format || ! class_exists( 'IntlDateFormatter' ) ) {
-		return \EventsCertificate\Dates\date_text( $ts );
+		return \Evcert\Dates\date_text( $ts );
 	}
 	$styles = array(
 		'long'   => \IntlDateFormatter::LONG,
@@ -1442,7 +1442,7 @@ function format_date( $ts, $format ) {
 		$out = false;
 	}
 
-	return false === $out ? \EventsCertificate\Dates\date_text( $ts ) : $out;
+	return false === $out ? \Evcert\Dates\date_text( $ts ) : $out;
 }
 
 /**
@@ -1467,9 +1467,9 @@ function points_css( $points ) {
  */
 function text_size( array $el, array $values, array $options ) {
 	// Points, or a length with its unit ("4.4mm"): camaleaun/draw reads both.
-	$size = \EventsCertificate\Vendor\Camaleaun\Draw\Text::font_size( $el['size'] ?? null );
+	$size = \Evcert\Vendor\Camaleaun\Draw\Text::font_size( $el['size'] ?? null );
 	if ( ! empty( $el['fit'] ) && isset( $options['measure'] ) ) {
-		$width = (float) call_user_func( $options['measure'], runs_text( $el, $values ), \EventsCertificate\Fonts\pdf_family( (string) ( $el['font'] ?? '' ) ), \EventsCertificate\Fonts\weight_for( (string) ( $el['font'] ?? '' ), (int) ( $el['weight'] ?? 400 ), true ), $size );
+		$width = (float) call_user_func( $options['measure'], runs_text( $el, $values ), \Evcert\Fonts\pdf_family( (string) ( $el['font'] ?? '' ) ), \Evcert\Fonts\weight_for( (string) ( $el['font'] ?? '' ), (int) ( $el['weight'] ?? 400 ), true ), $size );
 		if ( $width > $el['w'] && $width > 0 ) {
 			$size = max( (float) ( $el['min'] ?? 8 ), $size * $el['w'] / $width );
 		}
@@ -1487,7 +1487,7 @@ function text_size( array $el, array $values, array $options ) {
  * @return string
  */
 function letter_spacing_css( $value, $size ) {
-	$points = \EventsCertificate\Vendor\Camaleaun\Draw\Text::letter_spacing( $value, (float) $size );
+	$points = \Evcert\Vendor\Camaleaun\Draw\Text::letter_spacing( $value, (float) $size );
 	if ( 0.0 === $points ) {
 		return '';
 	}
@@ -1510,11 +1510,11 @@ function pdf_baseline_shift( array $el, $size = 14.0 ) {
 		'CertSans'  => 1.025,
 		'CertSerif' => 0.99,
 	);
-	$font   = \EventsCertificate\Fonts\pdf_family( (string) ( $el['font'] ?? '' ) );
+	$font   = \Evcert\Fonts\pdf_family( (string) ( $el['font'] ?? '' ) );
 	if ( ! isset( $ascent[ $font ] ) ) {
 		return 0.0;
 	}
-	$lh = \EventsCertificate\Vendor\Camaleaun\Draw\Text::line_height( $el['lh'] ?? null, (float) $size );
+	$lh = \Evcert\Vendor\Camaleaun\Draw\Text::line_height( $el['lh'] ?? null, (float) $size );
 
 	return ( ( $lh - 1.3 ) / 2 + $ascent[ $font ] ) - ( 0.004 + 1.146 * $lh );
 }
@@ -1537,10 +1537,10 @@ function field_value( $field, $format, array $values ) {
 		}
 		if ( 'short' === $format ) {
 			/* translators: %s: number of hours, short (3h). */
-			return sprintf( _x( '%sh', 'hours, short', 'events-certificates' ), $values['hours'] );
+			return sprintf( _x( '%sh', 'hours, short', 'evcert' ), $values['hours'] );
 		}
 		/* translators: %s: number of hours, e.g. "1 hour" or "8 hours". */
-		return sprintf( _n( '%s hour', '%s hours', (int) ceil( (float) $values['hours'] ), 'events-certificates' ), number_format_i18n( (float) $values['hours'], floor( (float) $values['hours'] ) === (float) $values['hours'] ? 0 : 1 ) );
+		return sprintf( _n( '%s hour', '%s hours', (int) ceil( (float) $values['hours'] ), 'evcert' ), number_format_i18n( (float) $values['hours'], floor( (float) $values['hours'] ) === (float) $values['hours'] ? 0 : 1 ) );
 	}
 
 	return (string) ( $values[ $field ] ?? '' );
@@ -1568,11 +1568,11 @@ function phrase_field( $text ) {
 			'Event Coordinator'                => 'signer_role',
 		);
 		$keys    = array();
-		$locales = \EventsCertificate\Verify\locales();
+		$locales = \Evcert\Verify\locales();
 		foreach ( $locales as $locale ) {
 			$switched = switch_to_locale( $locale );
 			foreach ( $english as $words => $key ) {
-				$keys[ mb_strtolower( translate( $words, 'events-certificates' ) ) ] = $key; // phpcs:ignore WordPress.WP.I18n.LowLevelTranslationFunction, WordPress.WP.I18n.NonSingularStringLiteralText -- the same strings as phrases(), looked up by their words.
+				$keys[ mb_strtolower( translate( $words, 'evcert' ) ) ] = $key; // phpcs:ignore WordPress.WP.I18n.LowLevelTranslationFunction, WordPress.WP.I18n.NonSingularStringLiteralText -- the same strings as phrases(), looked up by their words.
 			}
 			if ( $switched ) {
 				restore_previous_locale();
@@ -1723,11 +1723,11 @@ function svg_src( $svg ) {
  * @return string Image source.
  */
 function qr_src( $url, $color, $back = 'none', $placeholder = false ) {
-	if ( ! $placeholder && verifiable() && ! \EventsCertificate\Environment\missing_requirements() ) {
-		$options = new \EventsCertificate\Vendor\chillerlan\QRCode\QROptions(
+	if ( ! $placeholder && verifiable() && ! \Evcert\Environment\missing_requirements() ) {
+		$options = new \Evcert\Vendor\chillerlan\QRCode\QROptions(
 			array(
-				'outputType'    => \EventsCertificate\Vendor\chillerlan\QRCode\QRCode::OUTPUT_MARKUP_SVG,
-				'eccLevel'      => \EventsCertificate\Vendor\chillerlan\QRCode\QRCode::ECC_M,
+				'outputType'    => \Evcert\Vendor\chillerlan\QRCode\QRCode::OUTPUT_MARKUP_SVG,
+				'eccLevel'      => \Evcert\Vendor\chillerlan\QRCode\QRCode::ECC_M,
 				'addQuietzone'  => true,
 				'quietzoneSize' => 4,
 				'imageBase64'   => true,
@@ -1735,7 +1735,7 @@ function qr_src( $url, $color, $back = 'none', $placeholder = false ) {
 				'markupLight'   => $back,
 			)
 		);
-		return ( new \EventsCertificate\Vendor\chillerlan\QRCode\QRCode( $options ) )->render( $url );
+		return ( new \Evcert\Vendor\chillerlan\QRCode\QRCode( $options ) )->render( $url );
 	}
 	$svg = (string) file_get_contents( dirname( __DIR__ ) . '/assets/qr-placeholder.svg' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- the plugin's own asset.
 
@@ -1926,7 +1926,7 @@ function alpha_folds( array $colors, $opacity ) {
 		return false;
 	}
 	foreach ( $colors as $one ) {
-		$paint = \EventsCertificate\Vendor\Camaleaun\Draw\Svg::paint( $one, 1.0 );
+		$paint = \Evcert\Vendor\Camaleaun\Draw\Svg::paint( $one, 1.0 );
 		if ( 'none' !== $paint['color'] && $paint['opacity'] < 1.0 ) {
 			return true;
 		}
@@ -1948,7 +1948,7 @@ function paint_attrs( $prop, $color, $opacity, $fold ) {
 	if ( ! $fold ) {
 		return sprintf( ' %s="%s"', $prop, esc_attr( $color ) );
 	}
-	$paint = \EventsCertificate\Vendor\Camaleaun\Draw\Svg::paint( $color, $opacity );
+	$paint = \Evcert\Vendor\Camaleaun\Draw\Svg::paint( $color, $opacity );
 	if ( 'none' === $paint['color'] ) {
 		return sprintf( ' %s="none"', $prop );
 	}
@@ -2050,13 +2050,13 @@ function element_html( array $el, array $design, array $values, array $options )
 			$style = $box . sprintf(
 				'height:auto;font-family:%s;font-weight:%d;font-size:%spt;line-height:%s;color:%s;text-align:%s;%s%s%s',
 				// The font the design names and, behind it, the shipped one that stands in for it.
-				\EventsCertificate\Fonts\stack( (string) ( $el['font'] ?? '' ), ! empty( $options['for_pdf'] ) ),
-				\EventsCertificate\Fonts\weight_for( (string) ( $el['font'] ?? '' ), (int) ( $el['weight'] ?? 400 ), ! empty( $options['for_pdf'] ) ),
+				\Evcert\Fonts\stack( (string) ( $el['font'] ?? '' ), ! empty( $options['for_pdf'] ) ),
+				\Evcert\Fonts\weight_for( (string) ( $el['font'] ?? '' ), (int) ( $el['weight'] ?? 400 ), ! empty( $options['for_pdf'] ) ),
 				points_css( $size ),
-				\EventsCertificate\Vendor\Camaleaun\Draw\Text::line_height( $el['lh'] ?? null, $size ),
+				\Evcert\Vendor\Camaleaun\Draw\Text::line_height( $el['lh'] ?? null, $size ),
 				color( $design, $el['color'] ?? '$text', $mode ),
 				// Its own alignment, else its page's, else left.
-				\EventsCertificate\Vendor\Camaleaun\Draw\Text::align( $el, TEXT_ALIGN ),
+				\Evcert\Vendor\Camaleaun\Draw\Text::align( $el, TEXT_ALIGN ),
 				// A letter spacing is points whatever unit it was said in (a percentage is of the font size): two decimals, three when the third is not a zero.
 				letter_spacing_css( $el['ls'] ?? null, $size ),
 				! empty( $el['fit'] ) ? 'white-space:nowrap;' : '',
@@ -2070,8 +2070,8 @@ function element_html( array $el, array $design, array $values, array $options )
 
 			// A text with a height says where its content goes in the box (camaleaun/draw 0.39, docs/decisions/0075): a table cell as tall as the box, so the browser and the PDF (dompdf) both
 			// put the lines (wrapped as they are) at the middle or at the bottom. A content taller than the box has no room: it stays at the top, as in the editor.
-			$vertical = \EventsCertificate\Vendor\Camaleaun\Draw\Text::vertical_align( $el );
-			if ( 'top' !== $vertical && ! \EventsCertificate\Vendor\Camaleaun\Draw\Text::is_auto_height( $el ) && isset( $el['h'] ) ) {
+			$vertical = \Evcert\Vendor\Camaleaun\Draw\Text::vertical_align( $el );
+			if ( 'top' !== $vertical && ! \Evcert\Vendor\Camaleaun\Draw\Text::is_auto_height( $el ) && isset( $el['h'] ) ) {
 				$outer = str_replace( 'height:auto;', sprintf( 'height:%.2Fpt;display:table;', (float) $el['h'] ), $style );
 				$cell  = sprintf( 'display:table-cell;vertical-align:%s;', 'center' === $vertical ? 'middle' : 'bottom' );
 
@@ -2084,7 +2084,7 @@ function element_html( array $el, array $design, array $values, array $options )
 			// A radius is points or a percentage of the shorter side ("25%": camaleaun/draw's Svg::radius()).
 			$radius = array_map(
 				static function ( $r ) use ( $el ) {
-					return \EventsCertificate\Vendor\Camaleaun\Draw\Svg::radius( $r, (float) $el['w'], (float) $el['h'] );
+					return \Evcert\Vendor\Camaleaun\Draw\Svg::radius( $r, (float) $el['w'], (float) $el['h'] );
 				},
 				array_slice( array_values( (array) ( $el['radius'] ?? array() ) ), 0, 4 )
 			);
@@ -2150,7 +2150,7 @@ function element_html( array $el, array $design, array $values, array $options )
 					(array) ( $el['children'] ?? array() )
 				);
 			}
-			foreach ( \EventsCertificate\Vendor\Camaleaun\Draw\Svg::place_children( $el ) as $child ) {
+			foreach ( \Evcert\Vendor\Camaleaun\Draw\Svg::place_children( $el ) as $child ) {
 				if ( empty( $child['hidden'] ) ) {
 					$kids[] = $flowed ? $child : resolve( $child, $own, $own );
 				}
@@ -2352,7 +2352,7 @@ function is_verification( array $el ) {
  * @return string
  */
 function fonts_css( $for_pdf ) {
-	return \EventsCertificate\Fonts\css( $for_pdf );
+	return \Evcert\Fonts\css( $for_pdf );
 }
 
 /**
@@ -2374,7 +2374,7 @@ function artwork( array $design, array $values, array $options = array() ) {
 	$design  = with_palette( $design );
 	// The certificate is the published content: what is hidden there (in both places, or in the published content only) is out, and takes no room in a flow;
 	// what is hidden in the editor only is in (camaleaun/draw 0.41, docs/decisions/0078).
-	$design['elements'] = \EventsCertificate\Vendor\Camaleaun\Draw\Visibility::in_context( (array) ( $design['elements'] ?? array() ), 'view' );
+	$design['elements'] = \Evcert\Vendor\Camaleaun\Draw\Visibility::in_context( (array) ( $design['elements'] ?? array() ), 'view' );
 	$page               = (array) $design['page'];
 	$bg                 = page_color( $design, (string) $options['mode'] );
 	$html               = '';
@@ -2542,7 +2542,7 @@ function base_page() {
 function certificate_locale( array $cert ) {
 	$stored = (string) ( $cert['locale'] ?? '' );
 
-	return '' !== $stored && in_array( $stored, \EventsCertificate\Verify\locales(), true ) ? $stored : \EventsCertificate\Dates\site_locale();
+	return '' !== $stored && in_array( $stored, \Evcert\Verify\locales(), true ) ? $stored : \Evcert\Dates\site_locale();
 }
 
 /**
@@ -2585,7 +2585,7 @@ function pdf_body( array $items, callable $measure ) {
 		}
 		// In the language it was issued in, unless the caller chose one (the page's language switch).
 		$locale = (string) ( $extra['locale'] ?? '' );
-		$locale = in_array( $locale, \EventsCertificate\Verify\locales(), true ) ? $locale : certificate_locale( $cert );
+		$locale = in_array( $locale, \Evcert\Verify\locales(), true ) ? $locale : certificate_locale( $cert );
 		$body  .= with_locale(
 			$locale,
 			static function () use ( $cert, $design, $extra, $measure, $i, $given, $first ) {
@@ -2626,23 +2626,23 @@ function pdf_body( array $items, callable $measure ) {
  * @return string PDF bytes.
  */
 function pdf_many( array $items ) {
-	$missing = \EventsCertificate\Environment\missing_requirements();
+	$missing = \Evcert\Environment\missing_requirements();
 	if ( $missing ) {
-		wp_die( esc_html( \EventsCertificate\Environment\requirements_message( $missing ) ), '', array( 'response' => 500 ) );
+		wp_die( esc_html( \Evcert\Environment\requirements_message( $missing ) ), '', array( 'response' => 500 ) );
 	}
-	$cache = \EventsCertificate\Storage\dir( 'cache/fonts' );
+	$cache = \Evcert\Storage\dir( 'cache/fonts' );
 
-	$options = new \EventsCertificate\Vendor\Dompdf\Options();
+	$options = new \Evcert\Vendor\Dompdf\Options();
 	$options->setChroot( array( dirname( __DIR__ ), wp_get_upload_dir()['basedir'] ) );
 	$options->setFontDir( $cache );
 	$options->setFontCache( $cache );
 	$options->setIsRemoteEnabled( false );
 	$options->setDefaultFont( 'CertSans' );
 	$options->setDpi( 72 );
-	$dompdf  = new \EventsCertificate\Vendor\Dompdf\Dompdf( $options );
+	$dompdf  = new \Evcert\Vendor\Dompdf\Dompdf( $options );
 	$metrics = $dompdf->getFontMetrics();
 	// The faces the PDF can read: the plugin's and the installed TrueType, OpenType and WOFF ones.
-	foreach ( \EventsCertificate\Fonts\faces() as $face ) {
+	foreach ( \Evcert\Fonts\faces() as $face ) {
 		if ( empty( $face['pdf'] ) ) {
 			continue;
 		}

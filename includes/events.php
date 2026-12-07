@@ -4,10 +4,10 @@
  * Each one has its participants (includes/people.php) and issues their
  * certificates; GatherPress events can be linked to one. docs/decisions/0015.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Events;
+namespace Evcert\Events;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -69,8 +69,8 @@ function register_post_type() {
 		POST_TYPE,
 		array(
 			'labels'          => array(
-				'name'          => __( 'Events', 'events-certificates' ),
-				'singular_name' => __( 'Event', 'events-certificates' ),
+				'name'          => __( 'Events', 'evcert' ),
+				'singular_name' => __( 'Event', 'evcert' ),
 			),
 			'public'          => false,
 			'show_ui'         => false,
@@ -79,15 +79,15 @@ function register_post_type() {
 			'capability_type' => POST_TYPE,
 			'map_meta_cap'    => false,
 			'capabilities'    => array(
-				'edit_post'          => \EventsCertificate\Admin\CAPABILITY,
-				'read_post'          => \EventsCertificate\Admin\CAPABILITY,
-				'delete_post'        => \EventsCertificate\Admin\CAPABILITY,
-				'edit_posts'         => \EventsCertificate\Admin\CAPABILITY,
-				'edit_others_posts'  => \EventsCertificate\Admin\CAPABILITY,
-				'publish_posts'      => \EventsCertificate\Admin\CAPABILITY,
-				'read_private_posts' => \EventsCertificate\Admin\CAPABILITY,
-				'delete_posts'       => \EventsCertificate\Admin\CAPABILITY,
-				'create_posts'       => \EventsCertificate\Admin\CAPABILITY,
+				'edit_post'          => \Evcert\Admin\CAPABILITY,
+				'read_post'          => \Evcert\Admin\CAPABILITY,
+				'delete_post'        => \Evcert\Admin\CAPABILITY,
+				'edit_posts'         => \Evcert\Admin\CAPABILITY,
+				'edit_others_posts'  => \Evcert\Admin\CAPABILITY,
+				'publish_posts'      => \Evcert\Admin\CAPABILITY,
+				'read_private_posts' => \Evcert\Admin\CAPABILITY,
+				'delete_posts'       => \Evcert\Admin\CAPABILITY,
+				'create_posts'       => \Evcert\Admin\CAPABILITY,
 			),
 		)
 	);
@@ -132,7 +132,7 @@ function get( $id, $with_trashed = false ) {
 function clean( array $data, $lenient = false ) {
 	$title = sanitize_text_field( (string) ( $data['title'] ?? '' ) );
 	if ( '' === $title && ! $lenient ) {
-		return new \WP_Error( 'evcert_missing_title', __( 'The event needs a name.', 'events-certificates' ) );
+		return new \WP_Error( 'evcert_missing_title', __( 'The event needs a name.', 'evcert' ) );
 	}
 	$clean = array( 'title' => $title );
 	foreach ( array( 'start', 'end' ) as $field ) {
@@ -142,7 +142,7 @@ function clean( array $data, $lenient = false ) {
 	}
 	if ( '' === $clean['start'] ) {
 		if ( ! $lenient ) {
-			return new \WP_Error( 'evcert_missing_start', __( 'The event needs a start date.', 'events-certificates' ) );
+			return new \WP_Error( 'evcert_missing_start', __( 'The event needs a start date.', 'evcert' ) );
 		}
 		// A form asks for nothing: no start is now.
 		$clean['start'] = ( new \DateTimeImmutable( 'now', wp_timezone() ) )->format( 'Y-m-d H:i' );
@@ -165,8 +165,8 @@ function clean( array $data, $lenient = false ) {
 	if ( '' === $clean['location'] ) {
 		$clean['location'] = implode( ', ', array_filter( array( $clean['venue'], $clean['city'] ), 'strlen' ) );
 	}
-	$clean['logo']            = \EventsCertificate\Pictures\clean( $data['logo'] ?? '' );
-	$clean['signature_image'] = \EventsCertificate\Pictures\clean( $data['signature_image'] ?? '' );
+	$clean['logo']            = \Evcert\Pictures\clean( $data['logo'] ?? '' );
+	$clean['signature_image'] = \Evcert\Pictures\clean( $data['signature_image'] ?? '' );
 	$clean['logo_svg']        = clean_vector( $data['logo_svg'] ?? '' );
 	$clean['signature_svg']   = clean_vector( $data['signature_svg'] ?? '' );
 	$clean['signer_name']     = sanitize_text_field( (string) ( $data['signer_name'] ?? '' ) );
@@ -185,7 +185,7 @@ function clean( array $data, $lenient = false ) {
  * @return string
  */
 function clean_vector( $value, $max_data = 0 ) {
-	$drawing = \EventsCertificate\Vendor\Camaleaun\Draw\Paths::drawing( $value, $max_data );
+	$drawing = \Evcert\Vendor\Camaleaun\Draw\Paths::drawing( $value, $max_data );
 
 	return $drawing ? (string) wp_json_encode( $drawing ) : '';
 }
@@ -202,7 +202,7 @@ function clean_vector( $value, $max_data = 0 ) {
 function preferred_size( array $drawing, $vw, $vh ) {
 	$w = (float) ( $drawing['w'] ?? 0 );
 	$h = (float) ( $drawing['h'] ?? 0 );
-	if ( $w <= 0 || $h <= 0 || $w > \EventsCertificate\Signer\SVG_MAX_VIEWBOX || $h > \EventsCertificate\Signer\SVG_MAX_VIEWBOX || ( $w === $vw && $h === $vh ) ) {
+	if ( $w <= 0 || $h <= 0 || $w > \Evcert\Signer\SVG_MAX_VIEWBOX || $h > \Evcert\Signer\SVG_MAX_VIEWBOX || ( $w === $vw && $h === $vh ) ) {
 		return array();
 	}
 
@@ -226,7 +226,7 @@ function save( array $data, $id = 0, $lenient = false ) {
 		return $clean;
 	}
 	if ( $id && ! get( $id ) ) {
-		return new \WP_Error( 'evcert_invalid_event_id', __( 'That event no longer exists.', 'events-certificates' ) );
+		return new \WP_Error( 'evcert_invalid_event_id', __( 'That event no longer exists.', 'evcert' ) );
 	}
 	$post = array(
 		'post_type'   => POST_TYPE,
@@ -265,7 +265,7 @@ function hours_by_role_from( $given ) {
 	foreach ( is_array( $given ) ? $given : array() as $role => $value ) {
 		$role  = sanitize_key( (string) $role );
 		$hours = str_replace( ',', '.', trim( (string) $value ) );
-		if ( isset( \EventsCertificate\Designs\role_labels()[ $role ] ) && is_numeric( $hours ) && (float) $hours > 0 && (float) $hours < 1000 ) {
+		if ( isset( \Evcert\Designs\role_labels()[ $role ] ) && is_numeric( $hours ) && (float) $hours > 0 && (float) $hours < 1000 ) {
 			$clean[ $role ] = (string) round( (float) $hours, 2 );
 		}
 	}

@@ -2,10 +2,10 @@
 /**
  * Base test case.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
 use Yoast\PHPUnitPolyfills\TestCases\TestCase as Polyfill_Test_Case;
 
@@ -26,15 +26,15 @@ abstract class Test_Case extends Polyfill_Test_Case {
 		// The admin screens' tables ask for it (core notices "incorrect usage" when it is not loaded, which WP_DEBUG turns into errors).
 		require_once ABSPATH . 'wp-admin/includes/class-wp-screen.php';
 		switch_to_locale( 'en_US' );
-		add_filter( 'pre_option_' . \EventsCertificate\Settings\OPTION, '\EventsCertificate\Settings\defaults', 1 );
+		add_filter( 'pre_option_' . \Evcert\Settings\OPTION, '\Evcert\Settings\defaults', 1 );
 		// Verification is off by default; the tests run with it on, the one about the default turns it off.
 		add_filter( 'evcert_verification_enabled', '__return_true' );
 		$wpdb->query( 'START TRANSACTION' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		// Every test starts from a new site's templates (Basic the default, Meetup the Quick generator's), as on CI, whatever
 		// templates the site this runs on has made (rolled back with the transaction).
-		delete_option( \EventsCertificate\Designs\SITE_DESIGN_OPTION );
-		delete_option( \EventsCertificate\Designs\QUICK_DESIGN_OPTION );
-		\EventsCertificate\Designs\site_design_id();
+		delete_option( \Evcert\Designs\SITE_DESIGN_OPTION );
+		delete_option( \Evcert\Designs\QUICK_DESIGN_OPTION );
+		\Evcert\Designs\site_design_id();
 	}
 
 	/**
@@ -44,7 +44,7 @@ abstract class Test_Case extends Polyfill_Test_Case {
 	 * @param string ...$allowed Integrations the test is for.
 	 */
 	protected function requires_integration( string ...$allowed ) {
-		$now = \EventsCertificate\Environment\integration();
+		$now = \Evcert\Environment\integration();
 		if ( ! in_array( $now, $allowed, true ) ) {
 			$this->markTestSkipped( "For the integration '" . implode( "' or '", $allowed ) . "'; this run has '$now'." );
 		}
@@ -89,7 +89,7 @@ abstract class Test_Case extends Polyfill_Test_Case {
 		}
 		// And the fonts imports kept with the plugin (the option comes back with the rollback; a test deletes the files it made).
 		delete_option( 'evcert_fonts' );
-		\EventsCertificate\Fonts\flush();
+		\Evcert\Fonts\flush();
 	}
 
 	/**
@@ -104,7 +104,7 @@ abstract class Test_Case extends Polyfill_Test_Case {
 		$this->picture_ids = array();
 		$wpdb->query( 'ROLLBACK' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		wp_cache_flush();
-		remove_filter( 'pre_option_' . \EventsCertificate\Settings\OPTION, '\EventsCertificate\Settings\defaults', 1 );
+		remove_filter( 'pre_option_' . \Evcert\Settings\OPTION, '\Evcert\Settings\defaults', 1 );
 		remove_filter( 'evcert_verification_enabled', '__return_true' );
 		restore_previous_locale();
 		parent::tear_down();

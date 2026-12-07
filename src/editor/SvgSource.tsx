@@ -79,7 +79,7 @@ export default function SvgSource( { draft, onChange, design, mode, current, ele
 				before={
 					<div className="evcert-svg-tab__again">
 						<Button variant="tertiary" size="compact" onClick={ () => onChange( null ) }>
-							{ __( 'Paste another SVG', 'events-certificates' ) }
+							{ __( 'Paste another SVG', 'evcert' ) }
 						</Button>
 						{ skipped > 0 && (
 							<p className="evcert-svg-code__problem" role="status">
@@ -99,14 +99,14 @@ export default function SvgSource( { draft, onChange, design, mode, current, ele
 	return (
 		<div className="evcert-svg-editor__body">
 			<div className="evcert-svg-editor__preview">
-				<svg viewBox="0 0 120 44" role="img" aria-label={ __( 'Preview', 'events-certificates' ) } style={ { '--evcert-ratio': 120 / 44 } as React.CSSProperties } />
+				<svg viewBox="0 0 120 44" role="img" aria-label={ __( 'Preview', 'evcert' ) } style={ { '--evcert-ratio': 120 / 44 } as React.CSSProperties } />
 			</div>
 			<div className="evcert-svg-editor__fields evcert-svg-code">
 				<TextareaControl
 					ref={ box }
 					__nextHasNoMarginBottom
-					label={ __( 'SVG code', 'events-certificates' ) }
-					help={ __( 'Paste the code of an SVG here, or drop an .svg file on this window. Only filled <path d="…"> elements are read: strokes are not drawn yet.', 'events-certificates' ) }
+					label={ __( 'SVG code', 'evcert' ) }
+					help={ __( 'Paste the code of an SVG here, or drop an .svg file on this window. Only filled <path d="…"> elements are read: strokes are not drawn yet.', 'evcert' ) }
 					placeholder={ SVG_EXAMPLE }
 					rows={ 12 }
 					value={ text }
@@ -133,7 +133,7 @@ export default function SvgSource( { draft, onChange, design, mode, current, ele
 			</div>
 			{ dropFiles && (
 				<DropZone
-					label={ __( 'Drop an .svg file to read its paths', 'events-certificates' ) }
+					label={ __( 'Drop an .svg file to read its paths', 'evcert' ) }
 					onFilesDrop={ ( files: File[] ) => {
 						const file = files.find( isSvgFile );
 						if ( file ) {

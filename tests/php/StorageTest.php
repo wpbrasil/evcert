@@ -1,13 +1,13 @@
 <?php
 /**
- * The plugin's files on the site live in one folder named for it, in the uploads folder: uploads/events-certificates/.
+ * The plugin's files on the site live in one folder named for it, in the uploads folder: uploads/evcert/.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Storage;
+use Evcert\Storage;
 
 /**
  * Where the plugin writes (the plugin review: never its own folder, wp-content or the core's folders; a folder with the
@@ -16,10 +16,10 @@ use EventsCertificate\Storage;
 class StorageTest extends Test_Case {
 
 	/**
-	 * Every folder is under uploads/events-certificates, made when asked for, with an empty index.php; only tmp/ is denied to the web.
+	 * Every folder is under uploads/evcert, made when asked for, with an empty index.php; only tmp/ is denied to the web.
 	 */
-	public function test_the_folders_are_under_uploads_events_certificates() {
-		$base = wp_get_upload_dir()['basedir'] . '/events-certificates';
+	public function test_the_folders_are_under_uploads_evcert() {
+		$base = wp_get_upload_dir()['basedir'] . '/evcert';
 		$this->assertSame( $base, Storage\base() );
 
 		$tmp = Storage\dir( 'tmp', true );
@@ -32,7 +32,7 @@ class StorageTest extends Test_Case {
 		$fonts = Storage\dir( 'fonts', true );
 		$this->assertFileExists( $fonts . '/index.php' );
 		$this->assertFileDoesNotExist( $fonts . '/.htaccess', 'The browser loads the fonts.' );
-		$this->assertSame( wp_get_upload_dir()['baseurl'] . '/events-certificates/fonts', Storage\url( 'fonts' ) );
+		$this->assertSame( wp_get_upload_dir()['baseurl'] . '/evcert/fonts', Storage\url( 'fonts' ) );
 
 		$this->assertSame( $base . '/cache/fonts', Storage\dir( 'cache/fonts', false ) );
 	}

@@ -9,12 +9,12 @@
  *
  * CampTix's own "attended" (tix_attended) follows: present on any day.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Compat\CampTix\Days;
+namespace Evcert\Compat\CampTix\Days;
 
-use EventsCertificate\Days;
+use Evcert\Days;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -165,11 +165,11 @@ function add_column( $columns ) {
 	foreach ( $columns as $key => $label ) {
 		$out[ $key ] = $label;
 		if ( 'attended' === $key ) {
-			$out['evcert_days'] = __( 'Days', 'events-certificates' );
+			$out['evcert_days'] = __( 'Days', 'evcert' );
 		}
 	}
 	if ( ! isset( $out['evcert_days'] ) ) {
-		$out['evcert_days'] = __( 'Days', 'events-certificates' );
+		$out['evcert_days'] = __( 'Days', 'evcert' );
 	}
 
 	return $out;
@@ -199,9 +199,9 @@ function badges( $attendee_id ) {
 			esc_attr(
 				sprintf(
 					/* translators: 1: a name, a label or a date, 2: its value or name (e.g. "Language: English", "Contributor Day", "Brazil: CPF"). */
-					__( '%1$s: %2$s', 'events-certificates' ),
+					__( '%1$s: %2$s', 'evcert' ),
 					Days\name( $day ),
-					$on ? __( 'present (click to clear)', 'events-certificates' ) : __( 'not marked (click to mark)', 'events-certificates' )
+					$on ? __( 'present (click to clear)', 'evcert' ) : __( 'not marked (click to mark)', 'evcert' )
 				)
 			),
 			esc_html( Days\short_date( $day ) )
@@ -233,8 +233,8 @@ function render_filter( $post_type ) {
 		return;
 	}
 	$current = filtered_day();
-	echo '<label class="screen-reader-text" for="evcert-day-filter">' . esc_html__( 'Filter by day', 'events-certificates' ) . '</label>';
-	echo '<select name="' . esc_attr( FILTER ) . '" id="evcert-day-filter"><option value="">' . esc_html__( 'All days', 'events-certificates' ) . '</option>';
+	echo '<label class="screen-reader-text" for="evcert-day-filter">' . esc_html__( 'Filter by day', 'evcert' ) . '</label>';
+	echo '<select name="' . esc_attr( FILTER ) . '" id="evcert-day-filter"><option value="">' . esc_html__( 'All days', 'evcert' ) . '</option>';
 	foreach ( Days\all() as $day ) {
 		printf( '<option value="%s"%s>%s</option>', esc_attr( $day['id'] ), selected( $current, $day['id'], false ), esc_html( Days\short_date( $day ) . ' — ' . Days\name( $day ) ) );
 	}
@@ -278,7 +278,7 @@ function ajax_toggle() {
 function bulk_actions( $actions ) {
 	foreach ( Days\all() as $day ) {
 		/* translators: %s: day of the event, e.g. "30/10 — Contributor Day". */
-		$actions[ 'evcert_day_' . $day['id'] ] = sprintf( __( 'Mark present on %s', 'events-certificates' ), Days\short_date( $day ) . ' — ' . Days\name( $day ) );
+		$actions[ 'evcert_day_' . $day['id'] ] = sprintf( __( 'Mark present on %s', 'evcert' ), Days\short_date( $day ) . ' — ' . Days\name( $day ) );
 	}
 
 	return $actions;
@@ -322,7 +322,7 @@ function bulk_notice() {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows a count.
 	$n = absint( $_GET['evcert_marked'] );
 	/* translators: %d: number of attendees. */
-	printf( '<div class="notice notice-success is-dismissible"><p>%s</p></div>', esc_html( sprintf( _n( '%d attendee marked present.', '%d attendees marked present.', $n, 'events-certificates' ), $n ) ) );
+	printf( '<div class="notice notice-success is-dismissible"><p>%s</p></div>', esc_html( sprintf( _n( '%d attendee marked present.', '%d attendees marked present.', $n, 'evcert' ), $n ) ) );
 }
 
 /**
@@ -336,7 +336,7 @@ function render_box( $attendee ) {
 		return;
 	}
 	$present = present( $attendee->ID );
-	echo '<div class="misc-pub-section evcert-days-box"><p><strong>' . esc_html__( 'Present on', 'events-certificates' ) . '</strong></p>';
+	echo '<div class="misc-pub-section evcert-days-box"><p><strong>' . esc_html__( 'Present on', 'evcert' ) . '</strong></p>';
 	wp_nonce_field( 'evcert_days_box_' . $attendee->ID, 'evcert_days_nonce' );
 	echo '<input type="hidden" name="evcert_days_sent" value="1">';
 	foreach ( $days as $day ) {
@@ -381,7 +381,7 @@ function enqueue( $hook ) {
 	if ( 'edit.php' !== $hook || 'tix_attendee' !== ( get_current_screen()->post_type ?? '' ) || ! Days\all() ) {
 		return;
 	}
-	$script = \EventsCertificate\Assets\src( 'attendee-days', 'js' );
+	$script = \Evcert\Assets\src( 'attendee-days', 'js' );
 	wp_enqueue_script( 'evcert-attendee-days', $script['url'], array(), $script['version'], true );
 	wp_add_inline_script(
 		'evcert-attendee-days',
@@ -399,15 +399,15 @@ function enqueue( $hook ) {
 					Days\all()
 				),
 				'i18n'     => array(
-					'which'   => __( 'Present on which days?', 'events-certificates' ),
-					'confirm' => __( 'Confirm', 'events-certificates' ),
-					'cancel'  => __( 'Cancel', 'events-certificates' ),
+					'which'   => __( 'Present on which days?', 'evcert' ),
+					'confirm' => __( 'Confirm', 'evcert' ),
+					'cancel'  => __( 'Cancel', 'evcert' ),
 				),
 			)
 		) . ';',
 		'before'
 	);
-	wp_register_style( 'evcert-attendee-days', false, array(), \EventsCertificate\VERSION );
+	wp_register_style( 'evcert-attendee-days', false, array(), \Evcert\VERSION );
 	wp_enqueue_style( 'evcert-attendee-days' );
 	wp_add_inline_style(
 		'evcert-attendee-days',

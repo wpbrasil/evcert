@@ -1,13 +1,13 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "events-certificates/signature",
+	"name": "evcert/signature",
 	"version": "1.0.0",
 	"title": "Generator: signature",
-	"category": "events-certificates",
+	"category": "evcert",
 	"icon": "edit",
 	"description": "Who signs the certificates, and the signature image.",
-	"textdomain": "events-certificates",
+	"textdomain": "evcert",
 	"attributes": {
 		"signName": {
 			"type": "string",

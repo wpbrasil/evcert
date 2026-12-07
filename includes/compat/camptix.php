@@ -9,15 +9,15 @@
  *
  * Only the plugin's own filters and CampTix's public hooks are used, so
  * CampTix could replace this integration with its own:
- * remove_action( 'evcert_register_compat', 'EventsCertificate\Compat\CampTix\register' ).
+ * remove_action( 'evcert_register_compat', 'Evcert\Compat\CampTix\register' ).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Compat\CampTix;
+namespace Evcert\Compat\CampTix;
 
-use EventsCertificate\Admin;
-use EventsCertificate\Environment;
+use Evcert\Admin;
+use Evcert\Environment;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -168,7 +168,7 @@ function render_settings_page() {
  * @return array<string, string>
  */
 function add_setup_tab( $sections ) {
-	$tab = array( SECTION => __( 'Certificates', 'events-certificates' ) );
+	$tab = array( SECTION => __( 'Certificates', 'evcert' ) );
 
 	// Before Beta, which CampTix keeps last; at the end when there is no Beta tab.
 	$position = array_search( 'beta', array_keys( $sections ), true );

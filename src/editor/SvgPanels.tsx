@@ -56,10 +56,10 @@ export function ViewBoxPanel( { view, size, sizeEmpty, onChange, menu = PANEL_ME
 	return (
 		<div className="evcert-content-panel evcert-viewbox-panel">
 			<HStack className="evcert-content-panel__header">
-				<h2 className="evcert-content-panel__title">{ __( 'View box', 'events-certificates' ) }</h2>
-				<DropdownMenu icon={ moreVertical } toggleProps={ { size: 'small' } } label={ __( 'View box options', 'events-certificates' ) } popoverProps={ menu?.popoverProps ?? { placement: 'bottom-end' } }>
+				<h2 className="evcert-content-panel__title">{ __( 'View box', 'evcert' ) }</h2>
+				<DropdownMenu icon={ moreVertical } toggleProps={ { size: 'small' } } label={ __( 'View box options', 'evcert' ) } popoverProps={ menu?.popoverProps ?? { placement: 'bottom-end' } }>
 					{ ( { onClose } ) => (
-						<MenuGroup label={ __( 'View box', 'events-certificates' ) }>
+						<MenuGroup label={ __( 'View box', 'evcert' ) }>
 							<MenuItem
 								role="menuitemcheckbox"
 								isSelected={ originShown }
@@ -73,23 +73,23 @@ export function ViewBoxPanel( { view, size, sizeEmpty, onChange, menu = PANEL_ME
 									onClose();
 								} }
 							>
-								{ __( 'Origin', 'events-certificates' ) }
+								{ __( 'Origin', 'evcert' ) }
 							</MenuItem>
 							{ /* Always there (it cannot be turned off); Reset when the viewBox has a size that can go back to the SVG's own. */ }
 							{ resettable ? (
 								<MenuItem
 									role="menuitem"
-									suffix={ <span className="evcert-menu-reset">{ __( 'Reset', 'events-certificates' ) }</span> }
+									suffix={ <span className="evcert-menu-reset">{ __( 'Reset', 'evcert' ) }</span> }
 									onClick={ () => {
 										onChange( { vw: undefined, vh: undefined } );
 										onClose();
 									} }
 								>
-									{ __( 'Size', 'events-certificates' ) }
+									{ __( 'Size', 'evcert' ) }
 								</MenuItem>
 							) : (
 								<MenuItem role="menuitemcheckbox" isSelected icon={ check } iconPosition="right" disabled>
-									{ __( 'Size', 'events-certificates' ) }
+									{ __( 'Size', 'evcert' ) }
 								</MenuItem>
 							) }
 						</MenuGroup>
@@ -99,14 +99,14 @@ export function ViewBoxPanel( { view, size, sizeEmpty, onChange, menu = PANEL_ME
 			<div className="evcert-viewbox-rows">
 				{ originShown && (
 					<div className="evcert-viewbox-origin__fields">
-						{ input( 'vx', __( 'Inline', 'events-certificates' ), '0' ) }
-						{ input( 'vy', __( 'Block', 'events-certificates' ), '0' ) }
+						{ input( 'vx', __( 'Inline', 'evcert' ), '0' ) }
+						{ input( 'vy', __( 'Block', 'evcert' ), '0' ) }
 					</div>
 				) }
 				{ /* Clearing a side is only possible while the SVG says its own size on that side (not both empty at once). */ }
 				<div className="evcert-viewbox-origin__fields">
-					{ input( 'vw', __( 'Width', 'events-certificates' ), String( size.w ?? 100 ), ! canClear.w ) }
-					{ input( 'vh', __( 'Height', 'events-certificates' ), String( size.h ?? 100 ), ! canClear.h ) }
+					{ input( 'vw', __( 'Width', 'evcert' ), String( size.w ?? 100 ), ! canClear.w ) }
+					{ input( 'vh', __( 'Height', 'evcert' ), String( size.h ?? 100 ), ! canClear.h ) }
 				</div>
 			</div>
 		</div>
@@ -179,9 +179,9 @@ export function ContentPanel( { drawing, design, mode, current, onPatch, onPaths
 	return (
 		<div className="evcert-content-panel">
 			<HStack className="evcert-content-panel__header">
-				<h2 className="evcert-content-panel__title">{ __( 'Content', 'events-certificates' ) }</h2>
+				<h2 className="evcert-content-panel__title">{ __( 'Content', 'evcert' ) }</h2>
 				<HStack justify="flex-end" spacing={ 0 } expanded={ false }>
-					<DropdownMenu icon={ moreVertical } toggleProps={ { size: 'small' } } label={ __( 'Content options', 'events-certificates' ) } popoverProps={ menu?.popoverProps ?? { placement: 'bottom-end' } }>
+					<DropdownMenu icon={ moreVertical } toggleProps={ { size: 'small' } } label={ __( 'Content options', 'evcert' ) } popoverProps={ menu?.popoverProps ?? { placement: 'bottom-end' } }>
 						{ ( { onClose } ) => (
 							<>
 								<MenuGroup>
@@ -196,15 +196,15 @@ export function ContentPanel( { drawing, design, mode, current, onPatch, onPaths
 											onClose();
 										} }
 									>
-										{ asCode ? __( 'Edit as list', 'events-certificates' ) : __( 'Paste another SVG', 'events-certificates' ) }
+										{ asCode ? __( 'Edit as list', 'evcert' ) : __( 'Paste another SVG', 'evcert' ) }
 									</MenuItem>
 									<MenuItem icon={ download } onClick={ () => { download_(); onClose(); } }>
-										{ __( 'Download', 'events-certificates' ) }
+										{ __( 'Download', 'evcert' ) }
 									</MenuItem>
 								</MenuGroup>
 								<MenuGroup>
 									<MenuItem icon={ trash } isDestructive onClick={ () => { setAsCode( false ); onEmpty(); onClose(); } }>
-										{ __( 'Remove all', 'events-certificates' ) }
+										{ __( 'Remove all', 'evcert' ) }
 									</MenuItem>
 								</MenuGroup>
 							</>
@@ -214,8 +214,8 @@ export function ContentPanel( { drawing, design, mode, current, onPatch, onPaths
 			</HStack>
 			{ /* The label of what is below, and the + that adds a path on its line. */ }
 			<HStack className="evcert-length__header evcert-content-panel__label">
-				<span className="evcert-length__label">{ asCode ? __( 'Code', 'events-certificates' ) : __( 'Paths', 'events-certificates' ) }</span>
-				{ ! asCode && <Button size="small" icon={ plus } label={ __( 'Add path', 'events-certificates' ) } onClick={ () => onPaths( [ ...drawing.paths, { d: '' } ] ) } /> }
+				<span className="evcert-length__label">{ asCode ? __( 'Code', 'evcert' ) : __( 'Paths', 'evcert' ) }</span>
+				{ ! asCode && <Button size="small" icon={ plus } label={ __( 'Add path', 'evcert' ) } onClick={ () => onPaths( [ ...drawing.paths, { d: '' } ] ) } /> }
 			</HStack>
 			{ asCode ? (
 				<>
@@ -223,9 +223,9 @@ export function ContentPanel( { drawing, design, mode, current, onPatch, onPaths
 						ref={ codeBox }
 						className="evcert-content-panel__code"
 						__nextHasNoMarginBottom
-						label={ __( 'SVG code', 'events-certificates' ) }
+						label={ __( 'SVG code', 'evcert' ) }
 						hideLabelFromVision
-						help={ __( 'Paste the code of an SVG here. Only filled <path d="…"> elements are read: strokes are not drawn yet.', 'events-certificates' ) }
+						help={ __( 'Paste the code of an SVG here. Only filled <path d="…"> elements are read: strokes are not drawn yet.', 'evcert' ) }
 						placeholder={ svgCode( drawing ) }
 						rows={ 12 }
 						spellCheck={ false }
@@ -314,12 +314,12 @@ export function DimensionsPanel( { w, h, lengths, placeholder, locked, onLock, o
 	return (
 		<div className="evcert-content-panel evcert-dimensions-dialog">
 			<HStack className="evcert-content-panel__header">
-				<h2 className="evcert-content-panel__title">{ __( 'Dimensions', 'events-certificates' ) }</h2>
+				<h2 className="evcert-content-panel__title">{ __( 'Dimensions', 'evcert' ) }</h2>
 			</HStack>
 			<div className={ `evcert-anchors__size${ lengths ? '' : ' has-link' }` }>
-				{ field( 'w', __( 'Width', 'events-certificates' ), lengths ? lengths.width : w, placeholder[ 0 ] ) }
+				{ field( 'w', __( 'Width', 'evcert' ), lengths ? lengths.width : w, placeholder[ 0 ] ) }
 				{ ! lengths && <RatioLink locked={ locked } onToggle={ onLock } /> }
-				{ field( 'h', __( 'Height', 'events-certificates' ), lengths ? lengths.height : h, placeholder[ 1 ] ) }
+				{ field( 'h', __( 'Height', 'evcert' ), lengths ? lengths.height : h, placeholder[ 1 ] ) }
 			</div>
 			{ note && <p className="description">{ note }</p> }
 		</div>

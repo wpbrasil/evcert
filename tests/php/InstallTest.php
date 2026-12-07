@@ -2,12 +2,12 @@
 /**
  * Tables.
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Install;
+use Evcert\Install;
 
 /**
  * Install tests.

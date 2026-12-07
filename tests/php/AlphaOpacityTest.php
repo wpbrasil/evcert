@@ -2,12 +2,12 @@
 /**
  * A color's alpha and a block's opacity multiply once (docs/decisions/0095).
  *
- * @package EventsCertificate
+ * @package Evcert
  */
 
-namespace EventsCertificate\Tests;
+namespace Evcert\Tests;
 
-use EventsCertificate\Render;
+use Evcert\Render;
 
 /**
  * Alpha × opacity tests.
@@ -147,7 +147,7 @@ class AlphaOpacityTest extends Test_Case {
 	}
 
 	public function test_the_pdf_has_the_product_and_not_the_color_alpha_alone() {
-		$design             = \EventsCertificate\Designs\base();
+		$design             = \Evcert\Designs\base();
 		$design['elements'] = array(
 			array(
 				'id'      => 'r',
