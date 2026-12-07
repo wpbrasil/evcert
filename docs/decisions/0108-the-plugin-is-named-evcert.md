@@ -28,5 +28,6 @@ and agents' tool lists cannot be changed later:
 
 - Export files made before (`events-certificates/bundle/1`) are not imported; there are none outside development.
 - "Evcert" also reads as an "EV certificate" (SSL): the descriptions start with what the plugin does, attendance certificates.
-- The old site address redirects from the organization's site (`wpbrasil/wpbrasil.github.io`); the old repository name must never be
-  created again, or GitHub's redirects of it end.
+- `wpbrasil/evcert` is a new repository (renaming the old one needs admin rights nobody at hand had), so GitHub redirects nothing:
+  `wpbrasil/events-certificates` keeps its history and releases, with a notice on `trunk` and the redirect pages of the old site
+  (deployed by a `*-redirect` tag). `wpbrasil/wpbrasil.github.io` holds the same pages, used if the old repository ever goes away.

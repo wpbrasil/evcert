@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Makes the organization site (wpbrasil/wpbrasil.github.io) that redirects the old address of the site,
-// https://wpbrasil.github.io/events-certificates/, to https://wpbrasil.github.io/evcert/ (docs/decisions/0108). GitHub redirects a renamed
-// repository but not its Pages address; the organization's site serves a path no project repository has.
+// Makes the pages that redirect the old address of the site, https://wpbrasil.github.io/events-certificates/, to
+// https://wpbrasil.github.io/evcert/ (docs/decisions/0108). The old repository serves them (the content of events-certificates/ and
+// 404.html); the whole folder is the organization site (wpbrasil/wpbrasil.github.io), a fallback for when the old repository is gone.
 //
 //   node scripts/redirects.mjs --old=<folder> --out=<folder>
 //
@@ -72,5 +72,5 @@ write( join( out, 'index.html' ), `<!doctype html>
 </html>
 ` );
 write( join( out, '.nojekyll' ), '' );
-write( join( out, 'README.md' ), `# wpbrasil.github.io\n\nRedirects of addresses that moved. \`events-certificates/\` sends the old address of the Evcert site to ${ NEW }.\nMade by \`site/scripts/redirects.mjs\` of https://github.com/wpbrasil/evcert: do not edit by hand.\n\nNever create a repository named \`wpbrasil/events-certificates\` again: GitHub would stop redirecting it to wpbrasil/evcert.\n` );
+write( join( out, 'README.md' ), `# wpbrasil.github.io\n\nRedirects of addresses that moved. \`events-certificates/\` sends the old address of the Evcert site to ${ NEW }.\nMade by \`site/scripts/redirects.mjs\` of https://github.com/wpbrasil/evcert: do not edit by hand.\n\nA fallback: while \`wpbrasil/events-certificates\` has its own Pages, those answer the old address.\n` );
 console.log( `redirects: ${ urls.length } pages` );
