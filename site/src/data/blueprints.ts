@@ -12,7 +12,9 @@ export interface BlueprintSpec {
 	plugins: string[];
 	/** The demo case the seed makes (the key, when it is not set). */
 	scenario?: string;
-	/** The language of the demo: 'en' (default) or 'br', which also opens WordPress in pt_BR with the plugin's pt_BR translation (.wordpress-org/blueprints/pt_BR/). */
+	/** A blueprint of the site's own buttons (site/playground/), not of the plugin directory (.wordpress-org/blueprints/): it also writes the plugin's pt_BR translation, a stopgap until the directory and GlotPress language packs exist. */
+	site?: boolean;
+	/** The language of the demo: 'en' (default) or 'br', which also opens WordPress in pt_BR. The site's blueprints write the plugin's pt_BR translation (site/playground/pt_BR/). */
 	locale?: 'en' | 'br';
 }
 
@@ -21,6 +23,15 @@ export const blueprints: Record< string, BlueprintSpec > = {
 		file: 'blueprint.json',
 		title: 'Events Certificates: Standalone',
 		description: 'Try Events Certificates on its own: a demo meetup and a course are ready; issue and download certificates in the Generator, or open the Quick generator to type your own.',
+		landing: '/wp-admin/admin.php?page=evcert-generator',
+		plugins: [],
+	},
+	'standalone-site': {
+		file: 'blueprint-standalone.json',
+		scenario: 'standalone',
+		site: true,
+		title: 'Events Certificates: Standalone',
+		description: 'Try Events Certificates on its own: a demo meetup and a course are ready; issue and download certificates in the Generator, or open the Quick generator to type your own. The plugin is also translated into Brazilian Portuguese: switch the language in Settings > General.',
 		landing: '/wp-admin/admin.php?page=evcert-generator',
 		plugins: [],
 	},
@@ -33,6 +44,7 @@ export const blueprints: Record< string, BlueprintSpec > = {
 	},
 	'standalone-br': {
 		file: 'blueprint-br.json',
+		site: true,
 		scenario: 'standalone',
 		locale: 'br',
 		title: 'Events Certificates: Standalone (pt-BR)',

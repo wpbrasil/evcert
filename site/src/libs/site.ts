@@ -6,7 +6,8 @@ import { product, repoUrl } from '../product';
 const readme = readFileSync( resolve( process.cwd(), '../readme.txt' ), 'utf8' );
 const header = ( key: string ) => readme.match( new RegExp( `^${ key }: *(.+)$`, 'm' ) )?.[ 1 ]?.trim() ?? '';
 
-const playgroundFor = ( file: string ) => `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/${ product.repo }/trunk/.wordpress-org/blueprints/${ file }`;
+// dock=full-width-collapsed: the Playground bar is one slim row stuck to the bottom. language: the Playground interface (not WordPress) in that language.
+const playgroundFor = ( file: string, language = '' ) => `https://playground.wordpress.net/?dock=full-width-collapsed${ language ? `&language=${ language }` : '' }&blueprint-url=https://raw.githubusercontent.com/${ product.repo }/trunk/${ file }`;
 
 export const site = {
 	name: product.name,
@@ -16,11 +17,11 @@ export const site = {
 	tested: header( 'Tested up to' ),
 	php: header( 'Requires PHP' ),
 	repo: repoUrl,
-	playground: playgroundFor( 'blueprint.json' ),
+	playground: playgroundFor( 'site/playground/blueprint-standalone.json' ),
 };
 
 /** Where the "Try it" button opens: the Brazilian site opens WordPress and the plugin in pt_BR (blueprint-br.json), the others the English one. */
-export const playgroundOf = ( locale = 'en' ) => ( locale === 'br' ? playgroundFor( 'blueprint-br.json' ) : site.playground );
+export const playgroundOf = ( locale = 'en' ) => ( locale === 'br' ? playgroundFor( 'site/playground/blueprint-br.json', 'pt_BR' ) : site.playground );
 
 /** An address under the site's base ('/events-certificates/docs/' for 'docs/'). */
 export const href = ( path = '' ) => `${ import.meta.env.BASE_URL.replace( /\/$/, '' ) }/${ path.replace( /^\//, '' ) }`;
