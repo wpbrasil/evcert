@@ -260,7 +260,7 @@ function enqueue() {
 	$signer = current();
 	wp_add_inline_script(
 		'evcert-signer-panel',
-		'window.evcertSigner = ' . wp_json_encode(
+		'window.evcertSigner = ' . \Evcert\Assets\inline_json(
 			array(
 				'locales' => array_map(
 					static function ( $locale ) {

@@ -81,3 +81,16 @@ function css_string( $text ) {
 
 	return '"' . $escaped . '"';
 }
+
+/**
+ * JSON for an inline script: "<", ">" and "&" are written as \u escapes, so no value can end the script tag or open a comment
+ * in it ("</script>", "<!--"), whatever the data holds (docs/decisions/0109). Every wp_add_inline_script() of the plugin goes
+ * through it (InlineScriptTest).
+ *
+ * @param mixed $value The data.
+ * @return string
+ */
+function inline_json( $value ) {
+	$json = wp_json_encode( $value, JSON_HEX_TAG | JSON_HEX_AMP );
+	return false === $json ? 'null' : $json;
+}

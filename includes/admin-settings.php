@@ -783,7 +783,7 @@ function enqueue_signature_field( $signature ) {
 	}
 	wp_add_inline_script(
 		'evcert-settings-signature',
-		'window.evcertSignatureField = ' . wp_json_encode(
+		'window.evcertSignatureField = ' . \Evcert\Assets\inline_json(
 			array(
 				'option'     => Settings\OPTION,
 				'image'      => \Evcert\Pictures\src( get_option( \Evcert\Signer\SIGNATURE_ATTACHMENT_OPTION, 0 ) ),

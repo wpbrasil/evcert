@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T13:40:35+00:00\n"
+"POT-Creation-Date: 2026-12-10T18:46:06+00:00\n"
 "Project-Id-Version: Evcert 0.71\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/evcert\n"
 "X-Domain: evcert\n"
@@ -1036,17 +1036,17 @@ msgstr ""
 msgid "Workload (hours)"
 msgstr ""
 
-#: includes/admin-app.php:313
-#: includes/admin-app.php:347
+#: includes/admin-app.php:318
+#: includes/admin-app.php:352
 #: includes/admin-settings.php:546
 msgid "City, Country"
 msgstr ""
 
-#: includes/admin-app.php:321
+#: includes/admin-app.php:326
 msgid "Community name"
 msgstr ""
 
-#: includes/admin-app.php:323
+#: includes/admin-app.php:328
 #: includes/quick-generator.php:149
 #: includes/render.php:1406
 #: build/routes/editor/content.js:5050
@@ -1054,7 +1054,7 @@ msgid "SPEAKER"
 msgstr ""
 
 #. translators: 1: start time, 2: end time.
-#: includes/admin-app.php:325
+#: includes/admin-app.php:330
 #: includes/quick-generator.php:152
 #: includes/render.php:1364
 #, php-format
@@ -1062,7 +1062,7 @@ msgid "from %1$s to %2$s"
 msgstr ""
 
 #. translators: %s: a date.
-#: includes/admin-app.php:328
+#: includes/admin-app.php:333
 #: includes/quick-generator.php:156
 #: includes/render.php:901
 #, php-format
@@ -1070,9 +1070,9 @@ msgid "Issued on %s"
 msgstr ""
 
 #. translators: %s: number of hours, e.g. "1 hour" or "8 hours".
-#: includes/admin-app.php:330
-#: includes/admin-app.php:332
-#: includes/admin-app.php:350
+#: includes/admin-app.php:335
+#: includes/admin-app.php:337
+#: includes/admin-app.php:355
 #: includes/render.php:1543
 #, php-format
 msgid "%s hour"
@@ -1080,36 +1080,36 @@ msgid_plural "%s hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-app.php:334
+#: includes/admin-app.php:339
 #: includes/class-list-table.php:432
 #: includes/designs.php:61
 msgid "Attendee"
 msgstr ""
 
-#: includes/admin-app.php:335
-#: includes/admin-app.php:339
 #: includes/admin-app.php:340
+#: includes/admin-app.php:344
+#: includes/admin-app.php:345
 #: includes/preview.php:204
 msgid "Building accessible blocks"
 msgstr ""
 
-#: includes/admin-app.php:337
-#: includes/admin-app.php:340
-#: includes/admin-app.php:348
+#: includes/admin-app.php:342
+#: includes/admin-app.php:345
+#: includes/admin-app.php:353
 #: includes/preview.php:203
 #: includes/preview.php:204
 msgid "Conference"
 msgstr ""
 
 #. translators: 1: person (name and document), 2: event, 3: place, 4: days, 5: workload.
-#: includes/admin-app.php:344
+#: includes/admin-app.php:349
 #: includes/render.php:1020
 #: includes/render.php:1191
 #, php-format
 msgid "We declare that %1$s took part in %2$s, held in %3$s, on %4$s, with a self-declared workload of %5$s, in the activities below."
 msgstr ""
 
-#: includes/admin-app.php:354
+#: includes/admin-app.php:359
 #: build-signer/index.js:1610
 msgid "Event Coordinator"
 msgstr ""
@@ -1545,7 +1545,7 @@ msgstr ""
 #: includes/class-all-people-list-table.php:45
 #: includes/class-events-list-table.php:57
 #: includes/class-people-list-table.php:59
-#: includes/compat/camptix.php:171
+#: includes/compat/camptix.php:191
 #: includes/compat/gatherpress.php:119
 #: includes/compat/gatherpress.php:413
 #: includes/events-generator.php:312
@@ -2929,6 +2929,11 @@ msgstr ""
 
 #: includes/compat/camptix-front.php:531
 msgid "Save the correction"
+msgstr ""
+
+#. translators: The title of CampTix's Tickets > Setup page.
+#: includes/compat/camptix.php:176
+msgid "CampTix Setup"
 msgstr ""
 
 #: includes/compat/gatherpress.php:328

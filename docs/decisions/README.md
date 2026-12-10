@@ -89,6 +89,7 @@ question, what was chosen, what was left out and why, and what follows from it.
 | [0090](0090-a-group-has-typography-its-texts-inherit.md) | A group has typography (and text alignment) that its texts inherit; a block that changes group keeps its look |
 | [0107](0107-third-party-libraries-are-patched-to-pass-plugin-check.md) | Third-party libraries are patched (composer-patches, `patches/npm`) so Plugin Check lists nothing on the installed zip | Accepted |
 | [0108](0108-the-plugin-is-named-evcert.md) | The plugin is named Evcert (slug `evcert`), everything renamed before the first release | Accepted |
+| [0109](0109-only-the-evcert-text-domain-and-inline-script-data-is-hex-tag-encoded.md) | Only the evcert text domain (CampTix's Setup tabs printed by CampTix); inline script data through `inline_json()` (JSON_HEX_TAG) | Accepted |
 
 New decisions get the next number. A decision that is replaced keeps its file,
 with its status changed to "Replaced by NNNN".

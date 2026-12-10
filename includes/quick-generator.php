@@ -224,7 +224,7 @@ function enqueue_app() {
 	wp_enqueue_script( 'evcert-quick-generator' );
 	if ( ! $configured ) {
 		$configured = true;
-		wp_add_inline_script( 'evcert-quick-generator', 'window.evcertQuickGenerator = ' . wp_json_encode( config() ) . ';', 'before' );
+		wp_add_inline_script( 'evcert-quick-generator', 'window.evcertQuickGenerator = ' . \Evcert\Assets\inline_json( config() ) . ';', 'before' );
 	}
 }
 

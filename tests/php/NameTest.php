@@ -61,22 +61,8 @@ class NameTest extends Test_Case {
 	 */
 	public function test_nothing_that_ships_says_the_old_name() {
 		$root  = dirname( __DIR__, 2 );
-		$files = array_filter( explode( "\n", (string) shell_exec( 'git -C ' . escapeshellarg( $root ) . ' ls-files 2>/dev/null' ) ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_shell_exec
-		if ( ! $files ) {
-			$this->markTestSkipped( 'Not a git checkout.' );
-		}
 		$found = array();
-		foreach ( $files as $file ) {
-			$parts   = explode( '/', $file );
-			$ignored = false;
-			$depth   = count( $parts );
-			for ( $i = 1; $i <= $depth && ! $ignored; $i++ ) {
-				$attr    = trim( (string) shell_exec( 'git -C ' . escapeshellarg( $root ) . ' check-attr export-ignore -- ' . escapeshellarg( implode( '/', array_slice( $parts, 0, $i ) ) ) ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_shell_exec
-				$ignored = ': set' === substr( $attr, -5 );
-			}
-			if ( $ignored || ! is_file( $root . '/' . $file ) ) {
-				continue;
-			}
+		foreach ( $this->shipped_files() as $file ) {
 			if ( preg_match( '/events[-_ ]?certificates?|EventsCertificate/i', $file . "\n" . file_get_contents( $root . '/' . $file ) ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 				$found[] = $file;
 			}

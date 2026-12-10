@@ -2,7 +2,7 @@
 **Contributors:** [camaleaun](https://profiles.wordpress.org/camaleaun/), [pamprn](https://profiles.wordpress.org/pamprn/), [deboravenancio](https://profiles.wordpress.org/deboravenancio/), [san-prs](https://profiles.wordpress.org/san-prs/), [gugaalves](https://profiles.wordpress.org/gugaalves/), [claudiosanches](https://profiles.wordpress.org/claudiosanches/), [vmassuchetto](https://profiles.wordpress.org/vmassuchetto/), [donini](https://profiles.wordpress.org/donini/), [valeriosouza](https://profiles.wordpress.org/valeriosouza/), [rodrigo-brito](https://profiles.wordpress.org/rodrigo-brito/), [leobaiano](https://profiles.wordpress.org/leobaiano/)  
 **Tags:** certificate, events, attendance, meetup, qr code  
 **Requires at least:** 7.1  
-**Tested up to:** 7.1  
+**Tested up to:** 7.2  
 **Requires PHP:** 7.4  
 **Stable tag:** 0.71  
 **License:** GPLv2 or later  

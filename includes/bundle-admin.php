@@ -648,7 +648,7 @@ function render_progress( $key ) {
 	wp_enqueue_script( 'evcert-import', $script['url'], array(), $script['version'], true );
 	wp_add_inline_script(
 		'evcert-import',
-		'window.evcertImport = ' . wp_json_encode(
+		'window.evcertImport = ' . \Evcert\Assets\inline_json(
 			array(
 				'ajax'   => admin_url( 'admin-ajax.php' ),
 				'key'    => $key,

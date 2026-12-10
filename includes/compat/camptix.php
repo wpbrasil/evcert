@@ -5,7 +5,7 @@
  * - Tickets > Certificates: the screen, right after Attendees.
  * - Tickets > Setup > Certificates: the settings, one tab of Setup at Setup's own address (edit.php?post_type=tix_ticket&page=camptix_options&tix_section=evcert-certificates),
  *   with the plugin's own settings screen in it (its sub-tabs and its own form). CampTix wraps its tabs in a form and forms do not nest, so for that section the Setup page
- *   is drawn by the plugin: CampTix's title and tabs, then the settings.
+ *   is drawn by the plugin: the title (in the plugin's words), CampTix's tabs (printed by CampTix's own setup object), then the settings.
  *
  * Only the plugin's own filters and CampTix's public hooks are used, so
  * CampTix could replace this integration with its own:
@@ -93,9 +93,10 @@ function settings_address( $url ) {
 
 /**
  * Setup is drawn by the plugin when the section asked for is its own: CampTix's page prints every section inside one form, and the plugin's settings have a form of their
- * own (forms do not nest). Every other section stays CampTix's.
+ * own (forms do not nest). Every other section stays CampTix's. CampTix's setup object is kept, so its own tabs are printed by it.
  */
 function draw_setup_page() {
+	setup_object( null );
 	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- only reads which page is asked for.
 	$page    = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
 	$section = isset( $_GET['tix_section'] ) ? sanitize_key( wp_unslash( $_GET['tix_section'] ) ) : '';
@@ -109,31 +110,50 @@ function draw_setup_page() {
 		return;
 	}
 	// CampTix's callback is a method of its setup object: it is found by the method, wherever the object is kept.
+	$found = false;
 	foreach ( $wp_filter[ $hook ]->callbacks as $priority => $callbacks ) {
 		foreach ( $callbacks as $id => $callback ) {
 			if ( is_array( $callback['function'] ) && isset( $callback['function'][1] ) && 'menu_setup' === $callback['function'][1] ) {
 				remove_action( $hook, $callback['function'], $priority );
+				if ( is_object( $callback['function'][0] ) ) {
+					setup_object( $callback['function'][0] );
+				}
+				$found = true;
 			}
 		}
 	}
-	add_action( $hook, __NAMESPACE__ . '\render_settings_page' );
+	// Without CampTix's page on the hook there is nothing to take the place of.
+	if ( $found ) {
+		add_action( $hook, __NAMESPACE__ . '\render_settings_page' );
+	}
 }
 
 /**
- * Setup's own tabs, as CampTix prints them, with the Certificates tab selected.
+ * CampTix's setup object, found on Setup's hook by draw_setup_page(): it prints Setup's tabs, in its own words.
+ *
+ * @param object|null $setup The object to keep (null forgets it); without an argument, the one kept.
+ * @return object|null
+ */
+function setup_object( $setup = null ) {
+	static $kept = null;
+	if ( func_num_args() ) {
+		$kept = is_object( $setup ) ? $setup : null;
+	}
+	return $kept;
+}
+
+/**
+ * Setup's tabs, printed by CampTix's own setup object (its words and translations; the Certificates tab comes in through its
+ * camptix_setup_sections filter, selected by tix_section). A CampTix whose setup object has no tabs method gets the tabs of the
+ * filter only. method_exists(), not is_callable(): CampTix's main object answers any method through __call().
  */
 function setup_tabs() {
-	// phpcs:disable WordPress.WP.I18n.TextDomainMismatch -- CampTix's own words, in its text domain.
-	$sections = apply_filters(
-		'camptix_setup_sections', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- CampTix's filter.
-		array(
-			'general'         => __( 'General', 'wordcamporg' ),
-			'payment'         => __( 'Payment', 'wordcamporg' ),
-			'email-templates' => __( 'E-mail Templates', 'wordcamporg' ),
-			'beta'            => __( 'Beta', 'wordcamporg' ),
-		)
-	);
-	// phpcs:enable WordPress.WP.I18n.TextDomainMismatch
+	$setup = setup_object();
+	if ( is_object( $setup ) && method_exists( $setup, 'menu_setup_tabs' ) ) {
+		$setup->menu_setup_tabs();
+		return;
+	}
+	$sections = apply_filters( 'camptix_setup_sections', array() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- CampTix's filter.
 	foreach ( $sections as $key => $caption ) {
 		printf(
 			'<a class="nav-tab%1$s" href="%2$s">%3$s</a>',
@@ -153,7 +173,7 @@ function render_settings_page() {
 	}
 	?>
 	<div class="wrap">
-		<h1><?php echo esc_html( __( 'CampTix Setup', 'wordcamporg' ) ); // phpcs:ignore WordPress.WP.I18n.TextDomainMismatch -- CampTix's own words. ?></h1>
+		<h1><?php /* translators: The title of CampTix's Tickets > Setup page. */ esc_html_e( 'CampTix Setup', 'evcert' ); ?></h1>
 		<?php settings_errors(); ?>
 		<h3 class="nav-tab-wrapper"><?php setup_tabs(); ?></h3>
 		<?php Admin\render_settings_body( true ); ?>

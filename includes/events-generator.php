@@ -131,7 +131,7 @@ function enqueue_commands() {
 	}
 	wp_add_inline_script(
 		'evcert-events-generator',
-		'window.evcertEventsGenerator = ' . wp_json_encode(
+		'window.evcertEventsGenerator = ' . \Evcert\Assets\inline_json(
 			array(
 				'urls'    => $urls,
 				'events'  => $events,

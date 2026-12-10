@@ -12,7 +12,7 @@ fields one after the other. Those tabs were left as they were when the settings 
 - **The settings are the plugin's own screen wherever it is, and with CampTix or GatherPress it is still one tab, Certificates, in their settings.** Standalone it is `admin.php?page=evcert-options`
   (Certificates > Settings). With GatherPress it is the Certificates tab of GatherPress > Settings, and with CampTix the Certificates tab of Tickets > Setup. The tab shows the plugin's screen
   (`Admin\render_settings_body( true )`: its tabs as a list of links, Export and Import, its own form, group `evcert`) in place of the other plugin's form, as GatherPress's own Tools tab does; CampTix's page
-  is drawn by the plugin (its title and tabs, as CampTix prints them) because CampTix wraps its tab in a form of its own and forms do not nest.
+  is drawn by the plugin (the title, and the tabs printed by CampTix's own `menu_setup_tabs()`, see 0109) because CampTix wraps its tab in a form of its own and forms do not nest.
 - **The address is the host's own** (amended 2026-11-28; a short page `page=certificates`, taken out of the menu, did not highlight the menu item it belongs to):
   with GatherPress `edit.php?post_type=gatherpress_event&page=gatherpress_evcert_certificate_settings` (the tab key `evcert_certificate_settings` with GatherPress's prefix; GatherPress registers
   the page and highlights Events > Settings), with CampTix `edit.php?post_type=tix_ticket&page=camptix_options&tix_section=evcert-certificates` (Setup's own page and section, so Tickets > Setup is

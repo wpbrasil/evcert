@@ -223,12 +223,17 @@ function body_class( $classes ) {
 function editor_translations() {
 	$file = WP_LANG_DIR . '/plugins/evcert-' . determine_locale() . '-' . md5( 'build/routes/editor/content.js' ) . '.json';
 	$json = load_script_translations( $file, 'evcert/routes/editor/content', 'evcert' );
-	if ( ! $json ) {
+	if ( ! is_string( $json ) || '' === $json ) {
+		return;
+	}
+	// Read and written again (as objects, so "{}" stays an object) for the script: a translation cannot end the script tag.
+	$data = json_decode( $json );
+	if ( ! is_object( $data ) || ! isset( $data->locale_data ) || ! is_object( $data->locale_data ) ) {
 		return;
 	}
 	wp_add_inline_script(
 		'evcert-editor-data',
-		'( function ( t ) { var d = t.locale_data[ "evcert" ] || t.locale_data.messages; d[ "" ].domain = "evcert"; wp.i18n.setLocaleData( d, "evcert" ); } )( ' . $json . ' );',
+		'( function ( t ) { var d = t.locale_data[ "evcert" ] || t.locale_data.messages; d[ "" ].domain = "evcert"; wp.i18n.setLocaleData( d, "evcert" ); } )( ' . \Evcert\Assets\inline_json( $data ) . ' );',
 		'before'
 	);
 }
@@ -261,7 +266,7 @@ function enqueue() {
 	editor_translations();
 	wp_add_inline_script(
 		'evcert-editor-data',
-		'window.evcertEditor = ' . wp_json_encode(
+		'window.evcertEditor = ' . \Evcert\Assets\inline_json(
 			array(
 				'design'        => $design,
 				// The rows of the Preview data (filterable: evcert_editor_preview_fields).

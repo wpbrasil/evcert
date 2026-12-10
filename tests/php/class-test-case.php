@@ -38,6 +38,49 @@ abstract class Test_Case extends Polyfill_Test_Case {
 	}
 
 	/**
+	 * The files that go into the zip, relative to the plugin: the tracked ones without the export-ignored, and the built PHP
+	 * (build, build-blocks and build-signer, not tracked). Skips the test outside a git checkout.
+	 *
+	 * @return string[]
+	 */
+	protected function shipped_files() {
+		static $shipped = null;
+		$root           = dirname( __DIR__, 2 );
+		if ( null === $shipped ) {
+			$files   = array_filter( explode( "\n", (string) shell_exec( 'git -C ' . escapeshellarg( $root ) . ' ls-files 2>/dev/null' ) ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_shell_exec
+			$shipped = array();
+			foreach ( $files as $file ) {
+				$parts   = explode( '/', $file );
+				$ignored = false;
+				$depth   = count( $parts );
+				for ( $i = 1; $i <= $depth && ! $ignored; $i++ ) {
+					$attr    = trim( (string) shell_exec( 'git -C ' . escapeshellarg( $root ) . ' check-attr export-ignore -- ' . escapeshellarg( implode( '/', array_slice( $parts, 0, $i ) ) ) ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_shell_exec
+					$ignored = ': set' === substr( $attr, -5 );
+				}
+				if ( ! $ignored && is_file( $root . '/' . $file ) ) {
+					$shipped[] = $file;
+				}
+			}
+			foreach ( array( 'build', 'build-blocks', 'build-signer' ) as $dir ) {
+				if ( ! is_dir( $root . '/' . $dir ) ) {
+					continue;
+				}
+				$it = new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( $root . '/' . $dir, \FilesystemIterator::SKIP_DOTS ) );
+				foreach ( $it as $f ) {
+					$relative = substr( $f->getPathname(), strlen( $root ) + 1 );
+					if ( in_array( $f->getExtension(), array( 'php', 'js' ), true ) && ! in_array( $relative, $shipped, true ) ) {
+						$shipped[] = $relative;
+					}
+				}
+			}
+		}
+		if ( ! $shipped ) {
+			$this->markTestSkipped( 'Not a git checkout.' );
+		}
+		return $shipped;
+	}
+
+	/**
 	 * Skips the test unless the run has one of these integrations active
 	 * (none, camptix, gatherpress, both; composer test:all runs the four).
 	 *

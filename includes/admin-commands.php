@@ -110,5 +110,5 @@ function enqueue() {
  * Gives the script its configuration.
  */
 function give_config() {
-	wp_add_inline_script( 'evcert-admin-commands', 'window.evcertAdminCommands = ' . wp_json_encode( config() ) . ';', 'before' );
+	wp_add_inline_script( 'evcert-admin-commands', 'window.evcertAdminCommands = ' . \Evcert\Assets\inline_json( config() ) . ';', 'before' );
 }

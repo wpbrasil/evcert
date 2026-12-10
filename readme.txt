@@ -2,7 +2,7 @@
 Contributors: camaleaun, pamprn, deboravenancio, san-prs, gugaalves, claudiosanches, vmassuchetto, donini, valeriosouza, rodrigo-brito, leobaiano
 Tags: certificate, events, attendance, meetup, qr code
 Requires at least: 7.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 0.71
 License: GPLv2 or later

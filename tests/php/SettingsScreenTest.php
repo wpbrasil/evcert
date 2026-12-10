@@ -35,6 +35,8 @@ class SettingsScreenTest extends Test_Case {
 	 */
 	protected function tear_down() {
 		unset( $GLOBALS['wp_settings_sections'][ self::PAGE ], $GLOBALS['wp_settings_fields'][ self::PAGE ] );
+		\Evcert\Compat\CampTix\setup_object( null );
+		remove_all_actions( get_plugin_page_hookname( 'camptix_options', 'edit.php?post_type=tix_ticket' ) );
 		parent::tear_down();
 	}
 
@@ -376,5 +378,104 @@ class SettingsScreenTest extends Test_Case {
 				$this->assertStringNotContainsString( $forbidden, $code, basename( $file ) . ' draws settings of its own: ' . $forbidden );
 			}
 		}
+	}
+
+	/**
+	 * Asks for Setup's Certificates section, hooks CampTix's setup object as CampTix does and lets the plugin take its place.
+	 *
+	 * @param object $setup CampTix's setup object (or one like it).
+	 * @return string The page the plugin draws.
+	 */
+	private function draw_setup_with( $setup ) {
+		$hook = get_plugin_page_hookname( 'camptix_options', 'edit.php?post_type=tix_ticket' );
+		add_action( $hook, array( $setup, 'menu_setup' ) );
+		$saved                  = array( $_GET, $_REQUEST, $_SERVER['REQUEST_URI'] ?? '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput -- saved as it is, put back after.
+		$_GET                   = array(
+			'post_type'   => 'tix_ticket',
+			'page'        => 'camptix_options',
+			'tix_section' => 'evcert-certificates',
+		);
+		$_REQUEST               = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$_SERVER['REQUEST_URI'] = '/wp-admin/edit.php?post_type=tix_ticket&page=camptix_options&tix_section=evcert-certificates';
+		wp_set_current_user( 1 );
+		\Evcert\Compat\CampTix\draw_setup_page();
+		ob_start();
+		do_action( $hook ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- CampTix's Setup page hook.
+		$page = (string) ob_get_clean();
+		list( $_GET, $_REQUEST, $_SERVER['REQUEST_URI'] ) = $saved; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- put back as it was.
+		return $page;
+	}
+
+	/**
+	 * On the Certificates section the tabs are printed by CampTix's own setup object (its words, its text domain) and the title is the plugin's.
+	 */
+	public function test_on_the_certificates_section_the_tabs_are_camptixs_own() {
+		$setup = new class() {
+			public function menu_setup() {
+				echo 'CampTix page';
+			}
+			public function menu_setup_tabs() {
+				echo '<a class="nav-tab" id="from-camptix">General</a>';
+			}
+		};
+		$page  = $this->draw_setup_with( $setup );
+		$this->assertSame( 1, substr_count( $page, 'id="from-camptix"' ) );
+		$this->assertStringContainsString( '<h1>CampTix Setup</h1>', $page );
+		$this->assertStringNotContainsString( 'CampTix page', $page, 'CampTix\'s own page is not drawn as well.' );
+		$this->assertStringContainsString( 'subsubsub evcert-settings__tabs', $page, 'The plugin\'s settings screen follows.' );
+	}
+
+	/**
+	 * A CampTix whose setup object has no tabs method: only the tabs of the filter, the Certificates one active, and no words of CampTix's.
+	 */
+	public function test_without_camptixs_tabs_only_the_certificates_tab_is_printed() {
+		$setup = new class() {
+			public function menu_setup() {}
+		};
+		add_filter( 'camptix_setup_sections', '\Evcert\Compat\CampTix\add_setup_tab' );
+		$page = $this->draw_setup_with( $setup );
+		remove_filter( 'camptix_setup_sections', '\Evcert\Compat\CampTix\add_setup_tab' );
+		$this->assertStringContainsString( 'tix_section=evcert-certificates', $page );
+		$this->assertStringContainsString( 'nav-tab-active', $page );
+		$this->assertStringNotContainsString( '>General<', $page );
+	}
+
+	/**
+	 * With CampTix itself: its tabs, General first, Certificates active and before Beta.
+	 */
+	public function test_camptixs_real_setup_tabs() {
+		if ( ! class_exists( 'CampTix_Admin_Setup' ) || empty( $GLOBALS['camptix']->admin_setup ) ) {
+			$this->markTestSkipped( 'CampTix is not active.' );
+		}
+		// With GatherPress too the settings are GatherPress's tab and the plugin adds no Setup tab: added here, as with CampTix alone.
+		$added = ! has_filter( 'camptix_setup_sections', 'Evcert\\Compat\\CampTix\\add_setup_tab' ) && add_filter( 'camptix_setup_sections', 'Evcert\\Compat\\CampTix\\add_setup_tab' );
+		$page  = $this->draw_setup_with( $GLOBALS['camptix']->admin_setup );
+		if ( $added ) {
+			remove_filter( 'camptix_setup_sections', 'Evcert\\Compat\\CampTix\\add_setup_tab' );
+		}
+		$this->assertMatchesRegularExpression( '/tix_section=general/', $page );
+		$this->assertMatchesRegularExpression( '/nav-tab-active[^>]*href="[^"]*tix_section=evcert-certificates/', $page );
+		$this->assertLessThan( strpos( $page, 'tix_section=beta' ), strpos( $page, 'tix_section=evcert-certificates' ) );
+		$this->assertSame( 1, substr_count( $page, '<h3 class="nav-tab-wrapper">' ) );
+	}
+
+	/**
+	 * When CampTix's page is not found on the hook it is left alone: the plugin does not draw a second page.
+	 */
+	public function test_camptixs_page_is_left_alone_when_its_callback_is_not_found() {
+		$setup = new class() {
+			public function other() {}
+		};
+		$hook  = get_plugin_page_hookname( 'camptix_options', 'edit.php?post_type=tix_ticket' );
+		add_action( $hook, array( $setup, 'other' ) );
+		$saved = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$_GET  = array(
+			'page'        => 'camptix_options',
+			'tix_section' => 'evcert-certificates',
+		);
+		\Evcert\Compat\CampTix\draw_setup_page();
+		$_GET = $saved; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$this->assertFalse( has_action( $hook, 'Evcert\\Compat\\CampTix\\render_settings_page' ) );
+		$this->assertNotFalse( has_action( $hook, array( $setup, 'other' ) ) );
 	}
 }

@@ -18,7 +18,7 @@ import { staleIds } from './lib/stale.mjs';
 
 const args = process.argv.slice( 2 );
 const localeIndex = args.indexOf( '--locale' );
-const ids = args.filter( ( arg, i ) => ! arg.startsWith( '--' ) && i !== localeIndex + 1 );
+const ids = args.filter( ( arg, i ) => ! arg.startsWith( '--' ) && ( localeIndex < 0 || i !== localeIndex + 1 ) );
 const scenario = args.find( ( arg ) => arg.startsWith( '--scenario=' ) )?.slice( 11 );
 // --locale br=<translation repository>: the language's code (translations.json) and where its pictures go.
 const localeArg = localeIndex >= 0 ? args[ localeIndex + 1 ] : '';

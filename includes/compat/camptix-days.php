@@ -385,7 +385,7 @@ function enqueue( $hook ) {
 	wp_enqueue_script( 'evcert-attendee-days', $script['url'], array(), $script['version'], true );
 	wp_add_inline_script(
 		'evcert-attendee-days',
-		'window.evcertDays = ' . wp_json_encode(
+		'window.evcertDays = ' . \Evcert\Assets\inline_json(
 			array(
 				'ajax'     => admin_url( 'admin-ajax.php' ),
 				'filtered' => filtered_day(),

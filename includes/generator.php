@@ -225,7 +225,7 @@ function enqueue() {
 	$signer = \Evcert\Signer\current();
 	wp_add_inline_script(
 		'evcert-generator',
-		'window.evcertGenerator = ' . wp_json_encode(
+		'window.evcertGenerator = ' . \Evcert\Assets\inline_json(
 			array(
 				'signerName'     => $signer ? $signer['name'] : '',
 				'signerRole'     => $signer && $signer['roles'] ? \Evcert\Signer\role_in( $signer['roles'], get_locale() ) : '',
