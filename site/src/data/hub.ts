@@ -5,7 +5,7 @@ export const hub = {
 		lead: 'Evcert turns the list of who came into a PDF for each person, inside WordPress: from your own list, from GatherPress, or from a WordCamp ticket.',
 		primary: 'Try it in your browser',
 		secondary: 'Read the docs',
-		tertiary: 'Get it on GitHub',
+		tertiary: 'Get it on WordPress.org',
 	},
 	pains: {
 		manual: { title: 'One by one, by hand', text: 'Names go from a list into a design tool and out as a PDF, one person at a time.' },

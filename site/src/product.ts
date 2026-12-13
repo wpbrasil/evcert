@@ -8,7 +8,7 @@ export const product = {
 	/** GitHub "owner/name" of the plugin; change here when the repository is transferred. */
 	repo: 'wpbrasil/evcert',
 	/** The plugin's slug in the WordPress.org directory; null while it is only on GitHub. */
-	wporgSlug: null as string | null,
+	wporgSlug: 'evcert' as string | null,
 	/** localStorage key of the chosen language. */
 	storageKey: 'evcert-site-lang',
 	/** Terms that must never reach the pages of a language (checked in dist/ by npm run check). */

@@ -17,6 +17,8 @@ export const site = {
 	tested: header( 'Tested up to' ),
 	php: header( 'Requires PHP' ),
 	repo: repoUrl,
+	// The directory page, in English for every language of the site; GitHub releases while the plugin is not listed.
+	download: product.wporgSlug ? `https://wordpress.org/plugins/${ product.wporgSlug }/` : `${ repoUrl }/releases/latest`,
 	playground: playgroundFor( 'site/playground/blueprint-standalone.json' ),
 };
 
