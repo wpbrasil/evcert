@@ -1,0 +1,33 @@
+# Updates only the plugin page's readme and assets on WordPress.org (banners, icons, screenshots, blueprints/), without a release:
+# by hand, from Actions → WordPress.org assets → Run workflow, after the first deploy. The files come from the given tag, so give
+# the released version: the readme goes to SVN too, and trunk's describes what isn't out yet. The SVN assets/ is made to match the
+# tag's .wordpress-org/: an older tag removes what a newer one added. Needs the secrets SVN_USERNAME and SVN_PASSWORD.
+name: WordPress.org assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Released version to take the files from (a tag, e.g. 0.71)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+
+      - name: WordPress.org plugin assets
+        uses: 10up/action-wordpress-plugin-asset-update@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: evcert
+          ASSETS_DIR: .wordpress-org
+          IGNORE_OTHER_FILES: true

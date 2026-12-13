@@ -1,7 +1,7 @@
 # On a version tag (X.Y.Z, or X.Y.Z-rc.N for a pre-release): builds what git ignores (build/, build-signer/,
 # build-blocks/, assets/css, assets/js), makes the release zip with bin/package.sh and attaches it to a GitHub
 # release whose text is the version's Changelog entry. A tag with a suffix is a GitHub pre-release only.
-# The zip of a final is what is uploaded to WordPress.org.
+# The zip of a final is what goes to WordPress.org: the last job sends it to SVN (wporg-deploy.yml).
 name: Release
 
 on:
@@ -116,3 +116,13 @@ jobs:
           git commit -q -m "Playground build of $GITHUB_REF_NAME"
           git push --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/playground
 
+
+  # Off until the repository variable WPORG_DEPLOY is "true". Finals only.
+  wporg:
+    needs: zip
+    if: ${{ vars.WPORG_DEPLOY == 'true' && !contains(github.ref_name, '-') }}
+    uses: ./.github/workflows/wporg-deploy.yml
+    with:
+      tag: ${{ github.ref_name }}
+      dry_run: false
+    secrets: inherit
