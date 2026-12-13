@@ -37,7 +37,8 @@ fi
 out="$("${cmd[@]}" plugin check "$slug" --format=csv 2>&1)" || true
 
 allowed='^$'
-version="$("${cmd[@]}" plugin get "$slug" --field=version 2>/dev/null || true)"
+# The version is the zip's own header: through wp-env, `wp plugin get` did not give it back.
+version="$(unzip -p "$zip" "$slug/$slug.php" | sed -n 's/^ \* Version: *//p')"
 case "$version" in
 	*-*) allowed='stable_tag_mismatch' ;;
 esac
