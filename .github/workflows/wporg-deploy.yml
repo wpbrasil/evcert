@@ -1,0 +1,76 @@
+# Publishes a released version to the WordPress.org SVN (trunk/, tags/X.Y and assets/), from the zip of its GitHub release: the same
+# bytes that passed Plugin Check, not a rebuild of the checkout (docs/decisions/0110). .wordpress-org/ (banners, icons, screenshots,
+# blueprints/) comes from the tag. Release calls it on a final tag; by hand, from Actions → WordPress.org deploy → Run workflow, with
+# "dry_run" first: it shows what would change in SVN and commits nothing. A version SVN already has is left as it is.
+# Needs the secrets SVN_USERNAME and SVN_PASSWORD.
+name: WordPress.org deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Released version to publish (a tag, e.g. 0.71)
+        required: true
+        type: string
+      dry_run:
+        description: Only show what would change in SVN
+        type: boolean
+        default: true
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+      dry_run:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  svn:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      # WordPress.org takes numeric versions only: a pre-release never gets here.
+      - name: A final version
+        run: |
+          [[ "$TAG" =~ ^[0-9]+(\.[0-9]+)+$ ]] || { echo "::error::$TAG is not a final version."; exit 1; }
+
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+
+      - name: The zip of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip_file="$RUNNER_TEMP/evcert-$TAG.zip"
+          gh release download "$TAG" -p "evcert-$TAG.zip" -O "$zip_file"
+          sha256sum "$zip_file"
+          # The playground branch holds the zip of the last final: the two must be the same file.
+          if [ "$(gh release view --json tagName --jq .tagName)" = "$TAG" ]; then
+            git fetch --quiet --depth 1 origin playground
+            git show FETCH_HEAD:evcert.zip | cmp - "$zip_file" || { echo "::error::The release zip and the playground zip differ."; exit 1; }
+          else
+            echo "::warning::$TAG is not the latest release: its zip is not compared with the playground branch."
+          fi
+          unzip -q "$zip_file" -d "$RUNNER_TEMP/zip"
+          header=$(sed -n 's/^ \* Version: *//p' "$RUNNER_TEMP/zip/evcert/evcert.php" | head -1)
+          stable=$(sed -n 's/^Stable tag: *//p' "$RUNNER_TEMP/zip/evcert/readme.txt" | head -1)
+          echo "tag=$TAG header=$header stable=$stable files=$(find "$RUNNER_TEMP/zip/evcert" -type f | wc -l)"
+          [ "$header" = "$TAG" ] && [ "$stable" = "$TAG" ]
+
+      - name: Deploy to WordPress.org
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        with:
+          dry-run: ${{ inputs.dry_run }}
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: evcert
+          VERSION: ${{ inputs.tag }}
+          BUILD_DIR: ${{ runner.temp }}/zip/evcert
+          ASSETS_DIR: .wordpress-org

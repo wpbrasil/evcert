@@ -108,5 +108,23 @@ so that waits for the owner's OK.
 and `composer` on the PATH, and a Studio site for Plugin Check: run them by hand when
 the command can't).
 
+### WordPress.org
+
+A final tag also publishes to the WordPress.org SVN: `release.yml` calls
+`wporg-deploy.yml`, which sends the zip of the GitHub release to `trunk/` and
+`tags/X.Y`, and `.wordpress-org/` to `assets/`
+([0110](../docs/decisions/0110-wordpress-org-deploy-from-the-release-zip.md)).
+It needs the secrets `SVN_USERNAME` and `SVN_PASSWORD` (the SVN password of the
+WordPress.org profile, not the account's) and the repository variable
+`WPORG_DEPLOY` set to `true`.
+
+- **By hand** (a version tagged before the deploy existed, or a failed run):
+  Actions → **WordPress.org deploy**, the version and *dry_run* first. A version
+  SVN already has is left as it is.
+- **Only banners, screenshots or the readme:** Actions → **WordPress.org assets**,
+  with the released version.
+
+A commit to SVN stays in its history: run these with the owner's OK.
+
 Patch releases (`0.71.1`) come from the same `release/0.71`, for bugs that break
 something for users; everything else waits for the next minor.
