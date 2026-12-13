@@ -3,7 +3,7 @@
  * Plugin Name:       Evcert
  * Plugin URI:        https://github.com/wpbrasil/evcert
  * Description:       Attendance certificates for meetups, courses and WordCamps, with an optional code and QR code anyone can verify. Participants can be typed, pasted or imported from a Meetup CSV, GatherPress or WordCamp.org's CampTix.
- * Version:           0.71
+ * Version:           1.0.0-dev
  * Requires at least: 7.1
  * Requires PHP:      7.4
  * Author:            camaleaun
@@ -20,7 +20,7 @@ namespace Evcert;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.71';
+const VERSION = '1.0.0-dev';
 
 // Bundled libraries (dompdf, php-qrcode), copied under Evcert\Vendor\ by `evcert deps` (bin/install.sh): docs/decisions/0032.
 // Without them (or the PHP extensions they use) a notice on the plugin's screens says so: Environment\requirements_notice().
