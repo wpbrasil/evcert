@@ -43,8 +43,9 @@ case "$version" in
 	*-*) allowed='stable_tag_mismatch' ;;
 esac
 items="$(printf '%s\n' "$out" | grep -E ',(ERROR|WARNING),' | grep -vE "$allowed" || true)"
-# Plugin Check ran on this plugin: its closing line is there (an error of WP-CLI or a missing Plugin Check lists no item either).
-if ! printf '%s\n' "$out" | grep -qE 'Checks complete'; then
+# Plugin Check ran on this plugin: its closing line or a list of files is there (an error of WP-CLI or a missing Plugin Check
+# gives neither). With any item, allowed or not, there is no closing line.
+if ! printf '%s\n' "$out" | grep -qE 'Checks complete|^FILE: '; then
 	printf '%s\n' "$out"
 	echo "Plugin Check did not run on the plugin (above)." >&2
 	exit 1
@@ -54,4 +55,4 @@ if [ -n "$items" ]; then
 	echo "Plugin Check listed items on the installed zip." >&2
 	exit 1
 fi
-printf '%s\n' "$out" | grep -E 'Checks complete'
+printf '%s\n' "$out" | grep -E 'Checks complete' || echo "Plugin Check: only $allowed, expected on this version."
